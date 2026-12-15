@@ -1,0 +1,482 @@
+# Finalize (step 3d)
+
+- Papers: 206
+- Decision groups applied: 2945; pending (A's version used): 0
+- Results kept: 11795; left out: 1822 (of them given a kind other than performance by a decision or correction: 77)
+- Comparisons left out because every result of one side was left out: 54
+- Random check: 760 results checked, 14 wrong; 638 record and study fields checked, 3 wrong
+- Records no kept result or comparison uses, left out: evaluations 44, models 136, metrics 96
+- Final tables: study 206, evaluations 570, models 2490, metrics 847, results 11795, comparisons 9252
+- Corrections applied (decisions/corrections*.csv): 1303; comparisons added: 203 (pairs of an added factor comparison that a comparison makes already, not added again: 0); results added: 20; result classes given the paper's one spelling: 79; code-made comparisons whose models now differ in another factor too: 0
+
+## The same value under two metric records of one code (0 results)
+Possible repeats left after the decisions; a person keeps one.
+
+
+## A whole-set recall equal to the accuracy of the same model and test set (104)
+By the metric rule a support-weighted recall is the accuracy: a person drops the copy, or keeps it as recall if the paper defines it otherwise.
+
+- R00004-R4: recall 97.4, accuracy 97.4 (open)
+- R00362-R13: recall 0.936, accuracy 0.9363 (open)
+- R00362-R18: recall 0.9636, accuracy 0.9636 (open)
+- R00362-R23: recall 0.8303, accuracy 0.8303 (open)
+- R00362-R28: recall 0.7576, accuracy 0.7576 (open)
+- R00362-R33: recall 0.8824, accuracy 0.8824 (open)
+- R00362-R38: recall 0.8676, accuracy 0.8676 (open)
+- R00362-R43: recall 0.9265, accuracy 0.9265 (open)
+- R00362-R48: recall 0.9338, accuracy 0.9338 (open)
+- R00362-R53: recall 0.875, accuracy 0.875 (open)
+- R00362-R88: recall 0.641, accuracy 0.641 (open)
+- R00362-R93: recall 0.8205, accuracy 0.8205 (open)
+- R00362-R98: recall 0.8974, accuracy 0.8974 (open)
+- R00362-R103: recall 0.7179, accuracy 0.7179 (open)
+- R00362-R113: recall 0.8788, accuracy 0.8788 (open)
+- R00362-R123: recall 0.8848, accuracy 0.8848 (open)
+- R00362-R133: recall 0.8428, accuracy 0.8428 (open)
+- R00362-R138: recall 0.8714, accuracy 0.8714 (open)
+- R00362-R143: recall 0.9, accuracy 0.8999 (open)
+- R00362-R148: recall 0.9, accuracy 0.8999 (open)
+- R00362-R168: recall 0.94, accuracy 0.9429 (open)
+- R01154-R33: recall 0.6, accuracy 0.6 (checked: D422 (B): carried over from previous_1 (D422): As D420: Table 3 (p19) row 'Method in [23]' on Costa: M9.)
+- R01348-R27: recall 99.66, accuracy 99.66 (open)
+- R01401-R6: recall 1.0, accuracy 1.0 (checked: D567 (A): carried over from previous_1 (D567): Same model and same record either way (M1): the methods name it YOLOv12s )
+- R01687-R21: recall 0.91, accuracy 0.91 (open)
+- R02417-R23: recall 0.96, accuracy 0.963 (open)
+- R02440-R22: recall 86.41, accuracy 86.41 (open)
+- R02440-R26: recall 91.29, accuracy 91.29 (open)
+- R02440-R30: recall 96.0, accuracy 96.05 (open)
+- R02440-R34: recall 83.3, accuracy 83.3 (open)
+- R02440-R38: recall 87.42, accuracy 87.42 (open)
+- R02440-R42: recall 95.37, accuracy 95.37 (open)
+- R02440-R46: recall 98.52, accuracy 98.52 (checked: D1216 (split): carried over from previous_1 (D1216): The two values under one key are the Fig. 6 average lines (R9, R10,)
+- R02594-R31: recall 0.69, accuracy 0.69 (open)
+- R02594-R35: recall 0.76, accuracy 0.76 (open)
+- R02594-R39: recall 0.62, accuracy 0.62 (open)
+- R02594-R43: recall 0.58, accuracy 0.58 (open)
+- R02594-R55: recall 0.7, accuracy 0.74 (open)
+- R02609-R9: recall 94.4, accuracy 94.4 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R10: recall 91.1, accuracy 91.1 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R11: recall 94.4, accuracy 94.4 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R12: recall 93.3, accuracy 93.3 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R25: recall 41.7, accuracy 41.7 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R26: recall 56.7, accuracy 56.7 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R27: recall 75.0, accuracy 75.0 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R28: recall 73.3, accuracy 73.3 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R39: recall 90.0, accuracy 90.0 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R40: recall 90.0, accuracy 90.0 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R41: recall 93.3, accuracy 93.3 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R53: recall 33.3, accuracy 33.3 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R54: recall 54.4, accuracy 54.4 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R55: recall 82.2, accuracy 82.2 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R56: recall 88.9, accuracy 88.9 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R67: recall 94.4, accuracy 94.4 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R68: recall 94.4, accuracy 94.4 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R69: recall 94.4, accuracy 94.4 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R81: recall 40.0, accuracy 40.0 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R82: recall 71.7, accuracy 71.7 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R83: recall 83.3, accuracy 83.3 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R84: recall 83.3, accuracy 83.3 (checked: D1432 (ok): carried over from previous_1 (D1432): Recall (K3) equals accuracy (K1) in every row of Table 2 because the p)
+- R02609-R95: recall 87.8, accuracy 87.8 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R96: recall 92.2, accuracy 92.2 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R97: recall 90.0, accuracy 90.0 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R107: recall 60.0, accuracy 60.0 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R108: recall 68.3, accuracy 68.3 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R109: recall 76.7, accuracy 76.7 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R119: recall 54.4, accuracy 54.4 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R120: recall 82.2, accuracy 82.2 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02609-R121: recall 75.6, accuracy 75.6 (checked: D1433 (ok): carried over from previous_1 (D1433): Table 3: recall equals accuracy in every row for the same reason as D1)
+- R02940-R8: recall 0.816, accuracy 0.816 (open)
+- R02940-R13: recall 0.816, accuracy 0.816 (open)
+- R03138-R11: recall 0.9851, accuracy 0.9851 (open)
+- R03138-R27: recall 0.9813, accuracy 0.9813 (open)
+- R03138-R28: recall 0.9766, accuracy 0.9766 (open)
+- R03860-R29: recall 0.792, accuracy 0.792 (checked: D2036 (A): carried over from previous_1 (D2036): Table 11 GLCM + RF row: one of twelve feature x classifier models, not )
+- R03860-R37: recall 0.752, accuracy 0.752 (open)
+- R03860-R45: recall 0.742, accuracy 0.742 (open)
+- R03860-R57: recall 0.747, accuracy 0.747 (open)
+- R03860-R61: recall 0.763, accuracy 0.763 (open)
+- R03860-R73: recall 0.812, accuracy 0.812 (open)
+- R03860-R89: recall 0.819, accuracy 0.819 (open)
+- R03860-R93: recall 0.842, accuracy 0.842 (open)
+- R03860-R101: recall 0.847, accuracy 0.847 (open)
+- R03860-R105: recall 0.872, accuracy 0.872 (open)
+- R03860-R113: recall 0.79, accuracy 0.79 (open)
+- R03860-R117: recall 0.914, accuracy 0.914 (open)
+- R03860-R121: recall 0.821, accuracy 0.821 (open)
+- R03860-R129: recall 0.726, accuracy 0.726 (open)
+- R03860-R133: recall 0.854, accuracy 0.854 (open)
+- R03860-R137: recall 0.898, accuracy 0.898 (open)
+- R03860-R141: recall 0.89, accuracy 0.891 (open)
+- R03860-R169: recall 0.804, accuracy 0.804 (open)
+- R03860-R181: recall 0.832, accuracy 0.832 (open)
+- R03860-R185: recall 0.891, accuracy 0.891 (open)
+- R03860-R189: recall 0.848, accuracy 0.848 (open)
+- R03860-R193: recall 0.914, accuracy 0.914 (checked: D2038 (A): carried over from previous_1 (D2038): Table 15 hybrid features + MCS is the framework the paper sets out in S)
+- R04477-R41: recall 100.0, accuracy 100.0 (checked: D2293 (other): carried over from previous_1 (D2293): 'Densen169 achieving 100% positive and 100% negative separation on )
+- R04533-R54: recall 96.8, accuracy 96.82 (open)
+- R05054-R9: recall 99.3, accuracy 99.34 (open)
+- R05626-R168: recall 99.0, accuracy 99.0 (open)
+- R05626-R172: recall 99.0, accuracy 98.96 (open)
+- R06695-R11: recall 0.88, accuracy 0.88 (checked: D2850 (A): carried over from previous_1 (D2850): Binary biofilm vs other task. Sensitivity (TP/(TP+FN), positive class b)
+- R06695-R30: recall 1.0, accuracy 0.98 (checked: D2855 (A): carried over from previous_1 (D2855): As D2850, for the CNN's sensitivity (1.00) and miss rate (0.00). | D285)
+- R07188-R62: recall 88.6, accuracy 88.58 (open)
+
+## Records an added result uses, with fields the AIs disagree on (19)
+They had no row at the merge (nothing used them then): settle the fields in the corrections.
+
+- R02440 E1: dataset
+- R05626 E1: reference_standard_method
+- R05626 E3: split_level, reference_standard_method
+- R05626 E4: reference_standard_method
+- R05626 E5: split_level, reference_standard_method
+- R05626 M11: model_role
+- R05626 M12: model_role
+- R05626 M13: model_role
+- R05626 M14: model_role
+- R05626 M15: model_role
+- R05626 M16: model_role
+- R05626 M17: model_role
+- R05626 M18: model_role
+- R05626 M19: model_role
+- R05626 M20: model_role
+- R05626 M21: model_role
+- R05626 M24: model_role
+- R06346 E2: reference_standard_method, sample_realism
+- R06346 K5: unit_of_analysis
+
+## Class names joined to one spelling per paper (17)
+
+- R00081: 'Multi (polymicrobial)' -> 'Polymicrobial'
+- R00081: 'Polymicrobial (Multi)' -> 'Polymicrobial'
+- R00081: 'None' -> 'None (no bacteria)'
+- R00757: 'class 0' -> 'Class0'
+- R00757: 'class 1' -> 'Class1'
+- R00757: 'class 2' -> 'Class2'
+- R00757: 'class 3' -> 'Class3'
+- R00882: '101–150 annotations' -> '101-150 annotations'
+- R00882: '151–300 annotations' -> '151-300 annotations'
+- R01683: 'confidence index > 0.7' -> 'Confidence index > 0.7'
+- R02778: 'No Bacteria' -> 'No bacteria'
+- R05827: 'bvg− (avirulent)' -> 'bvg+'
+- R06168: 'best point (maximizing sensitivity + specificity)' -> 'best point'
+- R07472: 'Background' -> 'background'
+- R07472: 'Gram negative rods' -> 'Gram-negative rods'
+- R07472: 'Gram positive clusters' -> 'Gram-positive clusters'
+- R07472: 'Gram positive pairs or chains' -> 'Gram-positive pairs or chains'
+
+## Comparisons kept with no pair of values (170)
+No metric and class reported on both sides; a person may fix their sides or subgroups.
+
+- R00810-C1: rq3_difference / new_class / unseen species: The same BAIO-DX ensemble tested on strains of the 10 trained species and on strains of 9 species absent from training (coagulase-negative staphylococ
+- R01015-C7: rq3_difference / manifestation / strain: The 3000-iteration model tested on the B. subtilis/E. coli training strains and on 46 other strains of 34 species.
+- R01015-C8: rq3_difference / composite_unspecified / food samples: The 3000-iteration model tested on pure-culture test sheets and on sheets from ready-to-eat food samples with mixed natural flora.
+- R01015-C9: rq3_difference / manifestation / strain: The 2000-iteration model tested on the training strains and on 46 other strains.
+- R01015-C10: rq3_difference / composite_unspecified / food samples: The 2000-iteration model tested on pure-culture test sheets and on food sample sheets.
+- R01015-C11: rq3_difference / manifestation / strain: The 4000-iteration model tested on the training strains and on 46 other strains.
+- R01015-C12: rq3_difference / composite_unspecified / food samples: The 4000-iteration model tested on pure-culture test sheets and on food sample sheets.
+- R01254-C1: rq3_difference / population / polymicrobial membranes: The custom ResNet evaluated by cross-validation on monoculture membranes versus the same architecture retrained on the full database and tested on col
+- R01606-C1: rq3_difference / population / specimen matrix: The same U-Net counting E. coli in culture-only samples and in E. coli spiked into blood.
+- R01606-C2: rq3_difference / population / specimen matrix: The same U-Net with watershed post-analysis counting S. aureus in culture-only samples and in S. aureus spiked into blood.
+- R01892-C1: rq4_design_choice / inference / tiled inference: YOLOv12-M with whole-image inference vs with SAHI tiled inference.
+- R01892-C2: rq4_design_choice / model / multi-head detection: YOLOv12-M + SAHI with single head vs with six-head detection module.
+- R01892-C3: rq4_design_choice / training / pre-training: Single-head YOLOv12-M + SAHI without vs with self-supervised pretraining.
+- R01892-C4: rq4_design_choice / training / pre-training: Multi-head YOLOv12-M + SAHI without vs with self-supervised pretraining (full method).
+- R01892-C5: rq4_design_choice / model / multi-head detection: Self-supervised YOLOv12-M + SAHI with single head vs with six heads (full method).
+- R01892-C6: rq4_design_choice / model / multi-head detection: Headline: plain YOLOv12-M vs the full proposed method with SAHI, self-supervised pretraining and multi-head.
+- R01892-C7: rq4_design_choice / model / backbone: Proposed method with YOLOv5-M vs YOLOv12-M backbone.
+- R01892-C8: rq4_design_choice / model / backbone: Proposed method with YOLOv8-M vs YOLOv12-M backbone.
+- R01892-C9: rq4_design_choice / model / detection head: Proposed method without the casts head vs with all six heads.
+- R01892-C10: rq4_design_choice / model / detection head: Proposed method without the cells head vs with all six heads.
+- R01892-C11: rq4_design_choice / model / detection head: Proposed method without the crystals head vs with all six heads.
+- R01892-C12: rq4_design_choice / model / detection head: Proposed method without the microorganisms head vs with all six heads.
+- R01892-C13: rq4_design_choice / data / input resolution: YOLO12-nano at input size 40 vs 960.
+- R01892-C14: rq4_design_choice / data / input resolution: YOLO12-nano at input size 80 vs 960.
+- R01892-C15: rq4_design_choice / data / input resolution: YOLO12-nano at input size 160 vs 960.
+- R01892-C16: rq4_design_choice / data / input resolution: YOLO12-nano at input size 320 vs 960.
+- R01892-C17: rq4_design_choice / data / input resolution: YOLO12-nano at input size 640 vs 960.
+- R01892-C18: rq4_design_choice / data / input resolution: YOLO12-nano at input size 960 vs 1280.
+- R01892-C24: rq4_design_choice / training / combined pipeline additions: Compare the standard YOLOv12-M baseline with its single-head SAHI and self-supervised variant.
+- R01892-C25: rq4_design_choice / model / combined pipeline additions: Compare the standard YOLOv12-M baseline with its SAHI and multi-head variant.
+- R01913-C29: rq4_design_choice / data / training-set size: AlexNet on P_4x (images cut in 4) vs P_OR.
+- R01913-C30: rq4_design_choice / data / training-set size: AlexNet on P_16x vs P_OR.
+- R01913-C31: rq4_design_choice / data / training-set size: DenseNet-121 on P_4x vs P_OR.
+- R01913-C32: rq4_design_choice / data / training-set size: DenseNet-121 on P_16x vs P_OR.
+- R01913-C33: rq4_design_choice / data / crop size: AlexNet on whole downscaled images (P_OR) vs small 227x227 crops (S_OR).
+- R01913-C36: rq4_design_choice / data / crop size: DenseNet-121 on P_OR vs S_OR.
+- R01913-C39: rq4_design_choice / data / augmentation: AlexNet with mirroring augmentation (M_4x) vs without (P_4x).
+- R01913-C41: rq4_design_choice / data / augmentation: DenseNet-121 with mirroring (M_4x) vs without (P_4x).
+- R01913-C43: rq4_design_choice / data / augmentation: AlexNet with fixed rotations (R_4x) vs original crops (P_4x).
+- R01913-C45: rq4_design_choice / data / augmentation: AlexNet with random rotations (A_4x) vs P_4x.
+- R01913-C47: rq4_design_choice / data / augmentation: DenseNet-121 with fixed rotations (R_4x) vs P_4x.
+- R01913-C49: rq4_design_choice / data / augmentation: DenseNet-121 with random rotations (A_4x) vs P_4x.
+- R01913-C51: rq4_design_choice / data / augmentation: AlexNet with noise augmentation (N_4x) vs P_4x.
+- R01913-C53: rq4_design_choice / data / augmentation: DenseNet-121 with noise augmentation (N_4x) vs P_4x.
+- R01913-C69: rq4_design_choice / data / training-set size: AlexNet original JPEG images versus four crops per image.
+- R01913-C70: rq4_design_choice / data / training-set size: AlexNet original JPEG images versus sixteen crops per image.
+- R01913-C71: rq4_design_choice / data / training-set size: DenseNet-121 original JPEG images versus four crops per image.
+- R01913-C72: rq4_design_choice / data / training-set size: DenseNet-121 original JPEG images versus sixteen crops per image.
+- R01913-C73: rq4_design_choice / data / training-set size: AlexNet largest-square crops versus four square subdivisions.
+- R01913-C74: rq4_design_choice / data / training-set size: AlexNet largest-square crops versus sixteen square subdivisions.
+- R01913-C75: rq4_design_choice / data / training-set size: DenseNet-121 largest-square crops versus four square subdivisions.
+- R01913-C76: rq4_design_choice / data / training-set size: DenseNet-121 largest-square crops versus sixteen square subdivisions.
+- R01913-C77: rq4_design_choice / data / training-set size: AlexNet mirrored whole images versus their four-part crops.
+- R01913-C78: rq4_design_choice / data / training-set size: DenseNet-121 mirrored whole images versus their four-part crops.
+- R01913-C79: rq4_design_choice / data / training-set size: AlexNet fixed-rotation whole images versus their four-part crops.
+- R01913-C80: rq4_design_choice / data / training-set size: DenseNet-121 fixed-rotation whole images versus their four-part crops.
+- R01913-C81: rq4_design_choice / data / training-set size: AlexNet random-rotation whole images versus their four-part crops.
+- R01913-C82: rq4_design_choice / data / training-set size: DenseNet-121 random-rotation whole images versus their four-part crops.
+- R01913-C83: rq4_design_choice / data / training-set size: AlexNet noise-augmented whole images versus their four-part crops.
+- R01913-C84: rq4_design_choice / data / training-set size: DenseNet-121 noise-augmented whole images versus their four-part crops.
+- R02050-C2: rq4_design_choice / data / training dataset: The authors compare MACNeXt trained and tested on DIBaS with MACNeXt trained and tested on their larger clinical colony dataset.
+- R02094-C1: rq4_design_choice / data / negative training images: Faster R-CNN trained on bacteria only vs trained on bacteria plus food debris images, tested on food debris images.
+- R02094-C2: rq4_design_choice / data / negative training images: Faster R-CNN trained on bacteria only vs trained on bacteria plus food debris images, tested on the bacterial test set.
+- R02094-C3: rq3_difference / composite_unspecified / spiked food samples: The proposed Faster R-CNN tested on the internal bacterial test set and on GFP-producing B. subtilis spiked into food, homogenised and plated, with ba
+- R02143-C1: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C2: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C3: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C4: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C5: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C6: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C7: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C8: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C9: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C10: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C11: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C12: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C13: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C14: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C15: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C16: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C17: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C18: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C19: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C20: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C21: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C22: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C23: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C24: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C25: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C26: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C27: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C28: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C29: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C30: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C31: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C32: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C33: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C34: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C35: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C36: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C37: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C38: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C39: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C40: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C41: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C42: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C43: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C44: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C45: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C46: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C47: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C48: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C49: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C50: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C51: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C52: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C53: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C54: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C55: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C56: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C57: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C58: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C59: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C60: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C61: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C62: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C63: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C64: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C65: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C66: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C67: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C68: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C69: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C70: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C71: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C72: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C73: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C74: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C75: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C76: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C77: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C78: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C79: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C80: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C81: rq4_design_choice / data / tiled input: ResNet152v2 trained and tested on whole images downscaled by 4 versus on 224x224 subimages cut from the images, same training subset.
+- R02143-C279: rq4_design_choice / inference / majority voting: Each trained patch network is scored on individual patches and with their predictions pooled by majority vote for each parent image.
+- R02143-C280: rq4_design_choice / inference / majority voting: Each trained patch network is scored on individual patches and with their predictions pooled by majority vote for each parent image.
+- R02143-C281: rq4_design_choice / inference / majority voting: Each trained patch network is scored on individual patches and with their predictions pooled by majority vote for each parent image.
+- R02143-C282: rq4_design_choice / inference / majority voting: Each trained patch network is scored on individual patches and with their predictions pooled by majority vote for each parent image.
+- R02766-C1: rq4_design_choice / model / added layers: Plain YOLOv5 versus the modified YOLOv5 with added convolutional layers and K-means++ anchors on the same test set.
+- R02778-C6: rq3_difference / composite_unspecified / other site: GramViT trained on DHMC tested by cross-validation on DHMC and without fine-tuning on Stanford slides (other scanner at 80×, other infection sites, ot
+- R02778-C7: rq3_difference / composite_unspecified / other site: GramViT trained on DHMC tested on DHMC (CV) and without fine-tuning on MHU small image crops from sepsis patients (other site, unknown scanner, crops 
+- R02778-C8: rq3_difference / composite_unspecified / other site: Deepslide trained on DHMC tested on DHMC (CV) and without fine-tuning on Stanford slides.
+- R02778-C9: rq3_difference / composite_unspecified / other site: Deepslide trained on DHMC tested on DHMC (CV) and without fine-tuning on MHU crops.
+- R03263-C1: rq4_design_choice / data / class labelling: The paper compares a harmful/harmless organization of DIBas with a six-identity organization using separately optimized CNNs.
+- R03661-C14: rq4_design_choice / data / color normalization: The same segmentation/classification pipeline with no colour normalization versus HS, SCD, SAGAN, RH or the proposed CGAN normalization.
+- R04454-C61: rq4_design_choice / model / feature fusion: MobileNetV2 alone vs the MobileNetV2+InceptionV3 feature-fusion ensemble, 7:2:1 split.
+- R04454-C62: rq4_design_choice / model / feature fusion: InceptionV3 alone vs the MobileNetV2+InceptionV3 ensemble, 7:2:1 split.
+- R04454-C63: rq4_design_choice / model / feature fusion: GoogleNet alone vs the GoogleNet+SqueezeNet ensemble, 7:2:1 split.
+- R04454-C64: rq4_design_choice / model / feature fusion: SqueezeNet alone vs the GoogleNet+SqueezeNet ensemble, 7:2:1 split.
+- R04454-C65: rq4_design_choice / model / feature fusion: MobileNetV2 alone vs the MobileNetV2+InceptionV3 ensemble, 6:2:2 split.
+- R04454-C66: rq4_design_choice / model / feature fusion: InceptionV3 alone vs the MobileNetV2+InceptionV3 ensemble, 6:2:2 split.
+- R04454-C67: rq4_design_choice / model / feature fusion: GoogleNet alone vs the GoogleNet+SqueezeNet ensemble, 6:2:2 split.
+- R04454-C68: rq4_design_choice / model / feature fusion: SqueezeNet alone vs the GoogleNet+SqueezeNet ensemble, 6:2:2 split.
+- R04482-C1: rq4_design_choice / data / synthetic data: Improved YOLO trained on the original dataset vs on the dataset augmented with DC-GAN synthetic images.
+- R04710-C1: rq4_design_choice / inference / prediction aggregation: Resistance classifier with predictions aggregated over 15 vs 31 bacteria images per sample.
+- R04710-C2: rq4_design_choice / inference / prediction aggregation: Gram stain classifier with predictions aggregated over 7 vs 31 bacteria images per sample.
+- R04710-C3: rq4_design_choice / inference / prediction aggregation: Species classifier with predictions aggregated over 31 vs 63 bacteria images per sample.
+- R04879-C1: rq3_difference / population / specimen type: The YOLOv4 detector trained on pure-culture microcolonies, tested on the internal test set and on rinses of E. coli-spiked romaine lettuce containing 
+- R07689-C1: rq4_design_choice / data / protocol revision: TB-AI under the initial protocol (first run) against the revised protocol (second run) on the 201 test cases.
+
+## Random-check results marked wrong, with a correction that is not a value (13)
+The checker's text is in the result's notes; a person applies it (a correction in decisions/corrections*.csv).
+
+- R01594-R182: 0.0 (value right); evaluation should be the second external set (new E4), not E1
+- R01661-R9: non_bacterial_class (drop)
+- R01661-R10: non_bacterial_class (drop)
+- R01661-R12: non_bacterial_class (drop)
+- R01661-R68: non_bacterial_class (drop)
+- R01881-R13: value_kind=non_bacterial_class
+- R01881-R23: value_kind=non_bacterial_class
+- R02049-R22: 98.67 (metric balanced_accuracy)
+- R02594-R5: not a result (best fold)
+- R02594-R22: not a result (best fold)
+- R05350-R1: value_kind=not_a_result
+- R05350-R5: value_kind=not_a_result
+- R05995-R5: value_kind=cited
+
+## Papers only one AI extracted (1)
+No second extraction to compare with: the person's decisions are the only check.
+
+- R03424: only B extracted this paper (step 2 has no usable answer of A): every item is checked by the person
+
+## Screening flags the extraction contradicts (98)
+The flags are the screening log's (stage 3, read from the text layer only); the analysis uses the extraction's fields. A person corrects the log where the extraction is right: human_flags in the screening sheet, then main.py screening finalize again.
+
+- R00065: flagged results_not_usable, but 400 results are kept (400 read from figures)
+- R00065: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R00081: flagged validation_possibly_used_for_tuning, but none of its 16 evaluations is coded so
+- R00374: flagged results_not_usable, but 4 results are kept (0 read from figures)
+- R00374: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R00418: flagged results_not_usable, but 100 results are kept (0 read from figures)
+- R00440: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R00757: not flagged validation_possibly_used_for_tuning, but 6 of its 6 evaluations are coded so
+- R00837: flagged results_not_usable, but 2 results are kept (0 read from figures)
+- R00882: not flagged validation_possibly_used_for_tuning, but 6 of its 7 evaluations are coded so
+- R00911: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R00934: not flagged validation_possibly_used_for_tuning, but 1 of its 2 evaluations are coded so
+- R01015: not flagged validation_possibly_used_for_tuning, but 3 of its 4 evaluations are coded so
+- R01176: flagged validation_possibly_used_for_tuning, but none of its 1 evaluations is coded so
+- R01254: flagged results_not_usable, but 13 results are kept (8 read from figures)
+- R01254: flagged validation_possibly_used_for_tuning, but none of its 2 evaluations is coded so
+- R01322: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R01538: flagged validation_possibly_used_for_tuning, but none of its 1 evaluations is coded so
+- R01626: not flagged validation_possibly_used_for_tuning, but 2 of its 3 evaluations are coded so
+- R01661: included at screening, but no result is kept
+- R01668: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R01683: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R01881: included at screening, but no result is kept
+- R01913: flagged results_not_usable, but 65 results are kept (0 read from figures)
+- R02000: flagged results_not_usable, but 39 results are kept (39 read from figures)
+- R02044: not flagged validation_possibly_used_for_tuning, but 1 of its 2 evaluations are coded so
+- R02049: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02050: flagged results_not_usable, but 17 results are kept (8 read from figures)
+- R02050: flagged validation_possibly_used_for_tuning, but none of its 2 evaluations is coded so
+- R02094: not flagged validation_possibly_used_for_tuning, but 2 of its 3 evaluations are coded so
+- R02101: flagged results_not_usable, but 17 results are kept (1 read from figures)
+- R02126: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02210: flagged results_not_usable, but 60 results are kept (35 read from figures)
+- R02210: not flagged validation_possibly_used_for_tuning, but 1 of its 2 evaluations are coded so
+- R02265: flagged results_not_usable, but 52 results are kept (44 read from figures)
+- R02265: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02317: not flagged validation_possibly_used_for_tuning, but 3 of its 5 evaluations are coded so
+- R02394: not flagged validation_possibly_used_for_tuning, but 8 of its 8 evaluations are coded so
+- R02531: flagged results_not_usable, but 181 results are kept (0 read from figures)
+- R02594: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02631: not flagged validation_possibly_used_for_tuning, but 4 of its 4 evaluations are coded so
+- R02750: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02775: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02813: flagged results_not_usable, but 138 results are kept (0 read from figures)
+- R02833: flagged results_not_usable, but 57 results are kept (56 read from figures)
+- R02833: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02869: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R02934: flagged results_not_usable, but 1 results are kept (1 read from figures)
+- R02939: not flagged validation_possibly_used_for_tuning, but 3 of its 3 evaluations are coded so
+- R03043: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R03063: not flagged validation_possibly_used_for_tuning, but 1 of its 3 evaluations are coded so
+- R03263: flagged validation_possibly_used_for_tuning, but none of its 1 evaluations is coded so
+- R03494: flagged results_not_usable, but 2 results are kept (0 read from figures)
+- R03614: flagged results_not_usable, but 64 results are kept (0 read from figures)
+- R03618: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R03644: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R03650: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R03667: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R03780: included at screening, but no result is kept
+- R03820: not flagged validation_possibly_used_for_tuning, but 2 of its 5 evaluations are coded so
+- R03846: included at screening, but no result is kept
+- R03860: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R03897: included at screening, but no result is kept
+- R03920: included at screening, but no result is kept
+- R04023: not flagged validation_possibly_used_for_tuning, but 1 of its 2 evaluations are coded so
+- R04116: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R04424: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R04477: not flagged validation_possibly_used_for_tuning, but 1 of its 2 evaluations are coded so
+- R04516: included at screening, but no result is kept
+- R04533: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R04567: flagged results_not_usable, but 384 results are kept (384 read from figures)
+- R04708: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R04848: not flagged validation_possibly_used_for_tuning, but 2 of its 11 evaluations are coded so
+- R04850: not flagged validation_possibly_used_for_tuning, but 3 of its 3 evaluations are coded so
+- R04880: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R04927: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R04958: included at screening, but no result is kept
+- R05054: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R05063: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R05102: not flagged validation_possibly_used_for_tuning, but 1 of its 2 evaluations are coded so
+- R05223: flagged results_not_usable, but 64 results are kept (64 read from figures)
+- R05311: flagged results_not_usable, but 2 results are kept (0 read from figures)
+- R05350: included at screening, but no result is kept
+- R05355: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R05626: flagged results_not_usable, but 174 results are kept (0 read from figures)
+- R05778: included at screening, but no result is kept
+- R05995: included at screening, but no result is kept
+- R06595: flagged validation_possibly_used_for_tuning, but none of its 1 evaluations is coded so
+- R06655: not flagged validation_possibly_used_for_tuning, but 1 of its 2 evaluations are coded so
+- R06701: included at screening, but no result is kept
+- R07188: not flagged validation_possibly_used_for_tuning, but 3 of its 3 evaluations are coded so
+- R07499: flagged results_not_usable, but 229 results are kept (0 read from figures)
+- R07499: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+- R07689: not flagged validation_possibly_used_for_tuning, but 2 of its 2 evaluations are coded so
+- R07888: flagged results_not_usable, but 1 results are kept (0 read from figures)
+- R07888: flagged validation_possibly_used_for_tuning, but none of its 1 evaluations is coded so
+- R07959: flagged results_not_usable, but 65 results are kept (0 read from figures)
+- R07959: not flagged validation_possibly_used_for_tuning, but 1 of its 1 evaluations are coded so
+
+## Design comparisons whose sides may be the wrong way round (15)
+The baseline is the side that gives the model less (without the choice, or the lower level); these comparison sides are described with words such as fewer, smaller, subsampled or without. A person swaps the sides where they are wrong (corrections: the comparison's baseline_ and comparison_ fields).
+
+- R00882-C22: fine-tuning: comparison side: low-resolution; baseline 'Faster R-CNN R-101 FPN (trained on full AGAR dataset)' vs comparison 'Faster R-CNN R-101 FPN (trained on low-resolution subset, initialized '
+- R00882-C32: ensembling: comparison side: low-resolution; baseline 'YOLOv8m (trained on full AGAR dataset)' vs comparison 'Mixed WBF (Low-resolution-selected WBF of YOLOv8m and Faster R-CNN R-1'
+- R01626-C14: image representation: comparison side: from scratch; baseline 'CNN (four-layer) (trained on colony image dataset)' vs comparison 'CNN tile (strain) (Four-layer CNN trained from scratch on tiles for 20'
+- R02531-C9: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (synthetic pre'
+- R02531-C234: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C235: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C236: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C237: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C238: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C239: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C240: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C241: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C242: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C243: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (head fine-tun'
+- R02531-C244: synthetic data: baseline side: all images; baseline 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (real base cla' vs comparison 'AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier (synthetic pre'

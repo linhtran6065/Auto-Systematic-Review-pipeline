@@ -1,0 +1,66 @@
+# =====================================================================================================================
+# STUB - EXAMPLE SEARCH STRATEGY FOR STAGE 1 (the literature search is not built yet)
+# =====================================================================================================================
+# This file shows the FORMAT that helpers/screening/literature_search.py will read. It is NOT the search that produced this
+# review's 354 PDFs (that search was inherited from an earlier search; it is described in the review design record,
+# outside this folder), and it has never been run: there are no search results anywhere in this pipeline. Before a real search, replace the terms
+# below with the review's tested search strings and record the date each database is searched.
+#
+# How the query is built (planned):
+#   - terms inside one [[block]] are joined by OR; the blocks are joined by AND:
+#       (bacteria terms) AND (imaging terms) AND (deep-learning terms)
+#   - each database gets the query in its own syntax (field tags, wildcards, phrases); "*" is a truncation
+#     wildcard, and a term with a space is searched as a phrase;
+#   - the limits apply to every database (where the database supports them; otherwise they are applied after export).
+# Check the file:  .venv/bin/python main.py search   (prints the databases, blocks and the generic query)
+
+[strategy]
+status  = "stub"      # "stub" = example only, never run
+version = "0.1"
+notes   = "Example only: the format for stage 1. Not this review's search; not run."
+
+[limits]
+date_from      = "2015-01-01"   # publication date from (inclusive); "" = no limit
+date_to        = ""             # publication date to (inclusive); "" = up to the day of the search
+languages      = ["English"]    # [] = any language
+document_types = ["journal article", "conference paper"]   # [] = any type
+
+# --- databases: one block each, in the order they are searched -------------------------------------------------------
+[[database]]
+name      = "PubMed"
+interface = "NCBI E-utilities (esearch + efetch)"
+fields    = "[Title/Abstract]"        # where the terms are searched
+
+[[database]]
+name      = "Scopus"
+interface = "Scopus Search API (institutional key)"
+fields    = "TITLE-ABS-KEY"
+
+[[database]]
+name      = "Embase"
+interface = "export from Embase.com (RIS), imported"
+fields    = ":ti,ab,kw"
+
+[[database]]
+name      = "IEEE Xplore"
+interface = "IEEE Xplore API"
+fields    = "All Metadata"
+
+[[database]]
+name      = "SpringerLink"
+interface = "Springer Nature API"
+fields    = "title, abstract"
+
+# --- query blocks: concepts that must all be present (AND); synonyms inside a block (OR) ----------------------------
+[[block]]
+name  = "bacteria"
+terms = ["bacteri*", "microb*", "pathogen*", "colony", "colonies", "Escherichia coli", "Staphylococc*", "Gram stain*"]
+
+[[block]]
+name  = "images"
+terms = ["image*", "imaging", "microscop*", "photograph*", "hyperspectral", "smartphone camera"]
+
+[[block]]
+name  = "deep learning"
+terms = ["deep learning", "convolutional neural network*", "CNN", "neural network*", "transformer*", "YOLO*",
+         "U-Net", "ResNet*"]

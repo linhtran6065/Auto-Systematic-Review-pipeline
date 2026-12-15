@@ -1,0 +1,113 @@
+{
+ "paper_id": "R04571",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "603c405ee2b3915f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04571",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article shows a publication date of 3 February 2023, which is within the 2015 to search-date window.",
+    "quote": "Accepted: 31-10-2022 | Received in revised: 16-01-2023 | Published: 03-02-2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Comparison of Mycobacterium Tuberculosis Image Detection Accuracy Using CNN and Combination CNN-KNN",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Jurnal RESTI, with volume, issue, ISSN and DOI.",
+    "quote": "Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi) Vol. 7 No. 1 (2023)",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own CNN and CNN-KNN models on their own image dataset.",
+    "quote": "Based on this background, an automatic detection system for Mycobacterium tuberculosis was designed.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy, precision, recall and F1 are reported on a held-out test set of 40 images that is separate from the 180 training images.",
+    "quote": "The dataset used is 220 sputum images, which are divided into 180 training data and 40 testing data.",
+    "page": 1
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are images with versus without Mycobacterium tuberculosis bacilli. Mycobacteria count as bacteria.",
+    "quote": "The KNN algorithm is used to classify tuberculosis bacteria and non-tuberculosis bacteria.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The inputs are Ziehl-Neelsen sputum smear microscopy images at 1000x, in which the bacilli are visible. The images are resized and binarised, and the image itself is fed to the CNN.",
+    "quote": "The binary image at the preprocessing stage will be carried out by an image augmentation process, then the image augmentation results will enter the CNN.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A CNN with 6 Conv2D layers is described in detail. It is used both as a classifier and as a feature extractor for KNN.",
+    "quote": "The CNN architecture in this research uses 25 layers, there are 6 convolutional layers 2D with reLu activation functions and max-pooling layers.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classification or identification of images as containing tuberculosis bacteria or not, scored against dataset labels.",
+    "quote": "Accuracy 90% 92.5% Precision 90% 93.5%",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The accuracy of the CNN-KNN combination method is 92.5%, while the CNN accuracy is 90%.",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "The K value for CNN-KNN was chosen by looking at accuracy, apparently on the same 40-image test set, so the CNN-KNN test result may be optimistic. The plain CNN test result (90%) has no such selection. Classification is at image level (TB vs non-TB smear images), and the reference standard is the dataset labels; the source of the labels is not described. The title says \"detection\", but the task performed is image classification."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04571\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a publication date of 3 February 2023, which is within the 2015 to search-date window.\",\"quote\":\"Accepted: 31-10-2022 | Received in revised: 16-01-2023 | Published: 03-02-2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Comparison of Mycobacterium Tuberculosis Image Detection Accuracy Using CNN and Combination CNN-KNN\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Jurnal RESTI, with volume, issue, ISSN and DOI.\",\"quote\":\"Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi) Vol. 7 No. 1 (2023)\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own CNN and CNN-KNN models on their own image dataset.\",\"quote\":\"Based on this background, an automatic detection system for Mycobacterium tuberculosis was designed.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, precision, recall and F1 are reported on a held-out test set of 40 images that is separate from the 180 training images.\",\"quote\":\"The dataset used is 220 sputum images, which are divided into 180 training data and 40 testing data.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are images with versus without Mycobacterium tuberculosis bacilli. Mycobacteria count as bacteria.\",\"quote\":\"The KNN algorithm is used to classify tuberculosis bacteria and non-tuberculosis bacteria.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The inputs are Ziehl-Neelsen sputum smear microscopy images at 1000x, in which the bacilli are visible. The images are resized and binarised, and the image itself is fed to the CNN.\",\"quote\":\"The binary image at the preprocessing stage will be carried out by an image augmentation process, then the image augmentation results will enter the CNN.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN with 6 Conv2D layers is described in detail. It is used both as a classifier and as a feature extractor for KNN.\",\"quote\":\"The CNN architecture in this research uses 25 layers, there are 6 convolutional layers 2D with reLu activation functions and max-pooling layers.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classification or identification of images as containing tuberculosis bacteria or not, scored against dataset labels.\",\"quote\":\"Accuracy 90% 92.5% Precision 90% 93.5%\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The accuracy of the CNN-KNN combination method is 92.5%, while the CNN accuracy is 90%.\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"The K value for CNN-KNN was chosen by looking at accuracy, apparently on the same 40-image test set, so the CNN-KNN test result may be optimistic. The plain CNN test result (90%) has no such selection. Classification is at image level (TB vs non-TB smear images), and the reference standard is the dataset labels; the source of the labels is not described. The title says \\\"detection\\\", but the task performed is image classification.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04571\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a publication date of 3 February 2023, which is within the 2015 to search-date window.\",\"quote\":\"Accepted: 31-10-2022 | Received in revised: 16-01-2023 | Published: 03-02-2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Comparison of Mycobacterium Tuberculosis Image Detection Accuracy Using CNN and Combination CNN-KNN\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Jurnal RESTI, with volume, issue, ISSN and DOI.\",\"quote\":\"Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi) Vol. 7 No. 1 (2023)\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own CNN and CNN-KNN models on their own image dataset.\",\"quote\":\"Based on this background, an automatic detection system for Mycobacterium tuberculosis was designed.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, precision, recall and F1 are reported on a held-out test set of 40 images that is separate from the 180 training images.\",\"quote\":\"The dataset used is 220 sputum images, which are divided into 180 training data and 40 testing data.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are images with versus without Mycobacterium tuberculosis bacilli. Mycobacteria count as bacteria.\",\"quote\":\"The KNN algorithm is used to classify tuberculosis bacteria and non-tuberculosis bacteria.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The inputs are Ziehl-Neelsen sputum smear microscopy images at 1000x, in which the bacilli are visible. The images are resized and binarised, and the image itself is fed to the CNN.\",\"quote\":\"The binary image at the preprocessing stage will be carried out by an image augmentation process, then the image augmentation results will enter the CNN.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN with 6 Conv2D layers is described in detail. It is used both as a classifier and as a feature extractor for KNN.\",\"quote\":\"The CNN architecture in this research uses 25 layers, there are 6 convolutional layers 2D with reLu activation functions and max-pooling layers.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classification or identification of images as containing tuberculosis bacteria or not, scored against dataset labels.\",\"quote\":\"Accuracy 90% 92.5% Precision 90% 93.5%\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The accuracy of the CNN-KNN combination method is 92.5%, while the CNN accuracy is 90%.\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"The K value for CNN-KNN was chosen by looking at accuracy, apparently on the same 40-image test set, so the CNN-KNN test result may be optimistic. The plain CNN test result (90%) has no such selection. Classification is at image level (TB vs non-TB smear images), and the reference standard is the dataset labels; the source of the labels is not described. The title says \\\"detection\\\", but the task performed is image classification.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 21777,
+   "output_tokens": 1653,
+   "stop_reason": "end_turn",
+   "latency_s": 14.604,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:58.554+00:00",
+   "finished_at": "2026-12-09T23:10:13.158+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "603c405ee2b3915f",
+   "request_file": "requests/A/R04571.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:13+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

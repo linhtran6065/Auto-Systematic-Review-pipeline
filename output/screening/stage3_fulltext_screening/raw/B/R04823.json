@@ -1,0 +1,113 @@
+{
+ "paper_id": "R04823",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "f88eeeb20b368238",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04823",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 18 May 2023, within the eligible date range.",
+    "quote": "PUBLISHED 18 May 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A retrospective analysis of the medical records of patients who had been diagnosed and treated for infectious keratitis",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Frontiers in Medicine, with named reviewers and publication details.",
+    "quote": "Front. Med. 10:1162124.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated an original neural-network system with lesion-guiding and mask-adjusting modules.",
+    "quote": "We developed a novel deep learning algorithm that specializes in diagnosing bacterial and fungal keratitis by analyzing anterior segment images.",
+    "page": 6
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative classification results are reported on a patient-disjoint test split and a separately collected image dataset; proposed-model accuracy on the SMC test set was 0.878.",
+    "quote": "None of the patients belonged to both the training and test splits simultaneously.",
+    "page": 2
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classification includes a bacterial-etiology class, bacterial keratitis, with corneal scraping culture used to establish diagnoses.",
+    "quote": "We used 684 anterior segment photographs from 107 patients confirmed as bacterial or fungal keratitis by corneal scraping culture.",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The inputs are anterior-segment photographs showing corneal lesions, not directly imaged bacteria or bacterial growth. Diagnosis from host-tissue appearance fails E6 even when the disease is bacterial.",
+    "quote": "the differential diagnosis of bacterial and fungal keratitis based on the different shapes of corneal lesions.",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A confirmed convolutional neural network, ResNet-50, processes the images, with two additional proposed modules.",
+    "quote": "A representative convolutional neural network (CNN), ResNet-50, was used as the backbone of the algorithm",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The evaluated tasks are host-disease classification and corneal-lesion localization, rather than classification, localization or another measured property of bacteria themselves.",
+    "quote": "the accuracy of the detected lesion location during the diagnosis process was measured using the intersection over union (IOU) metric.",
+    "page": 3
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "the differential diagnosis of bacterial and fungal keratitis based on the different shapes of corneal lesions.",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "Bacterial etiology is included among the evaluated classes, but culture confirmation does not make the anterior-segment photographs images of bacteria. The study's lesion-localization analysis also concerns host tissue."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R04823\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 18 May 2023, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 18 May 2023\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"A retrospective analysis of the medical records of patients who had been diagnosed and treated for infectious keratitis\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Medicine, with named reviewers and publication details.\",\n      \"quote\": \"Front. Med. 10:1162124.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated an original neural-network system with lesion-guiding and mask-adjusting modules.\",\n      \"quote\": \"We developed a novel deep learning algorithm that specializes in diagnosing bacterial and fungal keratitis by analyzing anterior segment images.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification results are reported on a patient-disjoint test split and a separately collected image dataset; proposed-model accuracy on the SMC test set was 0.878.\",\n      \"quote\": \"None of the patients belonged to both the training and test splits simultaneously.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification includes a bacterial-etiology class, bacterial keratitis, with corneal scraping culture used to establish diagnoses.\",\n      \"quote\": \"We used 684 anterior segment photographs from 107 patients confirmed as bacterial or fungal keratitis by corneal scraping culture.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are anterior-segment photographs showing corneal lesions, not directly imaged bacteria or bacterial growth. Diagnosis from host-tissue appearance fails E6 even when the disease is bacterial.\",\n      \"quote\": \"the differential diagnosis of bacterial and fungal keratitis based on the different shapes of corneal lesions.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A confirmed convolutional neural network, ResNet-50, processes the images, with two additional proposed modules.\",\n      \"quote\": \"A representative convolutional neural network (CNN), ResNet-50, was used as the backbone of the algorithm\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated tasks are host-disease classification and corneal-lesion localization, rather than classification, localization or another measured property of bacteria themselves.\",\n      \"quote\": \"the accuracy of the detected lesion location during the diagnosis process was measured using the intersection over union (IOU) metric.\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the differential diagnosis of bacterial and fungal keratitis based on the different shapes of corneal lesions.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"Bacterial etiology is included among the evaluated classes, but culture confirmation does not make the anterior-segment photographs images of bacteria. The study's lesion-localization analysis also concerns host tissue.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R04823\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 18 May 2023, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 18 May 2023\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"A retrospective analysis of the medical records of patients who had been diagnosed and treated for infectious keratitis\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Medicine, with named reviewers and publication details.\",\n      \"quote\": \"Front. Med. 10:1162124.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated an original neural-network system with lesion-guiding and mask-adjusting modules.\",\n      \"quote\": \"We developed a novel deep learning algorithm that specializes in diagnosing bacterial and fungal keratitis by analyzing anterior segment images.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification results are reported on a patient-disjoint test split and a separately collected image dataset; proposed-model accuracy on the SMC test set was 0.878.\",\n      \"quote\": \"None of the patients belonged to both the training and test splits simultaneously.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification includes a bacterial-etiology class, bacterial keratitis, with corneal scraping culture used to establish diagnoses.\",\n      \"quote\": \"We used 684 anterior segment photographs from 107 patients confirmed as bacterial or fungal keratitis by corneal scraping culture.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are anterior-segment photographs showing corneal lesions, not directly imaged bacteria or bacterial growth. Diagnosis from host-tissue appearance fails E6 even when the disease is bacterial.\",\n      \"quote\": \"the differential diagnosis of bacterial and fungal keratitis based on the different shapes of corneal lesions.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A confirmed convolutional neural network, ResNet-50, processes the images, with two additional proposed modules.\",\n      \"quote\": \"A representative convolutional neural network (CNN), ResNet-50, was used as the backbone of the algorithm\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated tasks are host-disease classification and corneal-lesion localization, rather than classification, localization or another measured property of bacteria themselves.\",\n      \"quote\": \"the accuracy of the detected lesion location during the diagnosis process was measured using the intersection over union (IOU) metric.\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the differential diagnosis of bacterial and fungal keratitis based on the different shapes of corneal lesions.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"Bacterial etiology is included among the evaluated classes, but culture confirmation does not make the anterior-segment photographs images of bacteria. The study's lesion-localization analysis also concerns host tissue.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 12476,
+   "output_tokens": 925,
+   "stop_reason": "end_turn",
+   "latency_s": 9.563,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:48.138+00:00",
+   "finished_at": "2026-12-09T23:08:57.701+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "f88eeeb20b368238",
+   "request_file": "requests/B/R04823.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:57+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

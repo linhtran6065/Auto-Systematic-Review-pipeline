@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01743",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "62e428020f700427",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01743",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "unclear",
+    "reason": "No publication date or year for this article is shown. Dates of ethics approval, cited works and funding do not establish its publication date.",
+    "quote": "",
+    "page": null
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text, including methods and results, is in English.",
+    "quote": "We performed instance segmentation to separate bacteria from the visual background.",
+    "page": 8
+   },
+   {
+    "code": "E3",
+    "answer": "unclear",
+    "reason": "The supplied text appears to be a research manuscript, but provides no journal citation or explicit publication status. A person must verify whether a published journal version exists.",
+    "quote": "",
+    "page": null
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated an original image-analysis pipeline using clinical blood-culture smear images.",
+    "quote": "To identify pathogens, we developed a pipeline (see Figures 3 and 4), which starts with segmentation of cells",
+    "page": 7
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative accuracy and ROC AUC results were reported using stratified three-fold cross-validation, with patients separated between training and testing.",
+    "quote": "The average accuracy of our method without active learning for bacteria identification was 75.27%, with an average ROC AUC score of 0.97.",
+    "page": 11
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Bacterial species identification was quantitatively evaluated, separately from fungal identification.",
+    "quote": "the developed model for bacterial species identification achieved an accuracy of 77.15% (previously 75.27%) and an average ROC AUC score of 0.97.",
+    "page": 13
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real Gram-stained positive blood-culture microscopy images were analysed. Image patches containing segmented bacterial cells and their surroundings were supplied to the classifier.",
+    "quote": "For each segmented bacteria, we calculated its center and cropped out 96x96 px image fragment (patch) around it, representing a single bacteria and its surroundings.",
+    "page": 9
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A ResNet-50 image encoder, attention-based multiple-instance pooling and final classifier were trained as a neural network for bacterial identification.",
+    "quote": "The patch representations were computed with a ResNet-50 [12] based encoder, pre-trained on the ImageNet dataset [13].",
+    "page": 11
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task was bacterial species identification, with accuracy and ROC AUC reported against clinical species labels established through culture and MALDI-TOF identification.",
+    "quote": "After incubation, the bacterial and fungal colonies were subjected to species identification using MALDI-TOF (Bruker, Rheinstetten, Germany).",
+    "page": 5
+   }
+  ],
+  "decision": "unsure",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Separate yeast-like fungal species classification experiments, with and without active learning, fail E5 and will not be extracted. The bacterial classification experiments meet E5-E8 together.",
+  "supporting_quote": "",
+  "quote_page": null,
+  "confidence": "medium",
+  "notes": "Publication date and journal status require verification; neither is supplied in the manuscript. The bacterial evaluation is internal patient-separated cross-validation, not external validation. Aggregate performance values are available in the text despite the absent confusion-matrix graphics."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01743\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"unclear\",\n      \"reason\": \"No publication date or year for this article is shown. Dates of ethics approval, cited works and funding do not establish its publication date.\",\n      \"quote\": \"\",\n      \"page\": null\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"We performed instance segmentation to separate bacteria from the visual background.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"unclear\",\n      \"reason\": \"The supplied text appears to be a research manuscript, but provides no journal citation or explicit publication status. A person must verify whether a published journal version exists.\",\n      \"quote\": \"\",\n      \"page\": null\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated an original image-analysis pipeline using clinical blood-culture smear images.\",\n      \"quote\": \"To identify pathogens, we developed a pipeline (see Figures 3 and 4), which starts with segmentation of cells\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative accuracy and ROC AUC results were reported using stratified three-fold cross-validation, with patients separated between training and testing.\",\n      \"quote\": \"The average accuracy of our method without active learning for bacteria identification was 75.27%, with an average ROC AUC score of 0.97.\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial species identification was quantitatively evaluated, separately from fungal identification.\",\n      \"quote\": \"the developed model for bacterial species identification achieved an accuracy of 77.15% (previously 75.27%) and an average ROC AUC score of 0.97.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real Gram-stained positive blood-culture microscopy images were analysed. Image patches containing segmented bacterial cells and their surroundings were supplied to the classifier.\",\n      \"quote\": \"For each segmented bacteria, we calculated its center and cropped out 96x96 px image fragment (patch) around it, representing a single bacteria and its surroundings.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A ResNet-50 image encoder, attention-based multiple-instance pooling and final classifier were trained as a neural network for bacterial identification.\",\n      \"quote\": \"The patch representations were computed with a ResNet-50 [12] based encoder, pre-trained on the ImageNet dataset [13].\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task was bacterial species identification, with accuracy and ROC AUC reported against clinical species labels established through culture and MALDI-TOF identification.\",\n      \"quote\": \"After incubation, the bacterial and fungal colonies were subjected to species identification using MALDI-TOF (Bruker, Rheinstetten, Germany).\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"unsure\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Separate yeast-like fungal species classification experiments, with and without active learning, fail E5 and will not be extracted. The bacterial classification experiments meet E5-E8 together.\",\n  \"supporting_quote\": \"\",\n  \"quote_page\": null,\n  \"confidence\": \"medium\",\n  \"notes\": \"Publication date and journal status require verification; neither is supplied in the manuscript. The bacterial evaluation is internal patient-separated cross-validation, not external validation. Aggregate performance values are available in the text despite the absent confusion-matrix graphics.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01743\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"unclear\",\n      \"reason\": \"No publication date or year for this article is shown. Dates of ethics approval, cited works and funding do not establish its publication date.\",\n      \"quote\": \"\",\n      \"page\": null\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"We performed instance segmentation to separate bacteria from the visual background.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"unclear\",\n      \"reason\": \"The supplied text appears to be a research manuscript, but provides no journal citation or explicit publication status. A person must verify whether a published journal version exists.\",\n      \"quote\": \"\",\n      \"page\": null\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated an original image-analysis pipeline using clinical blood-culture smear images.\",\n      \"quote\": \"To identify pathogens, we developed a pipeline (see Figures 3 and 4), which starts with segmentation of cells\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative accuracy and ROC AUC results were reported using stratified three-fold cross-validation, with patients separated between training and testing.\",\n      \"quote\": \"The average accuracy of our method without active learning for bacteria identification was 75.27%, with an average ROC AUC score of 0.97.\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial species identification was quantitatively evaluated, separately from fungal identification.\",\n      \"quote\": \"the developed model for bacterial species identification achieved an accuracy of 77.15% (previously 75.27%) and an average ROC AUC score of 0.97.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real Gram-stained positive blood-culture microscopy images were analysed. Image patches containing segmented bacterial cells and their surroundings were supplied to the classifier.\",\n      \"quote\": \"For each segmented bacteria, we calculated its center and cropped out 96x96 px image fragment (patch) around it, representing a single bacteria and its surroundings.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A ResNet-50 image encoder, attention-based multiple-instance pooling and final classifier were trained as a neural network for bacterial identification.\",\n      \"quote\": \"The patch representations were computed with a ResNet-50 [12] based encoder, pre-trained on the ImageNet dataset [13].\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task was bacterial species identification, with accuracy and ROC AUC reported against clinical species labels established through culture and MALDI-TOF identification.\",\n      \"quote\": \"After incubation, the bacterial and fungal colonies were subjected to species identification using MALDI-TOF (Bruker, Rheinstetten, Germany).\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"unsure\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Separate yeast-like fungal species classification experiments, with and without active learning, fail E5 and will not be extracted. The bacterial classification experiments meet E5-E8 together.\",\n  \"supporting_quote\": \"\",\n  \"quote_page\": null,\n  \"confidence\": \"medium\",\n  \"notes\": \"Publication date and journal status require verification; neither is supplied in the manuscript. The bacterial evaluation is internal patient-separated cross-validation, not external validation. Aggregate performance values are available in the text despite the absent confusion-matrix graphics.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 18120,
+   "output_tokens": 1001,
+   "stop_reason": "end_turn",
+   "latency_s": 16.075,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:29.637+00:00",
+   "finished_at": "2026-12-09T23:06:45.712+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "62e428020f700427",
+   "request_file": "requests/B/R01743.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:45+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

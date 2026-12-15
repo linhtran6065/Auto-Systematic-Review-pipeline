@@ -1,0 +1,115 @@
+{
+ "paper_id": "R04959",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "0cf29ca7a7f66be8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04959",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 20 February 2023, which falls within 2015 to 13 October 2026.",
+    "quote": "PUBLISHED 20 February 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "EMDS-7: Environmental microorganism image dataset seventh version for multiple object detection evaluation",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Frontiers in Microbiology.",
+    "quote": "TYPE Original Research",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The paper builds a new dataset and trains and evaluates five deep learning detection models on it, which is original model evaluation.",
+    "quote": "we select the most commonly used deep learning methods (Faster-Region Convolutional Neural Network (Faster-RCNN), YOLOv3, YOLOv4, SSD, and RetinaNet) and evaluation indices for testing and evaluation.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Data were split 6:2:2 into training, validation and test sets. Per-class tp/fp counts and mAP are reported on the test set.",
+    "quote": "We train EMDS-7 for five different kinds of deep learning object detection model, and then, respectively, predict the images of the test set",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated class list includes cyanobacteria (e.g. Microcystis, Oscillatoria, Phormidium, Spirulina, Merismopedia), and test-set results are given per class. The multi-organism dataset rule applies.",
+    "quote": "Microcystis 151 105 95 87 37 83 35 94 31 118 112",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The inputs are real light-microscopy images (400×) in which the microorganisms, including cyanobacterial colonies and filaments, are visible and labelled with boxes.",
+    "quote": "under a 400× optical microscope from 2018 to 2019",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named CNN detectors (Faster R-CNN, YOLOv3/v4, SSD, RetinaNet) process the images.",
+    "quote": "We choose Faster-Region Convolutional Neural Network (Faster-RCNN) as a two-stage object detection model in this paper.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Object detection and classification of the microorganisms is evaluated against manual expert annotations (AP/mAP, true and false positives per class).",
+    "quote": "In Figure 3 we calculate five models of the Mean Average Precision (MAP), which the Faster RCNN value of 76.05%",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Per-class detection results for non-bacterial classes (eukaryotic algae such as diatoms, desmids and green algae; Euglena; rotifers such as Brachionus and Keratella; the 'unknown' class) do not meet E5. Only the cyanobacterial classes are eligible. The overall mAP pools all classes.",
+  "supporting_quote": "Microcystis 151 105 95 87 37 83 35 94 31 118 112",
+  "quote_page": 7,
+  "confidence": "medium",
+  "notes": "The paper never says that any class is bacterial. Identifying the cyanobacteria (Oscillatoria, Phormidium, Microcystis, Anabaenopsis, Coelosphaerium, Spirulina, Merismopedia, Raphidiopsis, Gomphosphaeria) relies on general taxonomic knowledge. Per-class AP values are shown only in Figure 3; Table 2 gives per-class tp/fp numbers on the test set. Minor inconsistencies in the text: 41 vs 42 classes, '2,65' vs 2,365 images, 13,216 vs 15,342 objects."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04959\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 20 February 2023, which falls within 2015 to 13 October 2026.\",\"quote\":\"PUBLISHED 20 February 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"EMDS-7: Environmental microorganism image dataset seventh version for multiple object detection evaluation\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Frontiers in Microbiology.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The paper builds a new dataset and trains and evaluates five deep learning detection models on it, which is original model evaluation.\",\"quote\":\"we select the most commonly used deep learning methods (Faster-Region Convolutional Neural Network (Faster-RCNN), YOLOv3, YOLOv4, SSD, and RetinaNet) and evaluation indices for testing and evaluation.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Data were split 6:2:2 into training, validation and test sets. Per-class tp/fp counts and mAP are reported on the test set.\",\"quote\":\"We train EMDS-7 for five different kinds of deep learning object detection model, and then, respectively, predict the images of the test set\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class list includes cyanobacteria (e.g. Microcystis, Oscillatoria, Phormidium, Spirulina, Merismopedia), and test-set results are given per class. The multi-organism dataset rule applies.\",\"quote\":\"Microcystis 151 105 95 87 37 83 35 94 31 118 112\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The inputs are real light-microscopy images (400×) in which the microorganisms, including cyanobacterial colonies and filaments, are visible and labelled with boxes.\",\"quote\":\"under a 400× optical microscope from 2018 to 2019\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNN detectors (Faster R-CNN, YOLOv3/v4, SSD, RetinaNet) process the images.\",\"quote\":\"We choose Faster-Region Convolutional Neural Network (Faster-RCNN) as a two-stage object detection model in this paper.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Object detection and classification of the microorganisms is evaluated against manual expert annotations (AP/mAP, true and false positives per class).\",\"quote\":\"In Figure 3 we calculate five models of the Mean Average Precision (MAP), which the Faster RCNN value of 76.05%\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"Per-class detection results for non-bacterial classes (eukaryotic algae such as diatoms, desmids and green algae; Euglena; rotifers such as Brachionus and Keratella; the 'unknown' class) do not meet E5. Only the cyanobacterial classes are eligible. The overall mAP pools all classes.\",\"supporting_quote\":\"Microcystis 151 105 95 87 37 83 35 94 31 118 112\",\"quote_page\":7,\"confidence\":\"medium\",\"notes\":\"The paper never says that any class is bacterial. Identifying the cyanobacteria (Oscillatoria, Phormidium, Microcystis, Anabaenopsis, Coelosphaerium, Spirulina, Merismopedia, Raphidiopsis, Gomphosphaeria) relies on general taxonomic knowledge. Per-class AP values are shown only in Figure 3; Table 2 gives per-class tp/fp numbers on the test set. Minor inconsistencies in the text: 41 vs 42 classes, '2,65' vs 2,365 images, 13,216 vs 15,342 objects.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04959\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 20 February 2023, which falls within 2015 to 13 October 2026.\",\"quote\":\"PUBLISHED 20 February 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"EMDS-7: Environmental microorganism image dataset seventh version for multiple object detection evaluation\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Frontiers in Microbiology.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The paper builds a new dataset and trains and evaluates five deep learning detection models on it, which is original model evaluation.\",\"quote\":\"we select the most commonly used deep learning methods (Faster-Region Convolutional Neural Network (Faster-RCNN), YOLOv3, YOLOv4, SSD, and RetinaNet) and evaluation indices for testing and evaluation.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Data were split 6:2:2 into training, validation and test sets. Per-class tp/fp counts and mAP are reported on the test set.\",\"quote\":\"We train EMDS-7 for five different kinds of deep learning object detection model, and then, respectively, predict the images of the test set\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class list includes cyanobacteria (e.g. Microcystis, Oscillatoria, Phormidium, Spirulina, Merismopedia), and test-set results are given per class. The multi-organism dataset rule applies.\",\"quote\":\"Microcystis 151 105 95 87 37 83 35 94 31 118 112\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The inputs are real light-microscopy images (400×) in which the microorganisms, including cyanobacterial colonies and filaments, are visible and labelled with boxes.\",\"quote\":\"under a 400× optical microscope from 2018 to 2019\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNN detectors (Faster R-CNN, YOLOv3/v4, SSD, RetinaNet) process the images.\",\"quote\":\"We choose Faster-Region Convolutional Neural Network (Faster-RCNN) as a two-stage object detection model in this paper.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Object detection and classification of the microorganisms is evaluated against manual expert annotations (AP/mAP, true and false positives per class).\",\"quote\":\"In Figure 3 we calculate five models of the Mean Average Precision (MAP), which the Faster RCNN value of 76.05%\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"Per-class detection results for non-bacterial classes (eukaryotic algae such as diatoms, desmids and green algae; Euglena; rotifers such as Brachionus and Keratella; the 'unknown' class) do not meet E5. Only the cyanobacterial classes are eligible. The overall mAP pools all classes.\",\"supporting_quote\":\"Microcystis 151 105 95 87 37 83 35 94 31 118 112\",\"quote_page\":7,\"confidence\":\"medium\",\"notes\":\"The paper never says that any class is bacterial. Identifying the cyanobacteria (Oscillatoria, Phormidium, Microcystis, Anabaenopsis, Coelosphaerium, Spirulina, Merismopedia, Raphidiopsis, Gomphosphaeria) relies on general taxonomic knowledge. Per-class AP values are shown only in Figure 3; Table 2 gives per-class tp/fp numbers on the test set. Minor inconsistencies in the text: 41 vs 42 classes, '2,65' vs 2,365 images, 13,216 vs 15,342 objects.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 20904,
+   "output_tokens": 2042,
+   "stop_reason": "end_turn",
+   "latency_s": 16.999,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:25.829+00:00",
+   "finished_at": "2026-12-09T23:10:42.828+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "0cf29ca7a7f66be8",
+   "request_file": "requests/A/R04959.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:42+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

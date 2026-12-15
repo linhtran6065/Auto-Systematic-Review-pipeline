@@ -1,0 +1,113 @@
+{
+ "paper_id": "R04882",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "2b54e00644acc158",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04882",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article shows a publication date of 23 October 2023, which falls within 2015 to 13 October 2026.",
+    "quote": "PUBLISHED 23 October 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Wild rice, a natural gene pool for rice germplasm innovation and variety improvement",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an Original Research article in the journal Frontiers in Plant Science.",
+    "quote": "TYPE Original Research",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops a new detection model (Xoo-YOLO) and evaluates it on its own dataset.",
+    "quote": "this study presents the Xoo- YOLO model, a modification of the YOLOv8 model tailored for this purpose",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The data were randomly split 6:2:2 into training, validation and test sets, and precision, recall, F1 and mAP are reported.",
+    "quote": "with 450 images randomly selected as the training set, 150 as the validation set, and 150 as the test set",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is lesions of a bacterial disease (Xanthomonas oryzae pv. oryzae blight). Whether the bacteria are imaged is decided under E6.",
+    "quote": "Rice bacterial blight, caused by Xanthomonas oryzae pv. oryzae, is a highly detrimental bacterial disease",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The input is UAV RGB photographs of wild rice plants, and the targets are leaf blight spot areas, i.e. host-tissue appearance. Under the borderline rule this fails E6 even though the disease is bacterial, because the bacteria themselves are not imaged.",
+    "quote": "was used to manually annotate wild rice leaf blight spot areas",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The images are processed by a YOLOv8-based convolutional network with an LSKNet backbone and GSConv modules.",
+    "quote": "The Xoo-YOLO model incorporates the Large Selective Kernel Network (LSKNet) into its backbone network",
+    "page": 1
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The evaluated task is detection of disease lesions on host leaves. These are a property of the host tissue, not the identity, location, count or growth of the bacteria themselves.",
+    "quote": "This enhancement enables precise detection of bacterial blight in any direction in wild rice.",
+    "page": 1
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "was used to manually annotate wild rice leaf blight spot areas",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "Plant disease lesion detection from UAV photographs; this is the host-tissue borderline case. E5 was answered yes because the disease is bacterial, but E6 (and E8) fail because the bacteria are not imaged."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04882\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a publication date of 23 October 2023, which falls within 2015 to 13 October 2026.\",\"quote\":\"PUBLISHED 23 October 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Wild rice, a natural gene pool for rice germplasm innovation and variety improvement\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an Original Research article in the journal Frontiers in Plant Science.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study develops a new detection model (Xoo-YOLO) and evaluates it on its own dataset.\",\"quote\":\"this study presents the Xoo- YOLO model, a modification of the YOLOv8 model tailored for this purpose\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The data were randomly split 6:2:2 into training, validation and test sets, and precision, recall, F1 and mAP are reported.\",\"quote\":\"with 450 images randomly selected as the training set, 150 as the validation set, and 150 as the test set\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is lesions of a bacterial disease (Xanthomonas oryzae pv. oryzae blight). Whether the bacteria are imaged is decided under E6.\",\"quote\":\"Rice bacterial blight, caused by Xanthomonas oryzae pv. oryzae, is a highly detrimental bacterial disease\",\"page\":2},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is UAV RGB photographs of wild rice plants, and the targets are leaf blight spot areas, i.e. host-tissue appearance. Under the borderline rule this fails E6 even though the disease is bacterial, because the bacteria themselves are not imaged.\",\"quote\":\"was used to manually annotate wild rice leaf blight spot areas\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The images are processed by a YOLOv8-based convolutional network with an LSKNet backbone and GSConv modules.\",\"quote\":\"The Xoo-YOLO model incorporates the Large Selective Kernel Network (LSKNet) into its backbone network\",\"page\":1},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The evaluated task is detection of disease lesions on host leaves. These are a property of the host tissue, not the identity, location, count or growth of the bacteria themselves.\",\"quote\":\"This enhancement enables precise detection of bacterial blight in any direction in wild rice.\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"was used to manually annotate wild rice leaf blight spot areas\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Plant disease lesion detection from UAV photographs; this is the host-tissue borderline case. E5 was answered yes because the disease is bacterial, but E6 (and E8) fail because the bacteria are not imaged.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04882\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a publication date of 23 October 2023, which falls within 2015 to 13 October 2026.\",\"quote\":\"PUBLISHED 23 October 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Wild rice, a natural gene pool for rice germplasm innovation and variety improvement\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an Original Research article in the journal Frontiers in Plant Science.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study develops a new detection model (Xoo-YOLO) and evaluates it on its own dataset.\",\"quote\":\"this study presents the Xoo- YOLO model, a modification of the YOLOv8 model tailored for this purpose\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The data were randomly split 6:2:2 into training, validation and test sets, and precision, recall, F1 and mAP are reported.\",\"quote\":\"with 450 images randomly selected as the training set, 150 as the validation set, and 150 as the test set\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is lesions of a bacterial disease (Xanthomonas oryzae pv. oryzae blight). Whether the bacteria are imaged is decided under E6.\",\"quote\":\"Rice bacterial blight, caused by Xanthomonas oryzae pv. oryzae, is a highly detrimental bacterial disease\",\"page\":2},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is UAV RGB photographs of wild rice plants, and the targets are leaf blight spot areas, i.e. host-tissue appearance. Under the borderline rule this fails E6 even though the disease is bacterial, because the bacteria themselves are not imaged.\",\"quote\":\"was used to manually annotate wild rice leaf blight spot areas\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The images are processed by a YOLOv8-based convolutional network with an LSKNet backbone and GSConv modules.\",\"quote\":\"The Xoo-YOLO model incorporates the Large Selective Kernel Network (LSKNet) into its backbone network\",\"page\":1},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The evaluated task is detection of disease lesions on host leaves. These are a property of the host tissue, not the identity, location, count or growth of the bacteria themselves.\",\"quote\":\"This enhancement enables precise detection of bacterial blight in any direction in wild rice.\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"was used to manually annotate wild rice leaf blight spot areas\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Plant disease lesion detection from UAV photographs; this is the host-tissue borderline case. E5 was answered yes because the disease is bacterial, but E6 (and E8) fail because the bacteria are not imaged.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 26843,
+   "output_tokens": 1506,
+   "stop_reason": "end_turn",
+   "latency_s": 13.586,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:20.139+00:00",
+   "finished_at": "2026-12-09T23:10:33.725+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "2b54e00644acc158",
+   "request_file": "requests/A/R04882.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:33+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

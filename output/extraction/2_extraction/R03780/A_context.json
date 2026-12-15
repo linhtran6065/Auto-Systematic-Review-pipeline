@@ -1,0 +1,385 @@
+{
+ "paper_id": "R03780",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "a78a1e21f45a1fb3",
+ "answer": {
+  "paper_id": "R03780",
+  "study": {
+   "first_author": {
+    "value": "Ikebe",
+    "status": "reported",
+    "quote": "Miki Ikebe^{1,2†}, Kota Aoki^{1*†‡}, Mitsuko Hayashi-Nishino^{1,2,3}*",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2024,
+    "status": "reported",
+    "quote": "PUBLISHED 19 September 2024",
+    "location": "page 1, article information"
+   },
+   "title": {
+    "value": "Bioinformatic analysis reveals the association between bacterial morphology and antibiotic resistance using light microscopy with deep learning",
+    "status": "reported",
+    "quote": "Bioinformatic analysis reveals the association between bacterial morphology and antibiotic resistance using light microscopy with deep learning",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To discriminate single cells of antibiotic-resistant E. coli strains from the sensitive parental strain in phase-contrast images, without drugs, using a contour-based circular-convolution ResNet.",
+    "status": "reported",
+    "quote": "we aimed to discern antibiotic-resistant strains from the antibiotic-sensitive parental strain in the absence of drugs using a newly proposed cell contour-based deep learning method.",
+    "location": "page 2, Introduction"
+   },
+   "organisms": {
+    "value": "Escherichia coli (parental strain MDS42 and 10 laboratory-evolved antibiotic-resistant strains: CPZ, CFIX, AMK, NM, DOXY, CP, AZM, TP, ENX, CPFX)",
+    "status": "reported",
+    "quote": "Ten laboratory-evolved antibiotic-resistant E. coli strains and their parental MDS42 strain (Table 1) (Suzuki et al., 2014) were used in the experiments.",
+    "location": "page 2, Methods, Bacterial strains"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "strain"
+    ],
+    "status": "reported",
+    "quote": "For classification of single cells between the parental strain and each resistant strain, we developed a deep neural network",
+    "location": "page 4, Deep neural networks for cell classification"
+   },
+   "n_bacterial_classes": {
+    "value": 2,
+    "status": "unclear",
+    "quote": "Classification (2-Class) Positive (Resistant)/Negative (Parent)",
+    "location": "page 13, Figure 6A"
+   },
+   "sample_type": {
+    "value": "pure cultures of laboratory-evolved E. coli strains grown in modified M9 medium, washed and resuspended in PBS, mounted on glass slides under cover slips",
+    "status": "reported",
+    "quote": "1.2 μL of the cell suspension were mounted on a glass slide and covered with a 22 × 22 mm cover slip",
+    "location": "page 3, Image acquisition"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "Ten laboratory-evolved antibiotic-resistant E. coli strains and their parental MDS42 strain",
+    "location": "page 2, Methods"
+   },
+   "setting": {
+    "value": "research_laboratory",
+    "status": "unclear",
+    "quote": "no computational methods for identifying drug-resistant bacteria without using drugs have been investigated to date",
+    "location": "page 11, Results"
+   },
+   "image_family": {
+    "value": "live_cell_time_lapse_microscopy",
+    "status": "reported",
+    "quote": "A phase contrast microscope with a 100× objective lens (Leica Microsystems) was used for observations.",
+    "location": "page 3, Image acquisition"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "phase contrast microscopy (Leica Microsystems microscope) with Leica ICC50 W camera and LAS EZ software v3.4",
+    "status": "reported",
+    "quote": "Microscopy images were captured using a Leica ICC50 W camera with LAS EZ imaging software (v. 3.4) at a resolution of 96 pixels/inch.",
+    "location": "page 3, Image acquisition"
+   },
+   "magnification_resolution": {
+    "value": "100x objective; 2592 x 1944 pixels; 96 pixels/inch",
+    "status": "reported",
+    "quote": "Single images were obtained at a resolution of 2,592 pixels × 1,944 pixels in xy.",
+    "location": "page 3, Image acquisition"
+   },
+   "stain_or_medium": {
+    "value": "cultured in modified M9 medium; cells imaged in PBS, no stain reported",
+    "status": "reported",
+    "quote": "precultured in M9 medium at 34°C for 23 h with shaking at 432 rpm",
+    "location": "page 2, Bacterial strains and culture conditions"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "Approximately 20 images of each bacterial specimen were taken and used for analysis.",
+    "location": "page 3, Image acquisition"
+   },
+   "imaging_time_point": {
+    "value": "cultures grown at 34°C until OD600 0.07–0.13",
+    "status": "reported",
+    "quote": "at 34°C until the cultures reached an OD_{600 nm} in the range of 0.07–0.13",
+    "location": "page 2, Bacterial strains and culture conditions"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "Our newly proposed deep learning method for single-cell classification achieved a high level of performance",
+    "location": "page 1, Abstract"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "We integrated circular convolution layers into the ResNet architecture to learn the discriminative features of bacterial cell morphology in an end-to-end fashion.",
+    "location": "page 4, Deep neural networks"
+   },
+   "proposed_model_architecture": {
+    "value": "CircResNet-18: ResNet-18 with all convolutions replaced by circular convolutions, input 128 interpolated cell-contour points from Omnipose segmentation",
+    "status": "reported",
+    "quote": "We proposed a neural network based on the ResNet architecture and built by replacing all of the two-dimensional convolutions with circular convolutions",
+    "location": "page 12, Results"
+   },
+   "pretraining": {
+    "value": "none",
+    "status": "reported",
+    "quote": "Classifier models were trained from scratch for 100 epochs",
+    "location": "page 4, Deep neural networks"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "collected three datasets from bacteria cultured on different dates in each set",
+    "location": "page 3, Image acquisition"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "Approximately 20 images of each bacterial specimen were taken and used for analysis.",
+    "location": "page 3, Image acquisition"
+   },
+   "n_independent_units": {
+    "value": 3,
+    "status": "reported",
+    "quote": "two of three datasets were used as a training set and the remaining dataset served as a test set",
+    "location": "page 4, Deep neural networks"
+   },
+   "independent_unit_type": {
+    "value": "experiment",
+    "status": "reported",
+    "quote": "collected three datasets from bacteria cultured on different dates in each set",
+    "location": "page 3, Image acquisition"
+   },
+   "data_split_method": {
+    "value": "threefold cross-validation by dataset (culture/acquisition date): two datasets for training, one for testing",
+    "status": "reported",
+    "quote": "Experiments were conducted using threefold cross-validation—because the microscopic image acquisition procedures were repeated three times, two of three datasets were used as a training set",
+    "location": "page 4, Deep neural networks"
+   },
+   "missing_or_excluded_data": {
+    "value": "segmented regions smaller than 96 pixels removed (segmentation failures, dead bacteria remnants); upper and lower 1% of morphological parameters removed as outliers (morphometric analysis)",
+    "status": "reported",
+    "quote": "Postprocessing involved removing small regions (<96 pixels) to exclude cases of segmentation failures and remnants of dead bacteria",
+    "location": "page 3, Segmentation and feature extraction"
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Data augmentation was conducted by adding a Gaussian noise with a sigma value of 0.01 to the coordinates of the contour points",
+    "location": "page 4, Deep neural networks"
+   },
+   "code_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The datasets presented in this study can be found in the online repository; https://doi.org/10.6084/m9.figshare.c.7757147.v1.",
+    "location": "page 14, Data availability statement"
+   },
+   "results_in_supplement": {
+    "value": "patch-based original ResNet classification results (Supplementary Figure S6, Table S6); contour model architecture details (Supplementary Table S7)",
+    "status": "reported",
+    "quote": "we employed the original ResNet models for patch classification and found that the classification performance worsened between the training and test phases (Supplementary Figure S6; Supplementary Table S6)",
+    "location": "page 12, Results"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "own data 3-fold CV by dataset",
+    "dataset": "own data",
+    "evaluation_set": "threefold cross-validation over three datasets cultured on different dates (single cells)",
+    "evaluation_design": "cross_validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "two of three datasets were used as a training set and the remaining dataset served as a test set",
+    "location": "page 4, Deep neural networks",
+    "notes": "One binary classifier per resistant strain (parental vs each resistant strain); per-strain results are subgroups. Numbers of cells are in Supplementary Table S1 only."
+   }
+  ],
+  "models": [
+   {
+    "name": "CircResNet-18 (contour)",
+    "model": "CircResNet-18",
+    "model_role": "proposed",
+    "setting": null,
+    "unclear": [],
+    "quote": "We proposed a neural network based on the ResNet architecture and built by replacing all of the two-dimensional convolutions with circular convolutions",
+    "location": "page 12, Results",
+    "notes": "Input is a sequence of 128 contour points of cells segmented from phase-contrast images by Omnipose; treated as eligible as an image-derived end-to-end pipeline (not handcrafted features), but eligibility is borderline. The patch-based original ResNet comparator is reported only in the supplement."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "AUC",
+    "task": "classification",
+    "target": "resistant vs parental strain per cell (2 classes)",
+    "metric": "auc_roc",
+    "metric_as_reported": "area under the ROC curve, mean and SD over three folds",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "evaluated by the mean and standard deviation of the area under the receiver operating characteristic curve (AUC), sensitivity, and specificity over three datasets",
+    "location": "page 5, Methods",
+    "notes": ""
+   },
+   {
+    "name": "sensitivity",
+    "task": "classification",
+    "target": "resistant vs parental strain per cell (2 classes)",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Sensitivity = TP/(TP+FP) as printed (Eq. 1); caption: correctly classified resistant cells",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [
+     "metric"
+    ],
+    "quote": "Sens., sensitivity (correctly classified resistant cells)",
+    "location": "page 13, Figure 6 caption; page 5, Eq. 1",
+    "notes": "Printed formula TP/(TP+FP) is precision, whereas the caption describes recall."
+   },
+   {
+    "name": "specificity",
+    "task": "classification",
+    "target": "resistant vs parental strain per cell (2 classes)",
+    "metric": "specificity",
+    "metric_as_reported": "Specificity = TN/(TN+FN) as printed (Eq. 2); caption: correctly classified parental cells",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [
+     "metric"
+    ],
+    "quote": "Spec., specificity (correctly classified parental cells)",
+    "location": "page 13, Figure 6 caption; page 5, Eq. 2",
+    "notes": "Printed formula TN/(TN+FN) is NPV, whereas the caption describes the true negative rate."
+   },
+   {
+    "name": "accuracy",
+    "task": "classification",
+    "target": "resistant vs parental strain per cell (2 classes)",
+    "metric": "accuracy",
+    "metric_as_reported": "Accuracy = (TP+TN)/(TP+FP+TN+FN)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "Accuracy = (TP + TN) / (TP + FP + TN + FN)",
+    "location": "page 5, Eq. 3",
+    "notes": ""
+   }
+  ],
+  "comparisons": [],
+  "sources": [
+   {
+    "source": "TABLE 1",
+    "reports_results": "no",
+    "why_not": "list of strains",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 2",
+    "reports_results": "no",
+    "why_not": "definitions of morphological parameters",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 1",
+    "reports_results": "no",
+    "why_not": "example micrographs",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 2",
+    "reports_results": "no",
+    "why_not": "morphometric change ratios, not model performance",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 3",
+    "reports_results": "no",
+    "why_not": "histogram intersection similarities of morphological features, not model performance",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 4",
+    "reports_results": "no",
+    "why_not": "k-means clustering and PCA, not deep learning performance",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 5",
+    "reports_results": "no",
+    "why_not": "gene correlation network analysis",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 3",
+    "reports_results": "no",
+    "why_not": "gene list",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 6",
+    "reports_results": "no",
+    "why_not": "AUC, sensitivity, specificity and accuracy per strain are shown as bars and ROC curves without printed values; only the architecture and the CV scheme are printed",
+    "evaluations": [
+     "own data 3-fold CV by dataset"
+    ],
+    "models": [
+     "CircResNet-18 (contour)"
+    ],
+    "metrics": [
+     "AUC",
+     "sensitivity",
+     "specificity",
+     "accuracy"
+    ]
+   }
+  ],
+  "notes": "The only eligible deep learning analysis is the contour-based CircResNet-18 classifying single cells as parental vs each resistant E. coli strain (10 binary classifiers). Its input is contour coordinates from Omnipose-segmented phase-contrast images, so eligibility is borderline: these are image-derived shape sequences learned end-to-end, not handcrafted features. Figure 6C gives its results only as bars without printed values, and the text gives no numbers, so no result values can be extracted. The patch-based original ResNet comparison is reported only in the supplement (Figure S6, Table S6). Omnipose segmentation is not evaluated quantitatively. Morphometric, histogram, k-means/PCA and WGCNA analyses are not deep learning model evaluations. The printed formulas for sensitivity (TP/(TP+FP)) and specificity (TN/(TN+FN)) disagree with the caption definitions. n_bacterial_classes is 2 (parental and resistant strain) per binary classifier."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 48995,
+   "output_tokens": 7838,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 60.4
+}

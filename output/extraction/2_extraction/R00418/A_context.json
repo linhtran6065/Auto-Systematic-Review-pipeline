@@ -1,0 +1,1359 @@
+{
+ "paper_id": "R00418",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "a9ec59cca033b7fc",
+ "answer": {
+  "paper_id": "R00418",
+  "study": {
+   "first_author": {
+    "value": "Borowa",
+    "status": "reported",
+    "quote": "Adriana Borowa, Dawid Rymarczyk, Dorota Ochońska, Agnieszka Sroka-Oleksiak, Monika Brzychczy-Włoch, and Bartosz Zieliński",
+    "location": "page 1, author line"
+   },
+   "publication_year": {
+    "value": 2022,
+    "status": "reported",
+    "quote": "Date of publication 26 September 2022; date of current version 5 January 2023.",
+    "location": "page 1, footnote"
+   },
+   "title": {
+    "value": "Identifying Bacteria Species on Microscopic Polyculture Images Using Deep Learning",
+    "status": "reported",
+    "quote": "Identifying Bacteria Species on Microscopic Polyculture Images Using Deep Learning",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To identify which of four bacterial species are present in Gram-stained microscopic images of mixed (polyculture) smears with multi-label multiple instance learning on CNN patch representations.",
+    "status": "reported",
+    "quote": "In this work, we present a feasibility study for further shortening the diagnosis time by analyzing polyculture images. It is possible with multi-MIL, a novel multi-label classification method based on multiple instance learning.",
+    "location": "page 1, Abstract"
+   },
+   "organisms": {
+    "value": "Lactobacillus plantarum; Staphylococcus aureus; Escherichia coli; Neisseria gonorrhoeae; Staphylococcus haemolyticus; Staphylococcus saprophyticus",
+    "status": "reported",
+    "quote": "we selected four representative species of Gram-positive (Lactobacillus plantarum, Staphylococcus aureus) and Gram-negative bacteria (Escherichia coli, Neisseria gonorrhoeae)",
+    "location": "page 3, Materials; page 8, Section VII-A"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species"
+    ],
+    "status": "reported",
+    "quote": "We are studying the following 3 species: Staphylococcus haemolyticus (SH), Staphylococcus saprophyticus (SAP), and Staphylococcus aureus (SA).",
+    "location": "page 3, Materials; page 8"
+   },
+   "n_bacterial_classes": {
+    "value": 4,
+    "status": "reported",
+    "quote": "Hence, there are four different pairs of poolings and classifiers for four considered bacteria species.",
+    "location": "page 5, Multi-MIL"
+   },
+   "sample_type": {
+    "value": "Gram-stained smears of mixed pure cultures of ATCC reference strains (all species combinations) on microscope slides",
+    "status": "reported",
+    "quote": "samples of each bacteria were isolated from single bacterial colonies using a 1 μl calibrated loop (Bionovo, Poland) and mixed on the surface of a basic microscope slide in a drop of saline",
+    "location": "page 3, Materials"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "All microorganisms came from the American Type Culture Collection (ATCC).",
+    "location": "page 3, Materials"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "creating a tool for a fast and reliable microbiological diagnosis and, in consequence, a faster treatment",
+    "location": "page 9, Conclusion"
+   },
+   "image_family": {
+    "value": "stained_smear_microscopy",
+    "status": "reported",
+    "quote": "they were Gram-stained using a commercially available kit (Merck, Poland) according to the manufacturer's instructions",
+    "location": "page 3, Materials"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "bright-field microscopy (Olympus BX63, Olympus Hamamatsu camera ORC, CellSense software)",
+    "status": "reported",
+    "quote": "Images were taken using an Olympus BX63 microscope with 100× super-apochromatic objective under oil-immersion. The photographic documentation was then produced with an Olympus Hamamatsu camera ORC",
+    "location": "page 4, Materials"
+   },
+   "magnification_resolution": {
+    "value": "100x super-apochromatic oil objective; 4912 x 3684 pixels; downscaled to 1/4x and cut into 250 x 250 pixel patches",
+    "status": "reported",
+    "quote": "The resolution of obtained images was 4912 × 3684 pixels. Images were taken using an Olympus BX63 microscope with 100× super-apochromatic objective under oil-immersion.",
+    "location": "page 4, Materials"
+   },
+   "stain_or_medium": {
+    "value": "Gram stain",
+    "status": "reported",
+    "quote": "they were Gram-stained using a commercially available kit (Merck, Poland)",
+    "location": "page 3, Materials"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "microscopic images of samples were taken from 10 different locations per",
+    "location": "page 3, Materials"
+   },
+   "imaging_time_point": {
+    "value": "cultures grown overnight at 37 °C (E. coli) before smear preparation",
+    "status": "unclear",
+    "quote": "Pure cultures of E. coli (strain ATCC 25922) were grown overnight at 37°C on MacConkey agar",
+    "location": "page 3, Materials"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "It is possible with multi-MIL, a novel multi-label classification method based on multiple instance learning.",
+    "location": "page 1, Abstract"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "We pretrain ResNet-18 [33] neural network on ImageNet [50].",
+    "location": "page 5, Section IV-B"
+   },
+   "proposed_model_architecture": {
+    "value": "multi-LA: ResNet-18 patch representation network with per-class loss-based attention MIL pooling and per-class FC classifiers (multi-MIL)",
+    "status": "unclear",
+    "quote": "we introduce a multi-label version of those models, called multi-AbMILP and multi-LA. For this purpose, we provide separate weighted average pooling and classifier for each class",
+    "location": "page 5, Multi-MIL"
+   },
+   "pretraining": {
+    "value": "natural_images",
+    "status": "reported",
+    "quote": "We pretrain ResNet-18 [33] neural network on ImageNet [50].",
+    "location": "page 5, Section IV-B"
+   },
+   "datasets": {
+    "value": "own data (four-species polyculture database); own data (SA+SH+SAP database)",
+    "status": "reported",
+    "quote": "we introduce a dataset containing microscopic images for all combinations of four considered bacteria species",
+    "location": "page 2; page 8, Section VII-A"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "On average, we've obtained 160 patches per image resulting in total in 47149 patches obtained from 293 images.",
+    "location": "page 5, Section IV-A"
+   },
+   "n_independent_units": {
+    "value": 30,
+    "status": "unclear",
+    "quote": "Additional replicate was made for each mix, resulting in two microscopic preparation on two different slides.",
+    "location": "page 3, Materials"
+   },
+   "independent_unit_type": {
+    "value": "slide",
+    "status": "reported",
+    "quote": "for each mix, we randomly assign one of its two slides to the training set and the second one to the testing set",
+    "location": "page 6, Experimental Setup"
+   },
+   "data_split_method": {
+    "value": "for each species mix, one of its two slides randomly assigned to training and the other to testing; repeated 5 times, results averaged (split by slide)",
+    "status": "reported",
+    "quote": "We repeat all experiments five times. Each time, for each mix, we randomly assign one of its two slides to the training set and the second one to the testing set.",
+    "location": "page 6, Experimental Setup"
+   },
+   "missing_or_excluded_data": {
+    "value": "patches with pixel-intensity standard deviation outside [2, 15] removed (empty or overlapping material)",
+    "status": "reported",
+    "quote": "we calculate the standard deviation σ_{p} of the pixel intensities and remove patches with σ_{p} ∉ [2, 15]",
+    "location": "page 5, Section IV-A"
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Training images were augmented using color jittering, random rotation (90°, 180°, 270°), and random flip with an augmentation probability of 0.5.",
+    "location": "page 6, Experimental Setup"
+   },
+   "code_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "4-species test slides",
+    "dataset": "own data (four-species polyculture database)",
+    "evaluation_set": "test slides (one of two slides per mix, all images, mono- and polyculture), 5 random repetitions averaged",
+    "evaluation_design": "cross_validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design"
+    ],
+    "quote": "Each time, for each mix, we randomly assign one of its two slides to the training set and the second one to the testing set.",
+    "location": "page 6, Experimental Setup",
+    "notes": "Repeated random slide-level splits (5 times), results given as mean ± SD; coded as cross_validation. Models are always tested on all test images (mono and poly). Test set size not reported."
+   },
+   {
+    "name": "Staphylococcus test slides",
+    "dataset": "own data (SA+SH+SAP database)",
+    "evaluation_set": "test slides of the SA+SH+SAP database, 5 random repetitions averaged",
+    "evaluation_design": "cross_validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design",
+     "split_level"
+    ],
+    "quote": "In Table III, we present the results on the datasets consisting of similar bacteria species.",
+    "location": "page 8, Section VII-A",
+    "notes": "Same procedure assumed as for the main dataset (not explicitly restated for this database)."
+   }
+  ],
+  "models": [
+   {
+    "name": "CNN (4sp, poly-poly)",
+    "model": "CNN",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "CNN",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "Results of Patch-Based (CNN) and Image-Based Methods (Remaining Rows) for All Three Scenarios",
+    "location": "page 7, Table I",
+    "notes": "ResNet-18 patch classifier."
+   },
+   {
+    "name": "CNN (4sp, mono)",
+    "model": "CNN",
+    "model_role": "comparator",
+    "setting": "representation trained on monoculture images only (mono-poly = mono-mono)",
+    "factors": {
+     "aggregation": "CNN",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "In this case, the CNN and instance-based methods work the same as in the mono-mono scenario.",
+    "location": "page 7, Section VI-B",
+    "notes": "One value printed spanning mono-poly and mono-mono columns."
+   },
+   {
+    "name": "Instance + MV (4sp, poly-poly)",
+    "model": "Instance + MV",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "Instance + MV",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "aggregate the predictions for bag instances using maximum (MAX), average (AVG) or majority voting (MV) operator",
+    "location": "page 5; page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Instance + MV (4sp, mono)",
+    "model": "Instance + MV",
+    "model_role": "comparator",
+    "setting": "monoculture training (mono-poly = mono-mono)",
+    "factors": {
+     "aggregation": "Instance + MV",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "In this case, the CNN and instance-based methods work the same as in the mono-mono scenario.",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Instance + mean (4sp, poly-poly)",
+    "model": "Instance + mean",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "Instance + mean",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "aggregate the predictions for bag instances using maximum (MAX), average (AVG) or majority voting (MV) operator",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Instance + mean (4sp, mono)",
+    "model": "Instance + mean",
+    "model_role": "comparator",
+    "setting": "monoculture training (mono-poly = mono-mono)",
+    "factors": {
+     "aggregation": "Instance + mean",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "In this case, the CNN and instance-based methods work the same as in the mono-mono scenario.",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Instance + max (4sp, poly-poly)",
+    "model": "Instance + max",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "Instance + max",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "aggregate the predictions for bag instances using maximum (MAX), average (AVG) or majority voting (MV) operator",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Instance + max (4sp, mono)",
+    "model": "Instance + max",
+    "model_role": "comparator",
+    "setting": "monoculture training (mono-poly = mono-mono)",
+    "factors": {
+     "aggregation": "Instance + max",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "In this case, the CNN and instance-based methods work the same as in the mono-mono scenario.",
+    "location": "page 7, Table I",
+    "notes": "Table I prints accuracy 72.7 ± 5.4 in both mono-poly and mono-mono columns; same model."
+   },
+   {
+    "name": "Embedding + mean (4sp, poly-poly)",
+    "model": "Embedding + mean",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "Embedding + mean",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "embedding-based methods apply maximum or average pooling to embeddings of bag instances and then apply a classifier",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + mean (4sp, mono-poly)",
+    "model": "Embedding + mean",
+    "model_role": "comparator",
+    "setting": "mono-poly",
+    "factors": {
+     "aggregation": "Embedding + mean",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "mono-poly: f is trained on only monoculture images, but p and g are trained on both types of images",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + mean (4sp, mono-mono)",
+    "model": "Embedding + mean",
+    "model_role": "comparator",
+    "setting": "mono-mono",
+    "factors": {
+     "aggregation": "Embedding + mean",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "mono-mono: f, p, and g are trained only on monoculture images",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + max (4sp, poly-poly)",
+    "model": "Embedding + max",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "Embedding + max",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "embedding-based methods apply maximum or average pooling to embeddings of bag instances and then apply a classifier",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + max (4sp, mono-poly)",
+    "model": "Embedding + max",
+    "model_role": "comparator",
+    "setting": "mono-poly",
+    "factors": {
+     "aggregation": "Embedding + max",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "mono-poly: f is trained on only monoculture images, but p and g are trained on both types of images",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + max (4sp, mono-mono)",
+    "model": "Embedding + max",
+    "model_role": "comparator",
+    "setting": "mono-mono",
+    "factors": {
+     "aggregation": "Embedding + max",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "mono-mono: f, p, and g are trained only on monoculture images",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "RNN (4sp, poly-poly)",
+    "model": "RNN",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "RNN",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model"
+    ],
+    "quote": "We employ this strategy with LSTM [53] and GRU [54] models to extend the number of baseline approaches.",
+    "location": "page 5; page 7, Table I",
+    "notes": "Table reports one RNN row; whether LSTM or GRU not stated."
+   },
+   {
+    "name": "RNN (4sp, mono-poly)",
+    "model": "RNN",
+    "model_role": "comparator",
+    "setting": "mono-poly",
+    "factors": {
+     "aggregation": "RNN",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model"
+    ],
+    "quote": "We employ this strategy with LSTM [53] and GRU [54] models to extend the number of baseline approaches.",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "RNN (4sp, mono-mono)",
+    "model": "RNN",
+    "model_role": "comparator",
+    "setting": "mono-mono",
+    "factors": {
+     "aggregation": "RNN",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model"
+    ],
+    "quote": "We employ this strategy with LSTM [53] and GRU [54] models to extend the number of baseline approaches.",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "AbMILP (4sp, poly-poly)",
+    "model": "AbMILP",
+    "model_role": "comparator",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "AbMILP",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "Attention-based Multiple Instance Learning Pooling (AbMILP) [6] and Loss-based Attention (LA) [55]",
+    "location": "page 5; page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "AbMILP (4sp, mono-poly)",
+    "model": "AbMILP",
+    "model_role": "comparator",
+    "setting": "mono-poly",
+    "factors": {
+     "aggregation": "AbMILP",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "Attention-based Multiple Instance Learning Pooling (AbMILP) [6]",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "AbMILP (4sp, mono-mono)",
+    "model": "AbMILP",
+    "model_role": "comparator",
+    "setting": "mono-mono",
+    "factors": {
+     "aggregation": "AbMILP",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [],
+    "quote": "Attention-based Multiple Instance Learning Pooling (AbMILP) [6]",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "multi-AbMILP (4sp, poly-poly)",
+    "model": "multi-AbMILP",
+    "model_role": "variant",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "multi-AbMILP",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "we introduce a multi-label version of those models, called multi-AbMILP and multi-LA",
+    "location": "page 5; page 7, Table I",
+    "notes": "One of the two authors' multi-MIL variants; multi-LA chosen as the proposed model."
+   },
+   {
+    "name": "multi-AbMILP (4sp, mono-poly)",
+    "model": "multi-AbMILP",
+    "model_role": "variant",
+    "setting": "mono-poly",
+    "factors": {
+     "aggregation": "multi-AbMILP",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "Both multi-AbMILP and multi-LA give ROC AUC over 0.95.",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "multi-AbMILP (4sp, mono-mono)",
+    "model": "multi-AbMILP",
+    "model_role": "variant",
+    "setting": "mono-mono",
+    "factors": {
+     "aggregation": "multi-AbMILP",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "we introduce a multi-label version of those models, called multi-AbMILP and multi-LA",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "multi-LA (4sp, poly-poly)",
+    "model": "multi-LA",
+    "model_role": "proposed",
+    "setting": "poly-poly",
+    "factors": {
+     "aggregation": "multi-LA",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "we introduce a multi-label version of those models, called multi-AbMILP and multi-LA",
+    "location": "page 5; page 7, Table I",
+    "notes": "The paper proposes multi-MIL (multi-AbMILP and multi-LA) without singling out one; multi-LA (best overall in Table I) with all training data taken as proposed."
+   },
+   {
+    "name": "multi-LA (4sp, mono-poly)",
+    "model": "multi-LA",
+    "model_role": "variant",
+    "setting": "mono-poly",
+    "factors": {
+     "aggregation": "multi-LA",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "Both multi-AbMILP and multi-LA give ROC AUC over 0.95.",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "multi-LA (4sp, mono-mono)",
+    "model": "multi-LA",
+    "model_role": "variant",
+    "setting": "mono-mono",
+    "factors": {
+     "aggregation": "multi-LA",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+EC+NG+LP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "ROC AUC of attention-based methods AbMILP, multi-AbMILP, and multi-LA, is relatively high",
+    "location": "page 7, Table I",
+    "notes": ""
+   },
+   {
+    "name": "CNN (Staph, poly-poly)",
+    "model": "CNN",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "CNN",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "CNN (Staph, mono)",
+    "model": "CNN",
+    "model_role": "comparator",
+    "setting": "monoculture training (mono-poly = mono-mono); trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "CNN",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": "One value printed spanning mono-poly and mono-mono."
+   },
+   {
+    "name": "Instance + MV (Staph, poly-poly)",
+    "model": "Instance + MV",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Instance + MV",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Instance + MV (Staph, mono)",
+    "model": "Instance + MV",
+    "model_role": "comparator",
+    "setting": "monoculture training (mono-poly = mono-mono); trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Instance + MV",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Instance + mean (Staph, poly-poly)",
+    "model": "Instance + mean",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Instance + mean",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Instance + mean (Staph, mono)",
+    "model": "Instance + mean",
+    "model_role": "comparator",
+    "setting": "monoculture training (mono-poly = mono-mono); trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Instance + mean",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Instance + max (Staph, poly-poly)",
+    "model": "Instance + max",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Instance + max",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Instance + max (Staph, mono)",
+    "model": "Instance + max",
+    "model_role": "comparator",
+    "setting": "monoculture training (mono-poly = mono-mono); trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Instance + max",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + mean (Staph, poly-poly)",
+    "model": "Embedding + mean",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Embedding + mean",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + mean (Staph, mono-poly)",
+    "model": "Embedding + mean",
+    "model_role": "comparator",
+    "setting": "mono-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Embedding + mean",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + mean (Staph, mono-mono)",
+    "model": "Embedding + mean",
+    "model_role": "comparator",
+    "setting": "mono-mono; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Embedding + mean",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + max (Staph, poly-poly)",
+    "model": "Embedding + max",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Embedding + max",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + max (Staph, mono-poly)",
+    "model": "Embedding + max",
+    "model_role": "comparator",
+    "setting": "mono-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Embedding + max",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "Embedding + max (Staph, mono-mono)",
+    "model": "Embedding + max",
+    "model_role": "comparator",
+    "setting": "mono-mono; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "Embedding + max",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "RNN (Staph, poly-poly)",
+    "model": "RNN",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "RNN",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model"
+    ],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "RNN (Staph, mono-poly)",
+    "model": "RNN",
+    "model_role": "comparator",
+    "setting": "mono-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "RNN",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model"
+    ],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "RNN (Staph, mono-mono)",
+    "model": "RNN",
+    "model_role": "comparator",
+    "setting": "mono-mono; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "RNN",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model"
+    ],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "AbMILP (Staph, poly-poly)",
+    "model": "AbMILP",
+    "model_role": "comparator",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "AbMILP",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "AbMILP (Staph, mono-poly)",
+    "model": "AbMILP",
+    "model_role": "comparator",
+    "setting": "mono-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "AbMILP",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "AbMILP (Staph, mono-mono)",
+    "model": "AbMILP",
+    "model_role": "comparator",
+    "setting": "mono-mono; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "AbMILP",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "multi-AbMILP (Staph, poly-poly)",
+    "model": "multi-AbMILP",
+    "model_role": "variant",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "multi-AbMILP",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "One can observe that the multi-MIL approach once again surpasses all the other methods, especially in a poly-poly scenario.",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "multi-AbMILP (Staph, mono-poly)",
+    "model": "multi-AbMILP",
+    "model_role": "variant",
+    "setting": "mono-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "multi-AbMILP",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "multi-AbMILP (Staph, mono-mono)",
+    "model": "multi-AbMILP",
+    "model_role": "variant",
+    "setting": "mono-mono; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "multi-AbMILP",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "multi-LA (Staph, poly-poly)",
+    "model": "multi-LA",
+    "model_role": "proposed",
+    "setting": "poly-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "multi-LA",
+     "training_scenario": "poly-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "One can observe that the multi-MIL approach once again surpasses all the other methods, especially in a poly-poly scenario.",
+    "location": "page 8, Table III",
+    "notes": "Proposed method trained on the second database."
+   },
+   {
+    "name": "multi-LA (Staph, mono-poly)",
+    "model": "multi-LA",
+    "model_role": "variant",
+    "setting": "mono-poly; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "multi-LA",
+     "training_scenario": "mono-poly",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   },
+   {
+    "name": "multi-LA (Staph, mono-mono)",
+    "model": "multi-LA",
+    "model_role": "variant",
+    "setting": "mono-mono; trained on SA+SH+SAP",
+    "factors": {
+     "aggregation": "multi-LA",
+     "training_scenario": "mono-mono",
+     "dataset": "SA+SH+SAP"
+    },
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "Results for the Second Database Containing 3 Species From Staphylococcus Group",
+    "location": "page 8, Table III",
+    "notes": ""
+   }
+  ],
+  "metrics": [
+   {
+    "name": "accuracy",
+    "task": "classification",
+    "target": "presence of each bacterial species in the image (multi-label)",
+    "metric": "accuracy",
+    "metric_as_reported": "overall accuracy (%), mean ± SD over 5 repetitions",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [
+     "metric_as_reported"
+    ],
+    "quote": "Table I presents the overall accuracy and ROC AUC in three considered scenarios",
+    "location": "page 6, Section VI; Tables I and III",
+    "notes": "How accuracy is computed for multi-label outputs (per label or exact match) is not defined."
+   },
+   {
+    "name": "ROC AUC",
+    "task": "classification",
+    "target": "presence of each bacterial species in the image (multi-label)",
+    "metric": "auc_roc",
+    "metric_as_reported": "ROC AUC, mean ± SD over 5 repetitions",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "Table I presents the overall accuracy and ROC AUC in three considered scenarios",
+    "location": "page 6, Section VI; Tables I and III",
+    "notes": "Averaging over labels not stated."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training data composition",
+    "component_tags": null,
+    "description": "Each method trained with monoculture images only (mono-mono) vs with polyculture images for pooling and classifier (mono-poly) or for all steps (poly-poly), tested on the same test slides.",
+    "differences": "polyculture images included in training",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "training_scenario",
+     "baseline": "mono-mono",
+     "levels": [
+      "mono-poly",
+      "poly-poly"
+     ]
+    },
+    "unclear": [],
+    "quote": "We decided to use three training scenarios to estimate the importance of species combinations for the model training.",
+    "location": "page 6, Experimental Setup",
+    "notes": "Mono-mono has the least training information, so it is the baseline."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "multi-label attention pooling",
+    "component_tags": null,
+    "description": "AbMILP with a single attention pooling vs multi-AbMILP with a separate attention pooling and classifier per species.",
+    "differences": "per-class attention pooling and classifiers",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "aggregation",
+     "baseline": "AbMILP",
+     "levels": [
+      "multi-AbMILP"
+     ],
+     "novel_levels": [
+      "multi-AbMILP"
+     ]
+    },
+    "unclear": [],
+    "quote": "Therefore, we introduce a multi-label version of those models, called multi-AbMILP and multi-LA.",
+    "location": "page 5, Multi-MIL",
+    "notes": "LA without multi-label extension was not evaluated, so multi-LA has no one-factor counterpart."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "species similarity",
+    "component_tags": null,
+    "description": "The same methods trained and tested on the four dissimilar species database vs on the database of three similar Staphylococcus species.",
+    "differences": "training data (other species set); test data (other species set)",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "dataset",
+     "baseline": "SA+EC+NG+LP",
+     "levels": [
+      "SA+SH+SAP"
+     ]
+    },
+    "unclear": [],
+    "quote": "Firstly, we study how the deep learning models perform on bacteria species that are much more similar.",
+    "location": "page 7, Section VII",
+    "notes": "Across-datasets comparison set against each other by the paper; not one-factor."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "no",
+    "why_not": "diagnostic workflow diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "no",
+    "why_not": "example images",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "method diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "interpretability patches, no values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "T1 (no label)",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "4-species test slides"
+    ],
+    "models": [
+     "CNN (4sp, poly-poly)",
+     "CNN (4sp, mono)",
+     "Instance + MV (4sp, poly-poly)",
+     "Instance + MV (4sp, mono)",
+     "Instance + mean (4sp, poly-poly)",
+     "Instance + mean (4sp, mono)",
+     "Instance + max (4sp, poly-poly)",
+     "Instance + max (4sp, mono)",
+     "Embedding + mean (4sp, poly-poly)",
+     "Embedding + mean (4sp, mono-poly)",
+     "Embedding + mean (4sp, mono-mono)",
+     "Embedding + max (4sp, poly-poly)",
+     "Embedding + max (4sp, mono-poly)",
+     "Embedding + max (4sp, mono-mono)",
+     "RNN (4sp, poly-poly)",
+     "RNN (4sp, mono-poly)",
+     "RNN (4sp, mono-mono)",
+     "AbMILP (4sp, poly-poly)",
+     "AbMILP (4sp, mono-poly)",
+     "AbMILP (4sp, mono-mono)",
+     "multi-AbMILP (4sp, poly-poly)",
+     "multi-AbMILP (4sp, mono-poly)",
+     "multi-AbMILP (4sp, mono-mono)",
+     "multi-LA (4sp, poly-poly)",
+     "multi-LA (4sp, mono-poly)",
+     "multi-LA (4sp, mono-mono)"
+    ],
+    "metrics": [
+     "accuracy",
+     "ROC AUC"
+    ]
+   },
+   {
+    "source": "T2 (no label)",
+    "reports_results": "no",
+    "why_not": "training dataset sizes",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "T3 (no label)",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Staphylococcus test slides"
+    ],
+    "models": [
+     "CNN (Staph, poly-poly)",
+     "CNN (Staph, mono)",
+     "Instance + MV (Staph, poly-poly)",
+     "Instance + MV (Staph, mono)",
+     "Instance + mean (Staph, poly-poly)",
+     "Instance + mean (Staph, mono)",
+     "Instance + max (Staph, poly-poly)",
+     "Instance + max (Staph, mono)",
+     "Embedding + mean (Staph, poly-poly)",
+     "Embedding + mean (Staph, mono-poly)",
+     "Embedding + mean (Staph, mono-mono)",
+     "Embedding + max (Staph, poly-poly)",
+     "Embedding + max (Staph, mono-poly)",
+     "Embedding + max (Staph, mono-mono)",
+     "RNN (Staph, poly-poly)",
+     "RNN (Staph, mono-poly)",
+     "RNN (Staph, mono-mono)",
+     "AbMILP (Staph, poly-poly)",
+     "AbMILP (Staph, mono-poly)",
+     "AbMILP (Staph, mono-mono)",
+     "multi-AbMILP (Staph, poly-poly)",
+     "multi-AbMILP (Staph, mono-poly)",
+     "multi-AbMILP (Staph, mono-mono)",
+     "multi-LA (Staph, poly-poly)",
+     "multi-LA (Staph, mono-poly)",
+     "multi-LA (Staph, mono-mono)"
+    ],
+    "metrics": [
+     "accuracy",
+     "ROC AUC"
+    ]
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "no",
+    "why_not": "interpretability patches, no values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 6",
+    "reports_results": "no",
+    "why_not": "example images",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 7",
+    "reports_results": "no",
+    "why_not": "magnification ablation plotted without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 8",
+    "reports_results": "no",
+    "why_not": "training-data-percentage ablation plotted without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   }
+  ],
+  "notes": "Proposed method is multi-MIL (multi-AbMILP and multi-LA); multi-LA taken as proposed, multi-AbMILP as variant. Scenarios (poly-poly, mono-poly, mono-mono) are training-data configurations coded as separate models in a factorial design; for CNN and instance-based methods mono-poly equals mono-mono (one merged value per table), coded as one 'mono' model with scenario level mono-mono. Text (p.7) states ROC AUC 0.961, 0.944, 0.972 for embedding-based, AbMILP and multi-AbMILP, but Table I gives AbMILP 0.972 and multi-AbMILP 0.944 (swapped); use table values. Magnification (1/16x, 1/4x, 1x) and training-data percentage (10/50/100%) ablations (Figs 7, 8) print no values, so their model variants are not listed. n_images_total: 293 images stated for the four-species database; total for the SA+SH+SAP database not given (Table II gives only averaged training counts), hence unclear. n_independent_units 30 = 15 species combinations x 2 slides for the four-species database (calculated; the Staphylococcus database not counted)."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 39962,
+   "output_tokens": 23082,
+   "stop": "end_turn",
+   "error": ""
+  },
+  {
+   "ok": true,
+   "input_tokens": 40044,
+   "output_tokens": 20876,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 321.3
+}

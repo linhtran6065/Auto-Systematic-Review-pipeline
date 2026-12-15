@@ -1,0 +1,116 @@
+{
+ "paper_id": "R01538",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "5e41897972023858",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01538",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The publication date is 28 August 2026, within the eligible period and before the search date.",
+    "quote": "PUBLISHED 28 August 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The objective was to perform accurate species-level classification directly from raw microscopic data",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Frontiers in Cellular and Infection Microbiology, with named reviewers and journal publication details.",
+    "quote": "Front. Cell. Infect. Microbiol. 16:1811365.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own CNN classification system using an existing microscopy dataset.",
+    "quote": "We developed an automated image-based bacterial identification system using a convolutional neural network trained on microscopy images",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The model was evaluated on a held-out test subset, with numerical per-class precision, recall and F1 scores in Table 2. Validation accuracy is also reported, and validation loss was used for early stopping.",
+    "quote": "Following training completion, the frozen network weights were evaluated on the independent test set.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Numerical test results cover 32 bacterial categories, including Escherichia coli; the separately evaluated fungal class is outside scope.",
+    "quote": "Escherichia coli 0.86 0.86 0.86 7",
+    "page": 9
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real Gram-stained microscopy images showing microbial morphology were supplied as RGB images to the CNN, rather than as extracted numerical features.",
+    "quote": "All microscopy images were resized to a spatial resolution of 256 × 256 pixels and standardized to three color channels (RGB)",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A sequential CNN processes the microscopy images; the convolutional layers and downstream classifier are explicitly described.",
+    "quote": "Three consecutive convolutional blocks were employed, each consisting of a 2D convolutional layer with 32 filters of size 3 × 3",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial taxon classification is quantitatively evaluated against the dataset's actual class labels, with per-class test metrics.",
+    "quote": "Table 2 presents the precision, recall, F1-score, and support values for each bacterial class in the independent test set.",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "Candida albicans classification is separately evaluated but fails E5 because it is fungal; its class-specific results will not be extracted. The bacterial classification results are eligible.",
+  "supporting_quote": "Table 2 presents the precision, recall, F1-score, and support values for each bacterial class in the independent test set.",
+  "quote_page": 8,
+  "confidence": "high",
+  "notes": "The test set is an internal stratified 80:10:10 image-level split, not external or out-of-distribution validation despite those claims. Grouping by acquisition batch or field is not established, so related-image leakage remains a concern. The report repeatedly calls all 33 categories bacterial species, but explicitly identifies 32 bacterial categories and one yeast, with some bacterial categories at genus level. Input resolution is inconsistent: 256 × 256 in Methods versus 224 × 224 in Table 1 and Discussion; this does not alter eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01538\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The publication date is 28 August 2026, within the eligible period and before the search date.\",\n      \"quote\": \"PUBLISHED 28 August 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The objective was to perform accurate species-level classification directly from raw microscopic data\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Cellular and Infection Microbiology, with named reviewers and journal publication details.\",\n      \"quote\": \"Front. Cell. Infect. Microbiol. 16:1811365.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own CNN classification system using an existing microscopy dataset.\",\n      \"quote\": \"We developed an automated image-based bacterial identification system using a convolutional neural network trained on microscopy images\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model was evaluated on a held-out test subset, with numerical per-class precision, recall and F1 scores in Table 2. Validation accuracy is also reported, and validation loss was used for early stopping.\",\n      \"quote\": \"Following training completion, the frozen network weights were evaluated on the independent test set.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Numerical test results cover 32 bacterial categories, including Escherichia coli; the separately evaluated fungal class is outside scope.\",\n      \"quote\": \"Escherichia coli 0.86 0.86 0.86 7\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real Gram-stained microscopy images showing microbial morphology were supplied as RGB images to the CNN, rather than as extracted numerical features.\",\n      \"quote\": \"All microscopy images were resized to a spatial resolution of 256 × 256 pixels and standardized to three color channels (RGB)\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A sequential CNN processes the microscopy images; the convolutional layers and downstream classifier are explicitly described.\",\n      \"quote\": \"Three consecutive convolutional blocks were employed, each consisting of a 2D convolutional layer with 32 filters of size 3 × 3\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial taxon classification is quantitatively evaluated against the dataset's actual class labels, with per-class test metrics.\",\n      \"quote\": \"Table 2 presents the precision, recall, F1-score, and support values for each bacterial class in the independent test set.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Candida albicans classification is separately evaluated but fails E5 because it is fungal; its class-specific results will not be extracted. The bacterial classification results are eligible.\",\n  \"supporting_quote\": \"Table 2 presents the precision, recall, F1-score, and support values for each bacterial class in the independent test set.\",\n  \"quote_page\": 8,\n  \"confidence\": \"high\",\n  \"notes\": \"The test set is an internal stratified 80:10:10 image-level split, not external or out-of-distribution validation despite those claims. Grouping by acquisition batch or field is not established, so related-image leakage remains a concern. The report repeatedly calls all 33 categories bacterial species, but explicitly identifies 32 bacterial categories and one yeast, with some bacterial categories at genus level. Input resolution is inconsistent: 256 × 256 in Methods versus 224 × 224 in Table 1 and Discussion; this does not alter eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01538\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The publication date is 28 August 2026, within the eligible period and before the search date.\",\n      \"quote\": \"PUBLISHED 28 August 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The objective was to perform accurate species-level classification directly from raw microscopic data\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Cellular and Infection Microbiology, with named reviewers and journal publication details.\",\n      \"quote\": \"Front. Cell. Infect. Microbiol. 16:1811365.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own CNN classification system using an existing microscopy dataset.\",\n      \"quote\": \"We developed an automated image-based bacterial identification system using a convolutional neural network trained on microscopy images\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model was evaluated on a held-out test subset, with numerical per-class precision, recall and F1 scores in Table 2. Validation accuracy is also reported, and validation loss was used for early stopping.\",\n      \"quote\": \"Following training completion, the frozen network weights were evaluated on the independent test set.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Numerical test results cover 32 bacterial categories, including Escherichia coli; the separately evaluated fungal class is outside scope.\",\n      \"quote\": \"Escherichia coli 0.86 0.86 0.86 7\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real Gram-stained microscopy images showing microbial morphology were supplied as RGB images to the CNN, rather than as extracted numerical features.\",\n      \"quote\": \"All microscopy images were resized to a spatial resolution of 256 × 256 pixels and standardized to three color channels (RGB)\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A sequential CNN processes the microscopy images; the convolutional layers and downstream classifier are explicitly described.\",\n      \"quote\": \"Three consecutive convolutional blocks were employed, each consisting of a 2D convolutional layer with 32 filters of size 3 × 3\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial taxon classification is quantitatively evaluated against the dataset's actual class labels, with per-class test metrics.\",\n      \"quote\": \"Table 2 presents the precision, recall, F1-score, and support values for each bacterial class in the independent test set.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Candida albicans classification is separately evaluated but fails E5 because it is fungal; its class-specific results will not be extracted. The bacterial classification results are eligible.\",\n  \"supporting_quote\": \"Table 2 presents the precision, recall, F1-score, and support values for each bacterial class in the independent test set.\",\n  \"quote_page\": 8,\n  \"confidence\": \"high\",\n  \"notes\": \"The test set is an internal stratified 80:10:10 image-level split, not external or out-of-distribution validation despite those claims. Grouping by acquisition batch or field is not established, so related-image leakage remains a concern. The report repeatedly calls all 33 categories bacterial species, but explicitly identifies 32 bacterial categories and one yeast, with some bacterial categories at genus level. Input resolution is inconsistent: 256 × 256 in Methods versus 224 × 224 in Table 1 and Discussion; this does not alter eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 18130,
+   "output_tokens": 1021,
+   "stop_reason": "end_turn",
+   "latency_s": 9.423,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:16.224+00:00",
+   "finished_at": "2026-12-09T23:06:25.647+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "5e41897972023858",
+   "request_file": "requests/B/R01538.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:25+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

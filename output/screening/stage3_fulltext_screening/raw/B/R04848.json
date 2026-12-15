@@ -1,0 +1,115 @@
+{
+ "paper_id": "R04848",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "58a899c4769d866c",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04848",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article's publication year is 2022, within the eligible period.",
+    "quote": "COMMUNICATIONS BIOLOGY | (2022) 5:688",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text, including methods and results, is in English.",
+    "quote": "In the following sections, we describe the individual datasets",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Communications Biology, with explicit confirmation of peer review.",
+    "quote": "Peer review information Communications Biology thanks the anonymous reviewers for their contribution to the peer review of this work.",
+    "page": 18
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors generated and annotated bacterial microscopy datasets and trained and evaluated models in this study.",
+    "quote": "For all datasets, we trained DL models using ZeroCostDL4Mic",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation performance was measured against annotations on unseen test images, with numerical IoU, precision and recall results in Table 3.",
+    "quote": "Testing an unseen and fully annotated dataset demonstrated cell counting accuracies (recall) of 100 ± 1% (membrane fluorescence) and 87 ± 3% (bright field)",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated segmentation targets include S. aureus cells, with bacterial performance reported in Table 3.",
+    "quote": "Segmentation S. aureus Bright field 2B StarDist 0.64 ± 0.01 0.90 ± 0.03 0.87 ± 0.03",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The segmentation models process real bright-field and fluorescence microscopy images showing bacterial cells directly.",
+    "quote": "For our first dataset, we recorded live S. aureus cells immobilised on agarose pads, either in bright field mode or using the fluorescent membrane stain Nile Red",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "StarDist, used for the evaluated bacterial segmentation, is explicitly described as a CNN processing images.",
+    "quote": "StarDist uses a U-Net like CNN to detect the centroid of each object in an image",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial segmentation and cell detection/counting are quantitatively evaluated against annotated ground truth, satisfying the eligible task requirement.",
+    "quote": "To evaluate their performance, we calculated common metrics, which compare the network output of test images to the respective annotated ground truth",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The denoising, artificial fluorescence labelling and super-resolution prediction analyses evaluated through image-quality measures (such as SSIM, PSNR and reconstruction quality) do not meet E8 and will not be extracted. The eligible bacterial segmentation and detection analyses are separable from these image-restoration analyses.",
+  "supporting_quote": "Testing an unseen and fully annotated dataset demonstrated cell counting accuracies (recall) of 100 ± 1% (membrane fluorescence) and 87 ± 3% (bright field)",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "Although the antibiotic-phenotyping figure describes synthetic stitched test images, the methods and results also document evaluation on previously unseen, unstitched real images. Inclusion is independently established by bacterial segmentation on real test images."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R04848\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article's publication year is 2022, within the eligible period.\",\n      \"quote\": \"COMMUNICATIONS BIOLOGY | (2022) 5:688\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"In the following sections, we describe the individual datasets\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Communications Biology, with explicit confirmation of peer review.\",\n      \"quote\": \"Peer review information Communications Biology thanks the anonymous reviewers for their contribution to the peer review of this work.\",\n      \"page\": 18\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors generated and annotated bacterial microscopy datasets and trained and evaluated models in this study.\",\n      \"quote\": \"For all datasets, we trained DL models using ZeroCostDL4Mic\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Segmentation performance was measured against annotations on unseen test images, with numerical IoU, precision and recall results in Table 3.\",\n      \"quote\": \"Testing an unseen and fully annotated dataset demonstrated cell counting accuracies (recall) of 100 ± 1% (membrane fluorescence) and 87 ± 3% (bright field)\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation targets include S. aureus cells, with bacterial performance reported in Table 3.\",\n      \"quote\": \"Segmentation S. aureus Bright field 2B StarDist 0.64 ± 0.01 0.90 ± 0.03 0.87 ± 0.03\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The segmentation models process real bright-field and fluorescence microscopy images showing bacterial cells directly.\",\n      \"quote\": \"For our first dataset, we recorded live S. aureus cells immobilised on agarose pads, either in bright field mode or using the fluorescent membrane stain Nile Red\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"StarDist, used for the evaluated bacterial segmentation, is explicitly described as a CNN processing images.\",\n      \"quote\": \"StarDist uses a U-Net like CNN to detect the centroid of each object in an image\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial segmentation and cell detection/counting are quantitatively evaluated against annotated ground truth, satisfying the eligible task requirement.\",\n      \"quote\": \"To evaluate their performance, we calculated common metrics, which compare the network output of test images to the respective annotated ground truth\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The denoising, artificial fluorescence labelling and super-resolution prediction analyses evaluated through image-quality measures (such as SSIM, PSNR and reconstruction quality) do not meet E8 and will not be extracted. The eligible bacterial segmentation and detection analyses are separable from these image-restoration analyses.\",\n  \"supporting_quote\": \"Testing an unseen and fully annotated dataset demonstrated cell counting accuracies (recall) of 100 ± 1% (membrane fluorescence) and 87 ± 3% (bright field)\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Although the antibiotic-phenotyping figure describes synthetic stitched test images, the methods and results also document evaluation on previously unseen, unstitched real images. Inclusion is independently established by bacterial segmentation on real test images.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R04848\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article's publication year is 2022, within the eligible period.\",\n      \"quote\": \"COMMUNICATIONS BIOLOGY | (2022) 5:688\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"In the following sections, we describe the individual datasets\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Communications Biology, with explicit confirmation of peer review.\",\n      \"quote\": \"Peer review information Communications Biology thanks the anonymous reviewers for their contribution to the peer review of this work.\",\n      \"page\": 18\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors generated and annotated bacterial microscopy datasets and trained and evaluated models in this study.\",\n      \"quote\": \"For all datasets, we trained DL models using ZeroCostDL4Mic\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Segmentation performance was measured against annotations on unseen test images, with numerical IoU, precision and recall results in Table 3.\",\n      \"quote\": \"Testing an unseen and fully annotated dataset demonstrated cell counting accuracies (recall) of 100 ± 1% (membrane fluorescence) and 87 ± 3% (bright field)\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation targets include S. aureus cells, with bacterial performance reported in Table 3.\",\n      \"quote\": \"Segmentation S. aureus Bright field 2B StarDist 0.64 ± 0.01 0.90 ± 0.03 0.87 ± 0.03\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The segmentation models process real bright-field and fluorescence microscopy images showing bacterial cells directly.\",\n      \"quote\": \"For our first dataset, we recorded live S. aureus cells immobilised on agarose pads, either in bright field mode or using the fluorescent membrane stain Nile Red\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"StarDist, used for the evaluated bacterial segmentation, is explicitly described as a CNN processing images.\",\n      \"quote\": \"StarDist uses a U-Net like CNN to detect the centroid of each object in an image\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial segmentation and cell detection/counting are quantitatively evaluated against annotated ground truth, satisfying the eligible task requirement.\",\n      \"quote\": \"To evaluate their performance, we calculated common metrics, which compare the network output of test images to the respective annotated ground truth\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The denoising, artificial fluorescence labelling and super-resolution prediction analyses evaluated through image-quality measures (such as SSIM, PSNR and reconstruction quality) do not meet E8 and will not be extracted. The eligible bacterial segmentation and detection analyses are separable from these image-restoration analyses.\",\n  \"supporting_quote\": \"Testing an unseen and fully annotated dataset demonstrated cell counting accuracies (recall) of 100 ± 1% (membrane fluorescence) and 87 ± 3% (bright field)\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Although the antibiotic-phenotyping figure describes synthetic stitched test images, the methods and results also document evaluation on previously unseen, unstitched real images. Inclusion is independently established by bacterial segmentation on real test images.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 33957,
+   "output_tokens": 1022,
+   "stop_reason": "end_turn",
+   "latency_s": 11.016,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:49.605+00:00",
+   "finished_at": "2026-12-09T23:09:00.621+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "58a899c4769d866c",
+   "request_file": "requests/B/R04848.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:00+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

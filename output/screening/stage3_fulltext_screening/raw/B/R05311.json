@@ -1,0 +1,116 @@
+{
+ "paper_id": "R05311",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "a443c61a52ae0d16",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05311",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is 23 June 2021, within the eligible period.",
+    "quote": "Published online: 23 June 2021",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this study, we hypothesized that a mycoplasma detection program incorporating a convolutional neural network",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Journal of Artificial Organs.",
+    "quote": "Journal of Artificial Organs (2022) 25:50–58 ... ORIGINAL ARTICLE",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own neural-network program using experimentally acquired images.",
+    "quote": "In this study, we developed a program for the automatic detection and counting of mycoplasma",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The study reports an 8:2 training/test split, test accuracy curves and a 5 CFU detection limit against known contamination. Exact accuracy values are available only graphically.",
+    "quote": "Ratio of images used for training data to those used for test data was 8:2.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated targets include mycoplasma contamination and mycoplasma-infected indicator cells. Host cells classified through the bacteria associated with them qualify as a bacterial class.",
+    "quote": "the program and manual counting were compared using images of samples infected with mycoplasma hyorhinis or mycoplasma arginini",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real fluorescence microscopy images directly show mycoplasma as fluorescent spots outside host nuclei; stained DNA image patches are the network input.",
+    "quote": "Input data are stained DNA images ... minute fluorescent spots that appear to surround, but are outside, the cell nucleus",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "U-Net processes the images for mycoplasma detection and infection prediction; a wide residual network performs the counting stage.",
+    "quote": "In this part, mycoplasma is detected using U-Net.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated bacterial task is classification of mycoplasma contamination, supported by known infected and non-infected samples and a reported detection limit. It is not merely prediction of an experimental concentration.",
+    "quote": "the program was able to detect as little as 5 CFU mycoplasma contamination and detect the positive sample correctly",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "Only mycoplasma detection and bacterial contamination/infection classification qualify. Standalone indicator-host-cell counting accuracy and the non-infected host-cell class do not independently constitute bacterial analyses and will not be extracted as such.",
+  "supporting_quote": "When images of Vero cells infected with 0, 5, 10, and 100 CFU mycoplasma were input to this program as test images",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "The main text gives detection limits and qualitative correctness of calls, but exact test accuracy values are plotted in Figure 4 and detailed sample calls appear in figures. The reported 8:2 split is internal evaluation; the text does not clearly establish whether splitting occurred before patch extraction. The authors explicitly state that positive-cell count accuracy was not compared because the assay was judged by positive/negative calls."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05311\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 23 June 2021, within the eligible period.\",\n      \"quote\": \"Published online: 23 June 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we hypothesized that a mycoplasma detection program incorporating a convolutional neural network\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Journal of Artificial Organs.\",\n      \"quote\": \"Journal of Artificial Organs (2022) 25:50–58 ... ORIGINAL ARTICLE\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own neural-network program using experimentally acquired images.\",\n      \"quote\": \"In this study, we developed a program for the automatic detection and counting of mycoplasma\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports an 8:2 training/test split, test accuracy curves and a 5 CFU detection limit against known contamination. Exact accuracy values are available only graphically.\",\n      \"quote\": \"Ratio of images used for training data to those used for test data was 8:2.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets include mycoplasma contamination and mycoplasma-infected indicator cells. Host cells classified through the bacteria associated with them qualify as a bacterial class.\",\n      \"quote\": \"the program and manual counting were compared using images of samples infected with mycoplasma hyorhinis or mycoplasma arginini\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show mycoplasma as fluorescent spots outside host nuclei; stained DNA image patches are the network input.\",\n      \"quote\": \"Input data are stained DNA images ... minute fluorescent spots that appear to surround, but are outside, the cell nucleus\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"U-Net processes the images for mycoplasma detection and infection prediction; a wide residual network performs the counting stage.\",\n      \"quote\": \"In this part, mycoplasma is detected using U-Net.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated bacterial task is classification of mycoplasma contamination, supported by known infected and non-infected samples and a reported detection limit. It is not merely prediction of an experimental concentration.\",\n      \"quote\": \"the program was able to detect as little as 5 CFU mycoplasma contamination and detect the positive sample correctly\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Only mycoplasma detection and bacterial contamination/infection classification qualify. Standalone indicator-host-cell counting accuracy and the non-infected host-cell class do not independently constitute bacterial analyses and will not be extracted as such.\",\n  \"supporting_quote\": \"When images of Vero cells infected with 0, 5, 10, and 100 CFU mycoplasma were input to this program as test images\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"The main text gives detection limits and qualitative correctness of calls, but exact test accuracy values are plotted in Figure 4 and detailed sample calls appear in figures. The reported 8:2 split is internal evaluation; the text does not clearly establish whether splitting occurred before patch extraction. The authors explicitly state that positive-cell count accuracy was not compared because the assay was judged by positive/negative calls.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05311\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 23 June 2021, within the eligible period.\",\n      \"quote\": \"Published online: 23 June 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we hypothesized that a mycoplasma detection program incorporating a convolutional neural network\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Journal of Artificial Organs.\",\n      \"quote\": \"Journal of Artificial Organs (2022) 25:50–58 ... ORIGINAL ARTICLE\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own neural-network program using experimentally acquired images.\",\n      \"quote\": \"In this study, we developed a program for the automatic detection and counting of mycoplasma\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports an 8:2 training/test split, test accuracy curves and a 5 CFU detection limit against known contamination. Exact accuracy values are available only graphically.\",\n      \"quote\": \"Ratio of images used for training data to those used for test data was 8:2.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets include mycoplasma contamination and mycoplasma-infected indicator cells. Host cells classified through the bacteria associated with them qualify as a bacterial class.\",\n      \"quote\": \"the program and manual counting were compared using images of samples infected with mycoplasma hyorhinis or mycoplasma arginini\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show mycoplasma as fluorescent spots outside host nuclei; stained DNA image patches are the network input.\",\n      \"quote\": \"Input data are stained DNA images ... minute fluorescent spots that appear to surround, but are outside, the cell nucleus\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"U-Net processes the images for mycoplasma detection and infection prediction; a wide residual network performs the counting stage.\",\n      \"quote\": \"In this part, mycoplasma is detected using U-Net.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated bacterial task is classification of mycoplasma contamination, supported by known infected and non-infected samples and a reported detection limit. It is not merely prediction of an experimental concentration.\",\n      \"quote\": \"the program was able to detect as little as 5 CFU mycoplasma contamination and detect the positive sample correctly\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Only mycoplasma detection and bacterial contamination/infection classification qualify. Standalone indicator-host-cell counting accuracy and the non-infected host-cell class do not independently constitute bacterial analyses and will not be extracted as such.\",\n  \"supporting_quote\": \"When images of Vero cells infected with 0, 5, 10, and 100 CFU mycoplasma were input to this program as test images\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"The main text gives detection limits and qualitative correctness of calls, but exact test accuracy values are plotted in Figure 4 and detailed sample calls appear in figures. The reported 8:2 split is internal evaluation; the text does not clearly establish whether splitting occurred before patch extraction. The authors explicitly state that positive-cell count accuracy was not compared because the assay was judged by positive/negative calls.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 11959,
+   "output_tokens": 1023,
+   "stop_reason": "end_turn",
+   "latency_s": 11.68,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:19.301+00:00",
+   "finished_at": "2026-12-09T23:09:30.982+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a443c61a52ae0d16",
+   "request_file": "requests/B/R05311.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:30+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

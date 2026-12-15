@@ -1,0 +1,943 @@
+{
+ "paper_id": "R02141",
+ "reader": "A",
+ "fields_version": "4.4",
+ "pages_from": {
+  "1": "200dpi",
+  "2": "200dpi",
+  "3": "200dpi",
+  "4": "200dpi",
+  "5": "200dpi",
+  "6": "200dpi",
+  "7": "200dpi",
+  "8": "200dpi",
+  "9": "200dpi",
+  "10": "200dpi",
+  "11": "200dpi",
+  "12": "200dpi",
+  "13": "200dpi",
+  "14": "200dpi"
+ },
+ "study": {
+  "first_author": {
+   "value": "English",
+   "status": "reported",
+   "quote": "Paul English,^{1} Muir J. Morrison,^{1} Blaine Mathison",
+   "location": "page 1, author list"
+  },
+  "publication_year": {
+   "value": 2025,
+   "status": "reported",
+   "quote": "Published 23 June 2025",
+   "location": "page 1, footer"
+  },
+  "title": {
+   "value": "Use of a convolutional neural network for direct detection of acid-fast bacilli from clinical specimens",
+   "status": "reported",
+   "quote": "Use of a convolutional neural network for direct detection of acid-fast bacilli from clinical specimens",
+   "location": "page 1, title"
+  },
+  "study_aim": {
+   "value": "To detect acid-fast bacilli in whole slide images of Kinyoun-stained clinical smears with an FCOS object detector and classify slides as AFB-positive or negative by estimated AFB density.",
+   "status": "reported",
+   "quote": "We present the development of an artificial intelligence computer vision process using a deep convolutional neural network to detect acid-fast bacilli (AFB) from Kinyoun acid-fast stained slides.",
+   "location": "page 1, Abstract"
+  },
+  "organisms": {
+   "value": "acid-fast bacilli (Mycobacterium)",
+   "status": "reported",
+   "quote": "to detect acid-fast bacilli (AFB) from Kinyoun acid-fast stained slides",
+   "location": "page 1, Abstract"
+  },
+  "taxonomic_levels": {
+   "value": [
+    "gram_type"
+   ],
+   "status": "unclear",
+   "quote": "Objects were labeled as either “AFB,” “mimic,” “non-AFB,” or “unknown”; however, almost all annotated objects were AFBs.",
+   "location": "page 5, Manual AFB annotation"
+  },
+  "n_bacterial_classes": {
+   "value": 1,
+   "status": "reported",
+   "quote": "a deep learning object detection model to detect individual AFB",
+   "location": "page 6, Algorithm and model development"
+  },
+  "sample_type": {
+   "value": "clinical specimens (sputum, bronchoalveolar lavage, aspirates, wounds, tissues, body fluids, isolates) digested and decontaminated with NALC-NaOH, smeared, heat-fixed and Kinyoun stained",
+   "status": "reported",
+   "quote": "Specimens came from a variety of sources including sputum, bronchoalveolar lavage (BAL), aspirates, wounds, tissues, body fluids, and isolates sent for AFB identification.",
+   "location": "page 3, Clinical slide set"
+  },
+  "specimen_source": {
+   "value": "clinical",
+   "status": "reported",
+   "quote": "a total of 231 specimens sent for AFB testing were collected",
+   "location": "page 3, Clinical slide set"
+  },
+  "setting": {
+   "value": "clinical_laboratory",
+   "status": "reported",
+   "quote": "As a clinical reference lab, the intended use case at the start of the project was an algorithm that could reduce tech time and volume",
+   "location": "page 10, Discussion"
+  },
+  "image_family": {
+   "value": "stained_smear_microscopy",
+   "status": "reported",
+   "quote": "detect AFB from Kinyoun-stained direct patient smears using bright-field WSI",
+   "location": "page 9, Discussion"
+  },
+  "other_image_types": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "modality_and_device": {
+   "value": "bright-field whole slide scanning; Hamamatsu NanoZoomer S360; Hamamatsu NanoZoomer S20; Pramana HT-2",
+   "status": "reported",
+   "quote": "The NanoZoomer S360, NanoZoomer S20, and HT-2 were identified as the most successful at scanning the AFB slides and were chosen for further algorithm development.",
+   "location": "page 4, Slide scanning"
+  },
+  "magnification_resolution": {
+   "value": "40x scans (Hamamatsu 0.23 µm/pixel; Pramana 0.247 or 0.288 µm/pixel), some 80x on HT-2 (0.1542 µm/pixel); tiles resized to 256 x 256 pixels at 0.2878 µm/pixel",
+   "status": "reported",
+   "quote": "all tiles were resized to 256 × 256 pixels at a consistent resolution of 0.2878 microns per pixel (MPP)",
+   "location": "page 4-5, Slide scanning; Image extraction"
+  },
+  "stain_or_medium": {
+   "value": "Kinyoun acid-fast stain",
+   "status": "reported",
+   "quote": "detect acid-fast bacilli (AFB) from Kinyoun acid-fast stained slides",
+   "location": "page 1, Abstract"
+  },
+  "video": {
+   "value": "no",
+   "status": "reported",
+   "quote": "Portable network graphics (.PNG) images were extracted from each scanned WSI across a consistent grid of small tiles.",
+   "location": "page 5, Image extraction"
+  },
+  "imaging_time_point": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "primary_task": {
+   "value": "classification",
+   "status": "unclear",
+   "quote": "the model correctly classified 68% of validation slides, with a sensitivity of 79% and specificity of 63%",
+   "location": "page 1, Abstract"
+  },
+  "model_family": {
+   "value": "object_detector",
+   "status": "unclear",
+   "quote": "Object detection began with a publicly available off-the-shelf model architecture (FCOS (25) with standard ConvNeXt (26) backbone pretrained on ImageNet1k",
+   "location": "page 6, Object detection training"
+  },
+  "proposed_model_architecture": {
+   "value": "FCOS with ConvNeXt backbone, WSI-wide non-maximum suppression and AFB density threshold for WSI classification",
+   "status": "reported",
+   "quote": "FCOS (25) with standard ConvNeXt (26) backbone pretrained on ImageNet1k, implemented with torchvision",
+   "location": "page 6, Object detection training"
+  },
+  "pretraining": {
+   "value": "natural_images",
+   "status": "reported",
+   "quote": "standard ConvNeXt (26) backbone pretrained on ImageNet1k",
+   "location": "page 6, Object detection training"
+  },
+  "datasets": {
+   "value": "own data (AFB data set)",
+   "status": "reported",
+   "quote": "In total, the data set contains 11,411 unique manually annotated organisms across 109 WSI from 68 specimens.",
+   "location": "page 5, Manual AFB annotation"
+  },
+  "n_images_total": {
+   "value": null,
+   "status": "unclear",
+   "quote": "In total, the data set contains 11,411 unique manually annotated organisms across 109 WSI from 68 specimens.",
+   "location": "page 5, Manual AFB annotation"
+  },
+  "n_independent_units": {
+   "value": 231,
+   "status": "unclear",
+   "quote": "a total of 231 specimens sent for AFB testing were collected",
+   "location": "page 3, Clinical slide set"
+  },
+  "independent_unit_type": {
+   "value": "specimen",
+   "status": "unclear",
+   "quote": "all WSI scans of a given physical glass slide were placed in the same data set",
+   "location": "page 5, Data set creation"
+  },
+  "data_split_method": {
+   "value": "random sampling of specimens stratified by sample type, source, AFB positivity and grade into training and validation sets; all WSI of a glass slide kept in the same set; 117 extra HT-2 WSI from 53 specimens added to the WSI-level validation set",
+   "status": "reported",
+   "quote": "Training and validation data sets were created by randomly sampling specimens and stratifying by sample type, source, AFB-positive classification (positive or negative), and grade",
+   "location": "page 5, Data set creation"
+  },
+  "missing_or_excluded_data": {
+   "value": "WSI-level validation restricted to HT-2 scans; tiles sampled only from a 1 cm2 central region away from the wax ring; negative-specimen detection tiles selected only where earlier model had false positives; AO not performed in two cases",
+   "status": "reported",
+   "quote": "For the validation set assessing WSI-level prediction performance, only WSI from HT-2 was included.",
+   "location": "page 5, Data set creation"
+  },
+  "augmentation_used": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "code_available": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "Code for this project as well as supplemental material is provided on GitHub at https://github.com/ARUP-RI/afb_detection.",
+   "location": "page 13, Data availability"
+  },
+  "data_available": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "Additionally, the model and dataset are available at https://huggingface.co/arup-ri/afb.",
+   "location": "page 13, Data availability"
+  },
+  "results_in_supplement": {
+   "value": "representative random sampling of predicted tiles from the validation set (Fig. S1, qualitative); dataset split (Table S2); scanner comparison (Table S1)",
+   "status": "reported",
+   "quote": "See Fig. S1 for a representative random sampling of tiles from our validation set.",
+   "location": "page 8, Fig 2 caption"
+  }
+ },
+ "evaluations": [
+  {
+   "name": "object-level validation set (tiles)",
+   "dataset": "own data (AFB data set)",
+   "evaluation_set": "second-round object detection validation set (5,072 tiles, 408 AFB-positive)",
+   "evaluation_design": "validation",
+   "split_level": "independent_unit",
+   "n_evaluation_units": 5072,
+   "evaluation_unit": "patch",
+   "reference_standard_method": "expert_annotation",
+   "reference_standard_establishes": "location_boundary",
+   "validation_possibly_used_for_tuning": "yes",
+   "sample_realism": "routine_real_world",
+   "prospective_workflow": "no",
+   "unclear": [
+    "split_level"
+   ],
+   "quote": "The second round-validation set contained 5,072 tiles, including 408 AFB positive tiles, and the remainder were negative tiles that overlapped with false-positive detections from the first round.",
+   "location": "page 6, Object detection validation",
+   "notes": "Used to choose the epoch-19 checkpoint. Split by glass slide (all WSI of a slide in the same set). Enriched for positive and hard-negative tiles."
+  },
+  {
+   "name": "WSI-level validation set vs culture",
+   "dataset": "own data (AFB data set)",
+   "evaluation_set": "WSI-level validation set (HT-2 WSI only, incl. 117 new WSI from 53 specimens)",
+   "evaluation_design": "validation",
+   "split_level": "independent_unit",
+   "n_evaluation_units": null,
+   "evaluation_unit": null,
+   "reference_standard_method": "culture",
+   "reference_standard_establishes": "presence_growth",
+   "validation_possibly_used_for_tuning": "yes",
+   "sample_realism": "routine_real_world",
+   "prospective_workflow": "no",
+   "unclear": [
+    "validation_possibly_used_for_tuning"
+   ],
+   "quote": "Using an estimated AFB density of 10^{−2} AFB/1,000 x FOV (1+) or greater to predict the final culture result, there were correct predictions on 68% of slides in the validation set",
+   "location": "page 7, WSI predictions",
+   "notes": "Number of WSI not given in text (Table S2). Reference: final MGIT culture result. Thresholds reported on the same set."
+  },
+  {
+   "name": "specimen-level validation set vs manual AO",
+   "dataset": "own data (AFB data set)",
+   "evaluation_set": "final validation set, 105 specimens (28 sputum, 77 other)",
+   "evaluation_design": "validation",
+   "split_level": "independent_unit",
+   "n_evaluation_units": 105,
+   "evaluation_unit": "sample_specimen",
+   "reference_standard_method": "expert_annotation",
+   "reference_standard_establishes": "presence_growth",
+   "validation_possibly_used_for_tuning": "yes",
+   "sample_realism": "routine_real_world",
+   "prospective_workflow": "no",
+   "unclear": [
+    "reference_standard_method",
+    "validation_possibly_used_for_tuning"
+   ],
+   "quote": "Overall, the final validation set contained 105 specimens analyzed by the model.",
+   "location": "page 9, AI prediction vs manual AO",
+   "notes": "Reference is the human Auramine O fluorescence smear read (presence of AFB); specimen positive if any WSI positive at M48 1+ threshold."
+  }
+ ],
+ "models": [
+  {
+   "name": "FCOS-ConvNeXt AFB detector",
+   "model": "FCOS with ConvNeXt backbone",
+   "model_role": "proposed",
+   "setting": null,
+   "unclear": [],
+   "quote": "preliminary testing indicated FCOS +ConvNext performed best and was selected",
+   "location": "page 6, Object detection training",
+   "notes": "Second-round training, epoch-19 checkpoint; WSI calls by density threshold. Faster R-CNN and ResNet only in preliminary testing without reported values."
+  }
+ ],
+ "metrics": [
+  {
+   "name": "max F1 (objects)",
+   "task": "detection",
+   "target": "AFB bounding boxes",
+   "metric": "f1",
+   "metric_as_reported": "maximum F1 score over all confidence thresholds",
+   "direction": null,
+   "unit_of_analysis": "object",
+   "unclear": [],
+   "quote": "we used the maximum F1 score achieved as the primary metric",
+   "location": "page 7, Model evaluation and selection",
+   "notes": ""
+  },
+  {
+   "name": "WSI accuracy vs culture",
+   "task": "classification",
+   "target": "AFB-positive vs negative WSI (culture result)",
+   "metric": "accuracy",
+   "metric_as_reported": "percentage of slides correctly predicted at a density threshold",
+   "direction": null,
+   "unit_of_analysis": "image",
+   "unclear": [],
+   "quote": "there were correct predictions on 68% of slides in the validation set",
+   "location": "page 7, WSI predictions",
+   "notes": "Unit = whole slide image."
+  },
+  {
+   "name": "WSI sensitivity vs culture",
+   "task": "classification",
+   "target": "AFB-positive vs negative WSI (culture result)",
+   "metric": "sensitivity_recall",
+   "metric_as_reported": "sensitivity at a density threshold",
+   "direction": null,
+   "unit_of_analysis": "image",
+   "unclear": [],
+   "quote": "with a sensitivity of 79% and specificity of 63%",
+   "location": "page 7, WSI predictions",
+   "notes": ""
+  },
+  {
+   "name": "WSI specificity vs culture",
+   "task": "classification",
+   "target": "AFB-positive vs negative WSI (culture result)",
+   "metric": "specificity",
+   "metric_as_reported": "specificity at a density threshold",
+   "direction": null,
+   "unit_of_analysis": "image",
+   "unclear": [],
+   "quote": "with a sensitivity of 79% and specificity of 63%",
+   "location": "page 7, WSI predictions",
+   "notes": ""
+  },
+  {
+   "name": "WSI AUC (TNR vs FNR)",
+   "task": "classification",
+   "target": "AFB-positive vs negative WSI (culture result)",
+   "metric": "auc_roc",
+   "metric_as_reported": "area under the true negative rate vs false negative rate curve over density thresholds",
+   "direction": null,
+   "unit_of_analysis": "image",
+   "unclear": [
+    "metric"
+   ],
+   "quote": "The total AUC for the final model was 0.78 (SD 0.04).",
+   "location": "page 8, WSI predictions",
+   "notes": "Curve of TNR vs FNR, area equivalent to ROC AUC. Text gives SD 0.04, Fig 4B legend ±0.08."
+  },
+  {
+   "name": "specimen sensitivity vs AO",
+   "task": "classification",
+   "target": "AFB-positive vs negative specimen (manual AO read)",
+   "metric": "sensitivity_recall",
+   "metric_as_reported": "sensitivity of AI prediction compared to human AO reads, M48 1+ threshold",
+   "direction": null,
+   "unit_of_analysis": "sample_specimen",
+   "unclear": [],
+   "quote": "The overall sensitivity of the AI prediction compared to human AO reads was 83%, and the specificity was 56%.",
+   "location": "page 9, AI prediction vs manual AO",
+   "notes": ""
+  },
+  {
+   "name": "specimen specificity vs AO",
+   "task": "classification",
+   "target": "AFB-positive vs negative specimen (manual AO read)",
+   "metric": "specificity",
+   "metric_as_reported": "specificity of AI prediction compared to human AO reads, M48 1+ threshold",
+   "direction": null,
+   "unit_of_analysis": "sample_specimen",
+   "unclear": [],
+   "quote": "The overall sensitivity of the AI prediction compared to human AO reads was 83%, and the specificity was 56%.",
+   "location": "page 9, AI prediction vs manual AO",
+   "notes": ""
+  }
+ ],
+ "comparisons": [],
+ "comparisons_as_given": [],
+ "results": [
+  {
+   "from": "F3 v1",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "object-level validation set (tiles)",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "max F1 (objects)",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 0.53,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "yes",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "This is the maximum F1 over all confidence thresholds. It is reached at epoch 19, and that checkpoint was chosen because it scored best on the validation set. The text on p7 gives the same 0.53.",
+   "source": "FIG 3",
+   "page": 9,
+   "printed": "max F_{1}=0.53",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "F3 v2-v4",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Labels of the iso-F1 reference curves (0.7, 0.5, 0.3).",
+   "source": "FIG 3",
+   "page": 9,
+   "printed": "(3 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "F3 v5-v9",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "training_curve",
+   "unclear": [],
+   "notes": "Maximum F1 per training epoch on the validation set: epoch 0 0.19, epoch 2 0.26, epoch 3 0.50, epoch 19 0.53, epoch 27 0.47. The epoch 19 value equals the selected model's result in F3 v1.",
+   "source": "FIG 3",
+   "page": 9,
+   "printed": "(5 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "F3 v10-v12",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Labels of the iso-F1 reference curves in panel B.",
+   "source": "FIG 3",
+   "page": 9,
+   "printed": "(3 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "F4 v5",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "WSI-level validation set vs culture",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "WSI AUC (TNR vs FNR)",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 0.78,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "The figure prints 0.78 +/- 0.08, while the text on p8 says 'AUC for the final model was 0.78 (SD 0.04)'. The AUC value is the same in both; only the spread differs, and a ± is not a confidence interval.",
+   "source": "FIG 4",
+   "page": 10,
+   "printed": "0.78 +/- 0.08",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "F4 v6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "WSI-level validation set vs culture",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "WSI sensitivity vs culture",
+   "scope": "subgroup",
+   "subgroup": "density threshold 10^-2 AFB/1000xFOV (M48 1+)",
+   "value": 0.79,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "The text on p7 gives the same value as 79%.",
+   "source": "FIG 4",
+   "page": 10,
+   "printed": "sensitivity=0.79, specificity=0.63",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "F4 v6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "WSI-level validation set vs culture",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "WSI specificity vs culture",
+   "scope": "subgroup",
+   "subgroup": "density threshold 10^-2 AFB/1000xFOV (M48 1+)",
+   "value": 0.63,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "The text on p7 gives the same value as 63%.",
+   "source": "FIG 4",
+   "page": 10,
+   "printed": "sensitivity=0.79, specificity=0.63",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "F4 v7",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "WSI-level validation set vs culture",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "WSI sensitivity vs culture",
+   "scope": "subgroup",
+   "subgroup": "density threshold 4×10^-2 AFB/1000xFOV",
+   "value": 0.62,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [
+    "best_of_many"
+   ],
+   "notes": "The paper does not say how this alternative threshold was chosen; it may have been picked from the validation curve.",
+   "source": "FIG 4",
+   "page": 10,
+   "printed": "sensitivity=0.62, specificity=0.80",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "F4 v7",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "WSI-level validation set vs culture",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "WSI specificity vs culture",
+   "scope": "subgroup",
+   "subgroup": "density threshold 4×10^-2 AFB/1000xFOV",
+   "value": 0.8,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [
+    "best_of_many"
+   ],
+   "notes": "The paper does not say how this alternative threshold was chosen; it may have been picked from the validation curve.",
+   "source": "FIG 4",
+   "page": 10,
+   "printed": "sensitivity=0.62, specificity=0.80",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p7",
+   "quote": "Using an estimated AFB density of 10^{−2} AFB/1,000 x FOV (1+) or greater to predict the final culture result, there were correct predictions on 68% of slides in the validation set",
+   "repeats": "",
+   "evaluation": "WSI-level validation set vs culture",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "WSI accuracy vs culture",
+   "scope": "subgroup",
+   "subgroup": "density threshold 10^-2 AFB/1000xFOV (M48 1+)",
+   "value": 68,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "text",
+   "page": 7,
+   "printed": "Using an estimated AFB density of 10^{−2} AFB/1,000 x FOV (1+) or greater to predict the final culture result, there were correct predictions on 68% of slides in the validation set",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p7",
+   "quote": "With a different threshold of 4 × 10^{−2} AFB/1,000 x FOV, the model correctly predicted 74% of slides in the validation set",
+   "repeats": "",
+   "evaluation": "WSI-level validation set vs culture",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "WSI accuracy vs culture",
+   "scope": "subgroup",
+   "subgroup": "density threshold 4×10^-2 AFB/1000xFOV",
+   "value": 74,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [
+    "best_of_many"
+   ],
+   "notes": "The paper does not say how this alternative threshold was chosen; it may have been picked from the validation curve.",
+   "source": "text",
+   "page": 7,
+   "printed": "With a different threshold of 4 × 10^{−2} AFB/1,000 x FOV, the model correctly predicted 74% of slides in the validation set",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p8",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Manual AO reads compared with culture: 90% (208/231) agreement, 7 false positives, 14 false negatives, sensitivity 76%, specificity 96%. These are values of human readers, not of a model.",
+   "source": "text",
+   "page": 8,
+   "printed": "",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "p9",
+   "quote": "The overall sensitivity of the AI prediction compared to human AO reads was 83%",
+   "repeats": "",
+   "evaluation": "specimen-level validation set vs manual AO",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "specimen sensitivity vs AO",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 83,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "M48 1+ threshold. A specimen is counted AI-positive if any of its WSI is predicted positive.",
+   "source": "text",
+   "page": 9,
+   "printed": "The overall sensitivity of the AI prediction compared to human AO reads was 83%",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p9",
+   "quote": "and the specificity was 56%",
+   "repeats": "",
+   "evaluation": "specimen-level validation set vs manual AO",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "specimen specificity vs AO",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 56,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "text",
+   "page": 9,
+   "printed": "and the specificity was 56%",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p9",
+   "quote": "The sensitivity of the AI model compared to human AO for sputum samples was 92%",
+   "repeats": "",
+   "evaluation": "specimen-level validation set vs manual AO",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "specimen sensitivity vs AO",
+   "scope": "subgroup",
+   "subgroup": "sputum specimens (n=28)",
+   "value": 92,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "text",
+   "page": 9,
+   "printed": "The sensitivity of the AI model compared to human AO for sputum samples was 92%",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p9",
+   "quote": "with a specificity of 33%",
+   "repeats": "",
+   "evaluation": "specimen-level validation set vs manual AO",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "specimen specificity vs AO",
+   "scope": "subgroup",
+   "subgroup": "sputum specimens (n=28)",
+   "value": 33,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "text",
+   "page": 9,
+   "printed": "with a specificity of 33%",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p9",
+   "quote": "For non-sputum specimen types, AI prediction compared to human AO reads showed a sensitivity of 70%",
+   "repeats": "",
+   "evaluation": "specimen-level validation set vs manual AO",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "specimen sensitivity vs AO",
+   "scope": "subgroup",
+   "subgroup": "non-sputum specimens (n=77)",
+   "value": 70,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "text",
+   "page": 9,
+   "printed": "For non-sputum specimen types, AI prediction compared to human AO reads showed a sensitivity of 70%",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p9",
+   "quote": "and specificity of 61%",
+   "repeats": "",
+   "evaluation": "specimen-level validation set vs manual AO",
+   "model": "FCOS-ConvNeXt AFB detector",
+   "metric": "specimen specificity vs AO",
+   "scope": "subgroup",
+   "subgroup": "non-sputum specimens (n=77)",
+   "value": 61,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "text",
+   "page": 9,
+   "printed": "and specificity of 61%",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p9",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Specimen counts and counts of AO and AI positive/negative calls: 105, 82, 23, 50, 55; sputum 28, 15, 13, 6, 22; other 77, 67, 10, 44, 33.",
+   "source": "text",
+   "page": 9,
+   "printed": "",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "F4 v1-v4",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Grade labels 1+, 2+, 3+, 4+ that mark the CLSI M48 density ranges on the x-axis of panel A. They are labels, not performance values.",
+   "source": "FIG 4",
+   "page": 10,
+   "printed": "(4 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  }
+ ],
+ "sources": [
+  {
+   "source": "FIG 1",
+   "reports_results": "no",
+   "why_not": "workflow diagram",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "TABLE 1",
+   "reports_results": "no",
+   "why_not": "sample type distribution",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "TABLE 2",
+   "reports_results": "no",
+   "why_not": "species identification counts of culture-positive samples",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "FIG 2",
+   "reports_results": "no",
+   "why_not": "example predictions with confidence scores, no performance metrics",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "FIG 3",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "object-level validation set (tiles)"
+   ],
+   "models": [
+    "FCOS-ConvNeXt AFB detector"
+   ],
+   "metrics": [
+    "max F1 (objects)"
+   ]
+  },
+  {
+   "source": "FIG 4",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "WSI-level validation set vs culture"
+   ],
+   "models": [
+    "FCOS-ConvNeXt AFB detector"
+   ],
+   "metrics": [
+    "WSI AUC (TNR vs FNR)",
+    "WSI sensitivity vs culture",
+    "WSI specificity vs culture"
+   ]
+  },
+  {
+   "source": "text",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "WSI-level validation set vs culture",
+    "specimen-level validation set vs manual AO"
+   ],
+   "models": [
+    "FCOS-ConvNeXt AFB detector"
+   ],
+   "metrics": [
+    "WSI accuracy vs culture",
+    "specimen sensitivity vs AO",
+    "specimen specificity vs AO"
+   ]
+  }
+ ],
+ "notes": "Fig 3B F1 values for epochs 0, 2, 3 and 27 are validation-curve values over training and are not results; only the selected epoch-19 checkpoint (max F1 0.53) is. Two density thresholds (1e-2 and 4e-2 AFB/1000xFOV) are operating points (subgroups) of one model. Specimen-level results have subgroups sputum (28) and non-sputum (77). Manual AO vs culture (human reader) is not a model result. Acid-fast bacilli coded as staining group (gram_type), unclear. Primary task is WSI classification derived from an FCOS detector; model_family object_detector is unclear. All evaluations are on sets called validation; no separate test set.",
+ "checks": {
+  "results": 14,
+  "results_value_found_in_cell": 14,
+  "numbers_not_covered": [],
+  "names_not_in_lists": [],
+  "repeats_that_disagree": [],
+  "quotes_not_found": [],
+  "missing_records_named": [],
+  "context_problems": []
+ }
+}

@@ -1,0 +1,725 @@
+{
+ "paper_id": "R02915",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "832880edc11b4ce9",
+ "answer": {
+  "paper_id": "R02915",
+  "study": {
+   "first_author": {
+    "value": "Peng",
+    "status": "reported",
+    "quote": "LINTAO PENG,^{1,†} CHANG LI,^{2,†} WENHUI LIU,^{3,†}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "accepted 1 February 2025; published 25 February 2025",
+    "location": "page 1, dates"
+   },
+   "title": {
+    "value": "Boosting bacterial detection with hyperspectral mining",
+    "status": "reported",
+    "quote": "Boosting bacterial detection with hyperspectral mining",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To detect, locate and classify four bacterial species in Gram-stained smear micrographs by reconstructing hyperspectral images from RGB images and applying a transformer-based detector (Hyperformer).",
+    "status": "reported",
+    "quote": "we propose a fast, cost-effective, and accurate bacterial detection method termed Hyperformer. This method can directly reconstruct the spectral information of bacteria from RGB images and identify them",
+    "location": "page 2, Introduction"
+   },
+   "organisms": {
+    "value": "Staphylococcus aureus; Enterococcus faecalis; Escherichia coli; Pseudomonas aeruginosa",
+    "status": "reported",
+    "quote": "covering four kinds of common pathogenic bacteria, including staphylococcus aureus (SAU), enterococcus faecalis (EFA), escherichia coli (ECO), and pseudomonas aeruginosa (PAE)",
+    "location": "page 5, Results B"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species"
+    ],
+    "status": "reported",
+    "quote": "covers four common clinical pathogenic bacteria, including SAU, EFA, ECO, and PAE",
+    "location": "page 3, Data set collection"
+   },
+   "n_bacterial_classes": {
+    "value": 4,
+    "status": "reported",
+    "quote": "we computed the mean average precision (mAP) for the four bacterial types",
+    "location": "page 5, Evaluation Metrics"
+   },
+   "sample_type": {
+    "value": "Gram-stained smears of standard and clinical strains suspended in normal urine specimens (simulated infection)",
+    "status": "reported",
+    "quote": "the bacterial colonies were picked up and suspended into normal urine specimens to create a homogeneous solution with 0.5 McFarland (McF) turbidity",
+    "location": "page 3, Bacterial Preparation"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "The standard strains of SAU ATCC25923, EFA ATCC29212, ECO ATCC25922, and PAE ATCC27853, along with their corresponding clinical strains, were stored at −80°C before use.",
+    "location": "page 3, Bacterial Preparation"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "Automatically detecting bacteria from pathological sections is of great significance in clinical practice",
+    "location": "page 1, Abstract"
+   },
+   "image_family": {
+    "value": "stained_smear_microscopy",
+    "status": "reported",
+    "quote": "Subsequently, we applied gram stains to the smears.",
+    "location": "page 3, Bacterial Preparation"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "light microscopy with RGB camera (OLYMPUS BX53M)",
+    "status": "reported",
+    "quote": "Our data set was collected using a microscope (OLYMPUS BX53M)",
+    "location": "page 3, Data set collection"
+   },
+   "magnification_resolution": {
+    "value": "100x; micrographs 3072 x 2408 pixels, spatial resolution 0.39 µm; split into 512 x 512 pixel images",
+    "status": "reported",
+    "quote": "high-resolution (3072 × 2408) micrographs of bacteria with a magnification rate of 100 times and a spatial resolution of 0.39 µm",
+    "location": "page 3, Data set collection"
+   },
+   "stain_or_medium": {
+    "value": "Gram stain (cultured on Columbia blood agar before smear preparation)",
+    "status": "reported",
+    "quote": "Subsequently, we applied gram stains to the smears.",
+    "location": "page 3, Bacterial Preparation"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "Then we split those images into 2910 part-of-view bacteria images with 512 × 512 pixels.",
+    "location": "page 3, Data set collection"
+   },
+   "imaging_time_point": {
+    "value": "smears from colonies cultured overnight at 37 °C",
+    "status": "reported",
+    "quote": "the bacterial strains were transferred and cultured overnight on Columbia blood agar plates at 37°C",
+    "location": "page 3, Bacterial Preparation"
+   },
+   "primary_task": {
+    "value": "detection",
+    "status": "reported",
+    "quote": "output each bacterium's location, size, and category",
+    "location": "page 1, Abstract"
+   },
+   "model_family": {
+    "value": "object_detector",
+    "status": "reported",
+    "quote": "We adopted AP as the metric to evaluate bacterial detection performance",
+    "location": "page 7, Table 2 footnote"
+   },
+   "proposed_model_architecture": {
+    "value": "Hyperformer: U-shaped HSI reconstruction network of SF-blocks (parallel LWSA and FWSA) followed by a detection network with MSAN backbone, bidirectional feature pyramid module and prediction head",
+    "status": "reported",
+    "quote": "It consists of a backbone network called the multiscale attention net (MSAN), a bidirectional feature pyramid net (BFPN), and a prediction head module.",
+    "location": "page 2, Introduction"
+   },
+   "pretraining": {
+    "value": "natural_and_domain_images",
+    "status": "unclear",
+    "quote": "we first pretrained our Hyperformer on a large-scale hyperspectral data set named NTIRE [31] to learn the mapping function from RGB images to HSIs. Then, we fine-tuned the Hyperformer",
+    "location": "page 4, Results A"
+   },
+   "datasets": {
+    "value": "own data (LBD)",
+    "status": "reported",
+    "quote": "we collected a large-scale bacterial detection (LBD) data set for network training and testing that contains 2910 images",
+    "location": "page 2, Introduction"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "Then we split those images into 2910 part-of-view bacteria images with 512 × 512 pixels.",
+    "location": "page 3, Data set collection"
+   },
+   "n_independent_units": {
+    "value": 165,
+    "status": "reported",
+    "quote": "We made a total of 165 pieces of bacterial specimens",
+    "location": "page 3, Data set collection"
+   },
+   "independent_unit_type": {
+    "value": "slide",
+    "status": "unclear",
+    "quote": "We made a total of 165 pieces of bacterial specimens",
+    "location": "page 3, Data set collection"
+   },
+   "data_split_method": {
+    "value": "90% of the LBD images for training, 10% for testing; level and randomisation not stated",
+    "status": "reported",
+    "quote": "We used 90% of the LBD data set for training, and the remaining 10% for testing.",
+    "location": "page 5, Implementation Details"
+   },
+   "missing_or_excluded_data": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "We augmented the training set by cropping, rotating, and flipping images.",
+    "location": "page 5, Implementation Details"
+   },
+   "code_available": {
+    "value": "no",
+    "status": "reported",
+    "quote": "The code and data used in this work may be obtained from the authors upon reasonable request.",
+    "location": "page 9, Data availability"
+   },
+   "data_available": {
+    "value": "no",
+    "status": "unclear",
+    "quote": "The code and data used in this work may be obtained from the authors upon reasonable request.",
+    "location": "page 9, Data availability"
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "LBD test set",
+    "dataset": "own data (LBD)",
+    "evaluation_set": "test set (10% of the 2910 LBD images)",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level"
+    ],
+    "quote": "We used 90% of the LBD data set for training, and the remaining 10% for testing.",
+    "location": "page 5, Implementation Details",
+    "notes": "Size not printed (about 291 images if 10% of 2910). Split level not stated; the 2910 images are 512x512 crops from micrographs of 165 specimens, so crops of the same micrograph/slide may be on both sides. Annotations (category, location, size of each bacterium) by microbiologists in LabelMe; class identity comes from known strains. Ablation (Table 3) also trained and tested on LBD, assumed to be the same test set."
+   }
+  ],
+  "models": [
+   {
+    "name": "Hyperformer",
+    "model": "Hyperformer",
+    "model_role": "proposed",
+    "setting": null,
+    "unclear": [],
+    "quote": "we propose a fast, cost-effective, and accurate bacterial detection method termed Hyperformer",
+    "location": "page 2, Introduction",
+    "notes": "Equals Table 3 row 8 (BL+MSAN+BFPM+LWSA+FWSA+Parallel+RFDL, 92.4%)."
+   },
+   {
+    "name": "R-CNN",
+    "model": "R-CNN",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "including four CNN-based models (R-CNN [41], Faster-RCNN [29], YOLO [42], and SSD [43])",
+    "location": "page 6, Competing Methods",
+    "notes": "Retrained on LBD, RGB input."
+   },
+   {
+    "name": "Faster-RCNN",
+    "model": "Faster-RCNN",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "including four CNN-based models (R-CNN [41], Faster-RCNN [29], YOLO [42], and SSD [43])",
+    "location": "page 6, Competing Methods",
+    "notes": ""
+   },
+   {
+    "name": "YOLO",
+    "model": "YOLO",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "including four CNN-based models (R-CNN [41], Faster-RCNN [29], YOLO [42], and SSD [43])",
+    "location": "page 6, Competing Methods",
+    "notes": "YOLO version not stated."
+   },
+   {
+    "name": "SSD",
+    "model": "SSD",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "including four CNN-based models (R-CNN [41], Faster-RCNN [29], YOLO [42], and SSD [43])",
+    "location": "page 6, Competing Methods",
+    "notes": ""
+   },
+   {
+    "name": "DETReg",
+    "model": "DETReg",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "five transformer-based models (DETReg [44], DINO [45], Co-DETR [46], salience-DETR [47], and relation-DETR [48]) model",
+    "location": "page 6, Competing Methods",
+    "notes": ""
+   },
+   {
+    "name": "DINO",
+    "model": "DINO",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "five transformer-based models (DETReg [44], DINO [45], Co-DETR [46], salience-DETR [47], and relation-DETR [48]) model",
+    "location": "page 6, Competing Methods",
+    "notes": "DINO detector (DETR-type)."
+   },
+   {
+    "name": "Co-DETR",
+    "model": "Co-DETR",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "five transformer-based models (DETReg [44], DINO [45], Co-DETR [46], salience-DETR [47], and relation-DETR [48]) model",
+    "location": "page 6, Competing Methods",
+    "notes": ""
+   },
+   {
+    "name": "Salience-DETR",
+    "model": "Salience-DETR",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "five transformer-based models (DETReg [44], DINO [45], Co-DETR [46], salience-DETR [47], and relation-DETR [48]) model",
+    "location": "page 6, Competing Methods",
+    "notes": ""
+   },
+   {
+    "name": "Relation-DETR",
+    "model": "Relation-DETR",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "five transformer-based models (DETReg [44], DINO [45], Co-DETR [46], salience-DETR [47], and relation-DETR [48]) model",
+    "location": "page 6, Competing Methods",
+    "notes": ""
+   },
+   {
+    "name": "BL",
+    "model": "Hyperformer baseline (BL)",
+    "model_role": "variant",
+    "setting": "convolutional blocks instead of SF-block and MSAN, no BFPM, no RFDL (detection directly from RGB)",
+    "unclear": [],
+    "quote": "The baseline (BL) model was obtained by removing the SF-block, the MSAN module, the BFPM module and the RFDL strategy from Hyperformer",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 row 1."
+   },
+   {
+    "name": "BL+MSAN",
+    "model": "BL + MSAN",
+    "model_role": "variant",
+    "setting": "baseline with MSAN backbone",
+    "unclear": [],
+    "quote": "after adding MSAN to the BL, the detection accuracy was improved (mAP) from 56.6% to 60.2%",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 row 2."
+   },
+   {
+    "name": "BL+MSAN+BFPM",
+    "model": "BL + MSAN + BFPM",
+    "model_role": "variant",
+    "setting": "baseline with MSAN and BFPM",
+    "unclear": [],
+    "quote": "introducing the BFPM on top of BL + MSAN increases the mAP from 60.2% to 62.3%",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 row 3."
+   },
+   {
+    "name": "BL+MSAN+BFPM+LWSA",
+    "model": "BL + MSAN + BFPN + LWSA",
+    "model_role": "variant",
+    "setting": "SF-block with LWSA only",
+    "unclear": [],
+    "quote": "the reconstruction performance of BL+MSAN+BFPN+FWSA is better than that of BL+MSAN+BFPN+LWSA",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 row 4."
+   },
+   {
+    "name": "BL+MSAN+BFPM+FWSA",
+    "model": "BL + MSAN + BFPN + FWSA",
+    "model_role": "variant",
+    "setting": "SF-block with FWSA only",
+    "unclear": [],
+    "quote": "the reconstruction performance of BL+MSAN+BFPN+FWSA is better than that of BL+MSAN+BFPN+LWSA",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 row 5."
+   },
+   {
+    "name": "BL+MSAN+BFPM+LWSA+FWSA serial",
+    "model": "BL + MSAN + BFPN + LWSA + FWSA (serial)",
+    "model_role": "variant",
+    "setting": "LWSA and FWSA combined in serial design",
+    "unclear": [],
+    "quote": "using a parallel design to combine FWSA and LWSA results in better reconstruction performance than a serial design",
+    "location": "page 8, Ablation Study",
+    "notes": "Table 3 row 6."
+   },
+   {
+    "name": "BL+MSAN+BFPM+LWSA+FWSA parallel",
+    "model": "BL + MSAN + BFPN + LWSA + FWSA + Parallel",
+    "model_role": "variant",
+    "setting": "LWSA and FWSA combined in parallel design, without RFDL (detection from RGB)",
+    "unclear": [],
+    "quote": "the performance of BL + MSAN + BFPN + LWSA + FWSA + Parallel + RFDL is better than that of BL + MSAN + BFPN + LWSA + FWSA + Parallel",
+    "location": "page 8, Effectiveness of the RFDL strategy",
+    "notes": "Table 3 row 7; Hyperformer without spectral reconstruction."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "AP/mAP",
+    "task": "detection",
+    "target": "bacterial bounding boxes with species class (4 classes)",
+    "metric": "average_precision_map",
+    "metric_as_reported": "AP = area under the precision-recall curve per bacterial type; mAP = average AP across the four bacterial types; IoU threshold not stated",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "We adopted AP as the metric to evaluate bacterial detection performance; mAP represents the average AP across the four bacterial types.",
+    "location": "page 7, Table 2 footnote",
+    "notes": "Per-class AP values use this record with per-class scope; the abstract calls the mAP 'detection accuracy'."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "multiscale backbone",
+    "component_tags": null,
+    "description": "Baseline detector with vs without the MSAN multiscale attention backbone.",
+    "differences": "MSAN backbone instead of stacked same-scale convolutional blocks",
+    "baseline_model": "BL",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "BL+MSAN",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "after adding MSAN to the BL, the detection accuracy was improved (mAP) from 56.6% to 60.2%",
+    "location": "page 7, Ablation Study",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "feature pyramid module",
+    "component_tags": null,
+    "description": "BL+MSAN with vs without the bidirectional feature pyramid module.",
+    "differences": "BFPM added",
+    "baseline_model": "BL+MSAN",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "BL+MSAN+BFPM",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "introducing the BFPM on top of BL + MSAN increases the mAP from 60.2% to 62.3%",
+    "location": "page 7, Ablation Study",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "attention module",
+    "component_tags": null,
+    "description": "BL+MSAN+BFPM with vs without the local-window self-attention (LWSA) module.",
+    "differences": "LWSA module added",
+    "baseline_model": "BL+MSAN+BFPM",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "BL+MSAN+BFPM+LWSA",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "the absence of any component in the SF-block results in performance degradation",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 rows 3 vs 4."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "attention module",
+    "component_tags": null,
+    "description": "BL+MSAN+BFPM with vs without the frequency-wise self-attention (FWSA) module.",
+    "differences": "FWSA module added",
+    "baseline_model": "BL+MSAN+BFPM",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "BL+MSAN+BFPM+FWSA",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "the absence of any component in the SF-block results in performance degradation",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 rows 3 vs 5."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "attention module",
+    "component_tags": null,
+    "description": "LWSA-only vs FWSA-only SF-block in the same detector.",
+    "differences": "LWSA removed; FWSA added",
+    "baseline_model": "BL+MSAN+BFPM+LWSA",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "BL+MSAN+BFPM+FWSA",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "the reconstruction performance of BL+MSAN+BFPN+FWSA is better than that of BL+MSAN+BFPN+LWSA",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 rows 4 vs 5; paper says 'reconstruction performance' but the values are detection mAP."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "attention module",
+    "component_tags": null,
+    "description": "FWSA-only SF-block vs LWSA and FWSA combined serially.",
+    "differences": "LWSA module added in serial combination",
+    "baseline_model": "BL+MSAN+BFPM+FWSA",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "BL+MSAN+BFPM+LWSA+FWSA serial",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "using only FWSA cannot model the spatial sparsity",
+    "location": "page 7-8, Ablation Study",
+    "notes": "Table 3 rows 5 vs 6."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "module combination",
+    "component_tags": null,
+    "description": "LWSA and FWSA combined in serial vs parallel design in the SF-block.",
+    "differences": "parallel instead of serial combination of LWSA and FWSA",
+    "baseline_model": "BL+MSAN+BFPM+LWSA+FWSA serial",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "BL+MSAN+BFPM+LWSA+FWSA parallel",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "using a parallel design to combine FWSA and LWSA results in better reconstruction performance than a serial design",
+    "location": "page 8, Ablation Study",
+    "notes": "Table 3 rows 6 vs 7."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "spectral reconstruction",
+    "component_tags": null,
+    "description": "Detector with vs without the reconstruction-first-detection-later strategy (HSI reconstructed from RGB as input).",
+    "differences": "RFDL strategy (HSI reconstruction network before detection) added",
+    "baseline_model": "BL+MSAN+BFPM+LWSA+FWSA parallel",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "Hyperformer",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "factor_type"
+    ],
+    "quote": "the performance of BL + MSAN + BFPN + LWSA + FWSA + Parallel + RFDL is better than that of BL + MSAN + BFPN + LWSA + FWSA + Parallel",
+    "location": "page 8, Effectiveness of the RFDL strategy",
+    "notes": "Table 3 rows 7 vs 8. Could also be viewed as input/data stage (HSI vs RGB input)."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "full proposed method",
+    "component_tags": null,
+    "description": "Headline comparison: baseline RGB convolutional detector vs full Hyperformer.",
+    "differences": "MSAN backbone; BFPM; LWSA; FWSA; parallel SF-block; RFDL strategy",
+    "baseline_model": "BL",
+    "baseline_evaluation": "LBD test set",
+    "baseline_subgroup": null,
+    "comparison_model": "Hyperformer",
+    "comparison_evaluation": "LBD test set",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The baseline (BL) model was obtained by removing the SF-block, the MSAN module, the BFPM module and the RFDL strategy from Hyperformer",
+    "location": "page 7, Ablation Study",
+    "notes": "Table 3 rows 1 vs 8."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "no",
+    "why_not": "overview diagram; printed value is a confidence score of one detection box",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "no",
+    "why_not": "HSI reconstruction quality (PSNR/SSIM) on white blood cell images (HWBC), not a bacterial analysis task",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "spectral curve correlations of HSI reconstruction on blood cell images; image-quality results",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "LBD test set"
+    ],
+    "models": [
+     "R-CNN",
+     "Faster-RCNN",
+     "YOLO",
+     "SSD",
+     "DETReg",
+     "DINO",
+     "Co-DETR",
+     "Salience-DETR",
+     "Relation-DETR",
+     "Hyperformer"
+    ],
+    "metrics": [
+     "AP/mAP"
+    ]
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "qualitative detection examples; printed values are per-box confidence scores",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "LBD test set"
+    ],
+    "models": [
+     "BL",
+     "BL+MSAN",
+     "BL+MSAN+BFPM",
+     "BL+MSAN+BFPM+LWSA",
+     "BL+MSAN+BFPM+FWSA",
+     "BL+MSAN+BFPM+LWSA+FWSA serial",
+     "BL+MSAN+BFPM+LWSA+FWSA parallel",
+     "Hyperformer"
+    ],
+    "metrics": [
+     "AP/mAP"
+    ]
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "no",
+    "why_not": "reconstructed spectral curves and qualitative detection examples with per-box confidence scores",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   }
+  ],
+  "notes": "Only the bacterial detection on the LBD dataset is eligible. HSI reconstruction results (Table 1, Fig. 3) are on the HWBC white blood cell dataset and are image-quality scores: excluded. HWBC (and NTIRE) were used to pretrain/fine-tune the reconstruction module only, so they are not listed as datasets. n_images_total: the 2910 LBD images are 512x512 crops cut from an unreported number of 3072x2408 micrographs of 165 specimens, so the value is left null. The paper calls LBD 'the first large-scale public data set', but its data availability statement says data are available on request; data_available is coded 'no' (unclear). Pretraining: the reconstruction network was pretrained on NTIRE (natural hyperspectral images) and fine-tuned on HWBC (blood cell images); pretraining of the detection network is not stated. Bacterial smears were made from standard ATCC strains and clinical strains spiked into normal urine, so the source is laboratory_culture. Independent unit: the 165 'bacterial specimens' are taken to be smear slides (unclear). Text results (e.g. 92.4%, the ablation mAPs) repeat Tables 2 and 3. The abstract's '8.5% higher than SOTA' is consistent with 92.4 vs 85.2 only as an approximate difference."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 42804,
+   "output_tokens": 13578,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 99.0
+}

@@ -1,0 +1,486 @@
+{
+ "paper_id": "R04157",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "035c55a828979f80",
+ "answer": {
+  "paper_id": "R04157",
+  "study": {
+   "first_author": {
+    "value": "Signoroni",
+    "status": "reported",
+    "quote": "Alberto Signoroni",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2023,
+    "status": "reported",
+    "quote": "Published online: 28 October 2023",
+    "location": "page 1, publication information"
+   },
+   "title": {
+    "value": "Hierarchical AI enables global interpretation of culture plates in the era of digital microbiology",
+    "status": "reported",
+    "quote": "Hierarchical AI enables global interpretation of culture plates in the era of digital microbiology",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To identify urinary pathogens from colony images and combine contextual identification, quantitation and laboratory rules to interpret clinical urine culture plates.",
+    "status": "reported",
+    "quote": "we present a system able to tackle a core task in clinical microbiology, namely the global interpretation of diagnostic bacterial culture plates, including presumptive pathogen identification.",
+    "location": "page 1, abstract"
+   },
+   "organisms": {
+    "value": "Staphylococcus aureus; Staphylococcus epidermidis; Staphylococcus simulans; Staphylococcus lugdunensis; Staphylococcus saprophyticus; Streptococcus mitis; Streptococcus oralis; Streptococcus agalactiae; Streptococcus pyogenes; Streptococcus dysg. (Gr. C/G); and 17 more",
+    "status": "reported",
+    "quote": "Staphylococcus aureus; Staphylococcus epidermidis; Staphylococcus simulans; Staphylococcus lugdunensis; Staphylococcus saprophyticus; Streptococcus mitis; Streptococcus oralis; Streptococcus agalactiae; Streptococcus pyogenes; Streptococcus dysg. (Gr. C/G)",
+    "location": "page 4, Fig. 2 species labels"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "genus",
+     "species",
+     "other"
+    ],
+    "status": "reported",
+    "quote": "Phylogenetic relations between UTI microorganisms have been further considered aiming to arrange the 32 species into main groups.",
+    "location": "page 3, Colony-level dataset and phylogenetic grouping"
+   },
+   "n_bacterial_classes": {
+    "value": 27,
+    "status": "unclear",
+    "quote": "These represent 32 UTI bacterial and fungal species",
+    "location": "page 3, Colony-level dataset and phylogenetic grouping"
+   },
+   "sample_type": {
+    "value": "Urine specimens inoculated with a 1 μl loop onto REMEL blood agar; a small additional collection of ATCC strain cultures",
+    "status": "reported",
+    "quote": "all plates, except for a small number of cultures derived from ATCC strains, were inoculated with 1 μl loop on REMEL™ blood agar",
+    "location": "page 8, Datasets"
+   },
+   "specimen_source": {
+    "value": "multiple",
+    "status": "reported",
+    "quote": "From 1351 pure flora plate images (1321 from clinical specimens and 30 from ATCC)",
+    "location": "page 8, Colony-level dataset"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "DeepColony is a comprehensive framework for colony identification and analysis conceived to operate in high-throughput microbiology laboratories.",
+    "location": "page 8, DeepColony architecture"
+   },
+   "image_family": {
+    "value": "culture_plate",
+    "status": "reported",
+    "quote": "These images come from high-resolution digital scans of cultured plates acquired from clinical specimens",
+    "location": "page 8, Datasets"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "WaspLab (Copan WASP) 16-megapixel tri-linear colour camera, pushbroom line-scanning with calibrated white LED illumination and telecentric optics",
+    "status": "reported",
+    "quote": "Digital images were produced using the WaspLab™ 16Mpixel tri-linear colour camera performing pushbroom line-scanning under a calibrated white LED lighting system.",
+    "location": "page 8, Datasets"
+   },
+   "magnification_resolution": {
+    "value": "16-megapixel camera; 24.5 μm/pixel",
+    "status": "reported",
+    "quote": "Combined with high-quality telecentric optics, this guarantees low geometric distortion and high spatial resolution (24.5 μm/pixel).",
+    "location": "page 8, Datasets"
+   },
+   "stain_or_medium": {
+    "value": "REMEL blood agar",
+    "status": "reported",
+    "quote": "all the plates were inoculated from urine clinical specimens using a 1 μl loop on REMEL™ blood agar",
+    "location": "page 8, Plate-level clinical dataset"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "digital images of all plates were captured between 17 and 23 hours of incubation.",
+    "location": "page 8, Colony-level dataset"
+   },
+   "imaging_time_point": {
+    "value": "After 17–23 hours of incubation at 37 °C in a CO2 atmosphere",
+    "status": "reported",
+    "quote": "Plate incubation occurred in a CO_{2} atmosphere at 37 °C, and digital images of all plates were captured between 17 and 23 hours of incubation.",
+    "location": "page 8, Colony-level dataset"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "plates were labelled by the staff on duty according to shared laboratory rules",
+    "location": "page 8, Plate-level clinical dataset"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "It is constituted of different CNNs that exchange information and cooperate in a hierarchical structure.",
+    "location": "page 8, DeepColony architecture"
+   },
+   "proposed_model_architecture": {
+    "value": "DeepColony: hierarchical CNN pipeline with four-convolution-layer single-colony classifier, Siamese CNN embedding, mean-shift contextual regularization and rule-based plate interpretation",
+    "status": "reported",
+    "quote": "The CNN for single colony identification schematized in Fig. 1f includes four convolutional layers and one fully connected layer.",
+    "location": "page 9, Single colony identification"
+   },
+   "pretraining": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "datasets": {
+    "value": "own data (colony-level dataset); own data (plate-level clinical dataset)",
+    "status": "reported",
+    "quote": "The image datasets utilized in this study comprise both colony-level and plate-level data.",
+    "location": "page 8, Datasets"
+   },
+   "n_images_total": {
+    "value": 6402,
+    "status": "reported",
+    "quote": "From 1351 pure flora plate images ... comprises 5,051 WaspLab™ clinical images (from same number of plates)",
+    "location": "page 8, Datasets"
+   },
+   "n_independent_units": {
+    "value": 6402,
+    "status": "reported",
+    "quote": "From 1351 pure flora plate images ... comprises 5,051 WaspLab™ clinical images (from same number of plates)",
+    "location": "page 8, Datasets"
+   },
+   "independent_unit_type": {
+    "value": "plate",
+    "status": "reported",
+    "quote": "subdivision in training/validating/testing subsets was performed at the plate level",
+    "location": "page 8, Colony-level dataset"
+   },
+   "data_split_method": {
+    "value": "Colony-level dataset: random 60/20/20 training/validation/test split by plate within each of 32 classes; plate-level clinical dataset: separate collection of 5051 routine plates",
+    "status": "reported",
+    "quote": "A 60/20/20 subdivision in training/validating/testing subsets was performed at the plate level (random selection among each of the 32 represented species)",
+    "location": "page 8, Colony-level dataset"
+   },
+   "missing_or_excluded_data": {
+    "value": "Colony identification excludes confluent areas, underdeveloped colonies and colonies near other colonies or plate borders; same-strain/different-plate pairs excluded from Siamese training; urine screening excludes negative specimens before culture",
+    "status": "reported",
+    "quote": "creates a mask that excluded confluent areas and colonies with underdeveloped morphology",
+    "location": "page 8, Colony-level dataset"
+   },
+   "augmentation_used": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "code_available": {
+    "value": "no",
+    "status": "reported",
+    "quote": "The code (architecture and trained models) are not publicly available due to some proprietary restrictions.",
+    "location": "page 10, Code availability"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The core colony image dataset is available on Figshare with the following identifier (https://doi.org/10.6084/m9.figshare.24203961).",
+    "location": "page 10, Data availability"
+   },
+   "results_in_supplement": {
+    "value": "Architectural tests of pooling and overall complexity (Supplementary Table 2); similarity-space experiments (Supplementary Fig. 3); optimized clustering configuration (Supplementary Table 3); nine additional illustrative culture scenarios (Supplementary Fig. 1)",
+    "status": "reported",
+    "quote": "Other tests made to justify and confirm other architectural choices (type of pooling and overall complexity) are reported in Supplementary Table 2.",
+    "location": "page 9, Single colony identification"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "Colony-level test",
+    "dataset": "own data (colony-level dataset)",
+    "evaluation_set": "Testing subset of the 60/20/20 plate-level split of 1351 plates yielding 26213 colony crops",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "maldi_tof",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [
+     "sample_realism"
+    ],
+    "quote": "A 60/20/20 subdivision in training/validating/testing subsets was performed at the plate level (random selection among each of the 32 represented species)",
+    "location": "page 8, Colony-level dataset",
+    "notes": "Vitek MALDI-ToF identification of pure cultures supplies colony identity. The dataset is predominantly clinical but includes 30 ATCC-derived plates; their distribution in the test subset is not specified. The exact test size is not clearly printed in the supplied text. Level 3 is presented as refinement of the same test results. Virtual mixed plates were also constructed for clustering development; their relationship to the reported identification scores is not fully described."
+   },
+   {
+    "name": "Routine plate interpretation",
+    "dataset": "own data (plate-level clinical dataset)",
+    "evaluation_set": "5051 urine culture plates from about one week of routine examinations at TriCore Reference Laboratories, Albuquerque",
+    "evaluation_design": "external",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 5051,
+    "evaluation_unit": "sample_specimen",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "presence_growth",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design"
+    ],
+    "quote": "taken from the whole flow of about one week of examinations from urine sample cultures performed at TriCore Reference Laboratories in Albuquerque, NM (US).",
+    "location": "page 8, Plate-level clinical dataset",
+    "notes": "A separately described clinical collection, rather than a random split of the colony-development dataset. Exact collection dates and whether the development laboratories include TriCore are not stated. Staff interpretation under laboratory rules establishes no significant growth, contamination or positive culture, not species identity. Application to a collected dataset is described, not prospective deployment to arriving samples."
+   }
+  ],
+  "models": [
+   {
+    "name": "DeepColony level 2",
+    "model": "DeepColony level 2",
+    "model_role": "proposed",
+    "setting": "Single-colony presumptive identification before contextual regularization",
+    "unclear": [],
+    "quote": "level 2 completes the task of attributing a presumptive species-level identification to each selected bacterial colony.",
+    "location": "page 3, Single colony identification",
+    "notes": "Separately scored stage of the proposed pipeline: four convolutional layers and one fully connected layer, with 32 output classes including five fungi."
+   },
+   {
+    "name": "DeepColony level 3",
+    "model": "DeepColony level 3",
+    "model_role": "proposed",
+    "setting": "Colony identification after Siamese-CNN similarity embedding, mean-shift clustering and within-cluster averaging of identification vectors",
+    "unclear": [],
+    "quote": "A final classification is given for each identified cluster by averaging",
+    "location": "page 5, Context-based Identification",
+    "notes": "Separately scored contextual identification stage of the proposed pipeline. It retains the level 2 classifier and adds contextual regularization."
+   },
+   {
+    "name": "DeepColony",
+    "model": "DeepColony",
+    "model_role": "proposed",
+    "setting": null,
+    "unclear": [],
+    "quote": "DeepColony has been applied to a large clinical dataset of 5,051 urine cultures acquired in a large US laboratory.",
+    "location": "page 6, Plate-level decision",
+    "notes": "Full levels 0–4 pipeline, ending in rule-based clinical significance interpretation. Human technologists are the reference, not a comparator model."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "Species top-1 accuracy",
+    "task": "classification",
+    "target": "Colony taxonomic identity among 32 bacterial and fungal classes",
+    "metric": "accuracy",
+    "metric_as_reported": "Top-1 identification accuracy against ground-truth identity",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "confusion matrix representing Top-1 ID (rows) versus GT-ID (columns)",
+    "location": "page 3, Single colony identification",
+    "notes": "Overall mixed-organism accuracy is retained; no fungi-only result is included. The counted item is a colony, represented by a segmented image crop."
+   },
+   {
+    "name": "Grouped top-1 accuracy",
+    "task": "classification",
+    "target": "Colony identity in 16 diagnostic/phylogenetic groups",
+    "metric": "accuracy",
+    "metric_as_reported": "Overall accuracy on the diagnostic/phylogenetic subdivision of 16 classes",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "assessing the performance on the diagnostic/phylogenetic subdivision of 16 classes",
+    "location": "page 3, Single colony identification",
+    "notes": "The groups combine species, genera, families and clinical groupings; two groups are fungal. This is grouped-label scoring of the identification output, not a separately trained classifier."
+   },
+   {
+    "name": "Species top-2 accuracy",
+    "task": "classification",
+    "target": "Colony taxonomic identity among 32 bacterial and fungal classes",
+    "metric": "accuracy",
+    "metric_as_reported": "Top-2 accuracy: ground-truth identity appears in the two most probable classes",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "the true species is listed in the n most probable classes (out of the possible 32) suggested by the network.",
+    "location": "page 3, Single colony identification",
+    "notes": "Overall mixed-organism score; fungi-only results are excluded."
+   },
+   {
+    "name": "Species top-3 accuracy",
+    "task": "classification",
+    "target": "Colony taxonomic identity among 32 bacterial and fungal classes",
+    "metric": "accuracy",
+    "metric_as_reported": "Top-3 accuracy: ground-truth identity appears in the three most probable classes",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "the true species is listed in the n most probable classes (out of the possible 32) suggested by the network.",
+    "location": "page 3, Single colony identification",
+    "notes": "Overall mixed-organism score; fungi-only results are excluded."
+   },
+   {
+    "name": "Overall plate agreement",
+    "task": "classification",
+    "target": "Plate interpretation as no growth, contaminated or positive culture",
+    "metric": "agreement_rate",
+    "metric_as_reported": "Percentage of Overall Agreement between DeepColony and manual interpretation",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "DeepColony interpretation is compared with that of the technologists on the entire set of cultures to determine both class-based and overall human-machine agreement.",
+    "location": "page 7, Plate-level decision",
+    "notes": "Exact agreement on three plate interpretation categories."
+   },
+   {
+    "name": "Plate unweighted kappa",
+    "task": "classification",
+    "target": "Plate interpretation as no growth, contaminated or positive culture",
+    "metric": "other",
+    "metric_as_reported": "Unweighted Kappa for DeepColony versus manual interpretation",
+    "direction": "higher_is_better",
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "between machine-based and manual presumptive identifications is reached",
+    "location": "page 7, Plate-level decision",
+    "notes": "Unweighted kappa is reported in Fig. 5b with an interval. Despite the text's use of 'identifications', the evaluated outputs are plate interpretation categories."
+   },
+   {
+    "name": "Class-specific positive agreement",
+    "task": "classification",
+    "target": "Plate interpretation as no growth, contaminated or positive culture",
+    "metric": "agreement_rate",
+    "metric_as_reported": "Percentage of Positive Agreement, separately for each plate interpretation category",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "Agreement analysis / % of Positive Agreement",
+    "location": "page 7, Fig. 5b",
+    "notes": "Reported for No Growth, Contaminated and Positive Culture. These are class-specific positive-agreement scores, not sensitivity or precision; no explicit formula is supplied."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "contextual regularization",
+    "component_tags": null,
+    "description": "Single-colony identification is compared with the same identification pipeline augmented by Siamese-CNN similarity embedding and contextual clustering regularization.",
+    "differences": "contextual regularization stage",
+    "baseline_model": "DeepColony level 2",
+    "baseline_evaluation": "Colony-level test",
+    "baseline_subgroup": null,
+    "comparison_model": "DeepColony level 3",
+    "comparison_evaluation": "Colony-level test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "this allows an increase in classification consistency.",
+    "location": "page 5, Context-based Identification",
+    "notes": "The added stage comprises Siamese embedding, mean-shift clustering and averaging identification vectors within clusters. Its internal components are not separately ablated in the supplied main text."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "no",
+    "why_not": "Architecture, workflow and illustrative outputs; no quantitative evaluation against a reference standard.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "no",
+    "why_not": "Example colony images, taxonomic groupings and dataset composition, not model performance.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "Printed values are confusion-matrix cells or changes in those cells, excluded by the extraction rules. Panel d has no numerical performance labels. Overall accuracies are reported in running text.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "Illustrative plate predictions and confidence-vector visualizations, without evaluated performance metrics.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Routine plate interpretation"
+    ],
+    "models": [
+     "DeepColony"
+    ],
+    "metrics": [
+     "Overall plate agreement",
+     "Plate unweighted kappa",
+     "Class-specific positive agreement"
+    ]
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "no",
+    "why_not": "Prediction confidence values for illustrative colonies and groups, not accuracy or other performance against a reference standard.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Colony-level test",
+     "Routine plate interpretation"
+    ],
+    "models": [
+     "DeepColony level 2",
+     "DeepColony level 3",
+     "DeepColony"
+    ],
+    "metrics": [
+     "Species top-1 accuracy",
+     "Grouped top-1 accuracy",
+     "Species top-2 accuracy",
+     "Species top-3 accuracy",
+     "Overall plate agreement",
+     "Plate unweighted kappa",
+     "Class-specific positive agreement"
+    ]
+   }
+  ],
+  "notes": "The supplied main article contains no separately evaluated segmentation, detection, counting or AST performance; these functions are pipeline components or downstream uses. The colony classifier has 32 taxonomic outputs: 27 bacterial classes and five Candida classes. The bacterial-class count is marked unclear because the main full-pipeline evaluation instead scores three non-taxonomic plate interpretation categories; under a strictly plate-output-only reading it would be 1. The five excluded fungi-only targets are Candida albicans, Candida parapsilosis, Candida tropicalis, Candida krusei and Candida glabrata. Mixed bacterial/fungal overall identification scores are retained. Taxonomic levels include genus for Lactobacillus spp, species for most targets, and other for family/clinical groupings and plate growth/significance categories. Specimen sources are clinical specimens and laboratory cultures of ATCC strains. The image and plate totals are calculated as 1351 + 5051; colony crops, Siamese image pairs and virtual recombinations are not additional original images. Dataset overlap is not explicitly discussed. The core colony dataset is public; the plate-level clinical dataset is not public and requires permission. No quantitative values were inferred from confusion matrices, prediction confidences or unlabelled plots. The 1000 virtual mixed-flora plates support clustering development and testing, but the main text provides no eligible printed clustering-performance value; related supplementary experiments are flagged rather than reconstructed. The routine plate evaluation and colony identification evaluation have different targets and references, so they do not form an RQ3 comparison."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 38263,
+   "output_tokens": 6024,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 52.4
+}

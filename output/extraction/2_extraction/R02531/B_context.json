@@ -1,0 +1,2137 @@
+{
+ "paper_id": "R02531",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "f2eb58f6e98fb4f2",
+ "answer": {
+  "paper_id": "R02531",
+  "study": {
+   "first_author": {
+    "value": "Ebert",
+    "status": "reported",
+    "quote": "Nikolas Ebert",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "Available online 19 April 2025",
+    "location": "page 1, publication information"
+   },
+   "title": {
+    "value": "Enhancing robustness and generalization in microbiological few-shot detection through synthetic data generation and contrastive learning",
+    "status": "reported",
+    "quote": "Enhancing robustness and generalization in microbiological few-shot detection through synthetic data generation and contrastive learning",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To improve few-shot bacterial colony detection in agar-plate images using diffusion-generated training images and decoupled feature classification with contrastive learning.",
+    "status": "reported",
+    "quote": "we present an innovative synthetic data augmentation pipeline (see Fig. 1) composed of modular building blocks for effective and efficient few-shot colony detection",
+    "location": "page 2, Introduction"
+   },
+   "organisms": {
+    "value": "S. aureus; B. subtilis; P. aeruginosa; E. coli",
+    "status": "reported",
+    "quote": "five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans)",
+    "location": "page 6, Section 4.1"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species",
+     "other"
+    ],
+    "status": "reported",
+    "quote": "For class-agnostic colony detection, we group all classes under the super-class Colony.",
+    "location": "page 6, Section 4.1"
+   },
+   "n_bacterial_classes": {
+    "value": 4,
+    "status": "reported",
+    "quote": "five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans)",
+    "location": "page 6, Section 4.1"
+   },
+   "sample_type": {
+    "value": "Microbial colonies on agar plates from the AGAR dataset collection.",
+    "status": "reported",
+    "quote": "five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates",
+    "location": "page 6, Section 4.1"
+   },
+   "specimen_source": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "setting": {
+    "value": "multiple",
+    "status": "reported",
+    "quote": "continuous hygiene monitoring in the pharmaceutical, cosmetics, and food industries",
+    "location": "page 1, Introduction"
+   },
+   "image_family": {
+    "value": "culture_plate",
+    "status": "reported",
+    "quote": "This collection contains high-resolution images of five different bacterial types",
+    "location": "page 6, Section 4.1"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "magnification_resolution": {
+    "value": "AGAR-HR approximately 4000 × 4000 pixels; AGAR-LR 2048 × 2048 pixels; AGAR-V approximately 3000 × 3000 pixels; detector input 1536 × 1536 pixels.",
+    "status": "reported",
+    "quote": "we first resize the square images of empty agar dishes to 1536 × 1536 pixels, the input size required by the colony detection model",
+    "location": "page 4, Section 3.1; original resolutions on page 6, Section 4.1"
+   },
+   "stain_or_medium": {
+    "value": "Agar; medium formulation not specified.",
+    "status": "reported",
+    "quote": "five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates",
+    "location": "page 6, Section 4.1"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "All our experiments related to synthetic data generation and few-shot colony detection are performed on the publicly available AGAR dataset collection",
+    "location": "page 6, Section 4.1"
+   },
+   "imaging_time_point": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "primary_task": {
+    "value": "detection",
+    "status": "reported",
+    "quote": "few-shot colony detection (localization via bounding boxes in addition to colony classification)",
+    "location": "page 2, Introduction"
+   },
+   "model_family": {
+    "value": "object_detector",
+    "status": "reported",
+    "quote": "The detection head, which generates the final bounding box predictions, is the anchor-free TOOD [27] detector.",
+    "location": "page 5, Section 3.2"
+   },
+   "proposed_model_architecture": {
+    "value": "Few-shot colony detection pipeline: PLG-ViT Tiny backbone, AttnPAFPN neck, TOOD head, ROI-Align and four-layer FFN; synthetic pretraining and contrastive learning.",
+    "status": "reported",
+    "quote": "As backbone ℰ_{ψ} we utilize PLG-ViT Tiny ... The detection head, which generates the final bounding box predictions, is the anchor-free TOOD [27] detector.",
+    "location": "page 5, Section 3.2"
+   },
+   "pretraining": {
+    "value": "natural_and_domain_images",
+    "status": "reported",
+    "quote": "The baseline, which is pretrained purely on COCO (Fig. 7, blue line), is fine-tuned with the same settings.",
+    "location": "page 7, Section 4.2"
+   },
+   "datasets": {
+    "value": "AGAR-HR; AGAR-LR; AGAR-V; own data (AGAR-HR-C); own data (Dgen)",
+    "status": "reported",
+    "quote": "The data collection is divided into the high-resolution (AGAR-HR), the low-resolution (AGAR-LR) and the vague (AGAR-V) dataset.",
+    "location": "page 6, Section 4.1"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "The AGAR-LR datasets consists of about 3300 training images and 1100 validation images",
+    "location": "page 6, Section 4.1"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": "plate",
+    "status": "reported",
+    "quote": "five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates",
+    "location": "page 6, Section 4.1"
+   },
+   "data_split_method": {
+    "value": "Existing AGAR training/validation partitions; AGAR-HR has 5240/1747 images. Nested training subsets use specified images per class. Base-class detector training uses 2888 images; no independent-unit split procedure is described.",
+    "status": "reported",
+    "quote": "Moreover, each smaller subset is nested within the larger ones.",
+    "location": "page 6, Section 4.1; page 12, Table 1"
+   },
+   "missing_or_excluded_data": {
+    "value": "Colonies smaller than 15 × 15 pixels excluded from synthetic generation. Feature evaluations only consider colonies represented by existing bounding boxes at the selected feature stage.",
+    "status": "reported",
+    "quote": "we exclude colonies smaller than 15 × 15 pixels during the generation process",
+    "location": "page 8, Section 4.2.1"
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "A total of 2500 additional mosaic images are generated, resulting in a final synthetic dataset D_{gen} comprising 5000 images.",
+    "location": "page 4, Section 3.1"
+   },
+   "code_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "All our experiments related to synthetic data generation and few-shot colony detection are performed on the publicly available AGAR dataset collection",
+    "location": "page 6, Section 4.1"
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "AGAR-HR validation detection",
+    "dataset": "AGAR-HR",
+    "evaluation_set": "Validation set, 1747 images; includes reported Base and FS class-set subgroups.",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 1747,
+    "evaluation_unit": "image",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "For the evaluation, we divide our validation set into the class settings All, Base and Few-Shot.",
+    "location": "page 12, Section 4.3 and Table 1",
+    "notes": "Dataset boxes and class labels; identity-label provenance is not described. Class-agnostic evaluations collapse the labels to Colony. Base and FS are subgroups, not separate evaluations; their reported sizes do not sum to the complete validation set."
+   },
+   {
+    "name": "AGAR-HR-C validation detection",
+    "dataset": "own data (AGAR-HR-C)",
+    "evaluation_set": "Corrupted versions of the 1747 AGAR-HR validation images: ten corruption types, each at five severity levels.",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 1747,
+    "evaluation_unit": "image",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "For each we use a test set comprising of the 1747 images in the AGAR-HR validation set.",
+    "location": "page 6, Section 4.1",
+    "notes": "Size counts source images, each transformed into 50 corruption/severity versions. Although called a test set, it is derived from the development validation images."
+   },
+   {
+    "name": "AGAR-HR validation feature classification",
+    "dataset": "AGAR-HR",
+    "evaluation_set": "Features of validation-set colonies extracted at ground-truth boxes; 1747 source images, number of evaluated colony features not stated.",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 1747,
+    "evaluation_unit": "image",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "For evaluation, we extract the feature vectors of all colonies from the validation set",
+    "location": "page 12, Section 4.3.1",
+    "notes": "Classification evaluated using image-network embeddings, not handcrafted measurements. Small colonies not represented at a feature resolution may be omitted."
+   }
+  ],
+  "models": [
+   {
+    "name": "Detector synthetic 5",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "Synthetic pretraining generated from five AGAR-HR images per class, followed by fine-tuning on the same subset; direct multiclass detection.",
+    "unclear": [],
+    "quote": "The synthetic images are generated with the corresponding fine-tuning subset.",
+    "location": "page 11, Fig. 13 caption",
+    "notes": "Needed for named-method text results and comparisons; approximate absolute scores are not extracted."
+   },
+   {
+    "name": "Detector Pawlowski 5",
+    "model": "Colony detection model Oψ with Pawłowski et al. synthetic data",
+    "model_role": "variant",
+    "setting": "Same detector; synthetic data generated by Pawłowski et al.'s pipeline from five AGAR-HR images per class, with subsequent real-data fine-tuning.",
+    "unclear": [],
+    "quote": "Afterward, we pretrain our transformer-based colony detection model 𝒪_{ψ} [9] on these synthetic datasets",
+    "location": "page 10, Section 4.2.4",
+    "notes": "This is the authors' reimplementation using the same detector, not performance imported from the cited paper."
+   },
+   {
+    "name": "Detector real all multiclass",
+    "model": "Colony detection model Oψ",
+    "model_role": "comparator",
+    "setting": "Direct five-class detection; trained on all 5240 AGAR-HR training images.",
+    "factors": {
+     "suite": "detector",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "multiclass"
+    },
+    "unclear": [],
+    "quote": "First, we train the colony detection model 𝒪_{ψ} for 26 epochs on all images and classes",
+    "location": "page 12, Section 4.3.1; Tables 1 and 3",
+    "notes": "Same configuration appears in Table 1 row 1, Table 3 baseline All Classes, and page 8 text."
+   },
+   {
+    "name": "Detector synthetic 100 best",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "Synthetic pretraining and fine-tuning with 100 real AGAR-HR images per class; best reported configuration, generator-training subset unspecified.",
+    "unclear": [
+     "setting"
+    ],
+    "quote": "our model trained on synthetic data and 100 real images per class",
+    "location": "page 8, Section 4.2",
+    "notes": "Text gives maximum performance without identifying which generator-training subset produced it."
+   },
+   {
+    "name": "Detector real all agnostic",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "All 5240 training images; all classes collapsed to Colony for detector training.",
+    "factors": {
+     "suite": "detector",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "all"
+    },
+    "unclear": [],
+    "quote": "all classes are combined into the single super-class Colony",
+    "location": "page 12, Section 4.3 and Table 1",
+    "notes": ""
+   },
+   {
+    "name": "Detector real base agnostic",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "2888 base-class training images; trained directly on super-class Colony.",
+    "factors": {
+     "suite": "detector",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "all"
+    },
+    "unclear": [],
+    "quote": "We first train our colony detection model 𝒪_{ψ} for 26 epochs on all 2888 images containing only the base classes.",
+    "location": "page 12, Section 4.3 and Table 1",
+    "notes": "Same trained model is scored on All, Base and FS subgroups."
+   },
+   {
+    "name": "Feature classifier synthetic one-image best",
+    "model": "Colony detection model Oψ plus feature classifier Cξ",
+    "model_role": "variant",
+    "setting": "Detector pretrained on synthetic data and fine-tuned with 20 images per class; classifier trained from one image per class; feature stage and instance count of the reported maximum unspecified.",
+    "unclear": [
+     "setting"
+    ],
+    "quote": "However, when only one image per class is used, a maximum accuracy of 94% is reached.",
+    "location": "page 12, Section 4.3.1",
+    "notes": "Represents the image encoder plus FFN, not a standalone handcrafted-feature model."
+   },
+   {
+    "name": "Detector synthetic base multiclass",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "Synthetic pretraining and real fine-tuning on 20 images per base class; direct three-class detector tested against all five classes.",
+    "factors": {
+     "suite": "detector",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "multiclass"
+    },
+    "unclear": [],
+    "quote": "Our baselines are colony detection networks 𝒪_{ψ} trained on the three base classes and tested on all five classes",
+    "location": "page 15, Table 2",
+    "notes": "Repeated baseline across Table 2 column groups is one model."
+   },
+   {
+    "name": "Detector synthetic base agnostic all",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "Synthetic pretraining; 20 real images per base class; all layers trained for Colony.",
+    "factors": {
+     "suite": "detector",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all"
+    },
+    "unclear": [],
+    "quote": "All layers of the model are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "Detector synthetic base agnostic neck-head",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "Synthetic and real multiclass training on 20 images per base class; neck and head fine-tuned for Colony.",
+    "factors": {
+     "suite": "detector",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head"
+    },
+    "unclear": [],
+    "quote": "only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "Detector synthetic base agnostic head",
+    "model": "Colony detection model Oψ",
+    "model_role": "proposed",
+    "setting": "Synthetic and real multiclass training on 20 images per base class; only head fine-tuned for Colony.",
+    "factors": {
+     "suite": "detector",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head"
+    },
+    "unclear": [],
+    "quote": "only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "Separately evaluated detection stage of the proposed pipeline."
+   },
+   {
+    "name": "S-all-S-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; S1/S2; 100 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "S1-S2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 3, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-S-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; S1/S2; 100 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "S1-S2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 3, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-S-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; S1/S2; 100 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "S1-S2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 3, III",
+    "notes": ""
+   },
+   {
+    "name": "S-all-S-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; S1/S2; 1000 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "S1-S2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 4, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-S-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; S1/S2; 1000 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "S1-S2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 4, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-S-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; S1/S2; 1000 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "S1-S2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 4, III",
+    "notes": ""
+   },
+   {
+    "name": "S-all-P-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; P1/P2; 100 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 5, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-P-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; P1/P2; 100 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 5, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-P-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; P1/P2; 100 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 5, III",
+    "notes": "Not merged with Table 4's repeated-seed 100-shot configuration."
+   },
+   {
+    "name": "S-all-P-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; P1/P2; 1000 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 6, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-P-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; P1/P2; 1000 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 6, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-P-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from 20/20 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 6, III",
+    "notes": ""
+   },
+   {
+    "name": "S-all-P-100-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; P1/P2; 100 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 7, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-P-100-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; P1/P2; 100 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 7, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-P-100-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; P1/P2; 100 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 7, III",
+    "notes": ""
+   },
+   {
+    "name": "S-all-P-1000-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; P1/P2; 1000 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 8, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-P-1000-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; P1/P2; 1000 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 8, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-P-1000-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 8, III",
+    "notes": ""
+   },
+   {
+    "name": "S-all-P-100-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; P1/P2; 100 features per class from 20/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 9, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-P-100-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; P1/P2; 100 features per class from 20/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 9, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-P-100-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; P1/P2; 100 features per class from 20/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 9, III",
+    "notes": ""
+   },
+   {
+    "name": "S-all-P-1000-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; all-layer Colony training; P1/P2; 1000 features per class from 20/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "all",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 10, I",
+    "notes": ""
+   },
+   {
+    "name": "S-neck-P-1000-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; neck/head Colony fine-tuning; P1/P2; 1000 features per class from 20/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "neck-head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 10, II",
+    "notes": ""
+   },
+   {
+    "name": "S-head-P-1000-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from 20/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "synthetic20",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 15, Table 2 row 10, III",
+    "notes": ""
+   },
+   {
+    "name": "Detector real base multiclass",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "Direct three-base-class detection; trained on 2888 real images and evaluated on all five classes.",
+    "factors": {
+     "suite": "detector",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "multiclass"
+    },
+    "unclear": [],
+    "quote": "Our baselines are colony detection networks 𝒪_{ψ} trained on all classes/the three base classes",
+    "location": "page 16, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "Detector real all agnostic head",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "All 5240 real images and five-class training, followed by head-only fine-tuning for Colony.",
+    "factors": {
+     "suite": "detector",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head"
+    },
+    "unclear": [],
+    "quote": "The head of each model is then fine-tuned to the super-class Colony for single-class colony detection.",
+    "location": "page 16, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "Detector real base agnostic head",
+    "model": "Colony detection model Oψ",
+    "model_role": "variant",
+    "setting": "All 2888 real base-class images and multiclass training, followed by head-only fine-tuning for Colony.",
+    "factors": {
+     "suite": "detector",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head"
+    },
+    "unclear": [],
+    "quote": "The head of each model is then fine-tuned to the super-class Colony for single-class colony detection.",
+    "location": "page 16, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "R-all-S-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; S1/S2; 100 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "S1-S2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 3, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-S-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; S1/S2; 100 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "S1-S2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 3, Base Classes",
+    "notes": "The All*/All* footnote is ambiguous about the FS feature-source pool when the detector was trained only on base classes."
+   },
+   {
+    "name": "R-all-S-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; S1/S2; 1000 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "S1-S2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 4, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-S-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; S1/S2; 1000 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "S1-S2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 4, Base Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-all-P-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; P1/P2; 100 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 5, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-P-100-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; P1/P2; 100 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 5, Base Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-all-P-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 6, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-P-1000-many",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from All/All images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/available"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 6, Base Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-all-P-100-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; P1/P2; 100 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 7, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-P-100-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; P1/P2; 100 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 7, Base Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-all-P-1000-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 8, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-P-1000-one",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from 1/1 images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "1/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 8, Base Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-all-P-100-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; P1/P2; 100 features per class from All/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 9, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-P-100-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; P1/P2; 100 features per class from All/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "100",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 9, Base Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-all-P-1000-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "All-class real detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from All/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "all",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 10, All Classes",
+    "notes": ""
+   },
+   {
+    "name": "R-base-P-1000-mixed",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Base-class real detector; head-only Colony fine-tuning; P1/P2; 1000 features per class from All/1 base/FS images.",
+    "factors": {
+     "suite": "pipeline",
+     "data": "real",
+     "classes": "base",
+     "agnostic_layers": "head",
+     "features": "P1-P2",
+     "instances": "1000",
+     "image_pool": "available/1"
+    },
+    "unclear": [],
+    "quote": "The configuration listed under Settings is used to train the feature classifier 𝒞_{ξ}.",
+    "location": "page 16, Table 3 row 10, Base Classes",
+    "notes": ""
+   },
+   {
+    "name": "Few-shot 1 no CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector, head-only Colony fine-tuning, P1/P2 classifier; 100 base-class instances and one instance per FS class; without CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "1",
+     "CL": "no"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 1",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 1 CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Synthetic20 base detector, head-only Colony fine-tuning, P1/P2 classifier; 100 base-class instances and one instance per FS class; with CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "1",
+     "CL": "yes"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 2",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 2 no CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, two per FS class; without CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "2",
+     "CL": "no"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 3",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 2 CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, two per FS class; with CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "2",
+     "CL": "yes"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 4",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 5 no CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, five per FS class; without CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "5",
+     "CL": "no"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 5",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 5 CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, five per FS class; with CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "5",
+     "CL": "yes"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 6",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 10 no CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, ten per FS class; without CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "10",
+     "CL": "no"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 7",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 10 CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, ten per FS class; with CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "10",
+     "CL": "yes"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 8",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 15 no CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, 15 per FS class; without CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "15",
+     "CL": "no"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 9",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 15 CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, 15 per FS class; with CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "15",
+     "CL": "yes"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 10",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 20 no CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, 20 per FS class; without CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "20",
+     "CL": "no"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 11",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 20 CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 base-class instances, 20 per FS class; with CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "20",
+     "CL": "yes"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 12",
+    "notes": "Mean over five random seeds."
+   },
+   {
+    "name": "Few-shot 100 no CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "variant",
+    "setting": "Same final detector and P1/P2 classifier; 100 instances per class; without CL.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "100",
+     "CL": "no"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 13",
+    "notes": "Mean over five random seeds; kept separate from Table 2's single configuration."
+   },
+   {
+    "name": "Few-shot 100 CL",
+    "model": "Few-shot colony detection pipeline",
+    "model_role": "proposed",
+    "setting": "Synthetic20 base detector, head-only Colony fine-tuning and P1/P2 classifier with CL; 100 instances per class.",
+    "factors": {
+     "suite": "fewshot",
+     "shots": "100",
+     "CL": "yes"
+    },
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features",
+    "location": "page 16, Table 4 row 14",
+    "notes": "Full pipeline with all proposed components, at the largest reported shot level. Other CL shot levels are training-data variants; mean over five random seeds."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "mAP",
+    "task": "detection",
+    "target": "Colony bounding boxes, with microbial class where multiclass detection is evaluated.",
+    "metric": "average_precision_map",
+    "metric_as_reported": "mAP at ten COCO IoU thresholds from 0.5 to 0.95.",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "mean Average Precision (mAP) at the ten standard IOU (Intersection over Union) thresholds between 0.5 and 0.95",
+    "location": "page 6, Section 4.1",
+    "notes": "Same definition used for class-agnostic Colony detection and multiclass detection. Whole-set multiclass values include C. albicans."
+   },
+   {
+    "name": "AP50",
+    "task": "detection",
+    "target": "Colony bounding boxes, with microbial class where multiclass detection is evaluated.",
+    "metric": "average_precision_map",
+    "metric_as_reported": "AP50: mAP at IoU 0.5.",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "we use the mAP at an IOU threshold of 0.5",
+    "location": "page 6, Section 4.1",
+    "notes": ""
+   },
+   {
+    "name": "Feature classification accuracy",
+    "task": "classification",
+    "target": "Microbial species of colonies at ground-truth boxes, five classes including four bacterial species.",
+    "metric": "accuracy",
+    "metric_as_reported": "Proportion of correctly classified objects (features) among all evaluated objects.",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "the proportion of correctly classified objects (features) among the total evaluated",
+    "location": "page 6, Section 4.1",
+    "notes": "Image-network features plus FFN constitute the evaluated classification pipeline."
+   },
+   {
+    "name": "mAPC",
+    "task": "detection",
+    "target": "Colony bounding boxes and applicable classes on corrupted plate images.",
+    "metric": "average_precision_map",
+    "metric_as_reported": "Mean Average Precision under Corruption: mAP averaged over ten corruption types and five severity levels.",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "The final metric, Mean Average Precision under Corruption (mAPC) [60], describes the mean performance across all corruptions",
+    "location": "page 7, Section 4.1, equation 4",
+    "notes": "Not interchangeable with clean-image mAP when matching metrics across evaluations."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "synthetic data",
+    "component_tags": null,
+    "description": "The same detector is trained using Pawłowski-generated or diffusion-inpainted synthetic data from the same five-images-per-class subset.",
+    "differences": "synthetic image generation method",
+    "baseline_model": "Detector Pawlowski 5",
+    "baseline_evaluation": "AGAR-HR validation detection",
+    "baseline_subgroup": null,
+    "comparison_model": "Detector synthetic 5",
+    "comparison_evaluation": "AGAR-HR validation detection",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "This approach ensures a fair comparison with our pretrained method, which is trained and applied in the same way.",
+    "location": "page 10, Section 4.2.4",
+    "notes": "Only the comparator has an unqualified exact absolute score in the early text; other descriptions include deltas or approximations."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "new_class",
+    "sub_category": "unseen species",
+    "component_tags": null,
+    "description": "The base-trained class-agnostic detector is evaluated on trained Base classes versus unseen FS classes within AGAR-HR validation.",
+    "differences": "test class set",
+    "baseline_model": "Detector real base agnostic",
+    "baseline_evaluation": "AGAR-HR validation detection",
+    "baseline_subgroup": "Base",
+    "comparison_model": "Detector real base agnostic",
+    "comparison_evaluation": "AGAR-HR validation detection",
+    "comparison_subgroup": "FS",
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": "no",
+    "fallback_level": "other",
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "For the evaluation, we divide our validation set into the class settings All, Base and Few-Shot.",
+    "location": "page 12, Section 4.3 and Table 1",
+    "notes": "Outputs the super-class Colony, not an unknown label. FS combines E. coli and the yeast C. albicans; the bacterial component cannot be separated."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "fine-tuned layers",
+    "component_tags": null,
+    "description": "Compare all-layer Colony training with neck/head or head-only Colony fine-tuning while retaining multiclass features.",
+    "differences": "layers fine-tuned for class-agnostic detection",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "agnostic_layers",
+     "baseline": "all",
+     "levels": [
+      "neck-head",
+      "head"
+     ]
+    },
+    "unclear": [],
+    "quote": "three different strategies are compared for fine-tuning on the same subset for class-agnostic colony detection",
+    "location": "page 15, Table 2",
+    "notes": "Applies to matched detector and pipeline factors. Also captures Table 1 versus Table 3 all-layer/head-only real-data detector comparisons. Multiclass-only baselines have a different prediction target and are not levels here."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "fine-tuned layers",
+    "component_tags": null,
+    "description": "Compare adjacent neck/head and head-only fine-tuning stages in the synthetic pipeline.",
+    "differences": "layers fine-tuned for class-agnostic detection",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "agnostic_layers",
+     "baseline": "neck-head",
+     "levels": [
+      "head"
+     ]
+    },
+    "unclear": [],
+    "quote": "only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "Adjacent step in addition to comparisons against the all-layer baseline."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "feature stage",
+    "component_tags": null,
+    "description": "Compare classification using backbone S1/S2 embeddings with neck P1/P2 embeddings in otherwise matched pipelines.",
+    "differences": "feature extraction stages",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "features",
+     "baseline": "S1-S2",
+     "levels": [
+      "P1-P2"
+     ]
+    },
+    "unclear": [],
+    "quote": "we begin by comparing the features extracted from the neck",
+    "location": "page 15, Section 4.4.1",
+    "notes": "Comparison is feature source within the same architecture, not a different backbone."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-set size",
+    "component_tags": null,
+    "description": "Compare classifiers trained with 100 versus 1000 instance features per class.",
+    "differences": "classifier training instances per class",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "instances",
+     "baseline": "100",
+     "levels": [
+      "1000"
+     ]
+    },
+    "unclear": [],
+    "quote": "using either 100 or 1000 samples for classifier training",
+    "location": "page 14, Section 4.4.1",
+    "notes": "Applies to matched Table 2 and Table 3 pipeline configurations."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-image diversity",
+    "component_tags": null,
+    "description": "Compare one source image per class with more source images for base classes or all classes, holding instance count fixed.",
+    "differences": "classifier feature-source image pool",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "image_pool",
+     "baseline": "1/1",
+     "levels": [
+      "available/1",
+      "available/available"
+     ]
+    },
+    "unclear": [],
+    "quote": "only a single selected image per class are used to extract the features",
+    "location": "page 14, Section 4.4.1",
+    "notes": "Available denotes 20 images per class in Table 2 and the reported All* pool in Table 3."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-image diversity",
+    "component_tags": null,
+    "description": "Increase the FS-class source image pool while retaining the available base-class pool.",
+    "differences": "classifier feature-source image pool",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "image_pool",
+     "baseline": "available/1",
+     "levels": [
+      "available/available"
+     ]
+    },
+    "unclear": [],
+    "quote": "For base classes, features from all 20 real images per class are used for classifier training",
+    "location": "page 15, Section 4.4.1",
+    "notes": "Additional nested image-pool comparison."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training classes",
+    "component_tags": null,
+    "description": "Compare models whose detector learned only base classes with models trained on all classes.",
+    "differences": "detector training classes; number of detector training images",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "classes",
+     "baseline": "base",
+     "levels": [
+      "all"
+     ]
+    },
+    "unclear": [],
+    "quote": "trained on all images of all classes (left) and the base classes (right)",
+    "location": "page 16, Table 3",
+    "notes": "Retrained configurations; not an unseen-class RQ3 test of one trained model."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "synthetic data",
+    "component_tags": null,
+    "description": "Compare full-real-data base-class pipelines with synthetic-pretrained pipelines using only 20 real images per base class.",
+    "differences": "synthetic pretraining; number of real detector training images; available classifier source images",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "data",
+     "baseline": "real",
+     "levels": [
+      "synthetic20"
+     ]
+    },
+    "unclear": [],
+    "quote": "Direct comparison with the pipeline from Table 2",
+    "location": "page 16, Section 4.4.2",
+    "notes": "Not a pure synthetic-data ablation: real training amounts also differ. For 1/1 classifier pools the classifier source-image count is fixed; the remaining two differences still apply."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "contrastive loss",
+    "component_tags": null,
+    "description": "Compare the complete few-shot pipeline with and without the triplet margin contrastive loss at matched shot counts.",
+    "differences": "triplet margin loss",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "CL",
+     "baseline": "no",
+     "levels": [
+      "yes"
+     ]
+    },
+    "unclear": [],
+    "quote": "trained with and without contrastive learning (CL)",
+    "location": "page 16, Table 4",
+    "notes": "CL is a standard loss incorporated as a component of the authors' proposed method."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-set size",
+    "component_tags": null,
+    "description": "Increase the number of FS-class training instances relative to one-shot learning, holding the base-class count fixed.",
+    "differences": "few-shot class training instances",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "shots",
+     "baseline": "1",
+     "levels": [
+      "2",
+      "5",
+      "10",
+      "15",
+      "20",
+      "100"
+     ]
+    },
+    "unclear": [],
+    "quote": "we analyze one- and few-shot detection in combination with the triplet margin loss",
+    "location": "page 16, Section 4.4.3",
+    "notes": "Table 4 supplies additional shot counts beyond those described for the earlier feature-only experiment."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1.",
+    "reports_results": "no",
+    "why_not": "Pipeline diagram; no numerical performance results.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 2.",
+    "reports_results": "no",
+    "why_not": "Generator architecture diagram.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "Examples of synthetic plate images, not quantitative performance.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "Detection and classification architecture diagram.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "no",
+    "why_not": "Contrastive-learning method diagram.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 6.",
+    "reports_results": "no",
+    "why_not": "Corruption examples; printed numbers identify severity levels, not performance.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 7",
+    "reports_results": "no",
+    "why_not": "Performance curves without printed point values. Printed numbers are training settings or metric thresholds; exact scores stated in prose are assigned to text.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 8",
+    "reports_results": "no",
+    "why_not": "Standalone standard-deviation curves; no eligible central performance values.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 9.",
+    "reports_results": "no",
+    "why_not": "Ablation curves without printed performance values; legend numbers specify mosaic sizes and training-image counts.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 10",
+    "reports_results": "no",
+    "why_not": "Real and synthetic image examples only.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 11.",
+    "reports_results": "no",
+    "why_not": "Transfer-performance curves without printed values; no numerical values can be extracted from plotted positions.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 12",
+    "reports_results": "no",
+    "why_not": "Robustness bars without printed performance values; legend numbers specify training-image counts.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 13",
+    "reports_results": "no",
+    "why_not": "Performance curves without printed values. Unqualified exact scores in prose are assigned to text; bounds and approximations are excluded.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation detection"
+    ],
+    "models": [
+     "Detector real all multiclass",
+     "Detector real all agnostic",
+     "Detector real base agnostic"
+    ],
+    "metrics": [
+     "mAP",
+     "AP50"
+    ]
+   },
+   {
+    "source": "Fig. 14",
+    "reports_results": "no",
+    "why_not": "Feature-classification curves without printed values; the exact maximum stated in prose is assigned to text.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 15",
+    "reports_results": "no",
+    "why_not": "Classification curves without printed values; accompanying prose gives only approximate maxima.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 16",
+    "reports_results": "no",
+    "why_not": "Training strategy diagram; numbers are training-set sizes and class counts.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 17",
+    "reports_results": "no",
+    "why_not": "Feature-classification curves without printed absolute performance values.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation detection",
+     "AGAR-HR-C validation detection"
+    ],
+    "models": [
+     "Detector synthetic base multiclass",
+     "Detector synthetic base agnostic all",
+     "Detector synthetic base agnostic neck-head",
+     "Detector synthetic base agnostic head",
+     "S-all-S-100-many",
+     "S-neck-S-100-many",
+     "S-head-S-100-many",
+     "S-all-S-1000-many",
+     "S-neck-S-1000-many",
+     "S-head-S-1000-many",
+     "S-all-P-100-many",
+     "S-neck-P-100-many",
+     "S-head-P-100-many",
+     "S-all-P-1000-many",
+     "S-neck-P-1000-many",
+     "S-head-P-1000-many",
+     "S-all-P-100-one",
+     "S-neck-P-100-one",
+     "S-head-P-100-one",
+     "S-all-P-1000-one",
+     "S-neck-P-1000-one",
+     "S-head-P-1000-one",
+     "S-all-P-100-mixed",
+     "S-neck-P-100-mixed",
+     "S-head-P-100-mixed",
+     "S-all-P-1000-mixed",
+     "S-neck-P-1000-mixed",
+     "S-head-P-1000-mixed"
+    ],
+    "metrics": [
+     "mAP",
+     "AP50",
+     "mAPC"
+    ]
+   },
+   {
+    "source": "Table 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation detection",
+     "AGAR-HR-C validation detection"
+    ],
+    "models": [
+     "Detector real all multiclass",
+     "Detector real base multiclass",
+     "Detector real all agnostic head",
+     "Detector real base agnostic head",
+     "R-all-S-100-many",
+     "R-base-S-100-many",
+     "R-all-S-1000-many",
+     "R-base-S-1000-many",
+     "R-all-P-100-many",
+     "R-base-P-100-many",
+     "R-all-P-1000-many",
+     "R-base-P-1000-many",
+     "R-all-P-100-one",
+     "R-base-P-100-one",
+     "R-all-P-1000-one",
+     "R-base-P-1000-one",
+     "R-all-P-100-mixed",
+     "R-base-P-100-mixed",
+     "R-all-P-1000-mixed",
+     "R-base-P-1000-mixed"
+    ],
+    "metrics": [
+     "mAP",
+     "AP50",
+     "mAPC"
+    ]
+   },
+   {
+    "source": "Table 4",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation detection"
+    ],
+    "models": [
+     "Few-shot 1 no CL",
+     "Few-shot 1 CL",
+     "Few-shot 2 no CL",
+     "Few-shot 2 CL",
+     "Few-shot 5 no CL",
+     "Few-shot 5 CL",
+     "Few-shot 10 no CL",
+     "Few-shot 10 CL",
+     "Few-shot 15 no CL",
+     "Few-shot 15 CL",
+     "Few-shot 20 no CL",
+     "Few-shot 20 CL",
+     "Few-shot 100 no CL",
+     "Few-shot 100 CL"
+    ],
+    "metrics": [
+     "mAP",
+     "AP50"
+    ]
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation detection",
+     "AGAR-HR validation feature classification"
+    ],
+    "models": [
+     "Detector Pawlowski 5",
+     "Detector real all multiclass",
+     "Detector synthetic 100 best",
+     "Feature classifier synthetic one-image best",
+     "Few-shot 100 CL"
+    ],
+    "metrics": [
+     "mAP",
+     "AP50",
+     "Feature classification accuracy"
+    ]
+   }
+  ],
+  "notes": "C. albicans is a yeast, despite the paper calling all five types bacterial. It is excluded from the bacterial class count, but mixed microbial whole-set scores are retained; no fungi-only results are extracted. Genus abbreviations are retained because this paper does not spell them out. The other taxonomic level is the super-class Colony. Intended settings include food hygiene, pharmaceutical/cosmetics hygiene and biomedical research. The original-image total is unclear: AGAR-HR is counted exactly in Table 1, while AGAR-LR and some other dataset sizes are approximate; corruption variants and generated images must not be counted as additional original real images. AGAR-LR and AGAR-V were used experimentally but have no extractable exact numerical performance in the supplied material, so no evaluation/model inventories were generated solely from their unlabeled curves. Figures marked no may visualize performance, but have no eligible printed numerical performance values under the extraction rules. Standalone deltas, approximations, bounds and standard deviations are not treated as absolute model scores. The headline rounded AP50 in the abstract is attributed to the full proposed pipeline with configuration unclear for call 2; it should not overwrite detailed table values. Exact prose repetitions of tables should not be duplicated. The paper does not explicitly document the initial COCO weights for every full-pipeline configuration, although the comparative pretraining description indicates a COCO starting point followed by synthetic-domain pretraining; this should be checked when interpreting pretraining. The FFN-only feature experiments are represented as image encoder plus classifier pipelines because their inputs are learned image embeddings, not handcrafted measurements. Clean mAP and corruption-averaged mAPC are different metric definitions, so no RQ3 acquisition comparison is listed solely from these two unmatched metrics. Table 2/3 classification-loss details are not assumed identical to Table 4's explicitly repeated-seed CL experiment. Table 4's highest-shot CL configuration is designated the full proposed model; lower-shot configurations are variants of the same method."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 45658,
+   "output_tokens": 19660,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 119.9
+}

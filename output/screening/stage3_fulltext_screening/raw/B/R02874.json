@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02874",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "94932073923be0fb",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02874",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "Published on 12 March 2025, within the eligible publication window.",
+    "quote": "Published: 12 March 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The aim of this study was to develop a computational analysis of cell morphology",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Microorganisms, with publication and editorial acceptance information.",
+    "quote": "Microorganisms 2025, 13, 647",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own bacterial detection and classification models using SEM images.",
+    "quote": "We developed a custom-fit computational methodology for measuring the width and length of rod-shaped bacteria",
+    "page": 11
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The detector was evaluated against manually annotated bounding boxes on a separate 50-image test set, reporting mAP of 0.71 and AP50 of 0.88.",
+    "quote": "The performance of the trained model on the test set was average precision, mAP (0.5—0.95) of 0.71, and AP50 of 0.88",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated detector targets L. plantarum bacterial cells, represented by a single manually annotated cell class.",
+    "quote": "We manually annotated the bounding boxes of only full-length bacterial cells (a single class).",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The detector processes real SEM images in which bacterial cells are directly visible; these images were split into training, validation and test sets.",
+    "quote": "Object detection was conducted using images from an SEM magnification of 20,000. The image size was 500 × 500 pixels.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A Faster RCNN neural network with a Resnet-50 backbone processes the SEM images for detection.",
+    "quote": "Faster RCNN [32] architecture was applied with Resnet-50 as the backbone and Feature Pyramid Networks (FPN)",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial cell detection and localization is quantitatively evaluated against manual bounding-box annotations using test-set mAP and AP50.",
+    "quote": "We manually annotated the bounding boxes of only full-length bacterial cells (a single class).",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The separately evaluated acidic-versus-control image classifier predicts the external culture condition (reported test accuracy 0.97), rather than scoring a property of the bacteria against a bacterial reference; it fails E8 and will not be extracted. The bacterial cell detector meets E5–E8 together.",
+  "supporting_quote": "The performance of the trained model on the test set was average precision, mAP (0.5—0.95) of 0.71, and AP50 of 0.88",
+  "quote_page": 5,
+  "confidence": "high",
+  "notes": "Eligibility is established independently by the cell detector. Its evaluation uses an internal dataset split, not external validation. The reported model performance results are on test sets, although validation sets were also used during development."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02874\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"Published on 12 March 2025, within the eligible publication window.\",\n      \"quote\": \"Published: 12 March 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The aim of this study was to develop a computational analysis of cell morphology\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Microorganisms, with publication and editorial acceptance information.\",\n      \"quote\": \"Microorganisms 2025, 13, 647\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own bacterial detection and classification models using SEM images.\",\n      \"quote\": \"We developed a custom-fit computational methodology for measuring the width and length of rod-shaped bacteria\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The detector was evaluated against manually annotated bounding boxes on a separate 50-image test set, reporting mAP of 0.71 and AP50 of 0.88.\",\n      \"quote\": \"The performance of the trained model on the test set was average precision, mAP (0.5—0.95) of 0.71, and AP50 of 0.88\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated detector targets L. plantarum bacterial cells, represented by a single manually annotated cell class.\",\n      \"quote\": \"We manually annotated the bounding boxes of only full-length bacterial cells (a single class).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The detector processes real SEM images in which bacterial cells are directly visible; these images were split into training, validation and test sets.\",\n      \"quote\": \"Object detection was conducted using images from an SEM magnification of 20,000. The image size was 500 × 500 pixels.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A Faster RCNN neural network with a Resnet-50 backbone processes the SEM images for detection.\",\n      \"quote\": \"Faster RCNN [32] architecture was applied with Resnet-50 as the backbone and Feature Pyramid Networks (FPN)\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial cell detection and localization is quantitatively evaluated against manual bounding-box annotations using test-set mAP and AP50.\",\n      \"quote\": \"We manually annotated the bounding boxes of only full-length bacterial cells (a single class).\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The separately evaluated acidic-versus-control image classifier predicts the external culture condition (reported test accuracy 0.97), rather than scoring a property of the bacteria against a bacterial reference; it fails E8 and will not be extracted. The bacterial cell detector meets E5–E8 together.\",\n  \"supporting_quote\": \"The performance of the trained model on the test set was average precision, mAP (0.5—0.95) of 0.71, and AP50 of 0.88\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility is established independently by the cell detector. Its evaluation uses an internal dataset split, not external validation. The reported model performance results are on test sets, although validation sets were also used during development.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02874\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"Published on 12 March 2025, within the eligible publication window.\",\n      \"quote\": \"Published: 12 March 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The aim of this study was to develop a computational analysis of cell morphology\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Microorganisms, with publication and editorial acceptance information.\",\n      \"quote\": \"Microorganisms 2025, 13, 647\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own bacterial detection and classification models using SEM images.\",\n      \"quote\": \"We developed a custom-fit computational methodology for measuring the width and length of rod-shaped bacteria\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The detector was evaluated against manually annotated bounding boxes on a separate 50-image test set, reporting mAP of 0.71 and AP50 of 0.88.\",\n      \"quote\": \"The performance of the trained model on the test set was average precision, mAP (0.5—0.95) of 0.71, and AP50 of 0.88\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated detector targets L. plantarum bacterial cells, represented by a single manually annotated cell class.\",\n      \"quote\": \"We manually annotated the bounding boxes of only full-length bacterial cells (a single class).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The detector processes real SEM images in which bacterial cells are directly visible; these images were split into training, validation and test sets.\",\n      \"quote\": \"Object detection was conducted using images from an SEM magnification of 20,000. The image size was 500 × 500 pixels.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A Faster RCNN neural network with a Resnet-50 backbone processes the SEM images for detection.\",\n      \"quote\": \"Faster RCNN [32] architecture was applied with Resnet-50 as the backbone and Feature Pyramid Networks (FPN)\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial cell detection and localization is quantitatively evaluated against manual bounding-box annotations using test-set mAP and AP50.\",\n      \"quote\": \"We manually annotated the bounding boxes of only full-length bacterial cells (a single class).\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The separately evaluated acidic-versus-control image classifier predicts the external culture condition (reported test accuracy 0.97), rather than scoring a property of the bacteria against a bacterial reference; it fails E8 and will not be extracted. The bacterial cell detector meets E5–E8 together.\",\n  \"supporting_quote\": \"The performance of the trained model on the test set was average precision, mAP (0.5—0.95) of 0.71, and AP50 of 0.88\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility is established independently by the cell detector. Its evaluation uses an internal dataset split, not external validation. The reported model performance results are on test sets, although validation sets were also used during development.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 14574,
+   "output_tokens": 968,
+   "stop_reason": "end_turn",
+   "latency_s": 11.95,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:31.794+00:00",
+   "finished_at": "2026-12-09T23:07:43.744+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "94932073923be0fb",
+   "request_file": "requests/B/R02874.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:43+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

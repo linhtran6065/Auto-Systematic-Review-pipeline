@@ -1,0 +1,115 @@
+{
+ "paper_id": "R05827",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "065e04093c0ce6a8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05827",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is 24 July 2021, within the eligible period.",
+    "quote": "Available online 24 July 2021",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The purpose of this work is to automate the bacterial colony detection and identification process",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Neurocomputing, with journal publication details and an acceptance history.",
+    "quote": "Neurocomputing 470 (2022) 427–431",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops and evaluates colony segmentation and counting models on its own labelled dataset, including architecture and hyperparameter comparisons.",
+    "quote": "The results were collected in two phases: hyperparameter search and best model evaluation.",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The selected model was evaluated on a held-out 20% test split, with numerical counting MAE and pixel precision/recall in Table 3. Table 2 also reports validation performance used for hyperparameter selection.",
+    "quote": "trained on the full training-validation set and evaluated on the test set.",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated targets are bacterial colonies, classified as virulent or avirulent, with separate test results for both classes.",
+    "quote": "for the test set, the model is on average off by 1.048 ‘bvg+’ colony and 0.143 ‘bvg�’ per image.",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The networks take real camera images of Petri dishes containing visible bacterial colonies; evaluation uses held-out images from that collection.",
+    "quote": "A total of 108 images of Petri dishes containing bacterial colonies were obtained from GSK laboratories using the laboratory aCOLyte camera",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "U-Net neural networks process the images, with the best model using a pretrained ResNet-152 encoder.",
+    "quote": "The best performing architecture is the ResNet-152 pre-trained U-Net encoder",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial colony segmentation, classification and counting are quantitatively evaluated against manually annotated masks corrected with a laboratory expert.",
+    "quote": "Bgv+ Test 1.048 0.906 0.927",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "for the test set, the model is on average off by 1.048 ‘bvg+’ colony and 0.143 ‘bvg�’ per image.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "Evaluation is internal: an 80% training-validation and 20% random test split, with four-fold cross-validation for hyperparameter selection. The validation flag concerns Table 2, not the held-out test results in Table 3. Online publication in 2021 precedes the 2022 issue date."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05827\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 24 July 2021, within the eligible period.\",\n      \"quote\": \"Available online 24 July 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The purpose of this work is to automate the bacterial colony detection and identification process\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Neurocomputing, with journal publication details and an acceptance history.\",\n      \"quote\": \"Neurocomputing 470 (2022) 427–431\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates colony segmentation and counting models on its own labelled dataset, including architecture and hyperparameter comparisons.\",\n      \"quote\": \"The results were collected in two phases: hyperparameter search and best model evaluation.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The selected model was evaluated on a held-out 20% test split, with numerical counting MAE and pixel precision/recall in Table 3. Table 2 also reports validation performance used for hyperparameter selection.\",\n      \"quote\": \"trained on the full training-validation set and evaluated on the test set.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets are bacterial colonies, classified as virulent or avirulent, with separate test results for both classes.\",\n      \"quote\": \"for the test set, the model is on average off by 1.048 ‘bvg+’ colony and 0.143 ‘bvg�’ per image.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The networks take real camera images of Petri dishes containing visible bacterial colonies; evaluation uses held-out images from that collection.\",\n      \"quote\": \"A total of 108 images of Petri dishes containing bacterial colonies were obtained from GSK laboratories using the laboratory aCOLyte camera\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"U-Net neural networks process the images, with the best model using a pretrained ResNet-152 encoder.\",\n      \"quote\": \"The best performing architecture is the ResNet-152 pre-trained U-Net encoder\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial colony segmentation, classification and counting are quantitatively evaluated against manually annotated masks corrected with a laboratory expert.\",\n      \"quote\": \"Bgv+ Test 1.048 0.906 0.927\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"for the test set, the model is on average off by 1.048 ‘bvg+’ colony and 0.143 ‘bvg�’ per image.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation is internal: an 80% training-validation and 20% random test split, with four-fold cross-validation for hyperparameter selection. The validation flag concerns Table 2, not the held-out test results in Table 3. Online publication in 2021 precedes the 2022 issue date.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05827\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 24 July 2021, within the eligible period.\",\n      \"quote\": \"Available online 24 July 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The purpose of this work is to automate the bacterial colony detection and identification process\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Neurocomputing, with journal publication details and an acceptance history.\",\n      \"quote\": \"Neurocomputing 470 (2022) 427–431\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates colony segmentation and counting models on its own labelled dataset, including architecture and hyperparameter comparisons.\",\n      \"quote\": \"The results were collected in two phases: hyperparameter search and best model evaluation.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The selected model was evaluated on a held-out 20% test split, with numerical counting MAE and pixel precision/recall in Table 3. Table 2 also reports validation performance used for hyperparameter selection.\",\n      \"quote\": \"trained on the full training-validation set and evaluated on the test set.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets are bacterial colonies, classified as virulent or avirulent, with separate test results for both classes.\",\n      \"quote\": \"for the test set, the model is on average off by 1.048 ‘bvg+’ colony and 0.143 ‘bvg�’ per image.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The networks take real camera images of Petri dishes containing visible bacterial colonies; evaluation uses held-out images from that collection.\",\n      \"quote\": \"A total of 108 images of Petri dishes containing bacterial colonies were obtained from GSK laboratories using the laboratory aCOLyte camera\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"U-Net neural networks process the images, with the best model using a pretrained ResNet-152 encoder.\",\n      \"quote\": \"The best performing architecture is the ResNet-152 pre-trained U-Net encoder\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial colony segmentation, classification and counting are quantitatively evaluated against manually annotated masks corrected with a laboratory expert.\",\n      \"quote\": \"Bgv+ Test 1.048 0.906 0.927\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"for the test set, the model is on average off by 1.048 ‘bvg+’ colony and 0.143 ‘bvg�’ per image.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation is internal: an 80% training-validation and 20% random test split, with four-fold cross-validation for hyperparameter selection. The validation flag concerns Table 2, not the held-out test results in Table 3. Online publication in 2021 precedes the 2022 issue date.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 12696,
+   "output_tokens": 939,
+   "stop_reason": "end_turn",
+   "latency_s": 9.682,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:34.970+00:00",
+   "finished_at": "2026-12-09T23:09:44.652+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "065e04093c0ce6a8",
+   "request_file": "requests/B/R05827.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:44+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

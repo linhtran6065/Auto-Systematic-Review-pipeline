@@ -1,0 +1,123 @@
+# Eligibility criteria for full-text screening (stage 3); also used, leniently, for title/abstract screening (stage 2).
+#
+# Source: the review design record (not in this repository), section 7 (criteria v2.0: §7.1 how to apply them, §7.2 the criteria
+# table, §7.3 the rules across codes, §7.5 the terms). The wording is the design record's, with small clarifications so
+# that an AI reviewer, who sees only the converted main text of each paper, applies it the same way a person would.
+#
+# how_to_apply rule 8 holds the design record's borderline rules (§7.3), added 10 Dec 2026 (the criteria themselves, v2.0, are
+# unchanged).
+#
+# Editing:
+# - The prompt (input/prompts/screening_prompt.md) is topic-neutral: everything specific to this review is in this file.
+# - One [[criterion]] block per criterion, in the order they are applied. Each has: code (unique; letters, digits,
+#   "_", "." or "-"), name, question, yes_when, no_when, rules ("" if none).
+# - The decision rule is applied by the code, not by the models: any "no" -> exclude (with the first "no" code);
+#   otherwise any "unclear" -> unsure (a person decides); otherwise include.
+# - Flags are a structured list in every answer (flags + partly_eligible_note, see how_to_apply rule 6), not text in notes.
+# - After any change, raise [criteria] version and record the change in the design record's amendment log (§15).
+
+[review]
+title    = "Deep learning for the analysis of bacteria in images: a systematic review"
+question = "How accurately and robustly do deep learning models analyse bacteria in images?"
+context  = """
+Scope: primary studies, published as journal articles from 2015 onwards, that develop or evaluate deep learning models (neural networks) that analyse images of bacteria (any taxon, from any sample: clinical, food, environmental or laboratory culture) to classify or identify, detect, segment, count or track bacteria, or to test antimicrobial susceptibility by judging growth or inhibition, with performance measured against a reference standard. The literature search was run on 13 October 2026.
+
+Terms used in the criteria:
+- Tasks. Classification / identification: assigning an image or object to a class, e.g. a species, Gram type, or growth / no growth. Detection: finding and locating objects (cells, colonies), usually with boxes. Segmentation: outlining the exact pixels that belong to each object or class. Counting / quantification: estimating how many objects there are, or how much (coverage, biomass, CFU = colony-forming units, a count of viable bacteria). Tracking: following the same cells or objects across video frames. AST: antimicrobial susceptibility testing, i.e. whether an antibiotic stops the bacteria growing (MIC = the lowest antibiotic concentration that stops visible growth; S/I/R = susceptible / intermediate / resistant).
+- Metrics that compare a model's output with ground truth: accuracy; sensitivity / specificity; precision / recall; F1; AUC (area under the ROC curve); mAP (mean average precision, the standard detection score, at an IoU threshold such as mAP@0.5); IoU / Dice (overlap between predicted and true regions); MAE / RMSE / R² (error in counts or amounts).
+- Reference standard (ground truth): what the model's output is scored against, e.g. MALDI-TOF (a mass-spectrometry identification method) or another laboratory identification, culture, sequencing / PCR, expert annotation, a known strain, or dataset labels.
+- Evaluation data. Apparent performance: measured on the same data used to train the model (over-optimistic). Validation set: data used to check the model during development, often also for tuning. Held-out (random) split: part of the dataset set aside for testing; internal, never "different data". Cross-validation: repeatedly splitting the data into training and test parts and averaging the results. External validation: evaluation on data collected separately, e.g. at another time, place or setting, or by other investigators.
+- Images and models. Hyperspectral image: an image with many wavelength channels per pixel. ROI mean spectrum: one averaged spectrum taken from a region of an image (a 1D signal, not an image). Speckle / scatter pattern: light patterns produced by a sample, in which the bacteria themselves are not visible. GAN (generative adversarial network): a model that creates synthetic images. Feature extractor: a network used to turn images into numbers that another classifier then uses.
+- Preprint / author manuscript: a version of a paper before (or outside) journal publication.
+"""
+
+[criteria]
+version      = "2.0"
+how_to_apply = """
+1. Answer every criterion, in the order listed (E1, E2, E3, E4a, E4b, E5, E6, E7, E8): report-level checks first, then the study design, then the scope. Do not stop at the first "no": answer all of them, each from its own evidence. The first criterion answered "no" becomes the exclusion code.
+2. Every paper ends as include or exclude. "unclear" is not a final outcome: it passes the paper to a person, who decides.
+3. A question that cannot be answered from the report (its full text and supplementary material) is answered "no": start the reason with "not determinable from the report" and add the flag not_determinable (such papers are listed as near-miss exclusions). Use this wording and this flag only for this case.
+4. You receive only the main text (usually without the reference list), not the supplementary material. If the text says that the information that decides a criterion is in the supplementary material (or, for E7, in a cited methods paper), and the text itself does not settle it, answer "unclear" so that a person can check that material. Answer "unclear" also when the text is damaged or incomplete at the point that decides a criterion (e.g. a missing first page or results table, unreadable characters).
+5. Partly eligible studies: a study is included if at least one quantitatively evaluated analysis (a model, a task and its evaluated result) meets all of E5-E8 together. Answer E5-E8 for that analysis, and add the flag partly_eligible if the study also contains evaluated analyses that do not meet E5-E8; say in partly_eligible_note which they are (they will not be extracted). Criteria met only by different analyses do not add up: if no single analysis meets all of E5-E8, answer E5-E8 for the analysis that gets furthest through them in order, so that the first criterion it fails is answered "no".
+6. Flags (the screening log): list in flags every flag that applies, or [] if none: partly_eligible (rule 5); results_not_usable (E4b); validation_possibly_used_for_tuning (E4b); not_determinable (rule 3). partly_eligible_note: which evaluated analyses do not meet E5-E8 when partly_eligible applies, otherwise "". Flags are recorded whatever the decision.
+7. Several reports of the same study, and duplicates, are handled by people: they are not reasons to exclude.
+8. Borderline cases (rules for cases the codes do not settle on their own):
+   - No model at all (a wet-lab, assay or human-reader study): the first "no" is E4a.
+   - E5, host cells marked by bacteria: a host-cell class judged from the bacteria on or in it (e.g. clue cells, infected cells) is a bacterial class. The study is partly eligible: only that class counts.
+   - E6, host tissue: a disease judged only from the host tissue (leaf lesions, tissue photographs, X-rays) fails E6, even when the disease is bacterial. The bacteria themselves are not imaged.
+   - E7, architecture not named: a network the authors built and trained in a deep-learning framework counts as deep learning, even when its architecture is described only elsewhere; so does a tool documented as a trained CNN. Unconfirmed commercial "AI" still fails E7.
+   - E8, external conditions: a model that decodes a condition the bacteria record (e.g. an input level), and never scores the bacteria themselves, fails E8.
+   - Which flags apply: not_determinable only when the deciding "no" is itself not determinable; partly_eligible not when the only ineligible parts are classical comparators (E7 allows them); validation_possibly_used_for_tuning only for validation-set results.
+"""
+
+[[criterion]]
+code     = "E1"
+name     = "Date"
+question = "Was the article published from 2015 to the search date (13 October 2026)?"
+yes_when = "Its earliest publication date (online first) is on or after 1 January 2015."
+no_when  = "It was published earlier."
+rules    = """Use the earliest date shown on the article (e.g. "first published online" before the issue date). Received, revised and accepted dates are not publication dates. If the text shows no publication date or year at all, answer "unclear"."""
+
+[[criterion]]
+code     = "E2"
+name     = "Language"
+question = "Is the full text in English?"
+yes_when = "The full text is in English."
+no_when  = "The full text is not in English."
+rules    = """If an English edition of the same article exists, use it. Judge the language of the full text, not of the abstract alone. If the text you received is not in English but says that an English edition exists, answer "unclear" (a person obtains it)."""
+
+[[criterion]]
+code     = "E3"
+name     = "Publication type"
+question = "Is it a peer-reviewed journal article?"
+yes_when = "A journal article reporting original research."
+no_when  = "A conference paper or proceedings paper, an abstract, a poster, a preprint, a thesis or a book chapter."
+rules    = """A journal article that extends a conference paper: yes (the conference version is linked as a secondary report). A local PDF that is a preprint or author manuscript of a published journal article: yes (extraction then uses the published version where possible); accepted manuscripts, "journal pre-proof" and "article in press" versions of journal articles count as journal articles. A preprint whose text shows no sign that it was published in a journal: "unclear" (a person checks whether a journal version exists; do not rely on memory). Judge the type of publication, not words in its name: a journal may be called "Proceedings of ...", and conference proceedings may appear in a journal-like series. E3 is about the publication type only: reviews, editorials, letters and other non-research articles published in journals are judged under E4a, so they are "yes" here."""
+
+[[criterion]]
+code     = "E4a"
+name     = "Study type"
+question = "Is it a primary study that develops and/or evaluates a model?"
+yes_when = "Original model development or evaluation."
+no_when  = "A review, survey, editorial, commentary, letter or protocol with no data; results taken only from the authors' earlier work."
+rules    = """Judge by content: an article of one of these types that also reports its own original model development or evaluation with data is a primary study ("yes"). An article whose results are all taken from the authors' earlier publications is "no"."""
+
+[[criterion]]
+code     = "E4b"
+name     = "Evaluation"
+question = "Was the model's performance evaluated quantitatively on data not used to fit its parameters?"
+yes_when = "A quantitative evaluation on test, validation or cross-validation data."
+no_when  = "Apparent (training-set-only) results; no quantitative evaluation."
+rules    = """Validation: results on a validation set count if they are reported as performance results; add the flag validation_possibly_used_for_tuning. Quantitative evaluation: any metric comparing the model's output with ground truth (see the metrics in the terms). A detection limit or time-to-result counts only if it was derived by comparing the output with a reference. Evaluated, but the numbers are unusable (e.g. results shown only in a figure): "yes", and add the flag results_not_usable (the figure will be digitised or the authors contacted)."""
+
+[[criterion]]
+code     = "E5"
+name     = "Population"
+question = "Is at least one evaluated target bacterial?"
+yes_when = "A bacterial class, object, segment or count is covered by an evaluated result (overall or per class)."
+no_when  = "Only fungi, viruses, parasites, eukaryotic algae or host cells are analysed; or bacteria appear in the images but no evaluated result covers them."
+rules    = """Cyanobacteria and mycobacteria count as bacteria. Only eukaryotic algae (e.g. diatoms, green algae) are excluded. Multi-organism datasets: "yes" if the evaluated class list contains a bacterial class."""
+
+[[criterion]]
+code     = "E6"
+name     = "Image input"
+question = "Is the model input an image or video in which bacteria are visible, evaluated on real images?"
+yes_when = "Bacterial cells, colonies, aggregates, biofilms, mats, growth or their motion are directly imaged at the resolution used, and the image itself is the input."
+no_when  = "Non-image data (sequences, mass spectra, Raman/IR spectra, sensor or tabular data); 1D signals extracted from images (e.g. ROI mean spectra); speckle or scatter patterns; only diffuse turbidity, colour change or host-tissue appearance used; synthetic images only at evaluation."
+rules    = """Individual cells need not be resolved if aggregates or growth are visible. "yes" when colonies, pellets, biofilm or other growth are visible as objects or regions and are the model's target. Synthetic images used only for training: "yes"; "synthetic images only at evaluation" means the model was evaluated only on synthetic or simulated images, never on real ones. Hyperspectral images used as images: "yes". The image itself (its pixels, patches or frames) must be the model's input: a model fed only with numbers measured from the image (e.g. a mean spectrum, or shape or colour features computed by classical image processing) does not take the image as input."""
+
+[[criterion]]
+code     = "E7"
+name     = "Model"
+question = "Does a deep learning model (a neural network) process the image?"
+yes_when = "Deep learning alone, or as a feature extractor for another classifier."
+no_when  = "Only classical machine learning or classical image processing; no AI; hardware or optics only; deep learning not confirmed."
+rules    = """Deep learning is confirmed when the text describes or names a neural network that processes the image (its architecture, or a named network such as a CNN, U-Net, ResNet or YOLO). A label alone ("AI", "intelligent", "deep learning", "machine learning") with no network described does not confirm it. A commercial product or "AI" with no method described: check the supplement and cited methods papers; if still unconfirmed, "no" with the reason "deep learning not confirmed". You see only the main text: if the method is not described there but the text points to a supplement or a cited methods paper for it, answer "unclear" (a person checks them); if it points nowhere, answer "no" ("deep learning not confirmed"). Classical models may appear only as comparators: they do not matter if a neural network processes the image in the evaluated analysis."""
+
+[[criterion]]
+code     = "E8"
+name     = "Task"
+question = "Is at least one quantitatively evaluated task an analysis task about the bacteria?"
+yes_when = "Classify or identify, detect, segment, count (including quantification against an independent reference) or track bacteria, or AST by judging growth or inhibition."
+no_when  = "Only image generation or enhancement judged on image quality; only locating discs or labels; only predicting non-bacterial outcomes or external conditions."
+rules    = """The target must be a property of the bacteria: identity, location, boundary, count, growth or inhibition, motility. Correlation with an experimental condition (time, concentration) is not a reference: e.g. showing that a predicted quantity rises with incubation time or drug concentration is not an evaluation against a reference. GAN data generation validated by detector performance: "yes"."""

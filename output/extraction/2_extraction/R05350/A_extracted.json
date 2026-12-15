@@ -1,0 +1,859 @@
+{
+ "paper_id": "R05350",
+ "reader": "A",
+ "fields_version": "4.4",
+ "pages_from": {
+  "1": "200dpi",
+  "2": "200dpi",
+  "3": "200dpi",
+  "4": "200dpi",
+  "5": "200dpi",
+  "6": "200dpi",
+  "7": "200dpi",
+  "8": "200dpi",
+  "9": "200dpi"
+ },
+ "study": {
+  "first_author": {
+   "value": "Zaizen",
+   "status": "reported",
+   "quote": "Yoshiaki Zaizen ^{1,2,†}, Yuki Kanahori ^{1,†}",
+   "location": "page 1, author list"
+  },
+  "publication_year": {
+   "value": 2022,
+   "status": "reported",
+   "quote": "Published: 14 March 2022",
+   "location": "page 1, dates"
+  },
+  "title": {
+   "value": "Deep-Learning-Aided Detection of Mycobacteria in Pathology Specimens Increases the Sensitivity in Early Diagnosis of Pulmonary Tuberculosis Compared with Bacteriology Tests",
+   "status": "reported",
+   "quote": "Deep-Learning-Aided Detection of Mycobacteria in Pathology Specimens Increases the Sensitivity in Early Diagnosis of Pulmonary Tuberculosis Compared with Bacteriology Tests",
+   "location": "page 1, title"
+  },
+  "study_aim": {
+   "value": "To detect acid-fast bacilli in whole-slide images of Ziehl–Neelsen stained transbronchial lung biopsies with a CNN, supporting pathological diagnosis of mycobacteriosis compared with bacteriology.",
+   "status": "reported",
+   "quote": "This study compared bacteriology and AI-supported pathology in TBLB to validate the clinical usefulness of AI in supporting the pathological diagnosis of mycobacteriosis.",
+   "location": "page 2, Introduction"
+  },
+  "organisms": {
+   "value": "acid-fast bacilli (Mycobacterium tuberculosis; nontuberculous mycobacteria, Mycobacterium avium complex)",
+   "status": "reported",
+   "quote": "Short bacilli, with a length of 2–10 µm and a width of 0.3–0.6 µm, which stained red on Ziehl–Neelsen staining, were annotated as AFB.",
+   "location": "page 2, Annotation"
+  },
+  "taxonomic_levels": {
+   "value": [
+    "gram_type"
+   ],
+   "status": "unclear",
+   "quote": "we annotated the AFB and two patterns of artifacts in the WSI as training data for AI",
+   "location": "page 2, Annotation"
+  },
+  "n_bacterial_classes": {
+   "value": 1,
+   "status": "reported",
+   "quote": "we annotated the AFB and two patterns of artifacts in the WSI as training data for AI",
+   "location": "page 2, Annotation"
+  },
+  "sample_type": {
+   "value": "Ziehl–Neelsen stained transbronchial lung biopsy tissue sections (validation); Ziehl–Neelsen stained autopsy lung sections and surgical lung, lymph node needle and bone marrow biopsy sections (training)",
+   "status": "reported",
+   "quote": "eight surgical lung biopsies, 20 TBLBs, six transbronchial mediastinal lymph node needle biopsies, and six bone marrow clots or bone marrow biopsies",
+   "location": "page 2, Study Subjects"
+  },
+  "specimen_source": {
+   "value": "clinical",
+   "status": "reported",
+   "quote": "In the 42 patients who underwent bronchoscopy due to suspected mycobacteriosis, or to rule out mycobacteriosis",
+   "location": "page 4, Validation"
+  },
+  "setting": {
+   "value": "clinical_laboratory",
+   "status": "reported",
+   "quote": "to validate the clinical usefulness of AI in supporting the pathological diagnosis of mycobacteriosis",
+   "location": "page 2, Introduction"
+  },
+  "image_family": {
+   "value": "histology_whole_slide",
+   "status": "reported",
+   "quote": "We scanned the Ziehl–Neelsen stained tissues at 400× magnification using Motic EasyScan (Motic, Hong Kong, China), and processed them into WSI.",
+   "location": "page 2, Study Subjects"
+  },
+  "other_image_types": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "modality_and_device": {
+   "value": "bright-field whole slide scanner (Motic EasyScan)",
+   "status": "reported",
+   "quote": "We scanned the Ziehl–Neelsen stained tissues at 400× magnification using Motic EasyScan (Motic, Hong Kong, China)",
+   "location": "page 2, Study Subjects"
+  },
+  "magnification_resolution": {
+   "value": "scanned at 400x; WSI resolution 0.25 µm/px; training patches 256 x 256, inference tiles 896 x 896",
+   "status": "reported",
+   "quote": "To account for the small size of AFB, the WSI resolution was set at 0.25 μm/px.",
+   "location": "page 3, Construction of AI-Assisted Pathology"
+  },
+  "stain_or_medium": {
+   "value": "Ziehl–Neelsen",
+   "status": "reported",
+   "quote": "We scanned the Ziehl–Neelsen stained tissues at 400× magnification",
+   "location": "page 2, Study Subjects"
+  },
+  "video": {
+   "value": "no",
+   "status": "reported",
+   "quote": "We scanned the Ziehl–Neelsen stained tissues at 400× magnification using Motic EasyScan",
+   "location": "page 2, Study Subjects"
+  },
+  "imaging_time_point": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "primary_task": {
+   "value": "classification",
+   "status": "unclear",
+   "quote": "a positive slide contained at least one true positive annotation, and a negative slide contained no true positives",
+   "location": "page 4, Validation"
+  },
+  "model_family": {
+   "value": "cnn_classifier",
+   "status": "unclear",
+   "quote": "This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet backbone with the firt max pooling layer removed, and with a custom semantic segmentation head.",
+   "location": "page 3, Construction of AI-Assisted Pathology"
+  },
+  "proposed_model_architecture": {
+   "value": "HALO AI: DenseNet-121 backbone (first max pooling removed) with custom semantic segmentation head (MXNet)",
+   "status": "reported",
+   "quote": "This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet backbone with the firt max pooling layer removed, and with a custom semantic segmentation head.",
+   "location": "page 3, Construction of AI-Assisted Pathology"
+  },
+  "pretraining": {
+   "value": "natural_and_domain_images",
+   "status": "reported",
+   "quote": "we tried to build an AI algorithm that could detect AFB by transfer learning from an AI trained to detect malignant diseases",
+   "location": "page 3, Construction of AI-Assisted Pathology"
+  },
+  "datasets": {
+   "value": "own data",
+   "status": "reported",
+   "quote": "We selected two representative autopsy cases of pulmonary TB as training data to develop AI-assisted detection of AFB from tissues.",
+   "location": "page 2, Study Subjects"
+  },
+  "n_images_total": {
+   "value": null,
+   "status": "unclear",
+   "quote": "In these autopsy cases, we used one typical section where numerous AFBs were detected by Ziehl–Neelsen staining.",
+   "location": "page 2, Study Subjects"
+  },
+  "n_independent_units": {
+   "value": 84,
+   "status": "unclear",
+   "quote": "Additionally, we randomly selected 40 cases who underwent biopsy and had no AFB on Ziehl–Neelsen staining",
+   "location": "page 2, Study Subjects"
+  },
+  "independent_unit_type": {
+   "value": "patient",
+   "status": "reported",
+   "quote": "The information of the 42 patients used for AI validation study is shown in Table 1.",
+   "location": "page 5, Patient Characteristics"
+  },
+  "data_split_method": {
+   "value": "trained on 2 TB autopsy cases and 40 AFB-negative biopsy cases; validated on a separate cohort of consecutive bronchoscopy patients not used for training (42 patients in results; 14 in methods)",
+   "status": "reported",
+   "quote": "Subsequently, 14 consecutive cases that were not used as training data were selected as validation data; these patients underwent bronchoscopy to diagnose mycobacteria.",
+   "location": "page 2, Study Subjects"
+  },
+  "missing_or_excluded_data": {
+   "value": "some cases withdrew during follow-up; NAAT not reported for two follow-up cases",
+   "status": "reported",
+   "quote": "Some cases withdrew during follow-up.",
+   "location": "page 5, Table 1 footnote"
+  },
+  "augmentation_used": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "were further augmented with random rotations and shifts in hue, saturation, contrast, and brightness",
+   "location": "page 3, Construction of AI-Assisted Pathology"
+  },
+  "code_available": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "data_available": {
+   "value": "no",
+   "status": "reported",
+   "quote": "The data that support the findings of this study are available from the corresponding author upon reasonable request.",
+   "location": "page 9, Data Availability Statement"
+  },
+  "results_in_supplement": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  }
+ },
+ "evaluations": [
+  {
+   "name": "Bronchoscopy validation cohort (42 patients)",
+   "dataset": "own data",
+   "evaluation_set": "validation cohort of 42 patients who underwent bronchoscopy (16 mycobacteriosis, 26 non-mycobacteriosis), TBLB WSIs",
+   "evaluation_design": "external",
+   "split_level": "independent_unit",
+   "n_evaluation_units": 42,
+   "evaluation_unit": "sample_specimen",
+   "reference_standard_method": "other",
+   "reference_standard_establishes": "presence_growth",
+   "validation_possibly_used_for_tuning": "no",
+   "sample_realism": "routine_real_world",
+   "prospective_workflow": "no",
+   "unclear": [
+    "evaluation_design",
+    "n_evaluation_units",
+    "reference_standard_method",
+    "prospective_workflow"
+   ],
+   "quote": "The histopathological and bacteriological examinations sensitivities were compared with the final diagnosis (ground truth), which defined true positives as patients with a confirmed diagnosis of mycobacteriosis",
+   "location": "page 4, Validation of the AI-Assisted Pathology",
+   "notes": "Units are patients. Methods say 14 consecutive validation cases, results/Table 1 say 42 patients. Cohort is a separately selected consecutive bronchoscopy cohort, not a split of the training cases (training: autopsy and AFB-negative biopsies), same institution apparently; coded external with uncertainty. Reference standard: final clinical diagnosis of mycobacteriosis (bacteriological tests per guidelines: smear, culture, NAAT, plus follow-up); AFB annotation truth judged by expert consensus. Prospective status not stated."
+  }
+ ],
+ "models": [
+  {
+   "name": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "model": "HALO AI (DenseNet-121 with semantic segmentation head)",
+   "model_role": "proposed",
+   "setting": "slide called positive when at least one AI-detected AFB annotation is confirmed as true positive by expert consensus",
+   "unclear": [],
+   "quote": "For each annotation the AI recognized as AFB, six evaluators (YZ, YK, SI, YK, HSY, and JF) determined by consensus whether it was a true or false positive.",
+   "location": "page 4, Validation of the AI-Assisted Pathology",
+   "notes": "Results are of AI-supported pathology: AI detections filtered by experts (experts only remove false positives; they cannot add AFB the AI missed). No standalone model metric is reported (approx. 200–500 false positives per true positive). Pathology without AI and bacteriology tests are human/laboratory comparators, not models, and are not listed."
+  }
+ ],
+ "metrics": [
+  {
+   "name": "sensitivity (patient-level)",
+   "task": "classification",
+   "target": "mycobacteriosis positive vs negative per patient (AFB-positive slide)",
+   "metric": "sensitivity_recall",
+   "metric_as_reported": "sensitivity: share of patients with final diagnosis of mycobacteriosis whose slide was AFB-positive with AI support",
+   "direction": null,
+   "unit_of_analysis": "sample_specimen",
+   "unclear": [],
+   "quote": "When limited to TB, AI-supported pathology had significantly better sensitivity compared with bacteriological testing using bronchoscopy (86% vs. 29%; p = 0.046).",
+   "location": "page 6, section 3.4",
+   "notes": "Positive rates in the mycobacteriosis groups of Tables 2 and 3 are the sensitivities (TB, NTM infection, all mycobacteriosis); text also gives 86% for the 7 patients without consolidation or cavity."
+  },
+  {
+   "name": "specificity (patient-level)",
+   "task": "classification",
+   "target": "mycobacteriosis positive vs negative per patient (AFB-positive slide)",
+   "metric": "specificity",
+   "metric_as_reported": "specificity of AI-supported pathology versus final diagnosis",
+   "direction": null,
+   "unit_of_analysis": "sample_specimen",
+   "unclear": [],
+   "quote": "Furthermore, the specificity of AI-supported pathology in this study was 100%.",
+   "location": "page 7, Discussion",
+   "notes": "Consistent with 0/26 positives in the non-mycobacteriosis group (Tables 2, 3)."
+  }
+ ],
+ "comparisons": [
+  {
+   "rq": "rq3_difference",
+   "factor_type": "manifestation",
+   "sub_category": "unseen species",
+   "component_tags": null,
+   "description": "The same AI-supported pathology on TB patients (AFB-positive training data were TB autopsy cases only) versus NTM infection patients (no NTM in training).",
+   "differences": "mycobacterial species not represented in training (NTM vs TB)",
+   "baseline_model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "baseline_evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "baseline_subgroup": "TB",
+   "comparison_model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "comparison_evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "comparison_subgroup": "NTM infection",
+   "same_model": "yes",
+   "novelty_flag": null,
+   "reject_option": null,
+   "fallback_level": null,
+   "open_set_metric": null,
+   "unclear": [
+    "factor_type"
+   ],
+   "quote": "only autopsy cases of TB were used as AFB-positive training data to construct the AI; additionally, NTM patients were not used as training data",
+   "location": "page 8, Discussion (limitations)",
+   "notes": "The model's output class is AFB in general, so NTM are untrained members of the target class (coded manifestation); could alternatively be seen as new_class. Paper states NTM sensitivity was lower than TB.",
+   "one_factor": "yes"
+  }
+ ],
+ "comparisons_as_given": [
+  {
+   "rq": "rq3_difference",
+   "factor_type": "manifestation",
+   "sub_category": "unseen species",
+   "component_tags": null,
+   "description": "The same AI-supported pathology on TB patients (AFB-positive training data were TB autopsy cases only) versus NTM infection patients (no NTM in training).",
+   "differences": "mycobacterial species not represented in training (NTM vs TB)",
+   "baseline_model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "baseline_evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "baseline_subgroup": "TB",
+   "comparison_model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "comparison_evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "comparison_subgroup": "NTM infection",
+   "same_model": "yes",
+   "novelty_flag": null,
+   "reject_option": null,
+   "fallback_level": null,
+   "open_set_metric": null,
+   "unclear": [
+    "factor_type"
+   ],
+   "quote": "only autopsy cases of TB were used as AFB-positive training data to construct the AI; additionally, NTM patients were not used as training data",
+   "location": "page 8, Discussion (limitations)",
+   "notes": "The model's output class is AFB in general, so NTM are untrained members of the target class (coded manifestation); could alternatively be seen as new_class. Paper states NTM sensitivity was lower than TB."
+  }
+ ],
+ "results": [
+  {
+   "from": "T2 r1 c3-c6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Numbers of patients per group (7, 7, 16, 26).",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "(4 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T2 r2-r4 c3-c6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Bacteriological tests (smear, culture, NAAT) on bronchial lavage fluid. These are not deep learning models, so they are not results.",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "(12 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T2 r5 c3-c6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Pathologist without AI: a human reader, not a model.",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "(4 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T2 r6 c3-c5",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Numbers of positive patients with AI-supported pathology (6, 3, 11). The percentages in the same cells are recorded separately as sensitivity.",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "(3 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T2 r6 c3",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "sensitivity (patient-level)",
+   "scope": "subgroup",
+   "subgroup": "TB (n = 7)",
+   "value": 86,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "6 of 7 TB patients positive.",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "6 (86%)",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "T2 r6 c4",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "sensitivity (patient-level)",
+   "scope": "subgroup",
+   "subgroup": "NTM infection (n = 7)",
+   "value": 43,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "3 of 7 NTM patients positive.",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "3 (43%)",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "T2 r6 c5",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "sensitivity (patient-level)",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 69,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "11 of 16 patients with mycobacteriosis positive.",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "11 (69%)",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "T2 r6 c6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "confusion_matrix_cell",
+   "unclear": [],
+   "notes": "0 (0%) false positives among the 26 non-mycobacteriosis patients. The text states specificity 100%, recorded from p7.",
+   "source": "Table 2",
+   "page": 6,
+   "printed": "0 (0%)",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "T3 r1-r4 c2-c3",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Bacteriology results ('smear or culture' and 'all bacteriology'). These are not models.",
+   "source": "Table 3",
+   "page": 6,
+   "printed": "(8 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T3 r1-r3 c4",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Counts of positive patients with AI-supported pathology (6, 3, 11).",
+   "source": "Table 3",
+   "page": 6,
+   "printed": "(3 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T3 r1 c4",
+   "quote": "",
+   "repeats": "T2 r6 c3",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "sensitivity (patient-level)",
+   "scope": "subgroup",
+   "subgroup": "TB (n = 7)",
+   "value": 86,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "Table 3",
+   "page": 6,
+   "printed": "6 (86%)",
+   "value_found_in_cell": true,
+   "repeats_printed": "6 (86%)",
+   "repeat_agrees": true,
+   "is_result": false
+  },
+  {
+   "from": "T3 r2 c4",
+   "quote": "",
+   "repeats": "T2 r6 c4",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "sensitivity (patient-level)",
+   "scope": "subgroup",
+   "subgroup": "NTM infection (n = 7)",
+   "value": 43,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "Table 3",
+   "page": 6,
+   "printed": "3 (43%)",
+   "value_found_in_cell": true,
+   "repeats_printed": "3 (43%)",
+   "repeat_agrees": true,
+   "is_result": false
+  },
+  {
+   "from": "T3 r3 c4",
+   "quote": "",
+   "repeats": "T2 r6 c5",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "sensitivity (patient-level)",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 69,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "",
+   "source": "Table 3",
+   "page": 6,
+   "printed": "11 (69%)",
+   "value_found_in_cell": true,
+   "repeats_printed": "11 (69%)",
+   "repeat_agrees": true,
+   "is_result": false
+  },
+  {
+   "from": "T3 r4 c4",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "confusion_matrix_cell",
+   "unclear": [],
+   "notes": "0 (0%) positives among 26 non-mycobacteriosis patients.",
+   "source": "Table 3",
+   "page": 6,
+   "printed": "0 (0%)",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "T3 r1-r3 c5-c6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "statistic",
+   "unclear": [],
+   "notes": "McNemar p-values for bacteriology vs. AI-supported pathology.",
+   "source": "Table 3",
+   "page": 6,
+   "printed": "(6 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "p7",
+   "quote": "In the seven patients with mycobacteriosis and no evidence of progressive disease, such as consolidation or cavitary formation on radiology, the sensitivity of AI-supported pathology was 86%",
+   "repeats": "",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "sensitivity (patient-level)",
+   "scope": "subgroup",
+   "subgroup": "mycobacteriosis without consolidation or cavity on CT (n = 7)",
+   "value": 86,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "Also stated in the abstract. Bacteriology in the same subgroup was 29% (p = 0.046); bacteriology is not a model.",
+   "source": "text",
+   "page": 7,
+   "printed": "In the seven patients with mycobacteriosis and no evidence of progressive disease, such as consolidation or cavitary formation on radiology, the sensitivity of AI-supported pathology was 86%",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p7",
+   "quote": "which was significantly higher than that of bacteriological tests (29%, p = 0.046)",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "statistic",
+   "unclear": [],
+   "notes": "p-value and bacteriology sensitivity for the early-disease subgroup.",
+   "source": "text",
+   "page": 7,
+   "printed": "which was significantly higher than that of bacteriological tests (29%, p = 0.046)",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "p7",
+   "quote": "Furthermore, the specificity of AI-supported pathology in this study was 100%.",
+   "repeats": "",
+   "evaluation": "Bronchoscopy validation cohort (42 patients)",
+   "model": "HALO AI DenseNet-121 (AI-supported pathology)",
+   "metric": "specificity (patient-level)",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 100,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "Also stated in the abstract. Consistent with 0/26 positives among non-mycobacteriosis patients in Tables 2 and 3.",
+   "source": "text",
+   "page": 7,
+   "printed": "Furthermore, the specificity of AI-supported pathology in this study was 100%.",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p8",
+   "quote": "approximately 200–500 false positives for every true positive",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "bound_or_approximate",
+   "unclear": [],
+   "notes": "Approximate object-level false-positive ratio.",
+   "source": "text",
+   "page": 8,
+   "printed": "approximately 200–500 false positives for every true positive",
+   "value_found_in_cell": false,
+   "is_result": false
+  }
+ ],
+ "sources": [
+  {
+   "source": "Figure 1",
+   "reports_results": "no",
+   "why_not": "annotation examples, no values",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Figure 2",
+   "reports_results": "no",
+   "why_not": "example micrographs of AI detections, no values",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Table 1",
+   "reports_results": "no",
+   "why_not": "patient characteristics",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Table 2",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "Bronchoscopy validation cohort (42 patients)"
+   ],
+   "models": [
+    "HALO AI DenseNet-121 (AI-supported pathology)"
+   ],
+   "metrics": [
+    "sensitivity (patient-level)"
+   ]
+  },
+  {
+   "source": "Table 3",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "Bronchoscopy validation cohort (42 patients)"
+   ],
+   "models": [
+    "HALO AI DenseNet-121 (AI-supported pathology)"
+   ],
+   "metrics": [
+    "sensitivity (patient-level)"
+   ]
+  },
+  {
+   "source": "Table 4",
+   "reports_results": "no",
+   "why_not": "per-patient individual test results and AFB counts, no aggregate metric",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "text",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "Bronchoscopy validation cohort (42 patients)"
+   ],
+   "models": [
+    "HALO AI DenseNet-121 (AI-supported pathology)"
+   ],
+   "metrics": [
+    "sensitivity (patient-level)",
+    "specificity (patient-level)"
+   ]
+  }
+ ],
+ "notes": "Eligibility is borderline: every reported result is of AI-supported pathology (AI detections in WSIs confirmed or rejected by expert consensus), not of the network alone; included because the experts can only remove AI false positives, so sensitivity reflects the model's detections. Pathology without AI (a human reader) and bacteriology (smear, culture, NAAT) are comparators that are not models. Validation cohort size conflicts: 14 consecutive cases (Methods) vs 42 patients (Results, Table 1). n_independent_units 84 = 2 autopsy + 40 biopsy training patients + 42 validation patients (summed, uncertain). Number of WSIs is not given. Primary task coded classification (patient or slide-level AFB positivity), although the network is a segmentation model; model_family is cnn_classifier because the evaluation scores neither masks nor boxes. Taxonomic level: acid-fast bacilli as one staining group (coded gram_type); subgroups TB (species) and NTM/MAC.",
+ "checks": {
+  "results": 5,
+  "results_value_found_in_cell": 5,
+  "numbers_not_covered": [],
+  "names_not_in_lists": [],
+  "repeats_that_disagree": [],
+  "quotes_not_found": [],
+  "missing_records_named": [],
+  "context_problems": []
+ }
+}

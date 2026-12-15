@@ -1,0 +1,600 @@
+{
+ "paper_id": "R04839",
+ "reader": "A",
+ "fields_version": "4.4",
+ "pages_from": {
+  "1": "200dpi",
+  "2": "200dpi",
+  "3": "200dpi",
+  "4": "200dpi",
+  "5": "200dpi"
+ },
+ "study": {
+  "first_author": {
+   "value": "Dierks",
+   "status": "reported",
+   "quote": "Clemens Dierks^{a,c}, Robert Söldner^{a}, Kevin Prühl^{b}",
+   "location": "page 1, author list"
+  },
+  "publication_year": {
+   "value": 2022,
+   "status": "reported",
+   "quote": "SLAS Technology 27 (2022) 339–343",
+   "location": "running header"
+  },
+  "title": {
+   "value": "Towards an automated approach for smart sterility test examination",
+   "status": "reported",
+   "quote": "Towards an automated approach for smart sterility test examination",
+   "location": "page 1, title"
+  },
+  "study_aim": {
+   "value": "To detect microbial growth with a convolutional autoencoder and classify three contaminating bacterial species with a ResNet34 in camera images of membrane-filtration sterility test containers.",
+   "status": "reported",
+   "quote": "we present a hardware and software concept in support of the USP <71> membrane filtration method by providing an automated approach for image capture as well as deep learning methods to detect and classify contaminations in sterility testing units",
+   "location": "page 2, Introduction"
+  },
+  "organisms": {
+   "value": "Clostridium sporogenes ATCC 19404; Pseudomonas aeruginosa ATCC 9027; Staphylococcus aureus ATCC 6538",
+   "status": "reported",
+   "quote": "Clostridium sporogenes ATCC 19404, Pseudomonas aeruginosa ATCC 9027, Staphylococcus aureus ATCC 6538; all acquired from BD",
+   "location": "page 2, Experimental setup"
+  },
+  "taxonomic_levels": {
+   "value": [
+    "species",
+    "other"
+   ],
+   "status": "reported",
+   "quote": "to develop a model for growth detection and a model for subsequent organism classification",
+   "location": "page 2, Introduction"
+  },
+  "n_bacterial_classes": {
+   "value": 3,
+   "status": "reported",
+   "quote": "The 3 classes C. sporogenes, P. aeruginosa and S. aureus contained 700, 500 and 417 images, respectively.",
+   "location": "page 3, Model validation"
+  },
+  "sample_type": {
+   "value": "sodium phosphate buffer inoculated with reference strains (or sterile), filtered through membranes in Sterisart test containers and incubated in fluid thioglycolate medium",
+   "status": "reported",
+   "quote": "sodium phosphate buffer inoculated with one of the three validation organisms",
+   "location": "page 2, Experimental setup"
+  },
+  "specimen_source": {
+   "value": "laboratory_culture",
+   "status": "reported",
+   "quote": "sterile and contaminated pharmaceutical formulation samples were modeled with either sterile sodium phosphate buffer",
+   "location": "page 2, Experimental setup"
+  },
+  "setting": {
+   "value": "other",
+   "status": "reported",
+   "quote": "an innovative, low-cost approach to advance sterility assessment workflows that are required and regulated within drug release/manufacturing processes",
+   "location": "page 1, Abstract"
+  },
+  "image_family": {
+   "value": "culture_plate",
+   "status": "unclear",
+   "quote": "acquisition of top-view RGB images (1640×1232 pixels) of the test vessels",
+   "location": "page 2, Image acquisition"
+  },
+  "other_image_types": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "modality_and_device": {
+   "value": "top-view RGB camera photography (Raspberry Pi 12-MP HQ camera on Raspberry Pi Zero W, NeoPixel LED ring illumination, custom 3D-printed housing)",
+   "status": "reported",
+   "quote": "single-board computers (Raspberry Pi Zero W) were equipped with 12-MP HQ cameras",
+   "location": "page 2, Image acquisition"
+  },
+  "magnification_resolution": {
+   "value": "12-MP camera; images 1640 x 1232 pixels, rescaled to 492 x 369 and cropped to 180 x 180 pixels",
+   "status": "reported",
+   "quote": "all images were rescaled to 492×369 pixels and cropped to fit the area of the filter membrane, resulting in a resolution of 180×180 pixels",
+   "location": "page 3, Model training"
+  },
+  "stain_or_medium": {
+   "value": "fluid thioglycolate medium (FTM) with resazurin indicator",
+   "status": "reported",
+   "quote": "Each container was then refilled with fluid thioglycolate medium (FTM; BD).",
+   "location": "page 2, Experimental setup"
+  },
+  "video": {
+   "value": "yes",
+   "status": "unclear",
+   "quote": "Images of the experiments were taken at 5-minute intervals",
+   "location": "page 2, Image acquisition"
+  },
+  "imaging_time_point": {
+   "value": "every 5 min during incubation at 32 °C for up to 7 days; classification images within 4 h after growth detection",
+   "status": "reported",
+   "quote": "placed in an incubator (Thermo Fisher Scientific, Waltham, MA) at 32°C for up to 7 days",
+   "location": "page 2, Experimental setup"
+  },
+  "primary_task": {
+   "value": "classification",
+   "status": "reported",
+   "quote": "detect and classify different microbial contaminations in test containers",
+   "location": "page 1, Abstract"
+  },
+  "model_family": {
+   "value": "cnn_classifier",
+   "status": "reported",
+   "quote": "Microbial growth classification was performed using a ResNet34 connected to a classifier consisting of two fully connected layers",
+   "location": "page 3, Model training"
+  },
+  "proposed_model_architecture": {
+   "value": "ResNet34 with a classifier of two fully connected layers (species classification); convolutional autoencoder with 3 convolutional and 3 transposed convolutional layers (growth detection by reconstruction error)",
+   "status": "reported",
+   "quote": "Microbial growth classification was performed using a ResNet34 connected to a classifier consisting of two fully connected layers",
+   "location": "page 3, Model training"
+  },
+  "pretraining": {
+   "value": "natural_images",
+   "status": "reported",
+   "quote": "a transfer learning approach by using the pretrained weights on the ImageNet data set necessary",
+   "location": "page 3, Model training"
+  },
+  "datasets": {
+   "value": "own data",
+   "status": "reported",
+   "quote": "In total, 46070 images were acquired in 40 experiments, of which 10,444 images were obtained from 10 sterile controls.",
+   "location": "page 2, Image acquisition"
+  },
+  "n_images_total": {
+   "value": 46070,
+   "status": "unclear",
+   "quote": "In total, 46070 images were acquired in 40 experiments",
+   "location": "page 2, Image acquisition"
+  },
+  "n_independent_units": {
+   "value": 40,
+   "status": "reported",
+   "quote": "In total, 46070 images were acquired in 40 experiments",
+   "location": "page 2, Image acquisition"
+  },
+  "independent_unit_type": {
+   "value": "experiment",
+   "status": "reported",
+   "quote": "acquired in 40 experiments, of which 10,444 images were obtained from 10 sterile controls",
+   "location": "page 2, Image acquisition"
+  },
+  "data_split_method": {
+   "value": "Autoencoder trained on every 10th image of 5 control runs (1000 images), evaluated on 30 inoculated experiments and the excluded control runs; classifier trained on 5325 images (one third held out class-wise at random for validation) and tested on 1617 images from different experiments",
+   "status": "reported",
+   "quote": "The classification model was evaluated on a test data set containing 1617 images selected the same way as the training data, but from different experiments.",
+   "location": "page 3, Model validation"
+  },
+  "missing_or_excluded_data": {
+   "value": "classification data restricted to images with RE above 5e-3 acquired no later than 4 h after this detection limit",
+   "status": "reported",
+   "quote": "the training and test dataset was composed of images that had a RE greater than 5e^{−3}, but were acquired no later than 4 hours after this detection limit",
+   "location": "page 3, Model training"
+  },
+  "augmentation_used": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "These augmentations were applied on-the-fly during the training of both proposed models.",
+   "location": "page 3, Model training"
+  },
+  "code_available": {
+   "value": "no",
+   "status": "unclear",
+   "quote": "The models generated during the current study are available from the corresponding author on reasonable request.",
+   "location": "page 5, Data availability statement"
+  },
+  "data_available": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "results_in_supplement": {
+   "value": "time-lapse videos and RE/anomaly-map graphs for all organisms and a sterile sample (Vid. A1-A7, Fig. A8); loss plots (Fig. A9, A10); no numeric performance results",
+   "status": "reported",
+   "quote": "The supplementary material includes videos with the graphs shown in Fig. 3 of experiments with all three validation organisms.",
+   "location": "page 5, Results & discussion"
+  }
+ },
+ "evaluations": [
+  {
+   "name": "inoculated experiments (growth detection)",
+   "dataset": "own data",
+   "evaluation_set": "image series of 30 inoculated sterility test experiments (not used for autoencoder training)",
+   "evaluation_design": "held_out_test",
+   "split_level": "independent_unit",
+   "n_evaluation_units": 30,
+   "evaluation_unit": "sample_specimen",
+   "reference_standard_method": "known_strain",
+   "reference_standard_establishes": "presence_growth",
+   "validation_possibly_used_for_tuning": "no",
+   "sample_realism": "controlled_lab_culture",
+   "prospective_workflow": "no",
+   "unclear": [],
+   "quote": "Microbial growth of all organisms investigated was detected in all 30 inoculated experiments within the first 72h.",
+   "location": "page 4, Results & discussion",
+   "notes": "Autoencoder trained only on control runs, so inoculated experiments are unseen. Excluded control runs were also used for validation but no numeric result is given. Unit is the experiment (test container)."
+  },
+  {
+   "name": "classification test set (1617 images)",
+   "dataset": "own data",
+   "evaluation_set": "test set of 1617 images from experiments not used in training (700 C. sporogenes, 500 P. aeruginosa, 417 S. aureus)",
+   "evaluation_design": "held_out_test",
+   "split_level": "independent_unit",
+   "n_evaluation_units": 1617,
+   "evaluation_unit": "image",
+   "reference_standard_method": "known_strain",
+   "reference_standard_establishes": "identity",
+   "validation_possibly_used_for_tuning": "no",
+   "sample_realism": "controlled_lab_culture",
+   "prospective_workflow": "no",
+   "unclear": [],
+   "quote": "The classification model was evaluated on a test data set containing 1617 images selected the same way as the training data, but from different experiments.",
+   "location": "page 3, Model validation",
+   "notes": "Validation for early stopping was one third of the training set, separate from this test set."
+  }
+ ],
+ "models": [
+  {
+   "name": "convolutional autoencoder",
+   "model": "convolutional autoencoder (anomaly detection by reconstruction error)",
+   "model_role": "proposed",
+   "setting": null,
+   "unclear": [],
+   "quote": "The implemented model uses 3 convolutional layers with max pooling to compress the input information",
+   "location": "page 3, Model training",
+   "notes": "Growth detection stage of the proposed pipeline."
+  },
+  {
+   "name": "ResNet34 classifier",
+   "model": "ResNet34 with two fully connected layers",
+   "model_role": "proposed",
+   "setting": null,
+   "unclear": [],
+   "quote": "Microbial growth classification was performed using a ResNet34 connected to a classifier consisting of two fully connected layers",
+   "location": "page 3, Model training",
+   "notes": "Classification stage of the proposed pipeline; ImageNet pre-trained."
+  }
+ ],
+ "metrics": [
+  {
+   "name": "growth detection rate (experiments)",
+   "task": "classification",
+   "target": "growth / no growth per test container",
+   "metric": "sensitivity_recall",
+   "metric_as_reported": "number of inoculated experiments in which growth was detected (within 72 h)",
+   "direction": null,
+   "unit_of_analysis": "sample_specimen",
+   "unclear": [
+    "metric"
+   ],
+   "quote": "Microbial growth of all organisms investigated was detected in all 30 inoculated experiments within the first 72h.",
+   "location": "page 4, Results & discussion",
+   "notes": "Stated as 30 of 30 detected; the detection threshold (RE > 5e-3) is implied, not formally defined for this evaluation."
+  },
+  {
+   "name": "weighted accuracy",
+   "task": "classification",
+   "target": "species (3 classes)",
+   "metric": "accuracy",
+   "metric_as_reported": "weighted accuracy (class-proportion-weighted, Eq. 5)",
+   "direction": null,
+   "unit_of_analysis": "image",
+   "unclear": [],
+   "quote": "yielding a weighted accuracy and weighted F1-score of 88% and 90%, respectively",
+   "location": "page 5, Results & discussion",
+   "notes": "Abstract says 'over 87%'; text gives 88%."
+  },
+  {
+   "name": "weighted F1",
+   "task": "classification",
+   "target": "species (3 classes)",
+   "metric": "f1",
+   "metric_as_reported": "weighted F1-score (class-proportion-weighted, Eq. 6)",
+   "direction": null,
+   "unit_of_analysis": "image",
+   "unclear": [],
+   "quote": "yielding a weighted accuracy and weighted F1-score of 88% and 90%, respectively",
+   "location": "page 5, Results & discussion",
+   "notes": ""
+  },
+  {
+   "name": "per-class accuracy (recall)",
+   "task": "classification",
+   "target": "species (3 classes)",
+   "metric": "sensitivity_recall",
+   "metric_as_reported": "per-class accuracy from the row-normalised confusion matrix",
+   "direction": null,
+   "unit_of_analysis": "image",
+   "unclear": [
+    "metric"
+   ],
+   "quote": "The confusion matrix (see Fig. 4) shows accuracies of beyond 90% for C. sporogenes and P. aeruginosa, however, only 74% for S. aureus.",
+   "location": "page 5, Results & discussion",
+   "notes": "Called per-class accuracy, but it is the diagonal of the row-normalised confusion matrix, i.e. recall. Only S. aureus (74%) is printed as a value; the others are bounds ('beyond 90%')."
+  }
+ ],
+ "comparisons": [],
+ "comparisons_as_given": [],
+ "results": [
+  {
+   "from": "p1",
+   "quote": "With this approach we were able to detect all three test organisms across 40 experiments",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 40,
+   "value_scale": "absolute",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Number of experiments: 40 in total, including 10 sterile controls. The detection result itself is given on p4 (30 inoculated experiments).",
+   "source": "text",
+   "page": 1,
+   "printed": "With this approach we were able to detect all three test organisms across 40 experiments",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p1",
+   "quote": "we were capable of classifying the present organisms with an average classification accuracy of over 87%",
+   "repeats": "",
+   "evaluation": "classification test set (1617 images)",
+   "model": "ResNet34 classifier",
+   "metric": "weighted accuracy",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 87,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "bound_or_approximate",
+   "unclear": [],
+   "notes": "Abstract bound ('over 87%'). The results text (p5) gives a weighted accuracy of 88%.",
+   "source": "text",
+   "page": 1,
+   "printed": "we were capable of classifying the present organisms with an average classification accuracy of over 87%",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p2",
+   "quote": "In total, 46070 images were acquired in 40 experiments, of which 10,444 images were obtained from 10 sterile controls.",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 46070,
+   "value_scale": "absolute",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Dataset counts: 46070 images, 40 experiments, 10444 control images, 10 controls.",
+   "source": "text",
+   "page": 2,
+   "printed": "In total, 46070 images were acquired in 40 experiments, of which 10,444 images were obtained from 10 sterile controls.",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p3",
+   "quote": "After 112 epochs, the lowest reconstruction error of 3.2e−3 was achieved",
+   "repeats": "",
+   "evaluation": null,
+   "model": "convolutional autoencoder",
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 0.0032,
+   "value_scale": "absolute",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "loss",
+   "unclear": [],
+   "notes": "Training/early-stopping reconstruction loss; not a test result.",
+   "source": "text",
+   "page": 3,
+   "printed": "After 112 epochs, the lowest reconstruction error of 3.2e−3 was achieved",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "p3",
+   "quote": "a balanced training data set of only 5325 training images",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 5325,
+   "value_scale": "absolute",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Size of the classifier training set. Other counts on this page: 1000 autoencoder training images; test set of 1617 images (700 / 500 / 417 per class); best validation epoch 33.",
+   "source": "text",
+   "page": 3,
+   "printed": "a balanced training data set of only 5325 training images",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p4",
+   "quote": "Microbial growth of all organisms investigated was detected in all 30 inoculated experiments within the first 72h.",
+   "repeats": "",
+   "evaluation": "inoculated experiments (growth detection)",
+   "model": "convolutional autoencoder",
+   "metric": "growth detection rate (experiments)",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 30,
+   "value_scale": "absolute",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "Growth was detected in 30 of 30 inoculated experiments (100%). The detection threshold is RE > 5e-3, as stated for the classification data selection.",
+   "source": "text",
+   "page": 4,
+   "printed": "Microbial growth of all organisms investigated was detected in all 30 inoculated experiments within the first 72h.",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p4",
+   "quote": "the RE of the sterile control run (black) stays relatively constant between 2.5 e−3 and 5e−3, while the REs of the inoculated experiments ... peak at approximately 31, 38 and 61 hours, respectively, with an error up to 1.8e−2",
+   "repeats": "",
+   "evaluation": null,
+   "model": "convolutional autoencoder",
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Model output values (reconstruction errors) and peak times for example runs; not performance.",
+   "source": "text",
+   "page": 4,
+   "printed": "the RE of the sterile control run (black) stays relatively constant between 2.5 e−3 and 5e−3, while the REs of the inoculated experiments ... peak at approximately 31, 38 and 61 hours, respectively, with an error up to 1.8e−2",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "p5",
+   "quote": "yielding a weighted accuracy and weighted F1-score of 88% and 90%, respectively",
+   "repeats": "",
+   "evaluation": "classification test set (1617 images)",
+   "model": "ResNet34 classifier",
+   "metric": "weighted accuracy",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 88,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "yes",
+   "value_kind": "performance",
+   "unclear": [
+    "value"
+   ],
+   "notes": "The abstract says 'over 87%'. A class-weighted recall computed from the Fig. 4 confusion matrix would be about 89.5%. The model was chosen as the best validation epoch, not by test results; best_of_many is set conservatively, since the selection of the reported model is unclear.",
+   "source": "text",
+   "page": 5,
+   "printed": "yielding a weighted accuracy and weighted F1-score of 88% and 90%, respectively",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p5",
+   "quote": "yielding a weighted accuracy and weighted F1-score of 88% and 90%, respectively",
+   "repeats": "",
+   "evaluation": "classification test set (1617 images)",
+   "model": "ResNet34 classifier",
+   "metric": "weighted F1",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 90,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "yes",
+   "value_kind": "performance",
+   "unclear": [],
+   "notes": "Weighted F1 (Eq. 6). The model was chosen as the best validation epoch; best_of_many is set conservatively, as for the weighted accuracy.",
+   "source": "text",
+   "page": 5,
+   "printed": "yielding a weighted accuracy and weighted F1-score of 88% and 90%, respectively",
+   "value_found_in_cell": true,
+   "is_result": true
+  }
+ ],
+ "sources": [
+  {
+   "source": "Fig. 1",
+   "reports_results": "no",
+   "why_not": "hardware diagram",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Fig. 2",
+   "reports_results": "no",
+   "why_not": "reconstruction error time series without printed performance values",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Fig. 4",
+   "reports_results": "no",
+   "why_not": "confusion matrix cells only (not results under the conventions)",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Fig. 3",
+   "reports_results": "no",
+   "why_not": "example images and anomaly maps; printed values are only time points",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "text",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "inoculated experiments (growth detection)",
+    "classification test set (1617 images)"
+   ],
+   "models": [
+    "convolutional autoencoder",
+    "ResNet34 classifier"
+   ],
+   "metrics": [
+    "growth detection rate (experiments)",
+    "weighted accuracy",
+    "weighted F1",
+    "per-class accuracy (recall)"
+   ]
+  }
+ ],
+ "notes": "Two proposed pipeline stages: an autoencoder for growth detection and a ResNet34 for species classification. Image family is coded culture_plate (the images show growth on a filter membrane inside a liquid-medium container); this is uncertain. n_images_total = 46070 is the total acquired; the paper does not say exactly how many were used. The setting 'other' is pharmaceutical sterility testing (quality control). The data availability statement covers only the trained models, not code or data. No comparisons are reported.",
+ "checks": {
+  "results": 3,
+  "results_value_found_in_cell": 3,
+  "numbers_not_covered": [
+   "text metric: per-class accuracy (recall)"
+  ],
+  "names_not_in_lists": [],
+  "repeats_that_disagree": [],
+  "quotes_not_found": [],
+  "missing_records_named": [],
+  "context_problems": []
+ }
+}

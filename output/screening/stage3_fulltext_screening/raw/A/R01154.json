@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01154",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "7dbb1110886edb4a",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01154",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The arXiv posting date shown on the text is 7 January 2025, which falls between 2015 and the search date.",
+    "quote": "arXiv:2501.03538v1  [eess.IV]  7 Jan 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This paper proposes a two-stage deep learning methodology for tuberculosis bacilli detection",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "unclear",
+    "reason": "The text is an arXiv preprint on a journal template with placeholders ('Noname manuscript No.', 'Received: date / Accepted: date'). It shows no sign of journal publication, so the rule says unclear and a person must check for a journal version.",
+    "quote": "Noname manuscript No. (will be inserted by the editor)",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study that develops a new Attention Residual U-Net and a Vision Transformer (TBViT), and evaluates them on a new dataset and two public datasets.",
+    "quote": "In the initial phase, an advanced U-Net model em- ploying attention blocks and residual connections is proposed to segment mi- croscopic sputum smear images",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance is evaluated on held-out test images (20 of 101 images, and 18 of 90 images for each public dataset) using Jaccard, Dice, accuracy, precision, recall and F1.",
+    "quote": "Of the 101 images, 81 were allocated for training the proposed model, while the remaining 20 were set aside for testing.",
+    "page": 11
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are Mycobacterium tuberculosis bacilli (bacilli vs non-bacilli regions, and bacilli segmentation masks); mycobacteria count as bacteria.",
+    "quote": "Microscopy remains essential for diagnosing TB by enabling direct visualization of Mycobacterium tuberculosis in sputum smear samples",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is real bright-field microscopy images (image patches and ROIs) of ZN-stained sputum smears at 100x, in which the bacilli are visible.",
+    "quote": "images were captured at 100 × magnification after cov- ering the ZN-stained sputum smear samples with a coverslip",
+    "page": 11
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the images: an Attention Residual U-Net for segmentation and a Vision Transformer (TBViT) for classification. The Otsu-based methods serve only as comparators.",
+    "quote": "For classification, a customized Vision Transformer leveraging components such as patch embed- ding, multi-head attention, and dense layers is employed to distinguish between bacilli and non-bacilli",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated tasks are segmentation of bacilli (Jaccard and Dice against ground-truth masks) and classification of ROIs as bacilli or non-bacilli.",
+    "quote": "DCA-CUSAT TB Jaccard Index 0.6834 0.7414 0.9360",
+    "page": 15
+   }
+  ],
+  "decision": "unsure",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Noname manuscript No. (will be inserted by the editor)",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "Every scope criterion is met. The only open point is E3: the text is an arXiv preprint (v1, January 2025) on a Springer-style template with placeholder received/accepted dates, so a person should check whether a peer-reviewed journal version exists. The ground truth comes from QuPath binary masks, with ground truth information provided by District TB Hospital staff."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01154\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The arXiv posting date shown on the text is 7 January 2025, which falls between 2015 and the search date.\",\"quote\":\"arXiv:2501.03538v1  [eess.IV]  7 Jan 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This paper proposes a two-stage deep learning methodology for tuberculosis bacilli detection\",\"page\":1},{\"code\":\"E3\",\"answer\":\"unclear\",\"reason\":\"The text is an arXiv preprint on a journal template with placeholders ('Noname manuscript No.', 'Received: date / Accepted: date'). It shows no sign of journal publication, so the rule says unclear and a person must check for a journal version.\",\"quote\":\"Noname manuscript No. (will be inserted by the editor)\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops a new Attention Residual U-Net and a Vision Transformer (TBViT), and evaluates them on a new dataset and two public datasets.\",\"quote\":\"In the initial phase, an advanced U-Net model em- ploying attention blocks and residual connections is proposed to segment mi- croscopic sputum smear images\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance is evaluated on held-out test images (20 of 101 images, and 18 of 90 images for each public dataset) using Jaccard, Dice, accuracy, precision, recall and F1.\",\"quote\":\"Of the 101 images, 81 were allocated for training the proposed model, while the remaining 20 were set aside for testing.\",\"page\":11},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium tuberculosis bacilli (bacilli vs non-bacilli regions, and bacilli segmentation masks); mycobacteria count as bacteria.\",\"quote\":\"Microscopy remains essential for diagnosing TB by enabling direct visualization of Mycobacterium tuberculosis in sputum smear samples\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real bright-field microscopy images (image patches and ROIs) of ZN-stained sputum smears at 100x, in which the bacilli are visible.\",\"quote\":\"images were captured at 100 × magnification after cov- ering the ZN-stained sputum smear samples with a coverslip\",\"page\":11},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: an Attention Residual U-Net for segmentation and a Vision Transformer (TBViT) for classification. The Otsu-based methods serve only as comparators.\",\"quote\":\"For classification, a customized Vision Transformer leveraging components such as patch embed- ding, multi-head attention, and dense layers is employed to distinguish between bacilli and non-bacilli\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks are segmentation of bacilli (Jaccard and Dice against ground-truth masks) and classification of ROIs as bacilli or non-bacilli.\",\"quote\":\"DCA-CUSAT TB Jaccard Index 0.6834 0.7414 0.9360\",\"page\":15}],\"decision\":\"unsure\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Noname manuscript No. (will be inserted by the editor)\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"Every scope criterion is met. The only open point is E3: the text is an arXiv preprint (v1, January 2025) on a Springer-style template with placeholder received/accepted dates, so a person should check whether a peer-reviewed journal version exists. The ground truth comes from QuPath binary masks, with ground truth information provided by District TB Hospital staff.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01154\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The arXiv posting date shown on the text is 7 January 2025, which falls between 2015 and the search date.\",\"quote\":\"arXiv:2501.03538v1  [eess.IV]  7 Jan 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This paper proposes a two-stage deep learning methodology for tuberculosis bacilli detection\",\"page\":1},{\"code\":\"E3\",\"answer\":\"unclear\",\"reason\":\"The text is an arXiv preprint on a journal template with placeholders ('Noname manuscript No.', 'Received: date / Accepted: date'). It shows no sign of journal publication, so the rule says unclear and a person must check for a journal version.\",\"quote\":\"Noname manuscript No. (will be inserted by the editor)\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops a new Attention Residual U-Net and a Vision Transformer (TBViT), and evaluates them on a new dataset and two public datasets.\",\"quote\":\"In the initial phase, an advanced U-Net model em- ploying attention blocks and residual connections is proposed to segment mi- croscopic sputum smear images\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance is evaluated on held-out test images (20 of 101 images, and 18 of 90 images for each public dataset) using Jaccard, Dice, accuracy, precision, recall and F1.\",\"quote\":\"Of the 101 images, 81 were allocated for training the proposed model, while the remaining 20 were set aside for testing.\",\"page\":11},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium tuberculosis bacilli (bacilli vs non-bacilli regions, and bacilli segmentation masks); mycobacteria count as bacteria.\",\"quote\":\"Microscopy remains essential for diagnosing TB by enabling direct visualization of Mycobacterium tuberculosis in sputum smear samples\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real bright-field microscopy images (image patches and ROIs) of ZN-stained sputum smears at 100x, in which the bacilli are visible.\",\"quote\":\"images were captured at 100 × magnification after cov- ering the ZN-stained sputum smear samples with a coverslip\",\"page\":11},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: an Attention Residual U-Net for segmentation and a Vision Transformer (TBViT) for classification. The Otsu-based methods serve only as comparators.\",\"quote\":\"For classification, a customized Vision Transformer leveraging components such as patch embed- ding, multi-head attention, and dense layers is employed to distinguish between bacilli and non-bacilli\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks are segmentation of bacilli (Jaccard and Dice against ground-truth masks) and classification of ROIs as bacilli or non-bacilli.\",\"quote\":\"DCA-CUSAT TB Jaccard Index 0.6834 0.7414 0.9360\",\"page\":15}],\"decision\":\"unsure\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Noname manuscript No. (will be inserted by the editor)\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"Every scope criterion is met. The only open point is E3: the text is an arXiv preprint (v1, January 2025) on a Springer-style template with placeholder received/accepted dates, so a person should check whether a peer-reviewed journal version exists. The ground truth comes from QuPath binary masks, with ground truth information provided by District TB Hospital staff.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 22494,
+   "output_tokens": 1580,
+   "stop_reason": "end_turn",
+   "latency_s": 13.308,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:24.136+00:00",
+   "finished_at": "2026-12-09T23:06:37.444+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7dbb1110886edb4a",
+   "request_file": "requests/A/R01154.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:37+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

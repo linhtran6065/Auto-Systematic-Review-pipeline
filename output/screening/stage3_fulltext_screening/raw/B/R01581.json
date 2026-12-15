@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01581",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "071ed9e52882681d",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01581",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 17 June 2026, within the eligible date range.",
+    "quote": "PUBLISHED 17 June 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Experiments were performed using Methylococcus capsulatus strain KN2",
+    "page": 4
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Frontiers in Microbiology; the publication metadata also names reviewers.",
+    "quote": "TYPE Original Research ... Front. Microbiol. 17:1831666.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and trained a neural network using their annotated microscopy dataset and report original performance results.",
+    "quote": "A dataset comprising 250 microscopy images of a mixed methanotrophic culture (i.e., consortium) based on M. capsulatus KN2 was used to train the neural network.",
+    "page": 6
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative performance is reported on a separate 50-image validation subset of the manually annotated dataset, rather than only on training images. Validation-set use warrants the tuning flag.",
+    "quote": "Results: On the validation set, the model achieved mAP@0.5:0.95 = 0.52, with class-weighted Precision = 0.87, Recall = 0.85, and F1 = 0.82.",
+    "page": 1
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are bacterial morphotypes of Methylococcus capsulatus KN2 and satellite bacteria.",
+    "quote": "the consortium contained all morphotypes of producer and satellite bacteria cells",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The network processes real microscopy images containing bacterial cells. Synthetic tetracoccus images augment training only; the validation subset consists of experimental images.",
+    "quote": "All images were manually annotated in CVAT and randomly divided into Training (m = 200 micrographs) and Validation (m = 50 micrographs) subsets.",
+    "page": 8
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A named YOLO11x-seg neural network directly processes the images for detection and segmentation; the main text confirms the architecture despite additional training details being supplementary.",
+    "quote": "Cell segmentation was performed using the YOLO11-seg architecture with a pretrained YOLO11x-seg model (62.1 million parameters).",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial morphotype classification, detection and instance segmentation are evaluated against manual CVAT annotations, including an explicitly reported localization/shape mAP result.",
+    "quote": "The obtained value of mAP@0.5:0.95 = 0.52 indicates acceptable accuracy of object localization and shape prediction",
+    "page": 9
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Results: On the validation set, the model achieved mAP@0.5:0.95 = 0.52, with class-weighted Precision = 0.87, Recall = 0.85, and F1 = 0.82.",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "Eligibility rests on the annotated internal validation subset. Application to 277 separately collected pure-culture images reports biological distributions and trends, not independently referenced model accuracy, and should not be treated as external performance validation. Page 8 calls 262 images the final training set, whereas Table 2 and the Figure 5 caption clarify 212 training images including synthetic augmentation plus 50 validation images."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01581\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 17 June 2026, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 17 June 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Experiments were performed using Methylococcus capsulatus strain KN2\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Frontiers in Microbiology; the publication metadata also names reviewers.\",\n      \"quote\": \"TYPE Original Research ... Front. Microbiol. 17:1831666.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and trained a neural network using their annotated microscopy dataset and report original performance results.\",\n      \"quote\": \"A dataset comprising 250 microscopy images of a mixed methanotrophic culture (i.e., consortium) based on M. capsulatus KN2 was used to train the neural network.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on a separate 50-image validation subset of the manually annotated dataset, rather than only on training images. Validation-set use warrants the tuning flag.\",\n      \"quote\": \"Results: On the validation set, the model achieved mAP@0.5:0.95 = 0.52, with class-weighted Precision = 0.87, Recall = 0.85, and F1 = 0.82.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classes are bacterial morphotypes of Methylococcus capsulatus KN2 and satellite bacteria.\",\n      \"quote\": \"the consortium contained all morphotypes of producer and satellite bacteria cells\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network processes real microscopy images containing bacterial cells. Synthetic tetracoccus images augment training only; the validation subset consists of experimental images.\",\n      \"quote\": \"All images were manually annotated in CVAT and randomly divided into Training (m = 200 micrographs) and Validation (m = 50 micrographs) subsets.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A named YOLO11x-seg neural network directly processes the images for detection and segmentation; the main text confirms the architecture despite additional training details being supplementary.\",\n      \"quote\": \"Cell segmentation was performed using the YOLO11-seg architecture with a pretrained YOLO11x-seg model (62.1 million parameters).\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphotype classification, detection and instance segmentation are evaluated against manual CVAT annotations, including an explicitly reported localization/shape mAP result.\",\n      \"quote\": \"The obtained value of mAP@0.5:0.95 = 0.52 indicates acceptable accuracy of object localization and shape prediction\",\n      \"page\": 9\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Results: On the validation set, the model achieved mAP@0.5:0.95 = 0.52, with class-weighted Precision = 0.87, Recall = 0.85, and F1 = 0.82.\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on the annotated internal validation subset. Application to 277 separately collected pure-culture images reports biological distributions and trends, not independently referenced model accuracy, and should not be treated as external performance validation. Page 8 calls 262 images the final training set, whereas Table 2 and the Figure 5 caption clarify 212 training images including synthetic augmentation plus 50 validation images.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01581\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 17 June 2026, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 17 June 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Experiments were performed using Methylococcus capsulatus strain KN2\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Frontiers in Microbiology; the publication metadata also names reviewers.\",\n      \"quote\": \"TYPE Original Research ... Front. Microbiol. 17:1831666.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and trained a neural network using their annotated microscopy dataset and report original performance results.\",\n      \"quote\": \"A dataset comprising 250 microscopy images of a mixed methanotrophic culture (i.e., consortium) based on M. capsulatus KN2 was used to train the neural network.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on a separate 50-image validation subset of the manually annotated dataset, rather than only on training images. Validation-set use warrants the tuning flag.\",\n      \"quote\": \"Results: On the validation set, the model achieved mAP@0.5:0.95 = 0.52, with class-weighted Precision = 0.87, Recall = 0.85, and F1 = 0.82.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classes are bacterial morphotypes of Methylococcus capsulatus KN2 and satellite bacteria.\",\n      \"quote\": \"the consortium contained all morphotypes of producer and satellite bacteria cells\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network processes real microscopy images containing bacterial cells. Synthetic tetracoccus images augment training only; the validation subset consists of experimental images.\",\n      \"quote\": \"All images were manually annotated in CVAT and randomly divided into Training (m = 200 micrographs) and Validation (m = 50 micrographs) subsets.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A named YOLO11x-seg neural network directly processes the images for detection and segmentation; the main text confirms the architecture despite additional training details being supplementary.\",\n      \"quote\": \"Cell segmentation was performed using the YOLO11-seg architecture with a pretrained YOLO11x-seg model (62.1 million parameters).\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphotype classification, detection and instance segmentation are evaluated against manual CVAT annotations, including an explicitly reported localization/shape mAP result.\",\n      \"quote\": \"The obtained value of mAP@0.5:0.95 = 0.52 indicates acceptable accuracy of object localization and shape prediction\",\n      \"page\": 9\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Results: On the validation set, the model achieved mAP@0.5:0.95 = 0.52, with class-weighted Precision = 0.87, Recall = 0.85, and F1 = 0.82.\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on the annotated internal validation subset. Application to 277 separately collected pure-culture images reports biological distributions and trends, not independently referenced model accuracy, and should not be treated as external performance validation. Page 8 calls 262 images the final training set, whereas Table 2 and the Figure 5 caption clarify 212 training images including synthetic augmentation plus 50 validation images.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 27038,
+   "output_tokens": 1035,
+   "stop_reason": "end_turn",
+   "latency_s": 9.841,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:19.774+00:00",
+   "finished_at": "2026-12-09T23:06:29.615+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "071ed9e52882681d",
+   "request_file": "requests/B/R01581.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:29+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

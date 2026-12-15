@@ -1,0 +1,113 @@
+{
+ "paper_id": "R08305",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "58c6ab2e27176dd7",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R08305",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is 4 January 2017, within the eligible period.",
+    "quote": "Accepted manuscript posted online 4 January 2017",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The gold standard for antimicrobial susceptibility testing is conventional broth microdilution (BMD)",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the Journal of Clinical Microbiology.",
+    "quote": "March 2017 Volume 55 Issue 3 jcm.asm.org 959 Journal of Clinical Microbiology",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops and evaluates an image-analysis susceptibility method, including decision cutoffs derived from control strains. This constitutes original development and evaluation of a rule-based model, although not a neural network.",
+    "quote": "minimum growth reduction cutoffs of 60%, 35%, and 30% were established for PEN, DOX, and CIP, respectively.",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Cutoffs established using four attenuated control strains were evaluated on a separate set of strains against conventional susceptibility results. The report explicitly states that no major or very major errors occurred for penicillin.",
+    "quote": "no major errors or very major errors occurred when the minimum growth reduction cutoff of 60% was used.",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated susceptibility targets are Bacillus anthracis strains.",
+    "quote": "Single time point growth values were recorded for six strains in the presence of PEN",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real digital microscopy images show bacterial cells and chains. The image-processing algorithms measure identified objects or changes in object pixels, rather than using only diffuse turbidity.",
+    "quote": "The BCA algorithm determines growth based on changes in object pixels.",
+    "page": 10
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "Deep learning is not confirmed: the described methods use segmentation, contrast-based identification, object-pixel changes and growth-reduction cutoffs, with no neural network. The cited imaging method concerns image acquisition, not an otherwise unspecified neural-network model.",
+    "quote": "The SESA normalized algorithm determines microbial growth based on segmentation and contrast-based identification",
+    "page": 10
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The quantitatively evaluated task is antimicrobial susceptibility testing by judging growth inhibition, with conventional broth microdilution MICs as the reference.",
+    "quote": "The accuracy of the optical screening rapid susceptibility test was determined by comparison of results with the MIC.",
+    "page": 10
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E7",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The SESA normalized algorithm determines microbial growth based on segmentation and contrast-based identification",
+  "quote_page": 10,
+  "confidence": "high",
+  "notes": "The study evaluates classical image-processing algorithms and empirically established susceptibility thresholds. Its model-development and evaluation components satisfy E4a and E4b, but no neural network processes the images."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R08305\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 4 January 2017, within the eligible period.\",\n      \"quote\": \"Accepted manuscript posted online 4 January 2017\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The gold standard for antimicrobial susceptibility testing is conventional broth microdilution (BMD)\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Clinical Microbiology.\",\n      \"quote\": \"March 2017 Volume 55 Issue 3 jcm.asm.org 959 Journal of Clinical Microbiology\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates an image-analysis susceptibility method, including decision cutoffs derived from control strains. This constitutes original development and evaluation of a rule-based model, although not a neural network.\",\n      \"quote\": \"minimum growth reduction cutoffs of 60%, 35%, and 30% were established for PEN, DOX, and CIP, respectively.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Cutoffs established using four attenuated control strains were evaluated on a separate set of strains against conventional susceptibility results. The report explicitly states that no major or very major errors occurred for penicillin.\",\n      \"quote\": \"no major errors or very major errors occurred when the minimum growth reduction cutoff of 60% was used.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated susceptibility targets are Bacillus anthracis strains.\",\n      \"quote\": \"Single time point growth values were recorded for six strains in the presence of PEN\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real digital microscopy images show bacterial cells and chains. The image-processing algorithms measure identified objects or changes in object pixels, rather than using only diffuse turbidity.\",\n      \"quote\": \"The BCA algorithm determines growth based on changes in object pixels.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"Deep learning is not confirmed: the described methods use segmentation, contrast-based identification, object-pixel changes and growth-reduction cutoffs, with no neural network. The cited imaging method concerns image acquisition, not an otherwise unspecified neural-network model.\",\n      \"quote\": \"The SESA normalized algorithm determines microbial growth based on segmentation and contrast-based identification\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The quantitatively evaluated task is antimicrobial susceptibility testing by judging growth inhibition, with conventional broth microdilution MICs as the reference.\",\n      \"quote\": \"The accuracy of the optical screening rapid susceptibility test was determined by comparison of results with the MIC.\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E7\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The SESA normalized algorithm determines microbial growth based on segmentation and contrast-based identification\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"The study evaluates classical image-processing algorithms and empirically established susceptibility thresholds. Its model-development and evaluation components satisfy E4a and E4b, but no neural network processes the images.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R08305\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 4 January 2017, within the eligible period.\",\n      \"quote\": \"Accepted manuscript posted online 4 January 2017\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The gold standard for antimicrobial susceptibility testing is conventional broth microdilution (BMD)\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Clinical Microbiology.\",\n      \"quote\": \"March 2017 Volume 55 Issue 3 jcm.asm.org 959 Journal of Clinical Microbiology\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates an image-analysis susceptibility method, including decision cutoffs derived from control strains. This constitutes original development and evaluation of a rule-based model, although not a neural network.\",\n      \"quote\": \"minimum growth reduction cutoffs of 60%, 35%, and 30% were established for PEN, DOX, and CIP, respectively.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Cutoffs established using four attenuated control strains were evaluated on a separate set of strains against conventional susceptibility results. The report explicitly states that no major or very major errors occurred for penicillin.\",\n      \"quote\": \"no major errors or very major errors occurred when the minimum growth reduction cutoff of 60% was used.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated susceptibility targets are Bacillus anthracis strains.\",\n      \"quote\": \"Single time point growth values were recorded for six strains in the presence of PEN\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real digital microscopy images show bacterial cells and chains. The image-processing algorithms measure identified objects or changes in object pixels, rather than using only diffuse turbidity.\",\n      \"quote\": \"The BCA algorithm determines growth based on changes in object pixels.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"Deep learning is not confirmed: the described methods use segmentation, contrast-based identification, object-pixel changes and growth-reduction cutoffs, with no neural network. The cited imaging method concerns image acquisition, not an otherwise unspecified neural-network model.\",\n      \"quote\": \"The SESA normalized algorithm determines microbial growth based on segmentation and contrast-based identification\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The quantitatively evaluated task is antimicrobial susceptibility testing by judging growth inhibition, with conventional broth microdilution MICs as the reference.\",\n      \"quote\": \"The accuracy of the optical screening rapid susceptibility test was determined by comparison of results with the MIC.\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E7\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The SESA normalized algorithm determines microbial growth based on segmentation and contrast-based identification\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"The study evaluates classical image-processing algorithms and empirically established susceptibility thresholds. Its model-development and evaluation components satisfy E4a and E4b, but no neural network processes the images.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15174,
+   "output_tokens": 903,
+   "stop_reason": "end_turn",
+   "latency_s": 8.414,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:22.108+00:00",
+   "finished_at": "2026-12-09T23:10:30.522+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "58c6ab2e27176dd7",
+   "request_file": "requests/B/R08305.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:30+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

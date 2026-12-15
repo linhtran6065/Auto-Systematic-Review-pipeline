@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02094",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "43b58b62b2307deb",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02094",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is an npj Science of Food article in press, accepted in November 2025 and cited as 2025, which falls within the 2015 to 13 October 2026 window.",
+    "quote": "Cite this article as: Park, H.W., Li, Z., Ma, L. et al. Deep learning enabled rapid detection of live bacteria in the presence of food debris. npj Sci Food (2025).",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Here, we developed a deep learning-based strategy for rapid detection and classification of live bacteria using simple white light images of microcolonies",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an 'Article in Press' (unedited accepted version) of a research article in the journal npj Science of Food, which counts as a journal article.",
+    "quote": "npj Science of Food Article in Press",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates its own Faster R-CNN detection models on newly acquired image data.",
+    "quote": "the bacterial detection model was developed based on the architecture of Faster R-CNN^{24}, pre-trained on MS COCO train 2017^{37}",
+    "page": 18
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance (precision, recall, true negative rate) was evaluated on a separate 30% test set, and on 60 additional spiked food images with fluorescence-based ground truth.",
+    "quote": "After training, the performance of the bacterial detection model was evaluated using a separate test dataset and the following metrics:",
+    "page": 19
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are E. coli, L. monocytogenes and B. subtilis microcolonies.",
+    "quote": "effectively classifying E. coli, L. monocytogenes, and B. subtilis with a mPrecision of 100% and a mRecall of 94.4%",
+    "page": 10
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model takes phase-contrast white-light microscopy images in which bacterial microcolonies are visible.",
+    "quote": "bacterial microcolonies and food debris on agar were observed using a conventional phase-contrast microscope",
+    "page": 17
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A Faster R-CNN with a ResNet50 backbone and a region proposal network processes the images.",
+    "quote": "the deep convolutional neural network model based on the ResNet50 backbone network and the Region Proposal Network effectively detected and classified L. monocytogenes, E. coli, and B. subtilis",
+    "page": 8
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is detection and species classification of bacterial microcolonies, scored against expert box annotations and fluorescence-confirmed ground truth.",
+    "quote": "Across all food matrices, the model achieved a mPrecision of 94.6% and a mRecall of 92.5%.",
+    "page": 11
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "At a confidence level of 0.94, the model trained on both bacteria and food demonstrated 100% true negative rates for spinach, Cotija cheese, and chicken breast, while effectively classifying E. coli, L. monocytogenes, and B. subtilis with a mPrecision of 100% and a mRecall of 94.4%.",
+  "quote_page": 10,
+  "confidence": "high",
+  "notes": "The validation split was used for hyperparameter tuning, but the reported results are on a separate test set, so no validation flag was added. YOLOv7 comparison results are given in the supplement only, with headline numbers in the main text. The spiked GFP B. subtilis food-matrix evaluation used images from new experiments in the same lab, so it is not external validation by other investigators. Some results (confusion matrices, precision-recall curves) are figure-only, but the key numbers are reported in the text."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02094\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is an npj Science of Food article in press, accepted in November 2025 and cited as 2025, which falls within the 2015 to 13 October 2026 window.\",\"quote\":\"Cite this article as: Park, H.W., Li, Z., Ma, L. et al. Deep learning enabled rapid detection of live bacteria in the presence of food debris. npj Sci Food (2025).\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here, we developed a deep learning-based strategy for rapid detection and classification of live bacteria using simple white light images of microcolonies\",\"page\":3},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an 'Article in Press' (unedited accepted version) of a research article in the journal npj Science of Food, which counts as a journal article.\",\"quote\":\"npj Science of Food Article in Press\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own Faster R-CNN detection models on newly acquired image data.\",\"quote\":\"the bacterial detection model was developed based on the architecture of Faster R-CNN^{24}, pre-trained on MS COCO train 2017^{37}\",\"page\":18},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (precision, recall, true negative rate) was evaluated on a separate 30% test set, and on 60 additional spiked food images with fluorescence-based ground truth.\",\"quote\":\"After training, the performance of the bacterial detection model was evaluated using a separate test dataset and the following metrics:\",\"page\":19},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are E. coli, L. monocytogenes and B. subtilis microcolonies.\",\"quote\":\"effectively classifying E. coli, L. monocytogenes, and B. subtilis with a mPrecision of 100% and a mRecall of 94.4%\",\"page\":10},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model takes phase-contrast white-light microscopy images in which bacterial microcolonies are visible.\",\"quote\":\"bacterial microcolonies and food debris on agar were observed using a conventional phase-contrast microscope\",\"page\":17},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A Faster R-CNN with a ResNet50 backbone and a region proposal network processes the images.\",\"quote\":\"the deep convolutional neural network model based on the ResNet50 backbone network and the Region Proposal Network effectively detected and classified L. monocytogenes, E. coli, and B. subtilis\",\"page\":8},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and species classification of bacterial microcolonies, scored against expert box annotations and fluorescence-confirmed ground truth.\",\"quote\":\"Across all food matrices, the model achieved a mPrecision of 94.6% and a mRecall of 92.5%.\",\"page\":11}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"At a confidence level of 0.94, the model trained on both bacteria and food demonstrated 100% true negative rates for spinach, Cotija cheese, and chicken breast, while effectively classifying E. coli, L. monocytogenes, and B. subtilis with a mPrecision of 100% and a mRecall of 94.4%.\",\"quote_page\":10,\"confidence\":\"high\",\"notes\":\"The validation split was used for hyperparameter tuning, but the reported results are on a separate test set, so no validation flag was added. YOLOv7 comparison results are given in the supplement only, with headline numbers in the main text. The spiked GFP B. subtilis food-matrix evaluation used images from new experiments in the same lab, so it is not external validation by other investigators. Some results (confusion matrices, precision-recall curves) are figure-only, but the key numbers are reported in the text.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02094\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is an npj Science of Food article in press, accepted in November 2025 and cited as 2025, which falls within the 2015 to 13 October 2026 window.\",\"quote\":\"Cite this article as: Park, H.W., Li, Z., Ma, L. et al. Deep learning enabled rapid detection of live bacteria in the presence of food debris. npj Sci Food (2025).\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here, we developed a deep learning-based strategy for rapid detection and classification of live bacteria using simple white light images of microcolonies\",\"page\":3},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an 'Article in Press' (unedited accepted version) of a research article in the journal npj Science of Food, which counts as a journal article.\",\"quote\":\"npj Science of Food Article in Press\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own Faster R-CNN detection models on newly acquired image data.\",\"quote\":\"the bacterial detection model was developed based on the architecture of Faster R-CNN^{24}, pre-trained on MS COCO train 2017^{37}\",\"page\":18},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (precision, recall, true negative rate) was evaluated on a separate 30% test set, and on 60 additional spiked food images with fluorescence-based ground truth.\",\"quote\":\"After training, the performance of the bacterial detection model was evaluated using a separate test dataset and the following metrics:\",\"page\":19},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are E. coli, L. monocytogenes and B. subtilis microcolonies.\",\"quote\":\"effectively classifying E. coli, L. monocytogenes, and B. subtilis with a mPrecision of 100% and a mRecall of 94.4%\",\"page\":10},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model takes phase-contrast white-light microscopy images in which bacterial microcolonies are visible.\",\"quote\":\"bacterial microcolonies and food debris on agar were observed using a conventional phase-contrast microscope\",\"page\":17},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A Faster R-CNN with a ResNet50 backbone and a region proposal network processes the images.\",\"quote\":\"the deep convolutional neural network model based on the ResNet50 backbone network and the Region Proposal Network effectively detected and classified L. monocytogenes, E. coli, and B. subtilis\",\"page\":8},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and species classification of bacterial microcolonies, scored against expert box annotations and fluorescence-confirmed ground truth.\",\"quote\":\"Across all food matrices, the model achieved a mPrecision of 94.6% and a mRecall of 92.5%.\",\"page\":11}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"At a confidence level of 0.94, the model trained on both bacteria and food demonstrated 100% true negative rates for spinach, Cotija cheese, and chicken breast, while effectively classifying E. coli, L. monocytogenes, and B. subtilis with a mPrecision of 100% and a mRecall of 94.4%.\",\"quote_page\":10,\"confidence\":\"high\",\"notes\":\"The validation split was used for hyperparameter tuning, but the reported results are on a separate test set, so no validation flag was added. YOLOv7 comparison results are given in the supplement only, with headline numbers in the main text. The spiked GFP B. subtilis food-matrix evaluation used images from new experiments in the same lab, so it is not external validation by other investigators. Some results (confusion matrices, precision-recall curves) are figure-only, but the key numbers are reported in the text.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 29355,
+   "output_tokens": 1645,
+   "stop_reason": "end_turn",
+   "latency_s": 13.848,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:36.368+00:00",
+   "finished_at": "2026-12-09T23:07:50.216+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "43b58b62b2307deb",
+   "request_file": "requests/A/R02094.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:50+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

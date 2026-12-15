@@ -1,0 +1,134 @@
+{
+ "paper_id": "R04034",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "dc63faace9dadc69",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04034",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article states a publication date of 22 March 2024, which is within the window from 2015 to the search date.",
+    "quote": "Published 22 March 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Determination of minimum inhibitory concentrations using machine-learning-assisted agar dilution",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a research article in the journal Microbiology Spectrum, with a DOI and a named editor.",
+    "quote": "| Clinical Microbiology | Research Article",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The paper reports original development and evaluation of the AIgarMIC CNN-based software on the authors' own data.",
+    "quote": "Here, we describe AIgarMIC, a software package that combines convolutional neural network image recognition with expert rules",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy was reported on a reserved 20% test subset. MIC essential agreement was reported on 130 plate images kept aside and not used for training.",
+    "quote": "was achieved with 94.3% accuracy when assessed using the reserved datapoints (“testing data set”)",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are growth classes of Enterobacterales (E. coli) colonies and their MICs.",
+    "quote": "to classify images based on whether a bacterial colony was present (first-step model)",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is photographic sub-images of agar inoculation spots, in which bacterial colonies and growth are directly visible.",
+    "quote": "Images were subsequently processed by splitting each plate image into 96 sub-images of 9 × 9 mm squares surrounding each spot.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A convolutional neural network implemented in keras classifies the sub-images.",
+    "quote": "a convolutional neural network was designed to classify sub-images as no growth, poor/inhibited growth, or good growth",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model performs AST by judging growth and inhibition to determine the MIC. It is scored against manual expert annotation (essential agreement and categorical errors).",
+    "quote": "Of these, 644/651 (98.9%) had essential agreement between the AI-generated MIC and manually validated controls",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "For the determination of MIC, the rate of essential agreement was 98.9% (644/651), with a bias of −7.8%, compared with manual annotation.",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The text calls the reserved 20% colony subset the 'testing data set', but the Fig 4 caption calls it the 'validation colony image dataset'. Early stopping was based on visual inspection of fitting plots, and the text does not say which data were used for this. The end-to-end MIC validation used separate plates kept aside, so the validation_possibly_used_for_tuning flag was not applied. The reference standard is manual reading by the same microbiologist who labelled the training images."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04034\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states a publication date of 22 March 2024, which is within the 2015 to search-date window.\",\"quote\":\"Published 22 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Determination of minimum inhibitory concentrations using machine-learning-assisted agar dilution\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article in the journal Microbiology Spectrum, with a DOI and an editor listed.\",\"quote\":\"| Clinical Microbiology | Research Article\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Original development and evaluation of the AIgarMIC CNN-based software on the authors' own data.\",\"quote\":\"Here, we describe AIgarMIC, a software package that combines convolutional neural network image recognition with expert rules\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was reported on a reserved 20% test subset. MIC essential agreement was reported on 130 plate images kept aside and not used for training.\",\"quote\":\"was achieved with 94.3% accuracy when assessed using the reserved datapoints (“testing data set”)\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are growth classes of Enterobacterales (E. coli) colonies and their MICs.\",\"quote\":\"to classify images based on whether a bacterial colony was present (first-step model)\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is photographic sub-images of agar inoculation spots, in which bacterial colonies and growth are directly visible.\",\"quote\":\"Images were subsequently processed by splitting each plate image into 96 sub-images of 9 × 9 mm squares surrounding each spot.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A convolutional neural network implemented in keras classifies the sub-images.\",\"quote\":\"a convolutional neural network was designed to classify sub-images as no growth, poor/inhibited growth, or good growth\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model performs AST by judging growth and inhibition to determine MIC. It is scored against manual expert annotation (essential agreement, categorical errors).\",\"quote\":\"Of these, 644/651 (98.9%) had essential agreement between the AI-generated MIC and manually validated controls\",\"page\":6},{\"code\":\"E8_placeholder_removed\",\"answer\":\"yes\",\"reason\":\"\",\"quote\":\"\",\"page\":null}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For the determination of MIC, the rate of essential agreement was 98.9% (644/651), with a bias of −7.8%, compared with manual annotation.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The text calls the reserved 20% colony subset the 'testing data set', but the Fig 4 caption calls it the 'validation colony image dataset'. Early stopping was based on visual inspection of fitting plots, and it is not stated which data were used. The MIC end-to-end validation used separate plates kept aside, so the validation-tuning flag was not applied. The reference standard is manual reading by the same microbiologist who labelled the training images.\"}",
+  "{\"paper_id\":\"R04034\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states a publication date of 22 March 2024, which is within the window from 2015 to the search date.\",\"quote\":\"Published 22 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Determination of minimum inhibitory concentrations using machine-learning-assisted agar dilution\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article in the journal Microbiology Spectrum, with a DOI and a named editor.\",\"quote\":\"| Clinical Microbiology | Research Article\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The paper reports original development and evaluation of the AIgarMIC CNN-based software on the authors' own data.\",\"quote\":\"Here, we describe AIgarMIC, a software package that combines convolutional neural network image recognition with expert rules\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was reported on a reserved 20% test subset. MIC essential agreement was reported on 130 plate images kept aside and not used for training.\",\"quote\":\"was achieved with 94.3% accuracy when assessed using the reserved datapoints (“testing data set”)\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are growth classes of Enterobacterales (E. coli) colonies and their MICs.\",\"quote\":\"to classify images based on whether a bacterial colony was present (first-step model)\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is photographic sub-images of agar inoculation spots, in which bacterial colonies and growth are directly visible.\",\"quote\":\"Images were subsequently processed by splitting each plate image into 96 sub-images of 9 × 9 mm squares surrounding each spot.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A convolutional neural network implemented in keras classifies the sub-images.\",\"quote\":\"a convolutional neural network was designed to classify sub-images as no growth, poor/inhibited growth, or good growth\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model performs AST by judging growth and inhibition to determine the MIC. It is scored against manual expert annotation (essential agreement and categorical errors).\",\"quote\":\"Of these, 644/651 (98.9%) had essential agreement between the AI-generated MIC and manually validated controls\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For the determination of MIC, the rate of essential agreement was 98.9% (644/651), with a bias of −7.8%, compared with manual annotation.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The text calls the reserved 20% colony subset the 'testing data set', but the Fig 4 caption calls it the 'validation colony image dataset'. Early stopping was based on visual inspection of fitting plots, and the text does not say which data were used for this. The end-to-end MIC validation used separate plates kept aside, so the validation_possibly_used_for_tuning flag was not applied. The reference standard is manual reading by the same microbiologist who labelled the training images.\"}"
+ ],
+ "problems": [
+  "answer 1: criteria must have one entry per criterion, in this order: E1, E2, E3, E4a, E4b, E5, E6, E7, E8; the answer has: E1, E2, E3, E4a, E4b, E5, E6, E7, E8, E8_placeholder_removed"
+ ],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04034\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states a publication date of 22 March 2024, which is within the 2015 to search-date window.\",\"quote\":\"Published 22 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Determination of minimum inhibitory concentrations using machine-learning-assisted agar dilution\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article in the journal Microbiology Spectrum, with a DOI and an editor listed.\",\"quote\":\"| Clinical Microbiology | Research Article\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Original development and evaluation of the AIgarMIC CNN-based software on the authors' own data.\",\"quote\":\"Here, we describe AIgarMIC, a software package that combines convolutional neural network image recognition with expert rules\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was reported on a reserved 20% test subset. MIC essential agreement was reported on 130 plate images kept aside and not used for training.\",\"quote\":\"was achieved with 94.3% accuracy when assessed using the reserved datapoints (“testing data set”)\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are growth classes of Enterobacterales (E. coli) colonies and their MICs.\",\"quote\":\"to classify images based on whether a bacterial colony was present (first-step model)\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is photographic sub-images of agar inoculation spots, in which bacterial colonies and growth are directly visible.\",\"quote\":\"Images were subsequently processed by splitting each plate image into 96 sub-images of 9 × 9 mm squares surrounding each spot.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A convolutional neural network implemented in keras classifies the sub-images.\",\"quote\":\"a convolutional neural network was designed to classify sub-images as no growth, poor/inhibited growth, or good growth\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model performs AST by judging growth and inhibition to determine MIC. It is scored against manual expert annotation (essential agreement, categorical errors).\",\"quote\":\"Of these, 644/651 (98.9%) had essential agreement between the AI-generated MIC and manually validated controls\",\"page\":6},{\"code\":\"E8_placeholder_removed\",\"answer\":\"yes\",\"reason\":\"\",\"quote\":\"\",\"page\":null}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For the determination of MIC, the rate of essential agreement was 98.9% (644/651), with a bias of −7.8%, compared with manual annotation.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The text calls the reserved 20% colony subset the 'testing data set', but the Fig 4 caption calls it the 'validation colony image dataset'. Early stopping was based on visual inspection of fitting plots, and it is not stated which data were used. The MIC end-to-end validation used separate plates kept aside, so the validation-tuning flag was not applied. The reference standard is manual reading by the same microbiologist who labelled the training images.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 19414,
+   "output_tokens": 1543,
+   "stop_reason": "end_turn",
+   "latency_s": 13.872,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:34.656+00:00",
+   "finished_at": "2026-12-09T23:09:48.527+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "dc63faace9dadc69",
+   "request_file": "requests/A/R04034.initial.json"
+  },
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04034\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states a publication date of 22 March 2024, which is within the window from 2015 to the search date.\",\"quote\":\"Published 22 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Determination of minimum inhibitory concentrations using machine-learning-assisted agar dilution\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article in the journal Microbiology Spectrum, with a DOI and a named editor.\",\"quote\":\"| Clinical Microbiology | Research Article\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The paper reports original development and evaluation of the AIgarMIC CNN-based software on the authors' own data.\",\"quote\":\"Here, we describe AIgarMIC, a software package that combines convolutional neural network image recognition with expert rules\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was reported on a reserved 20% test subset. MIC essential agreement was reported on 130 plate images kept aside and not used for training.\",\"quote\":\"was achieved with 94.3% accuracy when assessed using the reserved datapoints (“testing data set”)\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are growth classes of Enterobacterales (E. coli) colonies and their MICs.\",\"quote\":\"to classify images based on whether a bacterial colony was present (first-step model)\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is photographic sub-images of agar inoculation spots, in which bacterial colonies and growth are directly visible.\",\"quote\":\"Images were subsequently processed by splitting each plate image into 96 sub-images of 9 × 9 mm squares surrounding each spot.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A convolutional neural network implemented in keras classifies the sub-images.\",\"quote\":\"a convolutional neural network was designed to classify sub-images as no growth, poor/inhibited growth, or good growth\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model performs AST by judging growth and inhibition to determine the MIC. It is scored against manual expert annotation (essential agreement and categorical errors).\",\"quote\":\"Of these, 644/651 (98.9%) had essential agreement between the AI-generated MIC and manually validated controls\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For the determination of MIC, the rate of essential agreement was 98.9% (644/651), with a bias of −7.8%, compared with manual annotation.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The text calls the reserved 20% colony subset the 'testing data set', but the Fig 4 caption calls it the 'validation colony image dataset'. Early stopping was based on visual inspection of fitting plots, and the text does not say which data were used for this. The end-to-end MIC validation used separate plates kept aside, so the validation_possibly_used_for_tuning flag was not applied. The reference standard is manual reading by the same microbiologist who labelled the training images.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 20677,
+   "output_tokens": 1114,
+   "stop_reason": "end_turn",
+   "latency_s": 8.695,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:48.541+00:00",
+   "finished_at": "2026-12-09T23:09:57.235+00:00",
+   "purpose": "format_retry",
+   "prompt_sha256": "064f224f4b6a4923",
+   "request_file": "requests/A/R04034.format_retry_1.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:57+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

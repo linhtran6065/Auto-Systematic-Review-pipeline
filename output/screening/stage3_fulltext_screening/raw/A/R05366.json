@@ -1,0 +1,113 @@
+{
+ "paper_id": "R05366",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "6ccd2f77ff767dc3",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05366",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article states it was published on 19 May 2022, which is within 2015 to the search date.",
+    "quote": "Published: 19 May 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Tuberculosis is a respiratory disease that is treatable with antibiotics.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a peer-reviewed eLife research article; the preprint mentioned on page 1 predates the journal publication.",
+    "quote": "RESEARCH ARTICLE",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "no",
+    "reason": "This is a human-reader (citizen-science crowd) study: volunteers' MIC readings are compared with an Expert+AMyGDA reference, and no computational model is developed or evaluated. Under the borderline rule, a study with no model is a 'no' at E4a.",
+    "quote": "a crowd of volunteers, who have no microbiological training, can reproducibly and accurately determine the growth of M. tuberculosis",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "no",
+    "reason": "Agreement metrics are reported only for volunteer consensus readings. No model's performance is evaluated, and AMyGDA serves only as part of the reference standard.",
+    "quote": "we constructed a consensus dataset with an assumed reduced error rate by only including readings where both of these independent methods agree on the value of the MIC",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The target is growth of Mycobacterium tuberculosis in drug wells, which is bacterial.",
+    "quote": "reproducibly and accurately determine the growth of M. tuberculosis (the causative agent of TB) on a 96-well plate",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The analysed inputs are photographs of 96-well plate wells in which bacterial growth is visible. However, they are read by humans, not by a model.",
+    "quote": "drug images were then uploaded to the Zooniverse platform before being shown to volunteers through their web browser",
+    "page": 15
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "No neural network processes the images. Reading is done by human volunteers, and AMyGDA is described as bespoke segmentation software used only within the reference, with no deep learning described.",
+    "quote": "Each image was processed and analysed by some bespoke software, the Automated Mycobacterial Growth Detection Algorithm (AMyGDA), that segmented each photograph",
+    "page": 16
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is AST (MIC determination by judging growth or inhibition), although it is performed by humans.",
+    "quote": "The mode exactly agrees with the reference 80.9 ± 0.1% of the time",
+    "page": 8
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E4a",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "a crowd of volunteers, who have no microbiological training, can reproducibly and accurately determine the growth of M. tuberculosis",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "Citizen-science human-reader study. AMyGDA (classical image-analysis software) forms part of the reference and is not itself evaluated as a model here. Machine learning is mentioned only as future work in the Discussion."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R05366\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states it was published on 19 May 2022, which is within 2015 to the search date.\",\"quote\":\"Published: 19 May 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Tuberculosis is a respiratory disease that is treatable with antibiotics.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed eLife research article; the preprint mentioned on page 1 predates the journal publication.\",\"quote\":\"RESEARCH ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"no\",\"reason\":\"This is a human-reader (citizen-science crowd) study: volunteers' MIC readings are compared with an Expert+AMyGDA reference, and no computational model is developed or evaluated. Under the borderline rule, a study with no model is a 'no' at E4a.\",\"quote\":\"a crowd of volunteers, who have no microbiological training, can reproducibly and accurately determine the growth of M. tuberculosis\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"no\",\"reason\":\"Agreement metrics are reported only for volunteer consensus readings. No model's performance is evaluated, and AMyGDA serves only as part of the reference standard.\",\"quote\":\"we constructed a consensus dataset with an assumed reduced error rate by only including readings where both of these independent methods agree on the value of the MIC\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The target is growth of Mycobacterium tuberculosis in drug wells, which is bacterial.\",\"quote\":\"reproducibly and accurately determine the growth of M. tuberculosis (the causative agent of TB) on a 96-well plate\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The analysed inputs are photographs of 96-well plate wells in which bacterial growth is visible. However, they are read by humans, not by a model.\",\"quote\":\"drug images were then uploaded to the Zooniverse platform before being shown to volunteers through their web browser\",\"page\":15},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"No neural network processes the images. Reading is done by human volunteers, and AMyGDA is described as bespoke segmentation software used only within the reference, with no deep learning described.\",\"quote\":\"Each image was processed and analysed by some bespoke software, the Automated Mycobacterial Growth Detection Algorithm (AMyGDA), that segmented each photograph\",\"page\":16},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is AST (MIC determination by judging growth or inhibition), although it is performed by humans.\",\"quote\":\"The mode exactly agrees with the reference 80.9 ± 0.1% of the time\",\"page\":8}],\"decision\":\"exclude\",\"exclusion_reason\":\"E4a\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"a crowd of volunteers, who have no microbiological training, can reproducibly and accurately determine the growth of M. tuberculosis\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"Citizen-science human-reader study. AMyGDA (classical image-analysis software) forms part of the reference and is not itself evaluated as a model here. Machine learning is mentioned only as future work in the Discussion.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R05366\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states it was published on 19 May 2022, which is within 2015 to the search date.\",\"quote\":\"Published: 19 May 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Tuberculosis is a respiratory disease that is treatable with antibiotics.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed eLife research article; the preprint mentioned on page 1 predates the journal publication.\",\"quote\":\"RESEARCH ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"no\",\"reason\":\"This is a human-reader (citizen-science crowd) study: volunteers' MIC readings are compared with an Expert+AMyGDA reference, and no computational model is developed or evaluated. Under the borderline rule, a study with no model is a 'no' at E4a.\",\"quote\":\"a crowd of volunteers, who have no microbiological training, can reproducibly and accurately determine the growth of M. tuberculosis\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"no\",\"reason\":\"Agreement metrics are reported only for volunteer consensus readings. No model's performance is evaluated, and AMyGDA serves only as part of the reference standard.\",\"quote\":\"we constructed a consensus dataset with an assumed reduced error rate by only including readings where both of these independent methods agree on the value of the MIC\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The target is growth of Mycobacterium tuberculosis in drug wells, which is bacterial.\",\"quote\":\"reproducibly and accurately determine the growth of M. tuberculosis (the causative agent of TB) on a 96-well plate\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The analysed inputs are photographs of 96-well plate wells in which bacterial growth is visible. However, they are read by humans, not by a model.\",\"quote\":\"drug images were then uploaded to the Zooniverse platform before being shown to volunteers through their web browser\",\"page\":15},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"No neural network processes the images. Reading is done by human volunteers, and AMyGDA is described as bespoke segmentation software used only within the reference, with no deep learning described.\",\"quote\":\"Each image was processed and analysed by some bespoke software, the Automated Mycobacterial Growth Detection Algorithm (AMyGDA), that segmented each photograph\",\"page\":16},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is AST (MIC determination by judging growth or inhibition), although it is performed by humans.\",\"quote\":\"The mode exactly agrees with the reference 80.9 ± 0.1% of the time\",\"page\":8}],\"decision\":\"exclude\",\"exclusion_reason\":\"E4a\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"a crowd of volunteers, who have no microbiological training, can reproducibly and accurately determine the growth of M. tuberculosis\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"Citizen-science human-reader study. AMyGDA (classical image-analysis software) forms part of the reference and is not itself evaluated as a model here. Machine learning is mentioned only as future work in the Discussion.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 37536,
+   "output_tokens": 1607,
+   "stop_reason": "end_turn",
+   "latency_s": 15.78,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:06.493+00:00",
+   "finished_at": "2026-12-09T23:11:22.273+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "6ccd2f77ff767dc3",
+   "request_file": "requests/A/R05366.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:22+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

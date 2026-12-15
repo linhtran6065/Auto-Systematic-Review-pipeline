@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00773",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "6510e52f428bf76a",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00773",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article gives 2026 as its publication year, within the eligible date range.",
+    "quote": "Advanced Intelligent Systems, 2026; 8:e202501084",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This section outlines the approach used for microorganism classification",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Advanced Intelligent Systems by Wiley-VCH.",
+    "quote": "Advanced Intelligent Systems published by Wiley-VCH GmbH.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own DenseNet201 model with attention on a microorganism image dataset.",
+    "quote": "we propose a framework combining DenseNet201 with an attention mechanism.",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The study describes separate training, validation and test subsets and reports quantitative classification performance, including 87.38% accuracy. This is internal split evaluation, not external validation.",
+    "quote": "the dataset was partitioned into training, validation, and test subsets following a 70%, 15%, and 15% split, respectively.",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated bacterial classes include rod, spherical and spiral bacteria; Table 3 reports their individual performance.",
+    "quote": "RodB 11 96 7 3 91.45 61.11 78.57 78.57 93.20 68.75 85.89 63.89",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes microscopic organism images from the Kaggle dataset, resized to RGB image inputs, rather than extracted numerical measurements. Evaluation uses that real-image dataset.",
+    "quote": "The input microscopic images are first resized to 224 × 224 × 3 and processed through the initial convolution and pooling layers",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A named and described DenseNet201 neural network processes the images, with an added attention module.",
+    "quote": "The feature extraction stage is performed by the DenseNet201 backbone, which consists of four dense blocks separated by transition layers",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is classification of bacterial morphology classes against dataset labels, with per-class accuracy and other metrics.",
+    "quote": "From a class-wise perspective, the best performance was obtained for RodB and SphericalB, which both achieved the highest Accuracy (91.45%)",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Per-class classification results for Amoeba, Euglena, Hydra, Paramecium and Yeast are outside the bacterial population scope and will not be extracted. RodB, SphericalB and SpiralB are eligible.",
+  "supporting_quote": "From a class-wise perspective, the best performance was obtained for RodB and SphericalB, which both achieved the highest Accuracy (91.45%)",
+  "quote_page": 8,
+  "confidence": "medium",
+  "notes": "The report contains numerical inconsistencies requiring care during extraction: Table 3 confusion counts do not match Table 1 test-class totals; accuracy and sensitivity values differ across prose and tables. Its 'AUC' is explicitly approximated by the mean of sensitivity and specificity. Although separate test data are described, individual result tables do not clearly identify the evaluated subset. Sector-specific performance claims lack a clearly described evaluation design. These limitations do not negate the reported original bacterial image-classification evaluation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00773\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article gives 2026 as its publication year, within the eligible date range.\",\n      \"quote\": \"Advanced Intelligent Systems, 2026; 8:e202501084\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This section outlines the approach used for microorganism classification\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Advanced Intelligent Systems by Wiley-VCH.\",\n      \"quote\": \"Advanced Intelligent Systems published by Wiley-VCH GmbH.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate their own DenseNet201 model with attention on a microorganism image dataset.\",\n      \"quote\": \"we propose a framework combining DenseNet201 with an attention mechanism.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study describes separate training, validation and test subsets and reports quantitative classification performance, including 87.38% accuracy. This is internal split evaluation, not external validation.\",\n      \"quote\": \"the dataset was partitioned into training, validation, and test subsets following a 70%, 15%, and 15% split, respectively.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated bacterial classes include rod, spherical and spiral bacteria; Table 3 reports their individual performance.\",\n      \"quote\": \"RodB 11 96 7 3 91.45 61.11 78.57 78.57 93.20 68.75 85.89 63.89\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes microscopic organism images from the Kaggle dataset, resized to RGB image inputs, rather than extracted numerical measurements. Evaluation uses that real-image dataset.\",\n      \"quote\": \"The input microscopic images are first resized to 224 × 224 × 3 and processed through the initial convolution and pooling layers\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A named and described DenseNet201 neural network processes the images, with an added attention module.\",\n      \"quote\": \"The feature extraction stage is performed by the DenseNet201 backbone, which consists of four dense blocks separated by transition layers\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is classification of bacterial morphology classes against dataset labels, with per-class accuracy and other metrics.\",\n      \"quote\": \"From a class-wise perspective, the best performance was obtained for RodB and SphericalB, which both achieved the highest Accuracy (91.45%)\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Per-class classification results for Amoeba, Euglena, Hydra, Paramecium and Yeast are outside the bacterial population scope and will not be extracted. RodB, SphericalB and SpiralB are eligible.\",\n  \"supporting_quote\": \"From a class-wise perspective, the best performance was obtained for RodB and SphericalB, which both achieved the highest Accuracy (91.45%)\",\n  \"quote_page\": 8,\n  \"confidence\": \"medium\",\n  \"notes\": \"The report contains numerical inconsistencies requiring care during extraction: Table 3 confusion counts do not match Table 1 test-class totals; accuracy and sensitivity values differ across prose and tables. Its 'AUC' is explicitly approximated by the mean of sensitivity and specificity. Although separate test data are described, individual result tables do not clearly identify the evaluated subset. Sector-specific performance claims lack a clearly described evaluation design. These limitations do not negate the reported original bacterial image-classification evaluation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00773\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article gives 2026 as its publication year, within the eligible date range.\",\n      \"quote\": \"Advanced Intelligent Systems, 2026; 8:e202501084\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This section outlines the approach used for microorganism classification\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Advanced Intelligent Systems by Wiley-VCH.\",\n      \"quote\": \"Advanced Intelligent Systems published by Wiley-VCH GmbH.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate their own DenseNet201 model with attention on a microorganism image dataset.\",\n      \"quote\": \"we propose a framework combining DenseNet201 with an attention mechanism.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study describes separate training, validation and test subsets and reports quantitative classification performance, including 87.38% accuracy. This is internal split evaluation, not external validation.\",\n      \"quote\": \"the dataset was partitioned into training, validation, and test subsets following a 70%, 15%, and 15% split, respectively.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated bacterial classes include rod, spherical and spiral bacteria; Table 3 reports their individual performance.\",\n      \"quote\": \"RodB 11 96 7 3 91.45 61.11 78.57 78.57 93.20 68.75 85.89 63.89\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes microscopic organism images from the Kaggle dataset, resized to RGB image inputs, rather than extracted numerical measurements. Evaluation uses that real-image dataset.\",\n      \"quote\": \"The input microscopic images are first resized to 224 × 224 × 3 and processed through the initial convolution and pooling layers\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A named and described DenseNet201 neural network processes the images, with an added attention module.\",\n      \"quote\": \"The feature extraction stage is performed by the DenseNet201 backbone, which consists of four dense blocks separated by transition layers\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is classification of bacterial morphology classes against dataset labels, with per-class accuracy and other metrics.\",\n      \"quote\": \"From a class-wise perspective, the best performance was obtained for RodB and SphericalB, which both achieved the highest Accuracy (91.45%)\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Per-class classification results for Amoeba, Euglena, Hydra, Paramecium and Yeast are outside the bacterial population scope and will not be extracted. RodB, SphericalB and SpiralB are eligible.\",\n  \"supporting_quote\": \"From a class-wise perspective, the best performance was obtained for RodB and SphericalB, which both achieved the highest Accuracy (91.45%)\",\n  \"quote_page\": 8,\n  \"confidence\": \"medium\",\n  \"notes\": \"The report contains numerical inconsistencies requiring care during extraction: Table 3 confusion counts do not match Table 1 test-class totals; accuracy and sensitivity values differ across prose and tables. Its 'AUC' is explicitly approximated by the mean of sensitivity and specificity. Although separate test data are described, individual result tables do not clearly identify the evaluated subset. Sector-specific performance claims lack a clearly described evaluation design. These limitations do not negate the reported original bacterial image-classification evaluation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 21524,
+   "output_tokens": 1019,
+   "stop_reason": "end_turn",
+   "latency_s": 9.254,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:36.315+00:00",
+   "finished_at": "2026-12-09T23:05:45.569+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "6510e52f428bf76a",
+   "request_file": "requests/B/R00773.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:45+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,693 @@
+{
+ "paper_id": "R03063",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "446bc5ea2767fe79",
+ "answer": {
+  "paper_id": "R03063",
+  "study": {
+   "first_author": {
+    "value": "Huffine",
+    "status": "reported",
+    "quote": "Clair A. Huffine",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "Published online: 8 February 2025",
+    "location": "page 1, publication dates"
+   },
+   "title": {
+    "value": "Machine learning models for segmentation and classification of cyanobacterial cells",
+    "status": "reported",
+    "quote": "Machine learning models for segmentation and classification of cyanobacterial cells",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To segment individual cyanobacteria in brightfield and fluorescence microscopy images and classify cellular phenotypes using image-based neural networks.",
+    "status": "reported",
+    "quote": "Here, we describe the development of a family of machine learning models, collectively named Cypose, to improve the segmentation of individual cyanobacterial cells.",
+    "location": "page 2, Introduction"
+   },
+   "organisms": {
+    "value": "Synechococcus sp. PCC 7002; Anabaena sp. ATCC 33047",
+    "status": "reported",
+    "quote": "Synechococcus sp. PCC 7002 (hereafter PCC 7002), which are unicellular, while (3) cypose-33047 was trained on images of Anabaena sp. ATCC 33047",
+    "location": "page 2, Results"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "strain"
+    ],
+    "status": "reported",
+    "quote": "classify four cell types of co-cultured PCC 7002 mutants with differently localized GFP",
+    "location": "page 5, Development of Cyclass"
+   },
+   "n_bacterial_classes": {
+    "value": 1,
+    "status": "reported",
+    "quote": "the segmentation of individual cyanobacterial cells",
+    "location": "page 2, Introduction"
+   },
+   "sample_type": {
+    "value": "Laboratory cultures spotted onto agarose A+ pads for PCC 7002 or agarose BG11/BG11-N pads for ATCC 33047; co-cultured PCC 7002 GFP-localization mutants for classification.",
+    "status": "reported",
+    "quote": "1 μL was spotted onto a 1% agarose A + pad and allowed to dry (20 min).",
+    "location": "page 9, Microscopy"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "Cultures were grown in 25 mL of A + media in orbital shaking baffled flasks",
+    "location": "page 8, Strain cultivation"
+   },
+   "setting": {
+    "value": "research_laboratory",
+    "status": "reported",
+    "quote": "these models will enable future microscopy-based assays where different mutants or species are grown in the same conditions",
+    "location": "page 8, Discussion and conclusions"
+   },
+   "image_family": {
+    "value": "fluorescence_microscopy",
+    "status": "reported",
+    "quote": "the cypose-33047 model was trained on images of both the brightfield and the chlorophyll fluorescence channels",
+    "location": "page 5, Segmentation of filamentous cyanobacterial strains"
+   },
+   "other_image_types": {
+    "value": [
+     "live_cell_time_lapse_microscopy"
+    ],
+    "status": "reported",
+    "quote": "We used the cypose-7002 model to segment timelapse videos of PCC 7002 capturing single cells developing into colonies.",
+    "location": "page 2, Results"
+   },
+   "modality_and_device": {
+    "value": "Brightfield and wide-field fluorescence microscopy; Nikon TiE inverted microscope with Hamamatsu ORCA-Flash4.0 V2+ Digital sCMOS camera.",
+    "status": "reported",
+    "quote": "Images were taken using a Nikon TiE inverted wide-field microscope.",
+    "location": "page 9, Microscopy"
+   },
+   "magnification_resolution": {
+    "value": "PCC 7002: Nikon 100× oil objective, NA 1.45; ATCC 33047: Nikon 20× air objective, NA 0.80; Cyclass input crops: 32 × 32 pixels.",
+    "status": "reported",
+    "quote": "100 × oil immersion objective (1.45 NA) for PCC 7002 or Nikon CFI Plan Apochromat Lambda D 20 × air objective (0.80 NA)",
+    "location": "page 9, Microscopy"
+   },
+   "stain_or_medium": {
+    "value": "Chlorophyll autofluorescence for ATCC 33047; differently localized GFP in PCC 7002 classification strains, with WT unlabeled; A+ and BG11/BG11-N agarose imaging pads.",
+    "status": "reported",
+    "quote": "WT (no GFP labelling), Strain 1 (diffuse in cytoplasm), Strain 2 (carboxysome), and Strain 3 (procarboxysome)",
+    "location": "page 7, Fig. 3 caption"
+   },
+   "video": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "We used the cypose-7002 model to segment timelapse videos of PCC 7002",
+    "location": "page 2, Results"
+   },
+   "imaging_time_point": {
+    "value": "PCC 7002: exponential or early linear phase, preincubated for 1 h at 37 °C in darkness, imaged every 20 min; ATCC 33047: every 20 or 30 min.",
+    "status": "reported",
+    "quote": "The cells were preincubated at 37 °C for 1 h in the dark. Images were taken every 20 min.",
+    "location": "page 9, Microscopy"
+   },
+   "primary_task": {
+    "value": "segmentation",
+    "status": "reported",
+    "quote": "to improve the segmentation of individual cyanobacterial cells",
+    "location": "page 2, Introduction"
+   },
+   "model_family": {
+    "value": "segmentation_network",
+    "status": "reported",
+    "quote": "Cellpose consists of a U-Net like convolutional neural network",
+    "location": "page 2, Results"
+   },
+   "proposed_model_architecture": {
+    "value": "cypose-7002 and cypose-33047: Cellpose U-Net-like segmentation networks fine-tuned from cyto2; cyclass-7002: four convolutional blocks with batch normalization, leaky ReLU, max pooling, and a fully connected classifier.",
+    "status": "reported",
+    "quote": "Both cypose-7002 and cypose-33047 were fine-tuned from the Cellpose cyto2 base model",
+    "location": "page 2, Results"
+   },
+   "pretraining": {
+    "value": "domain_images",
+    "status": "unclear",
+    "quote": "primarily comprising of images of eukaryotic cells, with additional non-cell images containing repeating patterns, such as shells and rocks",
+    "location": "page 5, Comparison of scratch-trained and fine-tuned models"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "we acquired new images, as well as repurposed datasets from previous experiments, both reported and unreported",
+    "location": "page 8, Dataset generation"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "The total training set comprised of 18 movies with a total of 2,271 frames",
+    "location": "page 9, cypose-7002-scratch"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": "experiment",
+    "status": "reported",
+    "quote": "To benchmark the model, we used a separate movie which was never shown to the model during training.",
+    "location": "page 9, cypose-7002"
+   },
+   "data_split_method": {
+    "value": "Separate benchmark movies held out from training: PCC 7002, 70 frames; ATCC 33047, 36 selected frames from early, middle and late movie periods; Cyclass, separate 70-frame movie.",
+    "status": "reported",
+    "quote": "To validate the model, a separate movie consisting of 70 frames and 13,214 cells was used as a benchmark.",
+    "location": "page 10, Training the Cyclass classification model"
+   },
+   "missing_or_excluded_data": {
+    "value": "Dead and overlapping cells were not annotated; ATCC 33047 benchmarking selected representative early, middle and late frames rather than the entire movie.",
+    "status": "reported",
+    "quote": "Dead or overlapping cells were not annotated during this process.",
+    "location": "page 9, Data preparation"
+   },
+   "augmentation_used": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Code and trained models can be downloaded from https://github.com/cameronlab/cypose.",
+    "location": "page 10, Code availability"
+   },
+   "data_available": {
+    "value": "no",
+    "status": "reported",
+    "quote": "are not openly available due to reasons of sensitivity and are available from the corresponding author upon reasonable request",
+    "location": "page 10, Data availability"
+   },
+   "results_in_supplement": {
+    "value": "Supplementary Figs. S2 and S4 provide additional segmentation-error plots, including bact-phase-omni error-over-time curves omitted from main figures. S5 shows akinete segmentation and artifact robustness; S8 provides cross-species model results also summarized in Table 1.",
+    "status": "reported",
+    "quote": "The line for bact-phase-omni was excluded for clarity (data shown in Fig. S4)",
+    "location": "page 6, Fig. 2 caption"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "PCC 7002 segmentation benchmark",
+    "dataset": "own data",
+    "evaluation_set": "Separate benchmark movie: 70 frames containing 13,214 cells.",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 70,
+    "evaluation_unit": "image",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "To benchmark the model, we used a separate movie which was never shown to the model during training.",
+    "location": "page 9, cypose-7002",
+    "notes": "Ground-truth masks were generated with intensity-based software and manually corrected. The paper acknowledges potential bias toward the intensity-thresholding comparator."
+   },
+   {
+    "name": "ATCC 33047 segmentation benchmark",
+    "dataset": "own data",
+    "evaluation_set": "Separate benchmark movie: 36 representative frames, comprising 20 early, 11 middle and 5 late frames, containing 13,461 cells.",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 36,
+    "evaluation_unit": "image",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "The ground-truth data was made using an early version of the cypose-33047 model, then manually corrected.",
+    "location": "page 9, cypose-33047",
+    "notes": "Early, middle and late periods are subsets of this benchmark, not separate evaluations. No numerical subgroup performance is printed in the supplied main-paper figures."
+   },
+   {
+    "name": "PCC 7002 classification benchmark",
+    "dataset": "own data",
+    "evaluation_set": "Separate benchmark movie: 70 frames containing 13,214 cells, classified into four PCC 7002 genotypes/phenotypes.",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 70,
+    "evaluation_unit": "image",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "reference_standard_method",
+     "validation_possibly_used_for_tuning"
+    ],
+    "quote": "To validate the model, a separate movie consisting of 70 frames and 13,214 cells was used as a benchmark.",
+    "location": "page 10, Training the Cyclass classification model",
+    "notes": "Manual phenotype annotation is explicitly described for training, but test-label generation is not separately detailed. Input sizes were compared 'during testing'; whether this benchmark was used for that choice is unclear, so possible tuning is flagged. The matching frame and cell counts suggest, but do not explicitly establish, reuse of the segmentation benchmark movie."
+   }
+  ],
+  "models": [
+   {
+    "name": "cyto2",
+    "model": "cyto2",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "the base Cellpose cytoplasmic models (cyto2",
+    "location": "page 2, Results",
+    "notes": "Pretrained generalist Cellpose model, without the study's cyanobacterial fine-tuning."
+   },
+   {
+    "name": "cyto3",
+    "model": "cyto3",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "we have included comparisons of our new models with cyto3",
+    "location": "page 2, Results",
+    "notes": ""
+   },
+   {
+    "name": "bact-phase-omni",
+    "model": "bact-phase-omni",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "a separate segmentation model, bact-phase-omni, from the Omnipose package",
+    "location": "page 2, Results",
+    "notes": ""
+   },
+   {
+    "name": "cypose-7002",
+    "model": "cypose-7002",
+    "model_role": "proposed",
+    "setting": "Fine-tuned from cyto2 on brightfield PCC 7002 images from six movies; 150 epochs.",
+    "unclear": [],
+    "quote": "Both cypose-7002 and cypose-33047 were fine-tuned from the Cellpose cyto2 base model",
+    "location": "page 2, Results",
+    "notes": ""
+   },
+   {
+    "name": "cypose-7002-scratch",
+    "model": "cypose-7002-scratch",
+    "model_role": "variant",
+    "setting": "Cellpose architecture trained from scratch on 18 PCC 7002 movies, including additional morphology mutants.",
+    "unclear": [],
+    "quote": "cypose-7002-scratch was trained from scratch on the Cellpose architecture",
+    "location": "page 2, Results",
+    "notes": "Training set includes the six movies used for cypose-7002 plus 12 additional movies."
+   },
+   {
+    "name": "cypose-33047",
+    "model": "cypose-33047",
+    "model_role": "proposed",
+    "setting": "Fine-tuned from cyto2 on brightfield and chlorophyll fluorescence ATCC 33047 images from four movies; 1,250 epochs.",
+    "unclear": [],
+    "quote": "the cypose-33047 model was trained on images of both the brightfield and the chlorophyll fluorescence channels",
+    "location": "page 5, Segmentation of filamentous cyanobacterial strains",
+    "notes": ""
+   },
+   {
+    "name": "Intensity thresholding",
+    "model": "Intensity thresholding",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "as well as our previously described intensity-thresholding algorithm are shown for comparison",
+    "location": "page 3, Results",
+    "notes": "Classical image segmentation comparator."
+   },
+   {
+    "name": "cyclass-7002",
+    "model": "cyclass-7002",
+    "model_role": "proposed",
+    "setting": "Four convolutional blocks and fully connected classifier; 32 × 32 pixel, five-channel cell-centered crops; Adam, 60 epochs.",
+    "unclear": [],
+    "quote": "named cyclass-7002, to classify four cell types of co-cultured PCC 7002 mutants with differently localized GFP",
+    "location": "page 5, Development of Cyclass",
+    "notes": "Four classes are Strain 1, Strain 2, Strain 3 and WT. Separately scored classification stage of the authors' pipeline."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "Segmentation IoU",
+    "task": "segmentation",
+    "target": "Cyanobacterial cell masks",
+    "metric": "iou_jaccard",
+    "metric_as_reported": "Pixel-based Intersection over Union (IoU); Table 1 footnote instead describes intersection over union of object bounding boxes.",
+    "direction": null,
+    "unit_of_analysis": "other",
+    "unclear": [
+     "metric_as_reported",
+     "unit_of_analysis"
+    ],
+    "quote": "compared the mask generated by each method to our ground-truth masks pixel-by-pixel by calculating the Intersection over Union (IoU) score",
+    "location": "page 4, Results",
+    "notes": "Coded as pixel-mask IoU following the running text, table heading and caption. The bounding-box footnote conflicts with that description. Averaging is not specified."
+   },
+   {
+    "name": "Segmentation precision",
+    "task": "segmentation",
+    "target": "Cyanobacterial cell masks",
+    "metric": "precision_ppv",
+    "metric_as_reported": "Pixel-based precision; ratio of true positive predictions to total number of predictions.",
+    "direction": null,
+    "unit_of_analysis": "other",
+    "unclear": [],
+    "quote": "Precision—ratio of true positive predictions to total number of predictions",
+    "location": "page 4, Table 1 footnote b",
+    "notes": "Counted items are pixels according to the table heading and benchmarking methods; averaging is not specified."
+   },
+   {
+    "name": "Segmentation recall",
+    "task": "segmentation",
+    "target": "Cyanobacterial cell masks",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Pixel-based recall; ratio of true positive predictions to total ground truth instances.",
+    "direction": null,
+    "unit_of_analysis": "other",
+    "unclear": [],
+    "quote": "Recall—ratio of true positive predictions to total ground truth instances",
+    "location": "page 4, Table 1 footnote c",
+    "notes": "Counted items are pixels according to the table heading and benchmarking methods; averaging is not specified."
+   },
+   {
+    "name": "Oversegmentation errors",
+    "task": "segmentation",
+    "target": "Individual cyanobacterial cell objects",
+    "metric": "other",
+    "metric_as_reported": "Number of over-segmentation errors: predicted object divided into more pieces than the ground truth; approximately 10% mask discrepancy tolerated.",
+    "direction": "lower_is_better",
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "over-segmentation (when a predicted object is divided into more pieces than the ground truth)",
+    "location": "page 10, Segmentation benchmarking",
+    "notes": ""
+   },
+   {
+    "name": "Undersegmentation errors",
+    "task": "segmentation",
+    "target": "Individual cyanobacterial cell objects",
+    "metric": "other",
+    "metric_as_reported": "Number of under-segmentation errors: multiple objects grouped into a single large object; approximately 10% mask discrepancy tolerated.",
+    "direction": "lower_is_better",
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "under-segmentation (when multiple objects are grouped together into a single large object)",
+    "location": "page 10, Segmentation benchmarking",
+    "notes": "The page 5 sentence comparing cypose-33047 with cyto3 calls false-negative table entries under-segmentation errors. Use Table 1's explicit column labels, and flag this textual conflict during value extraction."
+   },
+   {
+    "name": "Total segmentation errors",
+    "task": "segmentation",
+    "target": "Individual cyanobacterial cell objects",
+    "metric": "other",
+    "metric_as_reported": "Total object-based errors: over-segmentation, under-segmentation, false negatives and false positives; approximately 10% mask discrepancy tolerated.",
+    "direction": "lower_is_better",
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "we developed an algorithm to identify and count specific segmentation errors",
+    "location": "page 10, Segmentation benchmarking",
+    "notes": "Individual false-positive and false-negative counts are excluded under the extraction rules; their aggregate with segmentation errors is retained."
+   },
+   {
+    "name": "Relative total segmentation errors",
+    "task": "segmentation",
+    "target": "Individual cyanobacterial cell objects",
+    "metric": "other",
+    "metric_as_reported": "Total segmentation errors relative to the other tested models on the benchmark movie.",
+    "direction": "lower_is_better",
+    "unit_of_analysis": "object",
+    "unclear": [
+     "metric_as_reported"
+    ],
+    "quote": "On the benchmark movie, cypose-7002 had 10% of the total number of segmentation errors compared to the other tested models.",
+    "location": "page 4, Results",
+    "notes": "The reference comparator or aggregation of comparators is unspecified, and the statement is not uniformly supported by Table 1. Retain only as an unclear text result, not as a substitute for table error totals."
+   },
+   {
+    "name": "Classification IoU",
+    "task": "classification",
+    "target": "Four PCC 7002 cellular genotypes/phenotypes",
+    "metric": "iou_jaccard",
+    "metric_as_reported": "Overall IoU for classification; aggregation and exact computation not specified.",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [
+     "unit_of_analysis"
+    ],
+    "quote": "To quantify the accuracy of the classification, we calculated the overall IoU",
+    "location": "page 6, Results",
+    "notes": "Each prediction uses a cell-centered crop. It is not stated whether the metric is calculated over cell predictions or recolored mask pixels."
+   },
+   {
+    "name": "Classification precision",
+    "task": "classification",
+    "target": "Four PCC 7002 cellular genotypes/phenotypes",
+    "metric": "precision_ppv",
+    "metric_as_reported": "Overall classification precision; averaging not specified.",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [
+     "unit_of_analysis"
+    ],
+    "quote": "precision (0.958), and recall (0.958) scores",
+    "location": "page 6, Results",
+    "notes": "Each prediction uses a cell-centered crop; the metric counting unit is not explicitly stated."
+   },
+   {
+    "name": "Classification recall",
+    "task": "classification",
+    "target": "Four PCC 7002 cellular genotypes/phenotypes",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Overall classification recall; averaging not specified.",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [
+     "unit_of_analysis"
+    ],
+    "quote": "precision (0.958), and recall (0.958) scores",
+    "location": "page 6, Results",
+    "notes": "Each prediction uses a cell-centered crop; the metric counting unit is not explicitly stated. No separate accuracy value or weighted-average definition establishes a basis for recoding recall as accuracy."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain fine-tuning",
+    "component_tags": null,
+    "description": "The cyto2 base model is compared with its PCC 7002 specialist fine-tuned version on the same segmentation benchmark.",
+    "differences": "cyanobacterial fine-tuning",
+    "baseline_model": "cyto2",
+    "baseline_evaluation": "PCC 7002 segmentation benchmark",
+    "baseline_subgroup": null,
+    "comparison_model": "cypose-7002",
+    "comparison_evaluation": "PCC 7002 segmentation benchmark",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "our cypose-7002 model was fine-tuned from the pretrained cyto2 model",
+    "location": "page 5, Comparison of scratch-trained and fine-tuned models",
+    "notes": "Standard fine-tuning, not a newly invented training technique."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "pre-training",
+    "component_tags": null,
+    "description": "Scratch-trained and cyto2-initialized Cellpose models are compared on the PCC 7002 benchmark, but the scratch model also uses more and more varied training data.",
+    "differences": "pre-training; training-set size; training-set morphology diversity; training duration",
+    "baseline_model": "cypose-7002-scratch",
+    "baseline_evaluation": "PCC 7002 segmentation benchmark",
+    "baseline_subgroup": null,
+    "comparison_model": "cypose-7002",
+    "comparison_evaluation": "PCC 7002 segmentation benchmark",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "This model was trained on 3.5 × more cell images compared to cypose-7002.",
+    "location": "page 5, Comparison of scratch-trained and fine-tuned models",
+    "notes": "The paper also says scratch training required substantially more training, without giving its final epoch count. This is not an isolated pre-training ablation."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain fine-tuning",
+    "component_tags": null,
+    "description": "The cyto2 base model is compared with its ATCC 33047 specialist fine-tuned version on the same segmentation benchmark.",
+    "differences": "cyanobacterial fine-tuning",
+    "baseline_model": "cyto2",
+    "baseline_evaluation": "ATCC 33047 segmentation benchmark",
+    "baseline_subgroup": null,
+    "comparison_model": "cypose-33047",
+    "comparison_evaluation": "ATCC 33047 segmentation benchmark",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "We fine-tuned a second model (cypose-33047) to segment filamentous Anabaena sp. ATCC 33047.",
+    "location": "page 5, Segmentation of filamentous cyanobacterial strains",
+    "notes": "Standard fine-tuning, not a newly invented training technique."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other cyanobacterial strain",
+    "component_tags": "new_class; acquisition",
+    "description": "The same cypose-7002 model is tested on PCC 7002 and on filamentous ATCC 33047, which was absent from its training and imaged at a different magnification with fluorescence.",
+    "differences": "test images from ATCC 33047 instead of PCC 7002",
+    "baseline_model": "cypose-7002",
+    "baseline_evaluation": "PCC 7002 segmentation benchmark",
+    "baseline_subgroup": null,
+    "comparison_model": "cypose-7002",
+    "comparison_evaluation": "ATCC 33047 segmentation benchmark",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Running the same validation tests using the “wrong” model for the two species in our study",
+    "location": "page 7, Discussion and conclusions",
+    "notes": "Segmentation transfer, not species identification. Differences include unseen bacterial taxon and acquisition; therefore coded composite rather than a pure new-class comparison. Exact channel handling for cross-strain inference is not stated."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other cyanobacterial strain",
+    "component_tags": "new_class; acquisition",
+    "description": "The same cypose-33047 model is tested on ATCC 33047 and on unicellular PCC 7002, which was absent from its training and imaged at a different magnification.",
+    "differences": "test images from PCC 7002 instead of ATCC 33047",
+    "baseline_model": "cypose-33047",
+    "baseline_evaluation": "ATCC 33047 segmentation benchmark",
+    "baseline_subgroup": null,
+    "comparison_model": "cypose-33047",
+    "comparison_evaluation": "PCC 7002 segmentation benchmark",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Running the same validation tests using the “wrong” model for the two species in our study",
+    "location": "page 7, Discussion and conclusions",
+    "notes": "Segmentation transfer, not species identification. Exact channel handling for cross-strain inference is not stated."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "no",
+    "why_not": "Qualitative segmentation examples and error plots without printed performance values; printed numbers are imaging times.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "PCC 7002 segmentation benchmark",
+     "ATCC 33047 segmentation benchmark"
+    ],
+    "models": [
+     "cypose-7002",
+     "cypose-7002-scratch",
+     "cypose-33047",
+     "cyto3",
+     "cyto2",
+     "bact-phase-omni",
+     "Intensity thresholding"
+    ],
+    "metrics": [
+     "Segmentation IoU",
+     "Segmentation precision",
+     "Segmentation recall",
+     "Oversegmentation errors",
+     "Undersegmentation errors",
+     "Total segmentation errors"
+    ]
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "no",
+    "why_not": "Qualitative segmentation examples and error plots without printed numerical performance values.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "Printed performance numbers are confusion-matrix cells, which are excluded; other numbers describe architecture dimensions. Classification examples are qualitative.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "Pipeline diagram with illustrative CSV coordinates and labels, not evaluated performance.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "PCC 7002 segmentation benchmark",
+     "PCC 7002 classification benchmark"
+    ],
+    "models": [
+     "cypose-7002",
+     "cyclass-7002"
+    ],
+    "metrics": [
+     "Relative total segmentation errors",
+     "Classification IoU",
+     "Classification precision",
+     "Classification recall"
+    ]
+   }
+  ],
+  "notes": "The main evaluation is cell segmentation, with one bacterial output class; cyclass-7002 separately distinguishes four PCC 7002 genotypes/phenotypes. The paper proposes two specialist segmentation models and a classification stage, so all three are marked proposed. Synechococcus elongatus PCC 7942, microfluidic imaging, dead-cell discrimination and individual morphology-mutant examples have no eligible printed quantitative results in the supplied main paper. They are not separate evaluations. Fluorescence is the primary image family under the prescribed priority order, although brightfield-only PCC 7002 segmentation is central to the study. Pre-training is coded domain_images provisionally because cyto2 was primarily trained on cellular images; its mixed training corpus also contained natural non-cell images, without the sequential natural-then-domain training required by the combined category. The total number of movies cannot be established: segmentation development uses 18 PCC 7002 training movies, four ATCC 33047 training movies and one benchmark movie for each; classification training-movie count and overlap are unspecified. Consequently no total image/sequence count is supplied. Table 1's ATCC 33047 cypose-33047 pixel metrics appear internally unusual, but no alternative values or computation are supplied; preserve reported values during call 2 rather than correcting them. Page 5 mislabels false-negative table entries as under-segmentation; Table 1 takes precedence. False-positive and false-negative counts, the percentage restating the composition of the error total, confusion-matrix cells, and unprinted curve values are excluded. Table 1 reports cypose-7002-scratch only on the PCC 7002 benchmark; source name lists do not imply every model was evaluated on every listed set."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 27038,
+   "output_tokens": 8194,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 60.1
+}

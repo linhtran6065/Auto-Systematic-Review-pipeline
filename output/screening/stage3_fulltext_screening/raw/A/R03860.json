@@ -1,0 +1,113 @@
+{
+ "paper_id": "R03860",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "b73852caccf26ee6",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03860",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 9 September 2023, which is after 1 January 2015 and before the search date.",
+    "quote": "Available online 9 September 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A novel adaptive ensemble learning framework for automated Beggiatoa Spp. coverage estimation",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Expert Systems With Applications, with volume and article number.",
+    "quote": "Expert Systems With Applications 237 (2024) 121416",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own adaptive ensemble learning framework on their own annotated image data.",
+    "quote": "In this paper, an adaptive ensemble learning approach was proposed to estimate Beggiatoa Spp. coverage.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Patch-classification accuracy is reported from 10-fold cross-validation and on a held-out test set (10% of patches).",
+    "quote": "The image patches were divided into two sets: one for training (90%) and one for testing (10%).",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated class list includes three Beggiatoa spp. (bacterial mat) types, alongside worm and background classes.",
+    "quote": "Type 1, Type 2, and Type 3 are subcategories of Beggiatoa, while Worm 1 and Worm 2 are subcategories of worm colonies.",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is 128x128 pixel patches of real underwater survey images in which Beggiatoa mats or speckling are directly visible as regions.",
+    "quote": "Type 1 means that area is covered with a thick and raised mat of Beggiatoa spp.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A LeNet CNN processes the image patches as a feature extractor for the classifiers. Pretrained ResNet50, DenseNet121 and EfficientNetB7 are also evaluated and used in hybrid features.",
+    "quote": "As a convolutional neural network architecture, it can extract features from the hidden layers.",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Patches are classified into Beggiatoa types, worms and background against expert annotations, and the result is used for coverage estimation. This is a classification/identification task about the bacteria.",
+    "quote": "The predicted patches are matched with their corresponding labels to test for accuracy.",
+    "page": 3
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "In the multiple classifier system module, SVM, XGBoost, RF, and KNN were combined using a voting technique to classify different objects within the patches.",
+  "quote_page": 4,
+  "confidence": "medium",
+  "notes": "Bacteria are imaged as mats in underwater sediment video, not microscopically; the mats are visible regions, so E6 was judged yes. GLCM-only and Gabor-only models are classical comparators, so the partly_eligible flag is not applied. The class balance in Table 2 (1036 per class) suggests data augmentation may have been done before the train/test split, so test performance may be optimistic. Coverage estimation (Fig. 14) is shown only visually, but patch-level accuracy is quantitative. Labels come from IMAS expert annotation."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03860\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 9 September 2023, which is after 1 January 2015 and before the search date.\",\"quote\":\"Available online 9 September 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A novel adaptive ensemble learning framework for automated Beggiatoa Spp. coverage estimation\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Expert Systems With Applications, with volume and article number.\",\"quote\":\"Expert Systems With Applications 237 (2024) 121416\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own adaptive ensemble learning framework on their own annotated image data.\",\"quote\":\"In this paper, an adaptive ensemble learning approach was proposed to estimate Beggiatoa Spp. coverage.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Patch-classification accuracy is reported from 10-fold cross-validation and on a held-out test set (10% of patches).\",\"quote\":\"The image patches were divided into two sets: one for training (90%) and one for testing (10%).\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class list includes three Beggiatoa spp. (bacterial mat) types, alongside worm and background classes.\",\"quote\":\"Type 1, Type 2, and Type 3 are subcategories of Beggiatoa, while Worm 1 and Worm 2 are subcategories of worm colonies.\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is 128x128 pixel patches of real underwater survey images in which Beggiatoa mats or speckling are directly visible as regions.\",\"quote\":\"Type 1 means that area is covered with a thick and raised mat of Beggiatoa spp.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A LeNet CNN processes the image patches as a feature extractor for the classifiers. Pretrained ResNet50, DenseNet121 and EfficientNetB7 are also evaluated and used in hybrid features.\",\"quote\":\"As a convolutional neural network architecture, it can extract features from the hidden layers.\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Patches are classified into Beggiatoa types, worms and background against expert annotations, and the result is used for coverage estimation. This is a classification/identification task about the bacteria.\",\"quote\":\"The predicted patches are matched with their corresponding labels to test for accuracy.\",\"page\":3}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"In the multiple classifier system module, SVM, XGBoost, RF, and KNN were combined using a voting technique to classify different objects within the patches.\",\"quote_page\":4,\"confidence\":\"medium\",\"notes\":\"Bacteria are imaged as mats in underwater sediment video, not microscopically; the mats are visible regions, so E6 was judged yes. GLCM-only and Gabor-only models are classical comparators, so the partly_eligible flag is not applied. The class balance in Table 2 (1036 per class) suggests data augmentation may have been done before the train/test split, so test performance may be optimistic. Coverage estimation (Fig. 14) is shown only visually, but patch-level accuracy is quantitative. Labels come from IMAS expert annotation.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03860\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 9 September 2023, which is after 1 January 2015 and before the search date.\",\"quote\":\"Available online 9 September 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A novel adaptive ensemble learning framework for automated Beggiatoa Spp. coverage estimation\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Expert Systems With Applications, with volume and article number.\",\"quote\":\"Expert Systems With Applications 237 (2024) 121416\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own adaptive ensemble learning framework on their own annotated image data.\",\"quote\":\"In this paper, an adaptive ensemble learning approach was proposed to estimate Beggiatoa Spp. coverage.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Patch-classification accuracy is reported from 10-fold cross-validation and on a held-out test set (10% of patches).\",\"quote\":\"The image patches were divided into two sets: one for training (90%) and one for testing (10%).\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class list includes three Beggiatoa spp. (bacterial mat) types, alongside worm and background classes.\",\"quote\":\"Type 1, Type 2, and Type 3 are subcategories of Beggiatoa, while Worm 1 and Worm 2 are subcategories of worm colonies.\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is 128x128 pixel patches of real underwater survey images in which Beggiatoa mats or speckling are directly visible as regions.\",\"quote\":\"Type 1 means that area is covered with a thick and raised mat of Beggiatoa spp.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A LeNet CNN processes the image patches as a feature extractor for the classifiers. Pretrained ResNet50, DenseNet121 and EfficientNetB7 are also evaluated and used in hybrid features.\",\"quote\":\"As a convolutional neural network architecture, it can extract features from the hidden layers.\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Patches are classified into Beggiatoa types, worms and background against expert annotations, and the result is used for coverage estimation. This is a classification/identification task about the bacteria.\",\"quote\":\"The predicted patches are matched with their corresponding labels to test for accuracy.\",\"page\":3}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"In the multiple classifier system module, SVM, XGBoost, RF, and KNN were combined using a voting technique to classify different objects within the patches.\",\"quote_page\":4,\"confidence\":\"medium\",\"notes\":\"Bacteria are imaged as mats in underwater sediment video, not microscopically; the mats are visible regions, so E6 was judged yes. GLCM-only and Gabor-only models are classical comparators, so the partly_eligible flag is not applied. The class balance in Table 2 (1036 per class) suggests data augmentation may have been done before the train/test split, so test performance may be optimistic. Coverage estimation (Fig. 14) is shown only visually, but patch-level accuracy is quantitative. Labels come from IMAS expert annotation.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 30930,
+   "output_tokens": 1738,
+   "stop_reason": "end_turn",
+   "latency_s": 16.268,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:18.281+00:00",
+   "finished_at": "2026-12-09T23:09:34.548+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "b73852caccf26ee6",
+   "request_file": "requests/A/R03860.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:34+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02858",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "b0414db745d41387",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02858",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published online on 10 January 2025, within the eligible date range.",
+    "quote": "Available online: 10 January 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This section mainly analyzes the microorganisms in food and produces microbial image data.",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Molecular & Cellular Biomechanics, with journal publication details and an acceptance date.",
+    "quote": "Molecular & Cellular Biomechanics 2025, 9(1), 609.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops and evaluates modified ResNet50 classification and YOLOv4 detection models using its own microbial image samples.",
+    "quote": "This section will analyze the model performance and actual detection results of the two proposed food microorganism detection models.",
+    "page": 11
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The classification experiment reports a 7:3 training/testing split and numerical test accuracy results. This supports evaluation on data not used to fit parameters.",
+    "quote": "including 25 types of microorganisms, 15632 image data, and a ratio of 7:3 between the training and testing sets.",
+    "page": 11
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated microbial targets include bacteria; Table 2 explicitly reports results for Escherichia coli and multiple other bacterial taxa.",
+    "quote": "Escherichia coli 91.54 94.58 96.45 99.75",
+    "page": 14
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real stained bacterial cells were photographed through a microscope, and these images are used as model inputs rather than extracted non-image measurements.",
+    "quote": "using image capture equipment to capture images of bacterial cells.",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The classification model is an explicitly described residual neural network that extracts image features; the detection model also uses a named neural-network architecture.",
+    "quote": "an improved Residual Neural Network (ResNet50) model was used as a visual recognition technique",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Microbial classification, including bacterial targets, is evaluated quantitatively with test accuracy; bacterial object detection is also reported.",
+    "quote": "At high and low densities, the detection accuracy of the research model was 98.65% and 97.25%, respectively",
+    "page": 12
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Table 2 includes a separately evaluated Mould class, which is fungal rather than bacterial; its class-specific result will not be extracted.",
+  "supporting_quote": "including 25 types of microorganisms, 15632 image data, and a ratio of 7:3 between the training and testing sets.",
+  "quote_page": 11,
+  "confidence": "medium",
+  "notes": "The explicit train/test split is given for classification; a separate split for object detection is not specified. Annotation is mentioned through LabelImg, but label provenance and reference-standard procedures are poorly detailed. The prose contradicts itself about density-specific accuracy ordering and model loss rankings. The 'invisible' scenes are described as invisible to ordinary people with image edge details still available, not explicitly as non-image or scatter inputs."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02858\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published online on 10 January 2025, within the eligible date range.\",\n      \"quote\": \"Available online: 10 January 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This section mainly analyzes the microorganisms in food and produces microbial image data.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Molecular & Cellular Biomechanics, with journal publication details and an acceptance date.\",\n      \"quote\": \"Molecular & Cellular Biomechanics 2025, 9(1), 609.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates modified ResNet50 classification and YOLOv4 detection models using its own microbial image samples.\",\n      \"quote\": \"This section will analyze the model performance and actual detection results of the two proposed food microorganism detection models.\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classification experiment reports a 7:3 training/testing split and numerical test accuracy results. This supports evaluation on data not used to fit parameters.\",\n      \"quote\": \"including 25 types of microorganisms, 15632 image data, and a ratio of 7:3 between the training and testing sets.\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated microbial targets include bacteria; Table 2 explicitly reports results for Escherichia coli and multiple other bacterial taxa.\",\n      \"quote\": \"Escherichia coli 91.54 94.58 96.45 99.75\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real stained bacterial cells were photographed through a microscope, and these images are used as model inputs rather than extracted non-image measurements.\",\n      \"quote\": \"using image capture equipment to capture images of bacterial cells.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classification model is an explicitly described residual neural network that extracts image features; the detection model also uses a named neural-network architecture.\",\n      \"quote\": \"an improved Residual Neural Network (ResNet50) model was used as a visual recognition technique\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Microbial classification, including bacterial targets, is evaluated quantitatively with test accuracy; bacterial object detection is also reported.\",\n      \"quote\": \"At high and low densities, the detection accuracy of the research model was 98.65% and 97.25%, respectively\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Table 2 includes a separately evaluated Mould class, which is fungal rather than bacterial; its class-specific result will not be extracted.\",\n  \"supporting_quote\": \"including 25 types of microorganisms, 15632 image data, and a ratio of 7:3 between the training and testing sets.\",\n  \"quote_page\": 11,\n  \"confidence\": \"medium\",\n  \"notes\": \"The explicit train/test split is given for classification; a separate split for object detection is not specified. Annotation is mentioned through LabelImg, but label provenance and reference-standard procedures are poorly detailed. The prose contradicts itself about density-specific accuracy ordering and model loss rankings. The 'invisible' scenes are described as invisible to ordinary people with image edge details still available, not explicitly as non-image or scatter inputs.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02858\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published online on 10 January 2025, within the eligible date range.\",\n      \"quote\": \"Available online: 10 January 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This section mainly analyzes the microorganisms in food and produces microbial image data.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Molecular & Cellular Biomechanics, with journal publication details and an acceptance date.\",\n      \"quote\": \"Molecular & Cellular Biomechanics 2025, 9(1), 609.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates modified ResNet50 classification and YOLOv4 detection models using its own microbial image samples.\",\n      \"quote\": \"This section will analyze the model performance and actual detection results of the two proposed food microorganism detection models.\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classification experiment reports a 7:3 training/testing split and numerical test accuracy results. This supports evaluation on data not used to fit parameters.\",\n      \"quote\": \"including 25 types of microorganisms, 15632 image data, and a ratio of 7:3 between the training and testing sets.\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated microbial targets include bacteria; Table 2 explicitly reports results for Escherichia coli and multiple other bacterial taxa.\",\n      \"quote\": \"Escherichia coli 91.54 94.58 96.45 99.75\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real stained bacterial cells were photographed through a microscope, and these images are used as model inputs rather than extracted non-image measurements.\",\n      \"quote\": \"using image capture equipment to capture images of bacterial cells.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classification model is an explicitly described residual neural network that extracts image features; the detection model also uses a named neural-network architecture.\",\n      \"quote\": \"an improved Residual Neural Network (ResNet50) model was used as a visual recognition technique\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Microbial classification, including bacterial targets, is evaluated quantitatively with test accuracy; bacterial object detection is also reported.\",\n      \"quote\": \"At high and low densities, the detection accuracy of the research model was 98.65% and 97.25%, respectively\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Table 2 includes a separately evaluated Mould class, which is fungal rather than bacterial; its class-specific result will not be extracted.\",\n  \"supporting_quote\": \"including 25 types of microorganisms, 15632 image data, and a ratio of 7:3 between the training and testing sets.\",\n  \"quote_page\": 11,\n  \"confidence\": \"medium\",\n  \"notes\": \"The explicit train/test split is given for classification; a separate split for object detection is not specified. Annotation is mentioned through LabelImg, but label provenance and reference-standard procedures are poorly detailed. The prose contradicts itself about density-specific accuracy ordering and model loss rankings. The 'invisible' scenes are described as invisible to ordinary people with image edge details still available, not explicitly as non-image or scatter inputs.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15394,
+   "output_tokens": 996,
+   "stop_reason": "end_turn",
+   "latency_s": 11.786,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:29.985+00:00",
+   "finished_at": "2026-12-09T23:07:41.771+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "b0414db745d41387",
+   "request_file": "requests/B/R02858.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:41+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

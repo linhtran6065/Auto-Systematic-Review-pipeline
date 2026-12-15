@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00960",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "a8172257c89cf185",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00960",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 24 August 2026, within the eligible publication period.",
+    "quote": "Available online 24 August 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The model performance was evaluated with regard to tracking and life cycle state classification.",
+    "page": 9
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Medical Image Analysis, extending an earlier conference article.",
+    "quote": "Medical Image Analysis 114 (2026) 104275",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops BacLCT and reports new quantitative experiments, rather than only reproducing earlier results.",
+    "quote": "We also performed a much more comprehensive quantitative evaluation.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Tracking and classification were evaluated using five-fold cross-validation with separate training, validation and test sequences. Numerical tracking and classification results are reported in Tables 1 and 2.",
+    "quote": "Each cross validation fold comprised 29–30 image sequences for training, 6 for validation, and 8–9 for testing.",
+    "page": 10
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are B. subtilis bacteria undergoing germination and outgrowth; additional experiments evaluate C. glutamicum.",
+    "quote": "Experiments were conducted for bright-field microscopy image sequences of B. subtilis undergoing spore germination and subsequent outgrowth.",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The main evaluated pipeline processes real microscopy images of individual bacteria through a pretrained image encoder, not merely handcrafted measurements.",
+    "quote": "Single-bacterium images are extracted within a bounding box derived from the object’s segmentation mask, expanded by symmetrically extending the shorter side.",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A pretrained ViT-B/16 processes bacterial image crops to extract visual features, which are combined with handcrafted features in a trained graph neural network.",
+    "quote": "Learned node features are extracted using a publicly available ViT-B/16 model",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The study quantitatively evaluates bacterial tracking, division detection and life-cycle state classification against manually checked trajectories and annotated states. The proposed method achieves an overall state-classification F1 of 0.978.",
+    "quote": "Proposed 0.976 0.986 0.971 0.978 0.918",
+    "page": 12
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The No DINO Node Feat. ablation and the Trackastra comparator use handcrafted image measurements without a neural image encoder; these feature-only neural analyses fail E6/E7 and will not be extracted. Classical comparators do not themselves trigger this flag.",
+  "supporting_quote": "The proposed method outperforms all single-frame methods for all life cycle states, achieving the highest overall classification performance (F1Total = 0.978).",
+  "quote_page": 13,
+  "confidence": "high",
+  "notes": "Omnipose segmentation training included sequences from all splits, so results using automatic segmentations have upstream training overlap. Tracking and state-classification results using ground-truth segmentations nevertheless provide eligible held-out evaluations. Validation data were used for tuning, but the reported performance is on test folds. The additional TOIAM evaluation uses dataset-specific training, validation and test videos rather than a frozen-model external transfer evaluation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00960\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 24 August 2026, within the eligible publication period.\",\n      \"quote\": \"Available online 24 August 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The model performance was evaluated with regard to tracking and life cycle state classification.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Medical Image Analysis, extending an earlier conference article.\",\n      \"quote\": \"Medical Image Analysis 114 (2026) 104275\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops BacLCT and reports new quantitative experiments, rather than only reproducing earlier results.\",\n      \"quote\": \"We also performed a much more comprehensive quantitative evaluation.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Tracking and classification were evaluated using five-fold cross-validation with separate training, validation and test sequences. Numerical tracking and classification results are reported in Tables 1 and 2.\",\n      \"quote\": \"Each cross validation fold comprised 29–30 image sequences for training, 6 for validation, and 8–9 for testing.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated targets are B. subtilis bacteria undergoing germination and outgrowth; additional experiments evaluate C. glutamicum.\",\n      \"quote\": \"Experiments were conducted for bright-field microscopy image sequences of B. subtilis undergoing spore germination and subsequent outgrowth.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The main evaluated pipeline processes real microscopy images of individual bacteria through a pretrained image encoder, not merely handcrafted measurements.\",\n      \"quote\": \"Single-bacterium images are extracted within a bounding box derived from the object’s segmentation mask, expanded by symmetrically extending the shorter side.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A pretrained ViT-B/16 processes bacterial image crops to extract visual features, which are combined with handcrafted features in a trained graph neural network.\",\n      \"quote\": \"Learned node features are extracted using a publicly available ViT-B/16 model\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study quantitatively evaluates bacterial tracking, division detection and life-cycle state classification against manually checked trajectories and annotated states. The proposed method achieves an overall state-classification F1 of 0.978.\",\n      \"quote\": \"Proposed 0.976 0.986 0.971 0.978 0.918\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The No DINO Node Feat. ablation and the Trackastra comparator use handcrafted image measurements without a neural image encoder; these feature-only neural analyses fail E6/E7 and will not be extracted. Classical comparators do not themselves trigger this flag.\",\n  \"supporting_quote\": \"The proposed method outperforms all single-frame methods for all life cycle states, achieving the highest overall classification performance (F1Total = 0.978).\",\n  \"quote_page\": 13,\n  \"confidence\": \"high\",\n  \"notes\": \"Omnipose segmentation training included sequences from all splits, so results using automatic segmentations have upstream training overlap. Tracking and state-classification results using ground-truth segmentations nevertheless provide eligible held-out evaluations. Validation data were used for tuning, but the reported performance is on test folds. The additional TOIAM evaluation uses dataset-specific training, validation and test videos rather than a frozen-model external transfer evaluation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00960\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 24 August 2026, within the eligible publication period.\",\n      \"quote\": \"Available online 24 August 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The model performance was evaluated with regard to tracking and life cycle state classification.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Medical Image Analysis, extending an earlier conference article.\",\n      \"quote\": \"Medical Image Analysis 114 (2026) 104275\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops BacLCT and reports new quantitative experiments, rather than only reproducing earlier results.\",\n      \"quote\": \"We also performed a much more comprehensive quantitative evaluation.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Tracking and classification were evaluated using five-fold cross-validation with separate training, validation and test sequences. Numerical tracking and classification results are reported in Tables 1 and 2.\",\n      \"quote\": \"Each cross validation fold comprised 29–30 image sequences for training, 6 for validation, and 8–9 for testing.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated targets are B. subtilis bacteria undergoing germination and outgrowth; additional experiments evaluate C. glutamicum.\",\n      \"quote\": \"Experiments were conducted for bright-field microscopy image sequences of B. subtilis undergoing spore germination and subsequent outgrowth.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The main evaluated pipeline processes real microscopy images of individual bacteria through a pretrained image encoder, not merely handcrafted measurements.\",\n      \"quote\": \"Single-bacterium images are extracted within a bounding box derived from the object’s segmentation mask, expanded by symmetrically extending the shorter side.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A pretrained ViT-B/16 processes bacterial image crops to extract visual features, which are combined with handcrafted features in a trained graph neural network.\",\n      \"quote\": \"Learned node features are extracted using a publicly available ViT-B/16 model\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study quantitatively evaluates bacterial tracking, division detection and life-cycle state classification against manually checked trajectories and annotated states. The proposed method achieves an overall state-classification F1 of 0.978.\",\n      \"quote\": \"Proposed 0.976 0.986 0.971 0.978 0.918\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The No DINO Node Feat. ablation and the Trackastra comparator use handcrafted image measurements without a neural image encoder; these feature-only neural analyses fail E6/E7 and will not be extracted. Classical comparators do not themselves trigger this flag.\",\n  \"supporting_quote\": \"The proposed method outperforms all single-frame methods for all life cycle states, achieving the highest overall classification performance (F1Total = 0.978).\",\n  \"quote_page\": 13,\n  \"confidence\": \"high\",\n  \"notes\": \"Omnipose segmentation training included sequences from all splits, so results using automatic segmentations have upstream training overlap. Tracking and state-classification results using ground-truth segmentations nevertheless provide eligible held-out evaluations. Validation data were used for tuning, but the reported performance is on test folds. The additional TOIAM evaluation uses dataset-specific training, validation and test videos rather than a frozen-model external transfer evaluation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 27902,
+   "output_tokens": 1041,
+   "stop_reason": "end_turn",
+   "latency_s": 11.173,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:51.156+00:00",
+   "finished_at": "2026-12-09T23:06:02.329+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a8172257c89cf185",
+   "request_file": "requests/B/R00960.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:02+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

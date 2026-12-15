@@ -1,0 +1,116 @@
+{
+ "paper_id": "R01980",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "3d50a14406518bdc",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01980",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is dated 2025, within the eligible publication period.",
+    "quote": "Scientific Reports |        (2025) 15:19171",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text, including methods and results, is in English.",
+    "quote": "This study employed a cross-sectional descriptive design using a convenience sampling method.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Scientific Reports.",
+    "quote": "Scientific Reports |        (2025) 15:19171",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors trained and evaluated MobileNetV2 on their collected vaginal discharge images.",
+    "quote": "For model training, a pre-trained MobileNetV2 model, initially trained on the ImageNet dataset",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative performance is reported on separate validation and testing subsets, including Group C test F1 and AUC-PR. Validation informed early stopping, and even the testing metrics influenced training termination; these limitations do not negate the reported non-training evaluation.",
+    "quote": "Validation set—micro-accuracy: 0.83, macro-accuracy: 0.87; Testing set—micro-accuracy: 0.85, macro-accuracy: 0.88",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Group C is an evaluated Gardnerella vaginalis class identified through clue cells, which qualifies under the host-cell bacterial-class rule.",
+    "quote": "35.4% of the samples were associated with Gardnerella vaginalis (Group C), identified through clue cells in wet mount preparations",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real wet-mount microscopic images are the model input. Group C is recognized through directly imaged bacteria-coated epithelial cells, rather than disease inferred only from host-tissue appearance.",
+    "quote": "“clue cells”—epithelial cells coated with Gardnerella vaginalis bacteria— are a characteristic sign of BV.",
+    "page": 1
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The image-processing model is MobileNetV2, with its convolutional architecture explicitly described and trained.",
+    "quote": "MobileNetV2’s core innovation lay in its main building block (Fig. 3), which expanded input channels via a 1 × 1 convolution",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model classifies the bacterial Group C against image labels assigned by the research team in consultation with laboratory technicians. Its testing F1 is 0.87 and AUC-PR is 0.95.",
+    "quote": "In group C, the model again performed exceptionally well, with an F1 score of 0.87 and an AUC-PR of 0.95",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "Extract only Group C (Gardnerella vaginalis identified through clue cells). Group F evaluates fungi, while Group B pools bacteria with non-bacterial pathogens such as Trichomonas vaginalis and HPV without a separately evaluated bacterial result; these classes will not be extracted.",
+  "supporting_quote": "In group C, the model again performed exceptionally well, with an F1 score of 0.87 and an AUC-PR of 0.95",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "The nominal testing subset was consulted after each training loop and used in the stopping condition, so it is not an untouched test set. Rotations and other preprocessing occurred before partitioning, creating potential leakage; patient-level separation is not described. The abstract and conclusion claim Group C F1 exceeds 0.90 across datasets, but the explicit testing result on page 6 is 0.87. Eligibility rests on the clue-cell bacterial class, not confirmed clinical BV diagnosis."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01980\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is dated 2025, within the eligible publication period.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:19171\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"This study employed a cross-sectional descriptive design using a convenience sampling method.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Scientific Reports.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:19171\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated MobileNetV2 on their collected vaginal discharge images.\",\n      \"quote\": \"For model training, a pre-trained MobileNetV2 model, initially trained on the ImageNet dataset\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on separate validation and testing subsets, including Group C test F1 and AUC-PR. Validation informed early stopping, and even the testing metrics influenced training termination; these limitations do not negate the reported non-training evaluation.\",\n      \"quote\": \"Validation set—micro-accuracy: 0.83, macro-accuracy: 0.87; Testing set—micro-accuracy: 0.85, macro-accuracy: 0.88\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Group C is an evaluated Gardnerella vaginalis class identified through clue cells, which qualifies under the host-cell bacterial-class rule.\",\n      \"quote\": \"35.4% of the samples were associated with Gardnerella vaginalis (Group C), identified through clue cells in wet mount preparations\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real wet-mount microscopic images are the model input. Group C is recognized through directly imaged bacteria-coated epithelial cells, rather than disease inferred only from host-tissue appearance.\",\n      \"quote\": \"“clue cells”—epithelial cells coated with Gardnerella vaginalis bacteria— are a characteristic sign of BV.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-processing model is MobileNetV2, with its convolutional architecture explicitly described and trained.\",\n      \"quote\": \"MobileNetV2’s core innovation lay in its main building block (Fig. 3), which expanded input channels via a 1 × 1 convolution\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model classifies the bacterial Group C against image labels assigned by the research team in consultation with laboratory technicians. Its testing F1 is 0.87 and AUC-PR is 0.95.\",\n      \"quote\": \"In group C, the model again performed exceptionally well, with an F1 score of 0.87 and an AUC-PR of 0.95\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Extract only Group C (Gardnerella vaginalis identified through clue cells). Group F evaluates fungi, while Group B pools bacteria with non-bacterial pathogens such as Trichomonas vaginalis and HPV without a separately evaluated bacterial result; these classes will not be extracted.\",\n  \"supporting_quote\": \"In group C, the model again performed exceptionally well, with an F1 score of 0.87 and an AUC-PR of 0.95\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"The nominal testing subset was consulted after each training loop and used in the stopping condition, so it is not an untouched test set. Rotations and other preprocessing occurred before partitioning, creating potential leakage; patient-level separation is not described. The abstract and conclusion claim Group C F1 exceeds 0.90 across datasets, but the explicit testing result on page 6 is 0.87. Eligibility rests on the clue-cell bacterial class, not confirmed clinical BV diagnosis.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01980\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is dated 2025, within the eligible publication period.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:19171\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"This study employed a cross-sectional descriptive design using a convenience sampling method.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Scientific Reports.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:19171\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated MobileNetV2 on their collected vaginal discharge images.\",\n      \"quote\": \"For model training, a pre-trained MobileNetV2 model, initially trained on the ImageNet dataset\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on separate validation and testing subsets, including Group C test F1 and AUC-PR. Validation informed early stopping, and even the testing metrics influenced training termination; these limitations do not negate the reported non-training evaluation.\",\n      \"quote\": \"Validation set—micro-accuracy: 0.83, macro-accuracy: 0.87; Testing set—micro-accuracy: 0.85, macro-accuracy: 0.88\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Group C is an evaluated Gardnerella vaginalis class identified through clue cells, which qualifies under the host-cell bacterial-class rule.\",\n      \"quote\": \"35.4% of the samples were associated with Gardnerella vaginalis (Group C), identified through clue cells in wet mount preparations\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real wet-mount microscopic images are the model input. Group C is recognized through directly imaged bacteria-coated epithelial cells, rather than disease inferred only from host-tissue appearance.\",\n      \"quote\": \"“clue cells”—epithelial cells coated with Gardnerella vaginalis bacteria— are a characteristic sign of BV.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-processing model is MobileNetV2, with its convolutional architecture explicitly described and trained.\",\n      \"quote\": \"MobileNetV2’s core innovation lay in its main building block (Fig. 3), which expanded input channels via a 1 × 1 convolution\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model classifies the bacterial Group C against image labels assigned by the research team in consultation with laboratory technicians. Its testing F1 is 0.87 and AUC-PR is 0.95.\",\n      \"quote\": \"In group C, the model again performed exceptionally well, with an F1 score of 0.87 and an AUC-PR of 0.95\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Extract only Group C (Gardnerella vaginalis identified through clue cells). Group F evaluates fungi, while Group B pools bacteria with non-bacterial pathogens such as Trichomonas vaginalis and HPV without a separately evaluated bacterial result; these classes will not be extracted.\",\n  \"supporting_quote\": \"In group C, the model again performed exceptionally well, with an F1 score of 0.87 and an AUC-PR of 0.95\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"The nominal testing subset was consulted after each training loop and used in the stopping condition, so it is not an untouched test set. Rotations and other preprocessing occurred before partitioning, creating potential leakage; patient-level separation is not described. The abstract and conclusion claim Group C F1 exceeds 0.90 across datasets, but the explicit testing result on page 6 is 0.87. Eligibility rests on the clue-cell bacterial class, not confirmed clinical BV diagnosis.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15478,
+   "output_tokens": 1115,
+   "stop_reason": "end_turn",
+   "latency_s": 17.546,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:44.754+00:00",
+   "finished_at": "2026-12-09T23:07:02.300+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "3d50a14406518bdc",
+   "request_file": "requests/B/R01980.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:02+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

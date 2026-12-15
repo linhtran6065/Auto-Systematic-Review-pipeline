@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01442",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "fef78cd27b1ba172",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01442",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 28 March 2026, which falls within 2015 to 13 October 2026.",
+    "quote": "Published: 28 March 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Non-destructive and automated detection of bacterial contamination is a critical prerequisite for ensuring high efficiency production and quality control in plant tissue culture.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Sensors (MDPI), with a DOI.",
+    "quote": "Sensors 2026, 26, 2103 https://doi.org/10.3390/s26072103",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops the ITSF fusion model and evaluates detection with its own new dataset.",
+    "quote": "we developed a multispectral image acquisition system for Alocasia explants and proposed a novel image fusion model, termed Intensity-Texture enhanced Swin Fusion (ITSF)",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Detection performance (precision, recall, mAP) is reported on a test set from a 7:1:2 train/validation/test split.",
+    "quote": "the dataset partitioned into the training, validation, and test sets at a ratio of 7:1:2",
+    "page": 18
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated detection targets are bacterial contaminants (biofilms and colonies) in the culture vessels.",
+    "quote": "The bacterial targets were manually annotated using LabelImg by professional personnel.",
+    "page": 17
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real multispectral images in which the bacterial growth is visible as flocculent masses and colonies are fused and used as detector input.",
+    "quote": "the bacteria manifested as the floating flocculent substances outside the tissue culture",
+    "page": 15
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A CNN/Swin Transformer fusion network (ITSF) and the YOLOv11 detection network process the images.",
+    "quote": "we utilize the state-of-the-art detection network, namely YOLOv11 [49], to quantify the object detection performance",
+    "page": 17
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial detection is evaluated against expert annotation verified with the physical samples (mAP50 0.949).",
+    "quote": "Each annotation was verified through rigorous comparison with the physi- cal samples to ensure the accuracy of the ground truth.",
+    "page": 17
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The image fusion quality evaluations (SD, SCD, Qabf, PSNR, FMI, VIF in Tables 1 and 3) judge image enhancement on image quality only and do not meet E8; only the YOLOv11 bacterial detection results (Tables 2 and 3, mAP/precision/recall) are eligible.",
+  "supporting_quote": "Precision ↑ Recall ↑ mAP50 ↑ mAP50:95 ↑",
+  "quote_page": 18,
+  "confidence": "high",
+  "notes": "The bacterial identity of the contaminants was judged visually and by annotators; no microbiological identification is reported. The fusion section uses a separate 8:1:1 split, and the detection section uses 7:1:2."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01442\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 28 March 2026, which falls within 2015 to 13 October 2026.\",\"quote\":\"Published: 28 March 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Non-destructive and automated detection of bacterial contamination is a critical prerequisite for ensuring high efficiency production and quality control in plant tissue culture.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Sensors (MDPI), with a DOI.\",\"quote\":\"Sensors 2026, 26, 2103 https://doi.org/10.3390/s26072103\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops the ITSF fusion model and evaluates detection with its own new dataset.\",\"quote\":\"we developed a multispectral image acquisition system for Alocasia explants and proposed a novel image fusion model, termed Intensity-Texture enhanced Swin Fusion (ITSF)\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Detection performance (precision, recall, mAP) is reported on a test set from a 7:1:2 train/validation/test split.\",\"quote\":\"the dataset partitioned into the training, validation, and test sets at a ratio of 7:1:2\",\"page\":18},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated detection targets are bacterial contaminants (biofilms and colonies) in the culture vessels.\",\"quote\":\"The bacterial targets were manually annotated using LabelImg by professional personnel.\",\"page\":17},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Real multispectral images in which the bacterial growth is visible as flocculent masses and colonies are fused and used as detector input.\",\"quote\":\"the bacteria manifested as the floating flocculent substances outside the tissue culture\",\"page\":15},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN/Swin Transformer fusion network (ITSF) and the YOLOv11 detection network process the images.\",\"quote\":\"we utilize the state-of-the-art detection network, namely YOLOv11 [49], to quantify the object detection performance\",\"page\":17},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Bacterial detection is evaluated against expert annotation verified with the physical samples (mAP50 0.949).\",\"quote\":\"Each annotation was verified through rigorous comparison with the physi- cal samples to ensure the accuracy of the ground truth.\",\"page\":17}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The image fusion quality evaluations (SD, SCD, Qabf, PSNR, FMI, VIF in Tables 1 and 3) judge image enhancement on image quality only and do not meet E8; only the YOLOv11 bacterial detection results (Tables 2 and 3, mAP/precision/recall) are eligible.\",\"supporting_quote\":\"Precision ↑ Recall ↑ mAP50 ↑ mAP50:95 ↑\",\"quote_page\":18,\"confidence\":\"high\",\"notes\":\"The bacterial identity of the contaminants was judged visually and by annotators; no microbiological identification is reported. The fusion section uses a separate 8:1:1 split, and the detection section uses 7:1:2.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01442\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 28 March 2026, which falls within 2015 to 13 October 2026.\",\"quote\":\"Published: 28 March 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Non-destructive and automated detection of bacterial contamination is a critical prerequisite for ensuring high efficiency production and quality control in plant tissue culture.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Sensors (MDPI), with a DOI.\",\"quote\":\"Sensors 2026, 26, 2103 https://doi.org/10.3390/s26072103\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops the ITSF fusion model and evaluates detection with its own new dataset.\",\"quote\":\"we developed a multispectral image acquisition system for Alocasia explants and proposed a novel image fusion model, termed Intensity-Texture enhanced Swin Fusion (ITSF)\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Detection performance (precision, recall, mAP) is reported on a test set from a 7:1:2 train/validation/test split.\",\"quote\":\"the dataset partitioned into the training, validation, and test sets at a ratio of 7:1:2\",\"page\":18},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated detection targets are bacterial contaminants (biofilms and colonies) in the culture vessels.\",\"quote\":\"The bacterial targets were manually annotated using LabelImg by professional personnel.\",\"page\":17},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Real multispectral images in which the bacterial growth is visible as flocculent masses and colonies are fused and used as detector input.\",\"quote\":\"the bacteria manifested as the floating flocculent substances outside the tissue culture\",\"page\":15},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN/Swin Transformer fusion network (ITSF) and the YOLOv11 detection network process the images.\",\"quote\":\"we utilize the state-of-the-art detection network, namely YOLOv11 [49], to quantify the object detection performance\",\"page\":17},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Bacterial detection is evaluated against expert annotation verified with the physical samples (mAP50 0.949).\",\"quote\":\"Each annotation was verified through rigorous comparison with the physi- cal samples to ensure the accuracy of the ground truth.\",\"page\":17}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The image fusion quality evaluations (SD, SCD, Qabf, PSNR, FMI, VIF in Tables 1 and 3) judge image enhancement on image quality only and do not meet E8; only the YOLOv11 bacterial detection results (Tables 2 and 3, mAP/precision/recall) are eligible.\",\"supporting_quote\":\"Precision ↑ Recall ↑ mAP50 ↑ mAP50:95 ↑\",\"quote_page\":18,\"confidence\":\"high\",\"notes\":\"The bacterial identity of the contaminants was judged visually and by annotators; no microbiological identification is reported. The fusion section uses a separate 8:1:1 split, and the detection section uses 7:1:2.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 35340,
+   "output_tokens": 1713,
+   "stop_reason": "end_turn",
+   "latency_s": 16.184,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:49.504+00:00",
+   "finished_at": "2026-12-09T23:07:05.688+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "fef78cd27b1ba172",
+   "request_file": "requests/A/R01442.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:05+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

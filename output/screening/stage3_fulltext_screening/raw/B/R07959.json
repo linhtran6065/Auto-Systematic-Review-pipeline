@@ -1,0 +1,116 @@
+{
+ "paper_id": "R07959",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "372f05ad7c6d3e25",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R07959",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 14 September 2017, within the eligible date range.",
+    "quote": "Published: September 14, 2017",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The purpose of this article is to propose a computer-aided recognition system for classifying bacteria genera and species.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in PLOS ONE, with journal citation and publication information.",
+    "quote": "PLoS ONE 12(9): e0184554",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors conduct original model evaluation experiments on their newly collected DIBaS dataset.",
+    "quote": "we perform two experiments based on DIBaS dataset.",
+    "page": 7
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Classification accuracy is reported for repeated random training/test splits, with 330 images in each set. Overall numerical results are available in Table 2; per-class and scalability results are presented in figures.",
+    "quote": "There are 330 images (10 for each bacteria class), both in training and test set.",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated dataset contains bacterial genera and species, including Escherichia coli and Pseudomonas aeruginosa. The evaluated class list also includes the fungus Candida albicans, which is outside the bacterial scope.",
+    "quote": "Escherichia coli 8.1 Fusobacterium spp. 9.0",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The models process real microscopy images of stained microorganisms, with bacterial cells and their arrangements directly visible rather than scatter patterns or derived measurements alone.",
+    "quote": "The images were taken with Olympus CX31 Upright Biological Microscope equipped with a SC30 camera",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "CNNs process the images as feature extractors before SVM or Random Forest classification; the named architectures include AlexNet, VGG-M and VGG-VD.",
+    "quote": "The second type consists of the deep features extracted by truncating Convolutional Neural Network (CNN) at the level of the last convolutional layer.",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial genus/species classification is quantitatively evaluated against dataset class labels. The FV-M representation with linear SVM achieves 97.24 ±1.07% accuracy.",
+    "quote": "FV-M 96.52 ±1.17 97.24 ±1.07",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "Candida albicans is an evaluated fungal class; its class-specific results are outside scope and will not be extracted. The classical FV-SIFT comparator does not itself trigger partial eligibility.",
+  "supporting_quote": "This method uses deep Convolutional Neural Networks to obtain image descriptors, which are then encoded and classified with Support Vector Machine or Random Forest.",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The paper describes all 33 classes as bacteria, but Table 1 includes Candida albicans. Evaluation uses repeated internal random splits, not external validation. Table 2 provides usable overall accuracies; per-class accuracies and observed scalability results require figures unavailable in the extracted text. The stated accuracies for 100 classes are regression extrapolations, not evaluations on a 100-class dataset."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R07959\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 14 September 2017, within the eligible date range.\",\n      \"quote\": \"Published: September 14, 2017\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The purpose of this article is to propose a computer-aided recognition system for classifying bacteria genera and species.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in PLOS ONE, with journal citation and publication information.\",\n      \"quote\": \"PLoS ONE 12(9): e0184554\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors conduct original model evaluation experiments on their newly collected DIBaS dataset.\",\n      \"quote\": \"we perform two experiments based on DIBaS dataset.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Classification accuracy is reported for repeated random training/test splits, with 330 images in each set. Overall numerical results are available in Table 2; per-class and scalability results are presented in figures.\",\n      \"quote\": \"There are 330 images (10 for each bacteria class), both in training and test set.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated dataset contains bacterial genera and species, including Escherichia coli and Pseudomonas aeruginosa. The evaluated class list also includes the fungus Candida albicans, which is outside the bacterial scope.\",\n      \"quote\": \"Escherichia coli 8.1 Fusobacterium spp. 9.0\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The models process real microscopy images of stained microorganisms, with bacterial cells and their arrangements directly visible rather than scatter patterns or derived measurements alone.\",\n      \"quote\": \"The images were taken with Olympus CX31 Upright Biological Microscope equipped with a SC30 camera\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"CNNs process the images as feature extractors before SVM or Random Forest classification; the named architectures include AlexNet, VGG-M and VGG-VD.\",\n      \"quote\": \"The second type consists of the deep features extracted by truncating Convolutional Neural Network (CNN) at the level of the last convolutional layer.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial genus/species classification is quantitatively evaluated against dataset class labels. The FV-M representation with linear SVM achieves 97.24 ±1.07% accuracy.\",\n      \"quote\": \"FV-M 96.52 ±1.17 97.24 ±1.07\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Candida albicans is an evaluated fungal class; its class-specific results are outside scope and will not be extracted. The classical FV-SIFT comparator does not itself trigger partial eligibility.\",\n  \"supporting_quote\": \"This method uses deep Convolutional Neural Networks to obtain image descriptors, which are then encoded and classified with Support Vector Machine or Random Forest.\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"The paper describes all 33 classes as bacteria, but Table 1 includes Candida albicans. Evaluation uses repeated internal random splits, not external validation. Table 2 provides usable overall accuracies; per-class accuracies and observed scalability results require figures unavailable in the extracted text. The stated accuracies for 100 classes are regression extrapolations, not evaluations on a 100-class dataset.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R07959\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 14 September 2017, within the eligible date range.\",\n      \"quote\": \"Published: September 14, 2017\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The purpose of this article is to propose a computer-aided recognition system for classifying bacteria genera and species.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in PLOS ONE, with journal citation and publication information.\",\n      \"quote\": \"PLoS ONE 12(9): e0184554\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors conduct original model evaluation experiments on their newly collected DIBaS dataset.\",\n      \"quote\": \"we perform two experiments based on DIBaS dataset.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Classification accuracy is reported for repeated random training/test splits, with 330 images in each set. Overall numerical results are available in Table 2; per-class and scalability results are presented in figures.\",\n      \"quote\": \"There are 330 images (10 for each bacteria class), both in training and test set.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated dataset contains bacterial genera and species, including Escherichia coli and Pseudomonas aeruginosa. The evaluated class list also includes the fungus Candida albicans, which is outside the bacterial scope.\",\n      \"quote\": \"Escherichia coli 8.1 Fusobacterium spp. 9.0\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The models process real microscopy images of stained microorganisms, with bacterial cells and their arrangements directly visible rather than scatter patterns or derived measurements alone.\",\n      \"quote\": \"The images were taken with Olympus CX31 Upright Biological Microscope equipped with a SC30 camera\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"CNNs process the images as feature extractors before SVM or Random Forest classification; the named architectures include AlexNet, VGG-M and VGG-VD.\",\n      \"quote\": \"The second type consists of the deep features extracted by truncating Convolutional Neural Network (CNN) at the level of the last convolutional layer.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial genus/species classification is quantitatively evaluated against dataset class labels. The FV-M representation with linear SVM achieves 97.24 ±1.07% accuracy.\",\n      \"quote\": \"FV-M 96.52 ±1.17 97.24 ±1.07\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Candida albicans is an evaluated fungal class; its class-specific results are outside scope and will not be extracted. The classical FV-SIFT comparator does not itself trigger partial eligibility.\",\n  \"supporting_quote\": \"This method uses deep Convolutional Neural Networks to obtain image descriptors, which are then encoded and classified with Support Vector Machine or Random Forest.\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"The paper describes all 33 classes as bacteria, but Table 1 includes Candida albicans. Evaluation uses repeated internal random splits, not external validation. Table 2 provides usable overall accuracies; per-class accuracies and observed scalability results require figures unavailable in the extracted text. The stated accuracies for 100 classes are regression extrapolations, not evaluations on a 100-class dataset.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 12716,
+   "output_tokens": 1076,
+   "stop_reason": "end_turn",
+   "latency_s": 9.902,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:11.916+00:00",
+   "finished_at": "2026-12-09T23:10:21.818+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "372f05ad7c6d3e25",
+   "request_file": "requests/B/R07959.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:21+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

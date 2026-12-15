@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01663",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "71969e3d8854b701",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01663",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is dated 2025 (Journal of Ophthalmic Inflammation and Infection (2025) 15:8), which is within 2015 to the search date.",
+    "quote": "Soleimani et al. Journal of Ophthalmic Inflammation and Infection            (2025) 15:8",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study explores the application of deep learning (DL) in diagnosing and differentiating subtypes of MK using smartphone-captured images.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article published in a peer-reviewed journal, with a DOI and journal citation.",
+    "quote": "https://doi.org/10.1186/s12348-025-00465-x",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and trains its own CNN on newly collected patient images.",
+    "quote": "A convolutional neural network-based model was developed and trained for classification.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance was evaluated on held-out evaluation data with 5-fold cross-validation, reporting accuracy, sensitivity, specificity and AUC.",
+    "quote": "The data was divided into 72% for training, 8% for validation, and 20% for evaluation. We utilized a K-fold cross-validation method with K equal to 5.",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Bacterial keratitis is an evaluated class (per-class accuracy and AUC are reported), confirmed by culture, IVCM or PCR.",
+    "quote": "The ROC curves’ area under the curve (AUC) for AK, BK, and FK are 0.99, 0.89 and 0.88, respectively.",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The input is smartphone photographs of the cornea, so the keratitis type is judged only from host-tissue appearance and the bacteria themselves are not imaged (borderline rule for E6, host tissue).",
+    "quote": "all images were cropped, excluding areas beyond the cornea",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A CNN built in TensorFlow processes the images.",
+    "quote": "we created a training framework using convolutional neural networks (CNNs), which excel at recognizing image-based tasks.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task classifies the infection type, including bacterial keratitis, against a microbiological reference.",
+    "quote": "The model was developed to differentiate between different types of MK (AK, BK, FK)",
+    "page": 4
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "all images were cropped, excluding areas beyond the cornea",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "Corneal photographs only, so this is a host-tissue disease classification. The text is internally inconsistent: it reports 889 images in total but a 602-image dataset in the methods, and 78 AK images but 61 in the limitations. The E5 and E8 'yes' answers treat bacterial keratitis as a bacterial class; this does not affect the E6 exclusion."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01663\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is dated 2025 (Journal of Ophthalmic Inflammation and Infection (2025) 15:8), which is within 2015 to the search date.\",\"quote\":\"Soleimani et al. Journal of Ophthalmic Inflammation and Infection            (2025) 15:8\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study explores the application of deep learning (DL) in diagnosing and differentiating subtypes of MK using smartphone-captured images.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in a peer-reviewed journal, with a DOI and journal citation.\",\"quote\":\"https://doi.org/10.1186/s12348-025-00465-x\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and trains its own CNN on newly collected patient images.\",\"quote\":\"A convolutional neural network-based model was developed and trained for classification.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance was evaluated on held-out evaluation data with 5-fold cross-validation, reporting accuracy, sensitivity, specificity and AUC.\",\"quote\":\"The data was divided into 72% for training, 8% for validation, and 20% for evaluation. We utilized a K-fold cross-validation method with K equal to 5.\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Bacterial keratitis is an evaluated class (per-class accuracy and AUC are reported), confirmed by culture, IVCM or PCR.\",\"quote\":\"The ROC curves’ area under the curve (AUC) for AK, BK, and FK are 0.99, 0.89 and 0.88, respectively.\",\"page\":5},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is smartphone photographs of the cornea, so the keratitis type is judged only from host-tissue appearance and the bacteria themselves are not imaged (borderline rule for E6, host tissue).\",\"quote\":\"all images were cropped, excluding areas beyond the cornea\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN built in TensorFlow processes the images.\",\"quote\":\"we created a training framework using convolutional neural networks (CNNs), which excel at recognizing image-based tasks.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task classifies the infection type, including bacterial keratitis, against a microbiological reference.\",\"quote\":\"The model was developed to differentiate between different types of MK (AK, BK, FK)\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"all images were cropped, excluding areas beyond the cornea\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Corneal photographs only, so this is a host-tissue disease classification. The text is internally inconsistent: it reports 889 images in total but a 602-image dataset in the methods, and 78 AK images but 61 in the limitations. The E5 and E8 'yes' answers treat bacterial keratitis as a bacterial class; this does not affect the E6 exclusion.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01663\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is dated 2025 (Journal of Ophthalmic Inflammation and Infection (2025) 15:8), which is within 2015 to the search date.\",\"quote\":\"Soleimani et al. Journal of Ophthalmic Inflammation and Infection            (2025) 15:8\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study explores the application of deep learning (DL) in diagnosing and differentiating subtypes of MK using smartphone-captured images.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in a peer-reviewed journal, with a DOI and journal citation.\",\"quote\":\"https://doi.org/10.1186/s12348-025-00465-x\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and trains its own CNN on newly collected patient images.\",\"quote\":\"A convolutional neural network-based model was developed and trained for classification.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance was evaluated on held-out evaluation data with 5-fold cross-validation, reporting accuracy, sensitivity, specificity and AUC.\",\"quote\":\"The data was divided into 72% for training, 8% for validation, and 20% for evaluation. We utilized a K-fold cross-validation method with K equal to 5.\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Bacterial keratitis is an evaluated class (per-class accuracy and AUC are reported), confirmed by culture, IVCM or PCR.\",\"quote\":\"The ROC curves’ area under the curve (AUC) for AK, BK, and FK are 0.99, 0.89 and 0.88, respectively.\",\"page\":5},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is smartphone photographs of the cornea, so the keratitis type is judged only from host-tissue appearance and the bacteria themselves are not imaged (borderline rule for E6, host tissue).\",\"quote\":\"all images were cropped, excluding areas beyond the cornea\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN built in TensorFlow processes the images.\",\"quote\":\"we created a training framework using convolutional neural networks (CNNs), which excel at recognizing image-based tasks.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task classifies the infection type, including bacterial keratitis, against a microbiological reference.\",\"quote\":\"The model was developed to differentiate between different types of MK (AK, BK, FK)\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"all images were cropped, excluding areas beyond the cornea\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Corneal photographs only, so this is a host-tissue disease classification. The text is internally inconsistent: it reports 889 images in total but a 602-image dataset in the methods, and 78 AK images but 61 in the limitations. The E5 and E8 'yes' answers treat bacterial keratitis as a bacterial class; this does not affect the E6 exclusion.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 19285,
+   "output_tokens": 1552,
+   "stop_reason": "end_turn",
+   "latency_s": 13.634,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:05.710+00:00",
+   "finished_at": "2026-12-09T23:07:19.343+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "71969e3d8854b701",
+   "request_file": "requests/A/R01663.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:19+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,116 @@
+{
+ "paper_id": "R05778",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "41b58a0bd059173e",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05778",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 5 January 2022, within the eligible period.",
+    "quote": "published: 05 January 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this paper, we propose a novel method for realizing stochastic binary neural networks for performing classification on RGB images.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Frontiers in Neuroscience, with named reviewers and publication details.",
+    "quote": "This article was submitted to Neuromorphic Engineering, a section of the journal Frontiers in Neuroscience",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own stochastic binary CNN architecture using image datasets.",
+    "quote": "We propose a novel multi-channel SBCNN architecture where a stochastic binary convolutional layer is used as input layer to the BNN.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Table 1 specifies separate training and test samples, including 80,863 tuberculosis test samples; microscopy inference accuracy and ROC/PR results are reported in Figures 7, 9 and 10. The bacterial performance values are figure-only rather than usable numerical tables.",
+    "quote": "Dataset Train samples Test samples Slice dimensions Downsample ratio ... Tuberculosis 78,285 80,863 20×20 5",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The tuberculosis analysis evaluates annotated bacterial bacilli, with tuberculosis-specific performance curves in Figure 9.",
+    "quote": "with annotated tuberculosis bacilli (3,734 objects in 928 images)",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The network takes image patches from real stained sputum microscopy showing tuberculosis bacilli, rather than extracted numerical features or synthetic-only images.",
+    "quote": "The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The evaluated microscopy classifiers are trained neural networks based on AlexNet, including stochastic binarized and reduced architectures.",
+    "quote": "The network architecture used throughout our study is based on the AlexNet architecture",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The tuberculosis classifier distinguishes bacillus-containing patches from negative patches using dataset annotations as the reference. Quantitative classification performance includes tuberculosis ROC and precision-recall curves.",
+    "quote": "Receiver operating characteristics (ROC) curves for proposed stochastic binarized convolutional neural network (SBCNN):(normal distribution and reduced layers): (A) Malaria, (B) tuberculosis, and (C) intestinal parasite.",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "Only the tuberculosis microscopy analysis is eligible. The evaluated malaria and intestinal-parasite analyses concern non-bacterial organisms, and the CIFAR-10 generic image-classification analysis is outside the bacterial scope; these will not be extracted.",
+  "supporting_quote": "Receiver operating characteristics (ROC) curves for proposed stochastic binarized convolutional neural network (SBCNN):(normal distribution and reduced layers): (A) Malaria, (B) tuberculosis, and (C) intestinal parasite.",
+  "quote_page": 8,
+  "confidence": "high",
+  "notes": "The figures themselves are absent from the extracted text, but their captions and results discussion establish quantitative bacterial evaluation. Inclusion rests on tuberculosis patch classification; the sliding-window detection examples do not independently establish a quantitative localization evaluation. The computational simulations use real microscopy images, not simulated bacterial images."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05778\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 5 January 2022, within the eligible period.\",\n      \"quote\": \"published: 05 January 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this paper, we propose a novel method for realizing stochastic binary neural networks for performing classification on RGB images.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Neuroscience, with named reviewers and publication details.\",\n      \"quote\": \"This article was submitted to Neuromorphic Engineering, a section of the journal Frontiers in Neuroscience\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate their own stochastic binary CNN architecture using image datasets.\",\n      \"quote\": \"We propose a novel multi-channel SBCNN architecture where a stochastic binary convolutional layer is used as input layer to the BNN.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Table 1 specifies separate training and test samples, including 80,863 tuberculosis test samples; microscopy inference accuracy and ROC/PR results are reported in Figures 7, 9 and 10. The bacterial performance values are figure-only rather than usable numerical tables.\",\n      \"quote\": \"Dataset Train samples Test samples Slice dimensions Downsample ratio ... Tuberculosis 78,285 80,863 20×20 5\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The tuberculosis analysis evaluates annotated bacterial bacilli, with tuberculosis-specific performance curves in Figure 9.\",\n      \"quote\": \"with annotated tuberculosis bacilli (3,734 objects in 928 images)\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network takes image patches from real stained sputum microscopy showing tuberculosis bacilli, rather than extracted numerical features or synthetic-only images.\",\n      \"quote\": \"The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated microscopy classifiers are trained neural networks based on AlexNet, including stochastic binarized and reduced architectures.\",\n      \"quote\": \"The network architecture used throughout our study is based on the AlexNet architecture\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The tuberculosis classifier distinguishes bacillus-containing patches from negative patches using dataset annotations as the reference. Quantitative classification performance includes tuberculosis ROC and precision-recall curves.\",\n      \"quote\": \"Receiver operating characteristics (ROC) curves for proposed stochastic binarized convolutional neural network (SBCNN):(normal distribution and reduced layers): (A) Malaria, (B) tuberculosis, and (C) intestinal parasite.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Only the tuberculosis microscopy analysis is eligible. The evaluated malaria and intestinal-parasite analyses concern non-bacterial organisms, and the CIFAR-10 generic image-classification analysis is outside the bacterial scope; these will not be extracted.\",\n  \"supporting_quote\": \"Receiver operating characteristics (ROC) curves for proposed stochastic binarized convolutional neural network (SBCNN):(normal distribution and reduced layers): (A) Malaria, (B) tuberculosis, and (C) intestinal parasite.\",\n  \"quote_page\": 8,\n  \"confidence\": \"high\",\n  \"notes\": \"The figures themselves are absent from the extracted text, but their captions and results discussion establish quantitative bacterial evaluation. Inclusion rests on tuberculosis patch classification; the sliding-window detection examples do not independently establish a quantitative localization evaluation. The computational simulations use real microscopy images, not simulated bacterial images.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05778\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 5 January 2022, within the eligible period.\",\n      \"quote\": \"published: 05 January 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this paper, we propose a novel method for realizing stochastic binary neural networks for performing classification on RGB images.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Neuroscience, with named reviewers and publication details.\",\n      \"quote\": \"This article was submitted to Neuromorphic Engineering, a section of the journal Frontiers in Neuroscience\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate their own stochastic binary CNN architecture using image datasets.\",\n      \"quote\": \"We propose a novel multi-channel SBCNN architecture where a stochastic binary convolutional layer is used as input layer to the BNN.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Table 1 specifies separate training and test samples, including 80,863 tuberculosis test samples; microscopy inference accuracy and ROC/PR results are reported in Figures 7, 9 and 10. The bacterial performance values are figure-only rather than usable numerical tables.\",\n      \"quote\": \"Dataset Train samples Test samples Slice dimensions Downsample ratio ... Tuberculosis 78,285 80,863 20×20 5\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The tuberculosis analysis evaluates annotated bacterial bacilli, with tuberculosis-specific performance curves in Figure 9.\",\n      \"quote\": \"with annotated tuberculosis bacilli (3,734 objects in 928 images)\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network takes image patches from real stained sputum microscopy showing tuberculosis bacilli, rather than extracted numerical features or synthetic-only images.\",\n      \"quote\": \"The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated microscopy classifiers are trained neural networks based on AlexNet, including stochastic binarized and reduced architectures.\",\n      \"quote\": \"The network architecture used throughout our study is based on the AlexNet architecture\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The tuberculosis classifier distinguishes bacillus-containing patches from negative patches using dataset annotations as the reference. Quantitative classification performance includes tuberculosis ROC and precision-recall curves.\",\n      \"quote\": \"Receiver operating characteristics (ROC) curves for proposed stochastic binarized convolutional neural network (SBCNN):(normal distribution and reduced layers): (A) Malaria, (B) tuberculosis, and (C) intestinal parasite.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Only the tuberculosis microscopy analysis is eligible. The evaluated malaria and intestinal-parasite analyses concern non-bacterial organisms, and the CIFAR-10 generic image-classification analysis is outside the bacterial scope; these will not be extracted.\",\n  \"supporting_quote\": \"Receiver operating characteristics (ROC) curves for proposed stochastic binarized convolutional neural network (SBCNN):(normal distribution and reduced layers): (A) Malaria, (B) tuberculosis, and (C) intestinal parasite.\",\n  \"quote_page\": 8,\n  \"confidence\": \"high\",\n  \"notes\": \"The figures themselves are absent from the extracted text, but their captions and results discussion establish quantitative bacterial evaluation. Inclusion rests on tuberculosis patch classification; the sliding-window detection examples do not independently establish a quantitative localization evaluation. The computational simulations use real microscopy images, not simulated bacterial images.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 16687,
+   "output_tokens": 1047,
+   "stop_reason": "end_turn",
+   "latency_s": 11.266,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:31.573+00:00",
+   "finished_at": "2026-12-09T23:09:42.839+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "41b58a0bd059173e",
+   "request_file": "requests/B/R05778.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:42+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

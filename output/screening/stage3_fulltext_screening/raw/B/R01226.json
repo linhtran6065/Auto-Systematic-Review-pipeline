@@ -1,0 +1,117 @@
+{
+ "paper_id": "R01226",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "00d3d48c62ad25f2",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01226",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest stated publication date is 6 April 2026, within the review period.",
+    "quote": "Available online 6 April 2026",
+    "page": 2
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The research article's full text is in English; the bilingual archive cover does not change this.",
+    "quote": "We have developed a robust, versatile platform for both qualitative and quantitative studies of bacterial structures within microfluidic droplets.",
+    "page": 15
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Microchemical Journal, with journal publication details and a DOI.",
+    "quote": "Microchemical Journal 225 (2026) 117685",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own VAE-based bacterial segmentation pipeline using experimental microscopy data.",
+    "quote": "we implemented a VAE–based analysis pipeline to extract meaningful structural information from bright-field images",
+    "page": 8
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation was quantitatively validated against independent manual annotations on 91 frames, whereas each model was fitted using only two source images, so evaluation extends beyond fitting images. Exact performance summaries are in figures, and the evaluation is described as validation rather than an explicitly reserved test set.",
+    "quote": "The annotated dataset consisted of 91 frames from a single droplet experiment",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated segmentation target is bacterial regions in images of Bacillus subtilis.",
+    "quote": "Here, TP denotes correctly identified bacterial pixels",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes spatial representations of real bright-field microscopy crops containing visible bacterial cells and biofilm structures, rather than averaged spectra or tabulated measurements.",
+    "quote": "The VAE models were trained directly on microscopy images obtained from droplet experiments, without using synthetic data or manual annotations.",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The VAE is explicitly described as a neural network with convolutional encoder and decoder blocks processing the bright-field image representation.",
+    "quote": "The encoder and decoder each comprised two 1D convolutional blocks with channel widths [32, 64]",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial segmentation is scored against independent human masks and their majority-vote consensus using pixel-level metrics, including Dice.",
+    "quote": "The model’s predicted segmentations were compared independently against each manual annotation set as well as a majority-vote consensus mask derived from them.",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "results_not_usable",
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "Only reference-scored bacterial segmentation and its robustness evaluation qualify. Fluorescence-based antibiotic-response measurements do not use the neural network, and downstream aggregate/biofilm/patch quantification over time or glycerol conditions is not independently scored against a reference; those analyses will not be extracted as eligible performance evaluations.",
+  "supporting_quote": "the VAE-based segmentation was quantitatively validated against independent manual annotations",
+  "quote_page": 8,
+  "confidence": "medium",
+  "notes": "Training uses two images per microscopy setup, while annotation-based evaluation covers 91 frames; exact overlap is not specified, but the evaluation necessarily includes additional frames. The main text gives approximate Dice values, while exact metric summaries are embedded in unavailable figures. Brightness/contrast robustness results are described in the main text but detailed in supplementary figures. The polar Fourier preprocessing retains spatial image information and is treated as an image representation, not an ROI-averaged signal."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01226\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 6 April 2026, within the review period.\",\n      \"quote\": \"Available online 6 April 2026\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The research article's full text is in English; the bilingual archive cover does not change this.\",\n      \"quote\": \"We have developed a robust, versatile platform for both qualitative and quantitative studies of bacterial structures within microfluidic droplets.\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Microchemical Journal, with journal publication details and a DOI.\",\n      \"quote\": \"Microchemical Journal 225 (2026) 117685\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own VAE-based bacterial segmentation pipeline using experimental microscopy data.\",\n      \"quote\": \"we implemented a VAE–based analysis pipeline to extract meaningful structural information from bright-field images\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Segmentation was quantitatively validated against independent manual annotations on 91 frames, whereas each model was fitted using only two source images, so evaluation extends beyond fitting images. Exact performance summaries are in figures, and the evaluation is described as validation rather than an explicitly reserved test set.\",\n      \"quote\": \"The annotated dataset consisted of 91 frames from a single droplet experiment\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation target is bacterial regions in images of Bacillus subtilis.\",\n      \"quote\": \"Here, TP denotes correctly identified bacterial pixels\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes spatial representations of real bright-field microscopy crops containing visible bacterial cells and biofilm structures, rather than averaged spectra or tabulated measurements.\",\n      \"quote\": \"The VAE models were trained directly on microscopy images obtained from droplet experiments, without using synthetic data or manual annotations.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The VAE is explicitly described as a neural network with convolutional encoder and decoder blocks processing the bright-field image representation.\",\n      \"quote\": \"The encoder and decoder each comprised two 1D convolutional blocks with channel widths [32, 64]\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial segmentation is scored against independent human masks and their majority-vote consensus using pixel-level metrics, including Dice.\",\n      \"quote\": \"The model’s predicted segmentations were compared independently against each manual annotation set as well as a majority-vote consensus mask derived from them.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Only reference-scored bacterial segmentation and its robustness evaluation qualify. Fluorescence-based antibiotic-response measurements do not use the neural network, and downstream aggregate/biofilm/patch quantification over time or glycerol conditions is not independently scored against a reference; those analyses will not be extracted as eligible performance evaluations.\",\n  \"supporting_quote\": \"the VAE-based segmentation was quantitatively validated against independent manual annotations\",\n  \"quote_page\": 8,\n  \"confidence\": \"medium\",\n  \"notes\": \"Training uses two images per microscopy setup, while annotation-based evaluation covers 91 frames; exact overlap is not specified, but the evaluation necessarily includes additional frames. The main text gives approximate Dice values, while exact metric summaries are embedded in unavailable figures. Brightness/contrast robustness results are described in the main text but detailed in supplementary figures. The polar Fourier preprocessing retains spatial image information and is treated as an image representation, not an ROI-averaged signal.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01226\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 6 April 2026, within the review period.\",\n      \"quote\": \"Available online 6 April 2026\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The research article's full text is in English; the bilingual archive cover does not change this.\",\n      \"quote\": \"We have developed a robust, versatile platform for both qualitative and quantitative studies of bacterial structures within microfluidic droplets.\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Microchemical Journal, with journal publication details and a DOI.\",\n      \"quote\": \"Microchemical Journal 225 (2026) 117685\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own VAE-based bacterial segmentation pipeline using experimental microscopy data.\",\n      \"quote\": \"we implemented a VAE–based analysis pipeline to extract meaningful structural information from bright-field images\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Segmentation was quantitatively validated against independent manual annotations on 91 frames, whereas each model was fitted using only two source images, so evaluation extends beyond fitting images. Exact performance summaries are in figures, and the evaluation is described as validation rather than an explicitly reserved test set.\",\n      \"quote\": \"The annotated dataset consisted of 91 frames from a single droplet experiment\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation target is bacterial regions in images of Bacillus subtilis.\",\n      \"quote\": \"Here, TP denotes correctly identified bacterial pixels\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes spatial representations of real bright-field microscopy crops containing visible bacterial cells and biofilm structures, rather than averaged spectra or tabulated measurements.\",\n      \"quote\": \"The VAE models were trained directly on microscopy images obtained from droplet experiments, without using synthetic data or manual annotations.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The VAE is explicitly described as a neural network with convolutional encoder and decoder blocks processing the bright-field image representation.\",\n      \"quote\": \"The encoder and decoder each comprised two 1D convolutional blocks with channel widths [32, 64]\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial segmentation is scored against independent human masks and their majority-vote consensus using pixel-level metrics, including Dice.\",\n      \"quote\": \"The model’s predicted segmentations were compared independently against each manual annotation set as well as a majority-vote consensus mask derived from them.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Only reference-scored bacterial segmentation and its robustness evaluation qualify. Fluorescence-based antibiotic-response measurements do not use the neural network, and downstream aggregate/biofilm/patch quantification over time or glycerol conditions is not independently scored against a reference; those analyses will not be extracted as eligible performance evaluations.\",\n  \"supporting_quote\": \"the VAE-based segmentation was quantitatively validated against independent manual annotations\",\n  \"quote_page\": 8,\n  \"confidence\": \"medium\",\n  \"notes\": \"Training uses two images per microscopy setup, while annotation-based evaluation covers 91 frames; exact overlap is not specified, but the evaluation necessarily includes additional frames. The main text gives approximate Dice values, while exact metric summaries are embedded in unavailable figures. Brightness/contrast robustness results are described in the main text but detailed in supplementary figures. The polar Fourier preprocessing retains spatial image information and is treated as an image representation, not an ROI-averaged signal.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 22770,
+   "output_tokens": 1148,
+   "stop_reason": "end_turn",
+   "latency_s": 13.0,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:04.701+00:00",
+   "finished_at": "2026-12-09T23:06:17.700+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "00d3d48c62ad25f2",
+   "request_file": "requests/B/R01226.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:17+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

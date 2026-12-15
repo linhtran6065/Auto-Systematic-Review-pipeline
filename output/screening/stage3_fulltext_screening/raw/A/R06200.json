@@ -1,0 +1,113 @@
+{
+ "paper_id": "R06200",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "e3b10a9de60651c8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R06200",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 12 January 2021, after 1 January 2015.",
+    "quote": "Published: 12 January 2021",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Machine Learning Algorithms Applied to Identify Microbial Species by Their Motility",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the MDPI journal Life.",
+    "quote": "Life 2021, 11, 44. https://doi.org/10.3390/life11010044",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that trains and evaluates supervised classifiers on the authors' own motility data.",
+    "quote": "Supervised machine learning algorithms were also used to specifically identify these species based on their characteristic motility behavior.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy is reported from 10-fold cross-validation.",
+    "quote": "We used 10-fold cross-validation for all algorithms, during which the dataset was shuffled randomly and split into ten groups.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated species-identification task covers four bacterial species: E. coli, B. subtilis, P. halocryophilus and P. haloplanktis.",
+    "quote": "The classification accuracies for the assignments of the four bacterial species are shown in Figure 7b",
+    "page": 9
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The classifiers are fed nine aggregated numerical motility features computed from manually tracked x/y coordinates, not the video frames themselves. This is tabular data measured from the images, not image input.",
+    "quote": "Calculating all nine features from the observed coordinates of the respective frames required very little computer power.",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "Only classical machine learning classifiers are used (LRC, LDA, KNN, CART, NB, SVM); no neural network processes the images.",
+    "quote": "The classifiers were Logistic Regression Classifiers (LRC), Linear Discriminant Analysis (LDA), K-Nearest Neighbor Classifiers (KNN), Classification and Regression Trees (CART), Naïve Bayes (NB), and Support Vector Machines (SVM).",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is identifying the bacterial species, with known strains as the reference.",
+    "quote": "The best classification accuracy has the K-Nearest Neighbor Classifier (KNN, with K = 1) with an accuracy of 82% ± 5.7%.",
+    "page": 9
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Calculating all nine features from the observed coordinates of the respective frames required very little computer power.",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "Tracking was done manually in Fiji/ImageJ. The models are classical classifiers working on aggregated motility features. The biotic vs. abiotic task used simulated Brownian motion traces as the abiotic class."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R06200\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 12 January 2021, after 1 January 2015.\",\"quote\":\"Published: 12 January 2021\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Machine Learning Algorithms Applied to Identify Microbial Species by Their Motility\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the MDPI journal Life.\",\"quote\":\"Life 2021, 11, 44. https://doi.org/10.3390/life11010044\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that trains and evaluates supervised classifiers on the authors' own motility data.\",\"quote\":\"Supervised machine learning algorithms were also used to specifically identify these species based on their characteristic motility behavior.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported from 10-fold cross-validation.\",\"quote\":\"We used 10-fold cross-validation for all algorithms, during which the dataset was shuffled randomly and split into ten groups.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated species-identification task covers four bacterial species: E. coli, B. subtilis, P. halocryophilus and P. haloplanktis.\",\"quote\":\"The classification accuracies for the assignments of the four bacterial species are shown in Figure 7b\",\"page\":9},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The classifiers are fed nine aggregated numerical motility features computed from manually tracked x/y coordinates, not the video frames themselves. This is tabular data measured from the images, not image input.\",\"quote\":\"Calculating all nine features from the observed coordinates of the respective frames required very little computer power.\",\"page\":6},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical machine learning classifiers are used (LRC, LDA, KNN, CART, NB, SVM); no neural network processes the images.\",\"quote\":\"The classifiers were Logistic Regression Classifiers (LRC), Linear Discriminant Analysis (LDA), K-Nearest Neighbor Classifiers (KNN), Classification and Regression Trees (CART), Naïve Bayes (NB), and Support Vector Machines (SVM).\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is identifying the bacterial species, with known strains as the reference.\",\"quote\":\"The best classification accuracy has the K-Nearest Neighbor Classifier (KNN, with K = 1) with an accuracy of 82% ± 5.7%.\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Calculating all nine features from the observed coordinates of the respective frames required very little computer power.\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"Tracking was done manually in Fiji/ImageJ. The models are classical classifiers working on aggregated motility features. The biotic vs. abiotic task used simulated Brownian motion traces as the abiotic class.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R06200\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 12 January 2021, after 1 January 2015.\",\"quote\":\"Published: 12 January 2021\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Machine Learning Algorithms Applied to Identify Microbial Species by Their Motility\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the MDPI journal Life.\",\"quote\":\"Life 2021, 11, 44. https://doi.org/10.3390/life11010044\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that trains and evaluates supervised classifiers on the authors' own motility data.\",\"quote\":\"Supervised machine learning algorithms were also used to specifically identify these species based on their characteristic motility behavior.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported from 10-fold cross-validation.\",\"quote\":\"We used 10-fold cross-validation for all algorithms, during which the dataset was shuffled randomly and split into ten groups.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated species-identification task covers four bacterial species: E. coli, B. subtilis, P. halocryophilus and P. haloplanktis.\",\"quote\":\"The classification accuracies for the assignments of the four bacterial species are shown in Figure 7b\",\"page\":9},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The classifiers are fed nine aggregated numerical motility features computed from manually tracked x/y coordinates, not the video frames themselves. This is tabular data measured from the images, not image input.\",\"quote\":\"Calculating all nine features from the observed coordinates of the respective frames required very little computer power.\",\"page\":6},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical machine learning classifiers are used (LRC, LDA, KNN, CART, NB, SVM); no neural network processes the images.\",\"quote\":\"The classifiers were Logistic Regression Classifiers (LRC), Linear Discriminant Analysis (LDA), K-Nearest Neighbor Classifiers (KNN), Classification and Regression Trees (CART), Naïve Bayes (NB), and Support Vector Machines (SVM).\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is identifying the bacterial species, with known strains as the reference.\",\"quote\":\"The best classification accuracy has the K-Nearest Neighbor Classifier (KNN, with K = 1) with an accuracy of 82% ± 5.7%.\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Calculating all nine features from the observed coordinates of the respective frames required very little computer power.\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"Tracking was done manually in Fiji/ImageJ. The models are classical classifiers working on aggregated motility features. The biotic vs. abiotic task used simulated Brownian motion traces as the abiotic class.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 22458,
+   "output_tokens": 1355,
+   "stop_reason": "end_turn",
+   "latency_s": 11.411,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:34.170+00:00",
+   "finished_at": "2026-12-09T23:11:45.580+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "e3b10a9de60651c8",
+   "request_file": "requests/A/R06200.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:45+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

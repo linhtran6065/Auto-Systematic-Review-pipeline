@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01236",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "011caeea2edd844e",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01236",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article shows a 2026 publication date, which falls between 1 January 2015 and the search date of 13 October 2026.",
+    "quote": "Published: 30-Jun-2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Helicobacter pylori, a spiral‑shaped bacterium,^{[1]} is recognized as the most prevalent risk factor for gastric cancer globally.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the Indian Journal of Pathology and Microbiology.",
+    "quote": "Indian J Pathol Microbiol 2026;69:228-32.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops a hybrid deep learning model on its own retrospectively collected images.",
+    "quote": "a hybrid deep learning model was developed to classify HP as positive or negative automatically",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy, sensitivity, specificity, F1 and AUC are reported on a 20% split that the paper calls the validation set. That set was also monitored throughout training, so it may have been used for tuning.",
+    "quote": "The dataset was split into 80% training and 20% validation data.",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is Helicobacter pylori, a bacterium, classified as present or absent.",
+    "quote": "to accurately predict if there is presence or absence of HP",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input images are high-power light-microscopy fields of Giemsa and H&E-stained biopsies, in which H. pylori is visible. HP-positive hot spots were marked on these images, so the bacteria themselves are imaged, not only host tissue.",
+    "quote": "HP‑positive and negative hot spots were marked on the images to feed to the deep learning system.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Two named pre-trained CNNs with an attention layer process the images.",
+    "quote": "Two pre‑trained CNNs, EfficientNet B0",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model classifies H. pylori presence and is scored against the pathologist's diagnosis.",
+    "quote": "Gastric biopsy slides retrospectively were already diagnosed as HP‑positive or negative by a skilled pathologist.",
+    "page": 2
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Two pre‑trained CNNs, EfficientNet B0",
+  "quote_page": 2,
+  "confidence": "medium",
+  "notes": "E6 is a judgement call: the images are histology fields, and the paper does not explicitly state that bacteria are resolved in the H&E images. Giemsa high-power fields and the marked HP hot spots support the view that the bacteria are directly imaged. The paper inconsistently refers to 1395 'slides' and 1395 'images', with about 50 fields per slide. The split level is unclear, so images from the same slide may appear in both training and validation (possible leakage). The only evaluation set is the validation set monitored during training."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01236\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a 2026 publication date, which falls between 1 January 2015 and the search date of 13 October 2026.\",\"quote\":\"Published: 30-Jun-2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Helicobacter pylori, a spiral‑shaped bacterium,^{[1]} is recognized as the most prevalent risk factor for gastric cancer globally.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the Indian Journal of Pathology and Microbiology.\",\"quote\":\"Indian J Pathol Microbiol 2026;69:228-32.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops a hybrid deep learning model on its own retrospectively collected images.\",\"quote\":\"a hybrid deep learning model was developed to classify HP as positive or negative automatically\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, sensitivity, specificity, F1 and AUC are reported on a 20% split that the paper calls the validation set. That set was also monitored throughout training, so it may have been used for tuning.\",\"quote\":\"The dataset was split into 80% training and 20% validation data.\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Helicobacter pylori, a bacterium, classified as present or absent.\",\"quote\":\"to accurately predict if there is presence or absence of HP\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input images are high-power light-microscopy fields of Giemsa and H&E-stained biopsies, in which H. pylori is visible. HP-positive hot spots were marked on these images, so the bacteria themselves are imaged, not only host tissue.\",\"quote\":\"HP‑positive and negative hot spots were marked on the images to feed to the deep learning system.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Two named pre-trained CNNs with an attention layer process the images.\",\"quote\":\"Two pre‑trained CNNs, EfficientNet B0\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model classifies H. pylori presence and is scored against the pathologist's diagnosis.\",\"quote\":\"Gastric biopsy slides retrospectively were already diagnosed as HP‑positive or negative by a skilled pathologist.\",\"page\":2}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Two pre‑trained CNNs, EfficientNet B0\",\"quote_page\":2,\"confidence\":\"medium\",\"notes\":\"E6 is a judgement call: the images are histology fields, and the paper does not explicitly state that bacteria are resolved in the H&E images. Giemsa high-power fields and the marked HP hot spots support the view that the bacteria are directly imaged. The paper inconsistently refers to 1395 'slides' and 1395 'images', with about 50 fields per slide. The split level is unclear, so images from the same slide may appear in both training and validation (possible leakage). The only evaluation set is the validation set monitored during training.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01236\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a 2026 publication date, which falls between 1 January 2015 and the search date of 13 October 2026.\",\"quote\":\"Published: 30-Jun-2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Helicobacter pylori, a spiral‑shaped bacterium,^{[1]} is recognized as the most prevalent risk factor for gastric cancer globally.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the Indian Journal of Pathology and Microbiology.\",\"quote\":\"Indian J Pathol Microbiol 2026;69:228-32.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops a hybrid deep learning model on its own retrospectively collected images.\",\"quote\":\"a hybrid deep learning model was developed to classify HP as positive or negative automatically\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, sensitivity, specificity, F1 and AUC are reported on a 20% split that the paper calls the validation set. That set was also monitored throughout training, so it may have been used for tuning.\",\"quote\":\"The dataset was split into 80% training and 20% validation data.\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Helicobacter pylori, a bacterium, classified as present or absent.\",\"quote\":\"to accurately predict if there is presence or absence of HP\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input images are high-power light-microscopy fields of Giemsa and H&E-stained biopsies, in which H. pylori is visible. HP-positive hot spots were marked on these images, so the bacteria themselves are imaged, not only host tissue.\",\"quote\":\"HP‑positive and negative hot spots were marked on the images to feed to the deep learning system.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Two named pre-trained CNNs with an attention layer process the images.\",\"quote\":\"Two pre‑trained CNNs, EfficientNet B0\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model classifies H. pylori presence and is scored against the pathologist's diagnosis.\",\"quote\":\"Gastric biopsy slides retrospectively were already diagnosed as HP‑positive or negative by a skilled pathologist.\",\"page\":2}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Two pre‑trained CNNs, EfficientNet B0\",\"quote_page\":2,\"confidence\":\"medium\",\"notes\":\"E6 is a judgement call: the images are histology fields, and the paper does not explicitly state that bacteria are resolved in the H&E images. Giemsa high-power fields and the marked HP hot spots support the view that the bacteria are directly imaged. The paper inconsistently refers to 1395 'slides' and 1395 'images', with about 50 fields per slide. The split level is unclear, so images from the same slide may appear in both training and validation (possible leakage). The only evaluation set is the validation set monitored during training.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 17789,
+   "output_tokens": 1525,
+   "stop_reason": "end_turn",
+   "latency_s": 13.833,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:33.948+00:00",
+   "finished_at": "2026-12-09T23:06:47.782+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "011caeea2edd844e",
+   "request_file": "requests/A/R01236.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:47+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

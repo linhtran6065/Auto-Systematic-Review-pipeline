@@ -1,0 +1,113 @@
+{
+ "paper_id": "R06957",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "c983cf2e51f85bf4",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R06957",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article appeared in Scientific Reports in 2019, which is after 1 January 2015.",
+    "quote": "Scientific Reports |         (2019) 9:10123",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "MMHelper: An automated framework for the analysis of microscopy images acquired with the mother machine",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Scientific Reports.",
+    "quote": "www.nature.com/scientificreports",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops a new image-analysis pipeline and evaluates it on its own data.",
+    "quote": "Here we overcome this limitation by introducing MMHelper",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Detection precision, recall and Jaccard index are measured against manually drawn ground-truth masks on several datasets. The pipeline is rule-based, so these data were not used to fit it.",
+    "quote": "we manually drew ground truth detection masks in the images using the freely available GIMP drawing program and used them to quantify three parameters: the Jaccard index, precision and recall",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated results cover the detection of bacteria (E. coli) in mother machine channels.",
+    "quote": "Bacteria MMHelper 78.8 ± 14.6 76.3 ± 14.0 57.1 ± 14.1",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is brightfield or phase contrast microscopy images in which individual bacterial cells are visible.",
+    "quote": "allows the automated analysis of brightfield or phase contrast, and any associated fluorescence, images of bacteria confined in the mother machine",
+    "page": 1
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "The pipeline uses only classical image processing (Sobel/Frangi filters, Li thresholding, Laplacian-of-Gaussian filtering, watershed segmentation, template matching and probabilistic tracking). No neural network is described.",
+    "quote": "the input image is filtered (Fig. 2A) using a gradient magnitude Sobel edge for phase contrast images or Frangi ridge filter for brightfield images",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated tasks are detection and segmentation of bacteria, plus tracking, scored against ground truth.",
+    "quote": "ground truth masks were produced for bacteria allowing for the evaluation of bacterial detection precision, recall and Jaccard index",
+    "page": 8
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E7",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "the input image is filtered (Fig. 2A) using a gradient magnitude Sobel edge for phase contrast images or Frangi ridge filter for brightfield images",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "MMHelper and its comparator Molyso are both classical, non-deep-learning image-analysis pipelines."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R06957\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appeared in Scientific Reports in 2019, which is after 1 January 2015.\",\"quote\":\"Scientific Reports |         (2019) 9:10123\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"MMHelper: An automated framework for the analysis of microscopy images acquired with the mother machine\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Scientific Reports.\",\"quote\":\"www.nature.com/scientificreports\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops a new image-analysis pipeline and evaluates it on its own data.\",\"quote\":\"Here we overcome this limitation by introducing MMHelper\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Detection precision, recall and Jaccard index are measured against manually drawn ground-truth masks on several datasets. The pipeline is rule-based, so these data were not used to fit it.\",\"quote\":\"we manually drew ground truth detection masks in the images using the freely available GIMP drawing program and used them to quantify three parameters: the Jaccard index, precision and recall\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Evaluated results cover the detection of bacteria (E. coli) in mother machine channels.\",\"quote\":\"Bacteria MMHelper 78.8 ± 14.6 76.3 ± 14.0 57.1 ± 14.1\",\"page\":8},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is brightfield or phase contrast microscopy images in which individual bacterial cells are visible.\",\"quote\":\"allows the automated analysis of brightfield or phase contrast, and any associated fluorescence, images of bacteria confined in the mother machine\",\"page\":1},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"The pipeline uses only classical image processing (Sobel/Frangi filters, Li thresholding, Laplacian-of-Gaussian filtering, watershed segmentation, template matching and probabilistic tracking). No neural network is described.\",\"quote\":\"the input image is filtered (Fig. 2A) using a gradient magnitude Sobel edge for phase contrast images or Frangi ridge filter for brightfield images\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks are detection and segmentation of bacteria, plus tracking, scored against ground truth.\",\"quote\":\"ground truth masks were produced for bacteria allowing for the evaluation of bacterial detection precision, recall and Jaccard index\",\"page\":8}],\"decision\":\"exclude\",\"exclusion_reason\":\"E7\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"the input image is filtered (Fig. 2A) using a gradient magnitude Sobel edge for phase contrast images or Frangi ridge filter for brightfield images\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"MMHelper and its comparator Molyso are both classical, non-deep-learning image-analysis pipelines.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R06957\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appeared in Scientific Reports in 2019, which is after 1 January 2015.\",\"quote\":\"Scientific Reports |         (2019) 9:10123\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"MMHelper: An automated framework for the analysis of microscopy images acquired with the mother machine\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Scientific Reports.\",\"quote\":\"www.nature.com/scientificreports\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops a new image-analysis pipeline and evaluates it on its own data.\",\"quote\":\"Here we overcome this limitation by introducing MMHelper\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Detection precision, recall and Jaccard index are measured against manually drawn ground-truth masks on several datasets. The pipeline is rule-based, so these data were not used to fit it.\",\"quote\":\"we manually drew ground truth detection masks in the images using the freely available GIMP drawing program and used them to quantify three parameters: the Jaccard index, precision and recall\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Evaluated results cover the detection of bacteria (E. coli) in mother machine channels.\",\"quote\":\"Bacteria MMHelper 78.8 ± 14.6 76.3 ± 14.0 57.1 ± 14.1\",\"page\":8},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is brightfield or phase contrast microscopy images in which individual bacterial cells are visible.\",\"quote\":\"allows the automated analysis of brightfield or phase contrast, and any associated fluorescence, images of bacteria confined in the mother machine\",\"page\":1},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"The pipeline uses only classical image processing (Sobel/Frangi filters, Li thresholding, Laplacian-of-Gaussian filtering, watershed segmentation, template matching and probabilistic tracking). No neural network is described.\",\"quote\":\"the input image is filtered (Fig. 2A) using a gradient magnitude Sobel edge for phase contrast images or Frangi ridge filter for brightfield images\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks are detection and segmentation of bacteria, plus tracking, scored against ground truth.\",\"quote\":\"ground truth masks were produced for bacteria allowing for the evaluation of bacterial detection precision, recall and Jaccard index\",\"page\":8}],\"decision\":\"exclude\",\"exclusion_reason\":\"E7\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"the input image is filtered (Fig. 2A) using a gradient magnitude Sobel edge for phase contrast images or Frangi ridge filter for brightfield images\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"MMHelper and its comparator Molyso are both classical, non-deep-learning image-analysis pipelines.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 26481,
+   "output_tokens": 1377,
+   "stop_reason": "end_turn",
+   "latency_s": 11.265,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:50.566+00:00",
+   "finished_at": "2026-12-09T23:12:01.831+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "c983cf2e51f85bf4",
+   "request_file": "requests/A/R06957.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:12:01+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

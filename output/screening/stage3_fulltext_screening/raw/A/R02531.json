@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02531",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "aa38d783fabf7e1d",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02531",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The paper was available online on 19 April 2025, within the 2015 to 13 October 2026 window.",
+    "quote": "Available online 19 April 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "we propose a novel pipeline that combines generative data augmentation with few-shot detection",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Computers in Biology and Medicine.",
+    "quote": "Computers in Biology and Medicine 191 (2025) 110141",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates its own colony detection and classification pipeline on data.",
+    "quote": "we present an innovative synthetic data augmentation pipeline (see Fig. 1) composed of modular building blocks for effective and efficient few-shot colony detection",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "mAP and AP50 are reported in tables on the AGAR-HR validation set, which is used as the test set. Because this is a validation set, the tuning flag applies.",
+    "quote": "For each we use a test set comprising of the 1747 images in the AGAR-HR validation set.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes include bacteria (S. aureus, B. subtilis, P. aeruginosa, E. coli) as well as one yeast.",
+    "quote": "high-resolution images of five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is real agar plate photographs in which the colonies are visible. Synthetic images were used only for pretraining.",
+    "quote": "This collection contains high-resolution images of five different bacterial types",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A named neural network processes the images: an AttnPAFPN transformer detector with a PLG-ViT backbone and a TOOD head, plus a feed-forward classifier.",
+    "quote": "we adopt the transformer-based architecture and training scheme from AttnPAFPN",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is detection and classification of bacterial colonies, scored as mAP/AP50 against dataset annotations.",
+    "quote": "5240 1747 5 5 All All 0.703 0.963",
+    "page": 12
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "For all tasks related to colony detection, we use the mean Average Precision (mAP) at the ten standard IOU (Intersection over Union) thresholds between 0.5 and 0.95",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "The paper calls C. albicans a 'bacterial type', but it is a yeast. The evaluated classes still include four bacteria, and the overall mAP covers them. Results are reported on the AGAR-HR validation split, which serves as the test set. Many results appear only in figures, but Tables 1 to 4 give usable numbers. Transfer to the AGAR-LR and AGAR-V datasets is internal to the same public collection."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02531\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The paper was available online on 19 April 2025, within the 2015 to 13 October 2026 window.\",\"quote\":\"Available online 19 April 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"we propose a novel pipeline that combines generative data augmentation with few-shot detection\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Computers in Biology and Medicine.\",\"quote\":\"Computers in Biology and Medicine 191 (2025) 110141\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own colony detection and classification pipeline on data.\",\"quote\":\"we present an innovative synthetic data augmentation pipeline (see Fig. 1) composed of modular building blocks for effective and efficient few-shot colony detection\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"mAP and AP50 are reported in tables on the AGAR-HR validation set, which is used as the test set. Because this is a validation set, the tuning flag applies.\",\"quote\":\"For each we use a test set comprising of the 1747 images in the AGAR-HR validation set.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes include bacteria (S. aureus, B. subtilis, P. aeruginosa, E. coli) as well as one yeast.\",\"quote\":\"high-resolution images of five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates\",\"page\":6},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is real agar plate photographs in which the colonies are visible. Synthetic images were used only for pretraining.\",\"quote\":\"This collection contains high-resolution images of five different bacterial types\",\"page\":6},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network processes the images: an AttnPAFPN transformer detector with a PLG-ViT backbone and a TOOD head, plus a feed-forward classifier.\",\"quote\":\"we adopt the transformer-based architecture and training scheme from AttnPAFPN\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and classification of bacterial colonies, scored as mAP/AP50 against dataset annotations.\",\"quote\":\"5240 1747 5 5 All All 0.703 0.963\",\"page\":12}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For all tasks related to colony detection, we use the mean Average Precision (mAP) at the ten standard IOU (Intersection over Union) thresholds between 0.5 and 0.95\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"The paper calls C. albicans a 'bacterial type', but it is a yeast. The evaluated classes still include four bacteria, and the overall mAP covers them. Results are reported on the AGAR-HR validation split, which serves as the test set. Many results appear only in figures, but Tables 1 to 4 give usable numbers. Transfer to the AGAR-LR and AGAR-V datasets is internal to the same public collection.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02531\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The paper was available online on 19 April 2025, within the 2015 to 13 October 2026 window.\",\"quote\":\"Available online 19 April 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"we propose a novel pipeline that combines generative data augmentation with few-shot detection\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Computers in Biology and Medicine.\",\"quote\":\"Computers in Biology and Medicine 191 (2025) 110141\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own colony detection and classification pipeline on data.\",\"quote\":\"we present an innovative synthetic data augmentation pipeline (see Fig. 1) composed of modular building blocks for effective and efficient few-shot colony detection\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"mAP and AP50 are reported in tables on the AGAR-HR validation set, which is used as the test set. Because this is a validation set, the tuning flag applies.\",\"quote\":\"For each we use a test set comprising of the 1747 images in the AGAR-HR validation set.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes include bacteria (S. aureus, B. subtilis, P. aeruginosa, E. coli) as well as one yeast.\",\"quote\":\"high-resolution images of five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates\",\"page\":6},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is real agar plate photographs in which the colonies are visible. Synthetic images were used only for pretraining.\",\"quote\":\"This collection contains high-resolution images of five different bacterial types\",\"page\":6},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network processes the images: an AttnPAFPN transformer detector with a PLG-ViT backbone and a TOOD head, plus a feed-forward classifier.\",\"quote\":\"we adopt the transformer-based architecture and training scheme from AttnPAFPN\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and classification of bacterial colonies, scored as mAP/AP50 against dataset annotations.\",\"quote\":\"5240 1747 5 5 All All 0.703 0.963\",\"page\":12}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For all tasks related to colony detection, we use the mean Average Precision (mAP) at the ten standard IOU (Intersection over Union) thresholds between 0.5 and 0.95\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"The paper calls C. albicans a 'bacterial type', but it is a yeast. The evaluated classes still include four bacteria, and the overall mAP covers them. Results are reported on the AGAR-HR validation split, which serves as the test set. Many results appear only in figures, but Tables 1 to 4 give usable numbers. Transfer to the AGAR-LR and AGAR-V datasets is internal to the same public collection.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 46303,
+   "output_tokens": 1736,
+   "stop_reason": "end_turn",
+   "latency_s": 15.106,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:58.699+00:00",
+   "finished_at": "2026-12-09T23:08:13.806+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "aa38d783fabf7e1d",
+   "request_file": "requests/A/R02531.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:13+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

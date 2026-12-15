@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00772",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "f650879538a9e0a8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00772",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is 22 April 2026, within the eligible period.",
+    "quote": "Available online 22 April 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study reports, for the first time, a newly developed and validated RWCP system",
+    "page": 7
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the Journal of Tissue Viability.",
+    "quote": "Journal of Tissue Viability 35 (2026) 101006",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study reports original training and evaluation of a bacterial segmentation model, alongside development of the robotic wound system.",
+    "quote": "First, a Cellpose deep learning model was trained on manually segmented SEM images to detect bacterial objects with high accuracy.",
+    "page": 6
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Object-level precision, recall and F1 were reported on 15 held-out test images. The appendix explicitly states that test images were not used for training or hyperparameter tuning.",
+    "quote": "For previously unseen images, the model achieved precision of 87.1%, recall of 85.7%, and F1-score of 86.4%.",
+    "page": 10
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated segmentation targets are Lactobacillus delbrueckii subsp. bulgaricus bacteria.",
+    "quote": "was adapted to recognize the specific morphology of Lactobacillus delbrueckii subsp. bulgaricus in the SEM images.",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes real SEM images showing bacteria on dressing samples, and its test set contains real SEM images.",
+    "quote": "The test set comprised 15 SEM images, corresponding to approximately 300-450 individual bacterial instances evaluated at the object level.",
+    "page": 10
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A custom-trained Cellpose deep-learning segmentation model processes the SEM images; the appendix identifies the pretrained cyto3 model and specifies training settings.",
+    "quote": "First, a Cellpose deep learning model was trained on manually segmented SEM images to detect bacterial objects with high accuracy.",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial instance segmentation/detection is evaluated against manual ground-truth annotations using object-level metrics at IoU 0.5.",
+    "quote": "Segmentation performance was evaluated on the independent test set at the object level using the Cellpose evaluation metrics",
+    "page": 10
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "For previously unseen images, the model achieved precision of 87.1%, recall of 85.7%, and F1-score of 86.4%.",
+  "quote_page": 10,
+  "confidence": "high",
+  "notes": "The training and evaluation appendix is included in the supplied text (pages 9–10). Evaluation is an internal held-out split, not external validation. Eligibility rests on test-set bacterial segmentation performance, not the downstream comparisons between pH conditions; full-dataset masks were manually corrected before those comparisons."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00772\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 22 April 2026, within the eligible period.\",\n      \"quote\": \"Available online 22 April 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study reports, for the first time, a newly developed and validated RWCP system\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Tissue Viability.\",\n      \"quote\": \"Journal of Tissue Viability 35 (2026) 101006\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports original training and evaluation of a bacterial segmentation model, alongside development of the robotic wound system.\",\n      \"quote\": \"First, a Cellpose deep learning model was trained on manually segmented SEM images to detect bacterial objects with high accuracy.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Object-level precision, recall and F1 were reported on 15 held-out test images. The appendix explicitly states that test images were not used for training or hyperparameter tuning.\",\n      \"quote\": \"For previously unseen images, the model achieved precision of 87.1%, recall of 85.7%, and F1-score of 86.4%.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation targets are Lactobacillus delbrueckii subsp. bulgaricus bacteria.\",\n      \"quote\": \"was adapted to recognize the specific morphology of Lactobacillus delbrueckii subsp. bulgaricus in the SEM images.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real SEM images showing bacteria on dressing samples, and its test set contains real SEM images.\",\n      \"quote\": \"The test set comprised 15 SEM images, corresponding to approximately 300-450 individual bacterial instances evaluated at the object level.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A custom-trained Cellpose deep-learning segmentation model processes the SEM images; the appendix identifies the pretrained cyto3 model and specifies training settings.\",\n      \"quote\": \"First, a Cellpose deep learning model was trained on manually segmented SEM images to detect bacterial objects with high accuracy.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial instance segmentation/detection is evaluated against manual ground-truth annotations using object-level metrics at IoU 0.5.\",\n      \"quote\": \"Segmentation performance was evaluated on the independent test set at the object level using the Cellpose evaluation metrics\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"For previously unseen images, the model achieved precision of 87.1%, recall of 85.7%, and F1-score of 86.4%.\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"The training and evaluation appendix is included in the supplied text (pages 9–10). Evaluation is an internal held-out split, not external validation. Eligibility rests on test-set bacterial segmentation performance, not the downstream comparisons between pH conditions; full-dataset masks were manually corrected before those comparisons.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00772\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 22 April 2026, within the eligible period.\",\n      \"quote\": \"Available online 22 April 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study reports, for the first time, a newly developed and validated RWCP system\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Tissue Viability.\",\n      \"quote\": \"Journal of Tissue Viability 35 (2026) 101006\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports original training and evaluation of a bacterial segmentation model, alongside development of the robotic wound system.\",\n      \"quote\": \"First, a Cellpose deep learning model was trained on manually segmented SEM images to detect bacterial objects with high accuracy.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Object-level precision, recall and F1 were reported on 15 held-out test images. The appendix explicitly states that test images were not used for training or hyperparameter tuning.\",\n      \"quote\": \"For previously unseen images, the model achieved precision of 87.1%, recall of 85.7%, and F1-score of 86.4%.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation targets are Lactobacillus delbrueckii subsp. bulgaricus bacteria.\",\n      \"quote\": \"was adapted to recognize the specific morphology of Lactobacillus delbrueckii subsp. bulgaricus in the SEM images.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real SEM images showing bacteria on dressing samples, and its test set contains real SEM images.\",\n      \"quote\": \"The test set comprised 15 SEM images, corresponding to approximately 300-450 individual bacterial instances evaluated at the object level.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A custom-trained Cellpose deep-learning segmentation model processes the SEM images; the appendix identifies the pretrained cyto3 model and specifies training settings.\",\n      \"quote\": \"First, a Cellpose deep learning model was trained on manually segmented SEM images to detect bacterial objects with high accuracy.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial instance segmentation/detection is evaluated against manual ground-truth annotations using object-level metrics at IoU 0.5.\",\n      \"quote\": \"Segmentation performance was evaluated on the independent test set at the object level using the Cellpose evaluation metrics\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"For previously unseen images, the model achieved precision of 87.1%, recall of 85.7%, and F1-score of 86.4%.\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"The training and evaluation appendix is included in the supplied text (pages 9–10). Evaluation is an internal held-out split, not external validation. Eligibility rests on test-set bacterial segmentation performance, not the downstream comparisons between pH conditions; full-dataset masks were manually corrected before those comparisons.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15237,
+   "output_tokens": 925,
+   "stop_reason": "end_turn",
+   "latency_s": 7.294,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:35.778+00:00",
+   "finished_at": "2026-12-09T23:05:43.072+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "f650879538a9e0a8",
+   "request_file": "requests/B/R00772.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:43+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

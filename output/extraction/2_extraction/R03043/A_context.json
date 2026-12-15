@@ -1,0 +1,1400 @@
+{
+ "paper_id": "R03043",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "ea99bcd41ec4859c",
+ "answer": {
+  "paper_id": "R03043",
+  "study": {
+   "first_author": {
+    "value": "Shwetha",
+    "status": "unclear",
+    "quote": "Shwetha V.,^{1} Barnini Banerjee,^{2} Vijaya Laxmi,^{1} and Priya Kamath^{3}",
+    "location": "page 1, author list",
+    "notes": "The name is printed as 'Shwetha V.'. The family name is given only as the initial V., so 'Shwetha' is the only full name printed."
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "Received 21 January 2025; Revised 20 May 2025; Accepted 27 August 2025",
+    "location": "page 1; running header '2973, 2025, 1'"
+   },
+   "title": {
+    "value": "Optimizing TB Bacteria Detection Efficiency: Utilizing RetinaNet-Based Preprocessing Techniques for Small Image Patch Classification",
+    "status": "reported",
+    "quote": "Optimizing TB Bacteria Detection Efficiency: Utilizing RetinaNet-Based Preprocessing Techniques for Small Image Patch Classification",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To detect TB bacilli and white blood cells in Ziehl-Neelsen-stained smear images with a modified RetinaNet and to classify the extracted patches with a small custom CNN.",
+    "status": "reported",
+    "quote": "We propose a novel two-stage pipeline where a RetinaNet-based object detection model functions as a preprocessing step to localize and isolate TB bacilli and WBCs from ZN-stained images.",
+    "location": "page 1, Abstract"
+   },
+   "organisms": {
+    "value": "Mycobacterium tuberculosis",
+    "status": "reported",
+    "quote": "Tuberculosis (TB), caused by Mycobacterium tuberculosis, is a re-emerging disease that necessitates early and accurate detection.",
+    "location": "page 1, Abstract",
+    "notes": "The other class is white blood cells (WBC), which are not bacteria."
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species"
+    ],
+    "status": "reported",
+    "quote": "are classified into two primary categories: TB bacteria and WBCs",
+    "location": "page 3, Methodology"
+   },
+   "n_bacterial_classes": {
+    "value": 1,
+    "status": "reported",
+    "quote": "Class-1 corresponds to TB bacteria in this setup, while Class-2 represents WBC.",
+    "location": "page 10, Results",
+    "notes": "The WBC class is not bacterial."
+   },
+   "sample_type": {
+    "value": "Ziehl-Neelsen-stained smear microscopy images (ZNSM-iDB public database)",
+    "status": "reported",
+    "quote": "Among these, 800 images are fully stained using the ZN staining method and captured at a 25× magnification.",
+    "location": "page 3, 3.1 Dataset",
+    "notes": "The introduction mentions sputum samples in general. The paper does not describe the specimens of the dataset."
+   },
+   "specimen_source": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": "",
+    "notes": "The paper uses a public dataset whose sample origin it does not describe."
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "This framework demonstrates a robust and scalable solution for automated TB screening using ZN-stained microscopy images.",
+    "location": "page 1, Abstract"
+   },
+   "image_family": {
+    "value": "stained_smear_microscopy",
+    "status": "reported",
+    "quote": "The input images, stained using the ZN staining technique, are characterized by dimensions of 1800 × 1500 pixels.",
+    "location": "page 3, Methodology"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "microscopy of ZN-stained images (device not reported)",
+    "status": "unclear",
+    "quote": "800 images are fully stained using the ZN staining method and captured at a 25× magnification",
+    "location": "page 3, 3.1 Dataset",
+    "notes": "Bright-field microscopy is implied by ZN staining. No device is named."
+   },
+   "magnification_resolution": {
+    "value": "25x magnification; 1800 x 1500 pixels; detector input resized to 512 x 512; patches 26 x 26 to 128 x 128 pixels",
+    "status": "reported",
+    "quote": "captured at a 25× magnification",
+    "location": "page 3, Dataset and Methodology"
+   },
+   "stain_or_medium": {
+    "value": "Ziehl-Neelsen",
+    "status": "reported",
+    "quote": "800 images are fully stained using the ZN staining method",
+    "location": "page 3, 3.1 Dataset"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "The input images, stained using the ZN staining technique",
+    "location": "page 3, Methodology"
+   },
+   "imaging_time_point": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "unclear",
+    "quote": "The proposed CNN model achieves a remarkable classification accuracy of 93%, outperforming other traditional CNN architectures.",
+    "location": "page 1, Abstract",
+    "notes": "This is a two-stage detection plus classification pipeline. The main results and the conclusion centre on the patch classifier."
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "unclear",
+    "quote": "a patch-based convolutional neural network (CNN) classifier is employed to classify the extracted regions",
+    "location": "page 1, Abstract",
+    "notes": "The detection stage, a modified RetinaNet, would be an object_detector. The classifier is coded as the main evaluation."
+   },
+   "proposed_model_architecture": {
+    "value": "Modified RetinaNet (ResNet-50 with dilated convolutional bottleneck blocks and new feature pyramid, focal loss) for ROI extraction + custom patch CNN (3 conv/maxpool layers, 2 dense layers, dropout, softmax)",
+    "status": "reported",
+    "quote": "the RetinaNet model is enhanced with dilated convolutional layers to improve fine-grained feature extraction",
+    "location": "page 1 Abstract; pages 3-6, Table 1"
+   },
+   "pretraining": {
+    "value": "none",
+    "status": "reported",
+    "quote": "The model was trained from scratch over 50 epochs.",
+    "location": "page 10, Results",
+    "notes": "This applies to the proposed CNN classifier. Pre-training of the RetinaNet backbone is not reported. The comparators VGG-16, ResNet-50 and LeNet-5 were pretrained on CIFAR-10."
+   },
+   "datasets": {
+    "value": "ZNSM-iDB",
+    "status": "reported",
+    "quote": "This study leverages the ZNSM-iDB dataset, which comprises approximately 2000 publicly available images",
+    "location": "page 1, Abstract"
+   },
+   "n_images_total": {
+    "value": 800,
+    "status": "reported",
+    "quote": "1200 subimages were extracted from 800 full images",
+    "location": "page 4, 3.4.1",
+    "notes": "800 ZN images give 1200 subimages for detection and 8000 patches for classification."
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_split_method": {
+    "value": "Detection: 1200 subimages split into 850 training and 350 test; classification: 8000 patches, 3000 test images; split method (random/level) not stated",
+    "status": "unclear",
+    "quote": "with 850 images allocated to the training set and 350 to the test set",
+    "location": "page 4, 3.4.1; page 10; page 12",
+    "notes": "The patch counts conflict. The paper says 8000 patches with 3000 used for training, then 8000 used to train, then 3000 test images, and the confusion matrix has 3086."
+   },
+   "missing_or_excluded_data": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Without data augmentation",
+    "location": "page 11, Table 7",
+    "notes": "This is implied by the ablation row; no augmentation details are given."
+   },
+   "code_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "unclear",
+    "quote": "The ZNSM-iDB database comprises approximately 2000 publicly accessible images",
+    "location": "page 3, 3.1 Dataset",
+    "notes": "The dataset is public, but the Data Availability Statement says the data may be available on request."
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "ZNSM-iDB detection test set (350 subimages)",
+    "dataset": "ZNSM-iDB",
+    "evaluation_set": "test set of 350 subimages (of 1200 subimages from 800 images)",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": 350,
+    "evaluation_unit": "image",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level",
+     "reference_standard_method"
+    ],
+    "quote": "1200 subimages were extracted from 800 full images, with 850 images allocated to the training set and 350 to the test set",
+    "location": "page 4, 3.4.1",
+    "notes": "Subimages from the same full image may fall in both sets. The origin of the box annotations is not described."
+   },
+   {
+    "name": "ZNSM-iDB detection γ experiments (set not stated)",
+    "dataset": "ZNSM-iDB",
+    "evaluation_set": "set used for focal-loss γ experiments (not stated)",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design",
+     "reference_standard_method"
+    ],
+    "quote": "We evaluated the RetinaNet model's performance with various values of the γ parameter in the focal loss function",
+    "location": "page 6, Results",
+    "notes": "γ=2.0 was chosen from these results. The values do not match the Table 3 test rows."
+   },
+   {
+    "name": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "dataset": "ZNSM-iDB",
+    "evaluation_set": "patch evaluation set for Tables 4, 5 and 7 (size not stated)",
+    "evaluation_design": "validation",
+    "split_level": "image_level",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design",
+     "split_level",
+     "reference_standard_method"
+    ],
+    "quote": "To evaluate the performance of the proposed classifier, we calculated metrics such as recall, precision, F1 score, and classification accuracy.",
+    "location": "page 10, Results",
+    "notes": "The learning rate was chosen on these accuracies (Table 4, 93% = Table 5). The confusion matrix gives 1175 TB and 1911 WBC patches (3086), but its counts imply about 99.8% accuracy, which is inconsistent."
+   },
+   {
+    "name": "ZNSM-iDB patch test set (3000 test images)",
+    "dataset": "ZNSM-iDB",
+    "evaluation_set": "test set of 3000 patch images",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": 3000,
+    "evaluation_unit": "patch",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level",
+     "reference_standard_method"
+    ],
+    "quote": "After training, a set of 3000 test images was used to evaluate the final accuracy of the classifiers.",
+    "location": "page 12",
+    "notes": "Figure 9 gives accuracies (proposed 91%) that differ from Table 5."
+   }
+  ],
+  "models": [
+   {
+    "name": "Modified RetinaNet (proposed backbone)",
+    "model": "Modified RetinaNet (proposed backbone)",
+    "model_role": "proposed",
+    "setting": "dilated ResNet-50 backbone, γ=2.0",
+    "unclear": [],
+    "quote": "The bold values indicate that the proposed backbone achieved the best results",
+    "location": "page 6, Table 3",
+    "notes": "This is the detection stage of the proposed pipeline. It is assumed to be the γ=2.0 row of Table 2."
+   },
+   {
+    "name": "RetinaNet (ResNet-34)",
+    "model": "RetinaNet (ResNet-34)",
+    "model_role": "variant",
+    "setting": "ResNet-34 backbone",
+    "unclear": [],
+    "quote": "Performance comparison of RetinaNet with various backbones.",
+    "location": "page 6, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "RetinaNet (ResNet-50)",
+    "model": "RetinaNet (ResNet-50)",
+    "model_role": "variant",
+    "setting": "ResNet-50 backbone (baseline)",
+    "unclear": [],
+    "quote": "ResNet-50 was chosen as the baseline model due to its balance between computational efficiency and accuracy",
+    "location": "page 9; page 6, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "RetinaNet (ResNet-101)",
+    "model": "RetinaNet (ResNet-101)",
+    "model_role": "variant",
+    "setting": "ResNet-101 backbone",
+    "unclear": [],
+    "quote": "Performance comparison of RetinaNet with various backbones.",
+    "location": "page 6, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "RetinaNet (ResNet-152)",
+    "model": "RetinaNet (ResNet-152)",
+    "model_role": "variant",
+    "setting": "ResNet-152 backbone",
+    "unclear": [],
+    "quote": "Performance comparison of RetinaNet with various backbones.",
+    "location": "page 6, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "RetinaNet γ=0.5",
+    "model": "RetinaNet",
+    "model_role": "variant",
+    "setting": "focal loss γ=0.5",
+    "unclear": [],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": "The backbone is not stated."
+   },
+   {
+    "name": "RetinaNet γ=1.0",
+    "model": "RetinaNet",
+    "model_role": "variant",
+    "setting": "focal loss γ=1.0",
+    "unclear": [],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "RetinaNet γ=1.5",
+    "model": "RetinaNet",
+    "model_role": "variant",
+    "setting": "focal loss γ=1.5",
+    "unclear": [],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "RetinaNet γ=2.5",
+    "model": "RetinaNet",
+    "model_role": "variant",
+    "setting": "focal loss γ=2.5",
+    "unclear": [],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN",
+    "model": "Proposed CNN",
+    "model_role": "proposed",
+    "setting": "Adam, learning rate 0.0001, 50 epochs, trained from scratch",
+    "unclear": [],
+    "quote": "Full model (proposed CNN)",
+    "location": "page 11, Table 7; page 10, Table 5",
+    "notes": "Section 3.4.2 mentions SGD, while Table 4 and the text say Adam."
+   },
+   {
+    "name": "Proposed CNN lr=0.01",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "learning rate 0.01",
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN lr=0.001",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "learning rate 0.001",
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN lr=0.00001",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "learning rate 0.00001",
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN lr=0.1",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "learning rate 0.1",
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN lr=0.00005",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "learning rate 0.00005",
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN lr=0.000001",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "learning rate 0.000001",
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN without batch normalization",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "without batch normalization",
+    "unclear": [],
+    "quote": "Without batch normalization",
+    "location": "page 11, Table 7",
+    "notes": "Table 1 lists no batch normalization layer."
+   },
+   {
+    "name": "Proposed CNN without dropout",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "without dropout",
+    "unclear": [],
+    "quote": "Without dropout",
+    "location": "page 11, Table 7",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN reduced convolution layers",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "reduced convolution layers",
+    "unclear": [],
+    "quote": "Reduced convolution layers",
+    "location": "page 11, Table 7",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN smaller filter size",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "smaller filter size",
+    "unclear": [],
+    "quote": "Smaller filter size",
+    "location": "page 11, Table 7",
+    "notes": ""
+   },
+   {
+    "name": "Proposed CNN without data augmentation",
+    "model": "Proposed CNN",
+    "model_role": "variant",
+    "setting": "without data augmentation",
+    "unclear": [],
+    "quote": "Without data augmentation",
+    "location": "page 11, Table 7",
+    "notes": ""
+   },
+   {
+    "name": "EfficientNet-B0",
+    "model": "EfficientNet-B0",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "EfficientNet-B0 follows closely, delivering strong results",
+    "location": "page 10, Table 5",
+    "notes": ""
+   },
+   {
+    "name": "Xception",
+    "model": "Xception",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "Xception, with a precision of 92% and accuracy of 92%",
+    "location": "page 10, Table 5",
+    "notes": ""
+   },
+   {
+    "name": "InceptionV3",
+    "model": "InceptionV3",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "InceptionV3, with balanced metrics",
+    "location": "page 10, Table 5",
+    "notes": ""
+   },
+   {
+    "name": "DenseNet-121",
+    "model": "DenseNet-121",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "DenseNet-121 presents solid metrics",
+    "location": "page 10, Table 5",
+    "notes": ""
+   },
+   {
+    "name": "AlexNet",
+    "model": "AlexNet",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "smaller CNN architectures, such as AlexNet and SqueezeNet, were included for comparison",
+    "location": "page 5, 3.4.2",
+    "notes": ""
+   },
+   {
+    "name": "SqueezeNet",
+    "model": "SqueezeNet",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "smaller CNN architectures, such as AlexNet and SqueezeNet, were included for comparison",
+    "location": "page 5, 3.4.2",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50",
+    "model": "ResNet-50",
+    "model_role": "comparator",
+    "setting": "pretrained on CIFAR-10, fine-tuned",
+    "unclear": [],
+    "quote": "Pretrained networks, including VGG-16, ResNet-50, and LeNet-5, were initially trained on the CIFAR-10 dataset",
+    "location": "page 5, 3.4.2",
+    "notes": ""
+   },
+   {
+    "name": "MobileNetV2",
+    "model": "MobileNetV2",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "MobileNetV2 offers a balance between efficiency and performance",
+    "location": "page 10, Table 5",
+    "notes": ""
+   },
+   {
+    "name": "VGG-16",
+    "model": "VGG-16",
+    "model_role": "comparator",
+    "setting": "pretrained on CIFAR-10, fine-tuned",
+    "unclear": [],
+    "quote": "Pretrained networks, including VGG-16, ResNet-50, and LeNet-5, were initially trained on the CIFAR-10 dataset",
+    "location": "page 5, 3.4.2",
+    "notes": ""
+   },
+   {
+    "name": "LeNet-5",
+    "model": "LeNet-5",
+    "model_role": "comparator",
+    "setting": "pretrained on CIFAR-10, fine-tuned",
+    "unclear": [],
+    "quote": "Pretrained networks, including VGG-16, ResNet-50, and LeNet-5, were initially trained on the CIFAR-10 dataset",
+    "location": "page 5, 3.4.2",
+    "notes": ""
+   }
+  ],
+  "metrics": [
+   {
+    "name": "AP (detection, per class)",
+    "task": "detection",
+    "target": "bounding boxes of TB bacilli and WBCs",
+    "metric": "average_precision_map",
+    "metric_as_reported": "AP per class, area under the precision-recall curve (IoU threshold 0.5 in training)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "AP quantifies the precision of the model across various levels of recall and is computed as the area under the precision-recall curve for a given class",
+    "location": "page 5, 3.4.3",
+    "notes": "Only AP-Bacilli concerns bacteria. AP-WBC is a non-bacterial class."
+   },
+   {
+    "name": "mAP (detection)",
+    "task": "detection",
+    "target": "bounding boxes of TB bacilli and WBCs (2 classes)",
+    "metric": "average_precision_map",
+    "metric_as_reported": "mAP, mean of AP over classes",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [
+     "metric"
+    ],
+    "quote": "mAP aggregates the AP scores across all classes to provide an overall assessment of the model's performance",
+    "location": "page 6",
+    "notes": "The mean includes the WBC class. Several Table 3 mAP values are not the mean of the two printed APs (e.g. proposed test: 0.81 and 0.86 give 0.89)."
+   },
+   {
+    "name": "precision",
+    "task": "classification",
+    "target": "patch class: TB bacilli vs WBC",
+    "metric": "precision_ppv",
+    "metric_as_reported": "precision = TP/(TP+FP)",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "Precision = TP / (TP + FP), (4)",
+    "location": "page 6, equations",
+    "notes": "The averaging over classes is not stated."
+   },
+   {
+    "name": "recall",
+    "task": "classification",
+    "target": "patch class: TB bacilli vs WBC",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "recall = TP/(TP+FN)",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "Recall = TP / (TP + FN), (3)",
+    "location": "page 6, equations",
+    "notes": ""
+   },
+   {
+    "name": "F1",
+    "task": "classification",
+    "target": "patch class: TB bacilli vs WBC",
+    "metric": "f1",
+    "metric_as_reported": "F1 = 2PR/(P+R)",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "F1 = (2 × Precision × Recall) / (Precision + Recall), (5)",
+    "location": "page 6, equations",
+    "notes": ""
+   },
+   {
+    "name": "accuracy",
+    "task": "classification",
+    "target": "patch class: TB bacilli vs WBC",
+    "metric": "accuracy",
+    "metric_as_reported": "classification accuracy (equation 6 printed as TP/(TP+FP))",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [
+     "metric"
+    ],
+    "quote": "Classification accuracy = TP / (TP + FP), (6)",
+    "location": "page 6, equations",
+    "notes": "Equation 6 is the precision formula, but the reported accuracy values differ from the precision values, so the metric is kept as accuracy."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "backbone",
+    "component_tags": null,
+    "description": "RetinaNet with the standard ResNet-50 backbone vs the proposed modified backbone with dilated convolutions and new feature pyramid.",
+    "differences": "dilated convolutional bottleneck blocks; extra convolutional block; new feature pyramid",
+    "baseline_model": "RetinaNet (ResNet-50)",
+    "baseline_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "baseline_subgroup": null,
+    "comparison_model": "Modified RetinaNet (proposed backbone)",
+    "comparison_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The bold values indicate that the proposed backbone achieved the best results",
+    "location": "page 6, Table 3",
+    "notes": "This is the headline detection comparison."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "backbone",
+    "component_tags": null,
+    "description": "RetinaNet with ResNet-50 vs ResNet-34 backbone.",
+    "differences": "backbone depth (ResNet-34 vs ResNet-50)",
+    "baseline_model": "RetinaNet (ResNet-50)",
+    "baseline_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "baseline_subgroup": null,
+    "comparison_model": "RetinaNet (ResNet-34)",
+    "comparison_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance comparison of RetinaNet with various backbones.",
+    "location": "page 6, Table 3",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "backbone",
+    "component_tags": null,
+    "description": "RetinaNet with ResNet-50 vs ResNet-101 backbone.",
+    "differences": "backbone depth (ResNet-101 vs ResNet-50)",
+    "baseline_model": "RetinaNet (ResNet-50)",
+    "baseline_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "baseline_subgroup": null,
+    "comparison_model": "RetinaNet (ResNet-101)",
+    "comparison_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance comparison of RetinaNet with various backbones.",
+    "location": "page 6, Table 3",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "backbone",
+    "component_tags": null,
+    "description": "RetinaNet with ResNet-50 vs ResNet-152 backbone.",
+    "differences": "backbone depth (ResNet-152 vs ResNet-50)",
+    "baseline_model": "RetinaNet (ResNet-50)",
+    "baseline_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "baseline_subgroup": null,
+    "comparison_model": "RetinaNet (ResNet-152)",
+    "comparison_evaluation": "ZNSM-iDB detection test set (350 subimages)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance comparison of RetinaNet with various backbones.",
+    "location": "page 6, Table 3",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "focal loss gamma",
+    "component_tags": null,
+    "description": "RetinaNet with focal loss γ=2.0 vs γ=0.5.",
+    "differences": "focal loss γ (0.5 vs 2.0)",
+    "baseline_model": "Modified RetinaNet (proposed backbone)",
+    "baseline_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "baseline_subgroup": null,
+    "comparison_model": "RetinaNet γ=0.5",
+    "comparison_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "baseline_model"
+    ],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": "The γ=2.0 row is assumed to be the proposed RetinaNet."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "focal loss gamma",
+    "component_tags": null,
+    "description": "RetinaNet with focal loss γ=2.0 vs γ=1.0.",
+    "differences": "focal loss γ (1.0 vs 2.0)",
+    "baseline_model": "Modified RetinaNet (proposed backbone)",
+    "baseline_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "baseline_subgroup": null,
+    "comparison_model": "RetinaNet γ=1.0",
+    "comparison_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "baseline_model"
+    ],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "focal loss gamma",
+    "component_tags": null,
+    "description": "RetinaNet with focal loss γ=2.0 vs γ=1.5.",
+    "differences": "focal loss γ (1.5 vs 2.0)",
+    "baseline_model": "Modified RetinaNet (proposed backbone)",
+    "baseline_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "baseline_subgroup": null,
+    "comparison_model": "RetinaNet γ=1.5",
+    "comparison_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "baseline_model"
+    ],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "focal loss gamma",
+    "component_tags": null,
+    "description": "RetinaNet with focal loss γ=2.0 vs γ=2.5.",
+    "differences": "focal loss γ (2.5 vs 2.0)",
+    "baseline_model": "Modified RetinaNet (proposed backbone)",
+    "baseline_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "baseline_subgroup": null,
+    "comparison_model": "RetinaNet γ=2.5",
+    "comparison_evaluation": "ZNSM-iDB detection γ experiments (set not stated)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "baseline_model"
+    ],
+    "quote": "Performance metrics of RetinaNet with different γ values in focal loss.",
+    "location": "page 6, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "learning rate",
+    "component_tags": null,
+    "description": "Proposed CNN trained with learning rate 0.0001 vs 0.01.",
+    "differences": "learning rate (0.01 vs 0.0001)",
+    "baseline_model": "Proposed CNN",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN lr=0.01",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "learning rate",
+    "component_tags": null,
+    "description": "Proposed CNN trained with learning rate 0.0001 vs 0.001.",
+    "differences": "learning rate (0.001 vs 0.0001)",
+    "baseline_model": "Proposed CNN",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN lr=0.001",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "learning rate",
+    "component_tags": null,
+    "description": "Proposed CNN trained with learning rate 0.0001 vs 0.00001.",
+    "differences": "learning rate (0.00001 vs 0.0001)",
+    "baseline_model": "Proposed CNN",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN lr=0.00001",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "learning rate",
+    "component_tags": null,
+    "description": "Proposed CNN trained with learning rate 0.0001 vs 0.1.",
+    "differences": "learning rate (0.1 vs 0.0001)",
+    "baseline_model": "Proposed CNN",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN lr=0.1",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "learning rate",
+    "component_tags": null,
+    "description": "Proposed CNN trained with learning rate 0.0001 vs 0.00005.",
+    "differences": "learning rate (0.00005 vs 0.0001)",
+    "baseline_model": "Proposed CNN",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN lr=0.00005",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "learning rate",
+    "component_tags": null,
+    "description": "Proposed CNN trained with learning rate 0.0001 vs 0.000001.",
+    "differences": "learning rate (0.000001 vs 0.0001)",
+    "baseline_model": "Proposed CNN",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN lr=0.000001",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Performance of CNN classifier with different learning rates using Adam optimizer over 50 epochs.",
+    "location": "page 9, Table 4",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "batch normalization",
+    "component_tags": null,
+    "description": "Proposed CNN without vs with batch normalization (ablation).",
+    "differences": "batch normalization",
+    "baseline_model": "Proposed CNN without batch normalization",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Removing batch normalization results in a notable performance drop",
+    "location": "page 11, Table 7; page 12",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "dropout",
+    "component_tags": null,
+    "description": "Proposed CNN without vs with dropout (ablation).",
+    "differences": "dropout",
+    "baseline_model": "Proposed CNN without dropout",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Excluding dropout slightly decreases performance",
+    "location": "page 11, Table 7; page 12",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "network depth",
+    "component_tags": null,
+    "description": "Proposed CNN with reduced vs full number of convolution layers (ablation).",
+    "differences": "number of convolution layers",
+    "baseline_model": "Proposed CNN reduced convolution layers",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Reducing the number of convolutional layers significantly lowers accuracy",
+    "location": "page 11, Table 7; page 12",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "filter size",
+    "component_tags": null,
+    "description": "Proposed CNN with smaller vs standard filter size (ablation).",
+    "differences": "convolution filter size",
+    "baseline_model": "Proposed CNN smaller filter size",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "using smaller filter sizes degrades performance",
+    "location": "page 11, Table 7; page 12",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "Proposed CNN trained without vs with data augmentation (ablation).",
+    "differences": "data augmentation",
+    "baseline_model": "Proposed CNN without data augmentation",
+    "baseline_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "baseline_subgroup": null,
+    "comparison_model": "Proposed CNN",
+    "comparison_evaluation": "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "removing data augmentation reduces the model's robustness",
+    "location": "page 11, Table 7; page 12",
+    "notes": ""
+   }
+  ],
+  "sources": [
+   {
+    "source": "Figure 1",
+    "reports_results": "no",
+    "why_not": "method flowchart",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 2",
+    "reports_results": "no",
+    "why_not": "sample image",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 3",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 4",
+    "reports_results": "no",
+    "why_not": "architecture diagram (layer sizes)",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 1",
+    "reports_results": "no",
+    "why_not": "architecture description",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "ZNSM-iDB detection γ experiments (set not stated)"
+    ],
+    "models": [
+     "RetinaNet γ=0.5",
+     "RetinaNet γ=1.0",
+     "RetinaNet γ=1.5",
+     "Modified RetinaNet (proposed backbone)",
+     "RetinaNet γ=2.5"
+    ],
+    "metrics": [
+     "AP (detection, per class)",
+     "mAP (detection)"
+    ]
+   },
+   {
+    "source": "TABLE 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "ZNSM-iDB detection test set (350 subimages)"
+    ],
+    "models": [
+     "RetinaNet (ResNet-34)",
+     "RetinaNet (ResNet-50)",
+     "RetinaNet (ResNet-101)",
+     "RetinaNet (ResNet-152)",
+     "Modified RetinaNet (proposed backbone)"
+    ],
+    "metrics": [
+     "AP (detection, per class)",
+     "mAP (detection)"
+    ]
+   },
+   {
+    "source": "Figure 5",
+    "reports_results": "no",
+    "why_not": "qualitative detection examples with confidence scores",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 6",
+    "reports_results": "no",
+    "why_not": "example extracted ROIs",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 4",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)"
+    ],
+    "models": [
+     "Proposed CNN lr=0.01",
+     "Proposed CNN lr=0.001",
+     "Proposed CNN",
+     "Proposed CNN lr=0.00001",
+     "Proposed CNN lr=0.1",
+     "Proposed CNN lr=0.00005",
+     "Proposed CNN lr=0.000001"
+    ],
+    "metrics": [
+     "accuracy"
+    ]
+   },
+   {
+    "source": "Figure 8",
+    "reports_results": "no",
+    "why_not": "confusion matrix counts only",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 7",
+    "reports_results": "no",
+    "why_not": "training/validation loss curve",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 5",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)"
+    ],
+    "models": [
+     "Proposed CNN",
+     "EfficientNet-B0",
+     "Xception",
+     "InceptionV3",
+     "DenseNet-121",
+     "AlexNet",
+     "SqueezeNet",
+     "ResNet-50",
+     "MobileNetV2",
+     "VGG-16",
+     "LeNet-5"
+    ],
+    "metrics": [
+     "precision",
+     "recall",
+     "F1",
+     "accuracy"
+    ]
+   },
+   {
+    "source": "TABLE 6",
+    "reports_results": "no",
+    "why_not": "model size, parameters and inference time",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 7",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)"
+    ],
+    "models": [
+     "Proposed CNN",
+     "Proposed CNN without batch normalization",
+     "Proposed CNN without dropout",
+     "Proposed CNN reduced convolution layers",
+     "Proposed CNN smaller filter size",
+     "Proposed CNN without data augmentation"
+    ],
+    "metrics": [
+     "precision",
+     "recall",
+     "F1",
+     "accuracy"
+    ]
+   },
+   {
+    "source": "FIGURE 9",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "ZNSM-iDB patch test set (3000 test images)"
+    ],
+    "models": [
+     "Proposed CNN",
+     "EfficientNet-B0",
+     "Xception",
+     "InceptionV3",
+     "DenseNet-121",
+     "AlexNet",
+     "SqueezeNet",
+     "ResNet-50",
+     "MobileNetV2",
+     "VGG-16",
+     "LeNet-5"
+    ],
+    "metrics": [
+     "accuracy"
+    ]
+   },
+   {
+    "source": "FIGURE 10",
+    "reports_results": "no",
+    "why_not": "feature-map visualisation",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 8",
+    "reports_results": "no",
+    "why_not": "qualitative comparison of methods",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "ZNSM-iDB detection test set (350 subimages)",
+     "ZNSM-iDB patch classification evaluation (Tables 4, 5, 7)"
+    ],
+    "models": [
+     "Modified RetinaNet (proposed backbone)",
+     "Proposed CNN"
+    ],
+    "metrics": [
+     "AP (detection, per class)",
+     "accuracy"
+    ]
+   }
+  ],
+  "notes": "The abstract gives AP 0.94 (WBC) and 0.97 (bacilli) for the proposed RetinaNet. These values are not in any table: Table 3 test gives 0.81/0.86 and training 0.92/0.95. The evaluation set behind the abstract values is unclear. The introduction gives 93.12% classifier accuracy, against 93% in Table 5 and 91% in Figure 9 (3000 test images). The confusion matrix (1172/3 and 2/1909) implies about 99.8% accuracy, inconsistent with the tables. Table 3 training-set rows are excluded. The WBC class is not bacterial, so its AP values should not be extracted as results; mAP averages over WBC and bacilli. Table 2's backbone and evaluation set are not stated. The text calls the ablation table Table 6, but it is printed as Table 7."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 42294,
+   "output_tokens": 23717,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 173.1
+}

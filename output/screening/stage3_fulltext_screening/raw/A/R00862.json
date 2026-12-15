@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00862",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "28e809d14943b31a",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00862",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 25 September 2026, after 2015 and before the search date of 13 October 2026.",
+    "quote": "Submitted 25 February 2026 Accepted 12 August 2026 Published 25 September 2026",
+    "page": 15
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Here, we develop a deep learning (DL) model to screen drug-treated Corynebacterium glutamicum (Cglu), a surrogate for Mycobacterium tuberculosis.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a peer-reviewed research article in Science Advances.",
+    "quote": "S c i e n c e A d va n c e s | R e s e a r c h A r t i c l e",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates a custom CNN on newly acquired image data.",
+    "quote": "we acquire high-throughput images of Cglu exposed to several known TB drugs and use these images to train a custom CNN for the task of predicting antibiotic MoAs from images alone",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy was reported on hold-out test plates (biological replicates) with six rotations, not on the training data.",
+    "quote": "well-level MoA classification accuracy of 92.75 ± 8.93% cross-validated across the six hold-out test replicates",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The images analysed are of the bacterium Corynebacterium glutamicum (drug-treated cells and mutant strains).",
+    "quote": "we acquired high-throughput images of a Cglu strain (ATCC13032) grown in controlled medium and exposed bacteria to 18 established drugs",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is microscopy image tiles (63× objective, three channels) in which individual bacterial cells are visible.",
+    "quote": "50 three-channel (brightfield, FM4-64, and Hoechst 33342) images per condition (i.e., combination of concentration and antibiotic) were acquired",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A custom CNN with an EfficientNet-B0 backbone, implemented in PyTorch, processes the images.",
+    "quote": "A custom CNN was implemented in PyTorch v2.3.1 based on an EfficientNet-B0 (51) backbone.",
+    "page": 13
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The evaluated tasks predict the mode of action of the drug applied (and, via the MLP, the pathway targeted by a drug). This decodes an external treatment condition recorded in the bacterial phenotype, not a bacterial identity, location, count, growth/inhibition or motility, so the borderline rule for external conditions applies.",
+    "quote": "We train our DL model to distinguish between MoAs directly from high-throughput images.",
+    "page": 1
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E8",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "We train our DL model to distinguish between MoAs directly from high-throughput images.",
+  "quote_page": 1,
+  "confidence": "medium",
+  "notes": "Borderline E8. All quantitatively evaluated tasks classify the antibiotic mode of action, or the drug-to-mutant pathway, from images of treated C. glutamicum. The class is the treatment applied, not a property of the bacteria; the labels are known drug MoAs, not a bacterial reference. The 'control' class means untreated or inactive drug, not a scored growth/no-growth judgement. No AST or growth-inhibition readout is evaluated: MICs were measured by agar/broth dilution, not by the model. Mutant clustering and adjacency analyses are qualitative. A human may judge MoA classification differently."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R00862\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 25 September 2026, after 2015 and before the search date of 13 October 2026.\",\"quote\":\"Submitted 25 February 2026 Accepted 12 August 2026 Published 25 September 2026\",\"page\":15},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here, we develop a deep learning (DL) model to screen drug-treated Corynebacterium glutamicum (Cglu), a surrogate for Mycobacterium tuberculosis.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a peer-reviewed research article in Science Advances.\",\"quote\":\"S c i e n c e A d va n c e s | R e s e a r c h A r t i c l e\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates a custom CNN on newly acquired image data.\",\"quote\":\"we acquire high-throughput images of Cglu exposed to several known TB drugs and use these images to train a custom CNN for the task of predicting antibiotic MoAs from images alone\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was reported on hold-out test plates (biological replicates) with six rotations, not on the training data.\",\"quote\":\"well-level MoA classification accuracy of 92.75 ± 8.93% cross-validated across the six hold-out test replicates\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The images analysed are of the bacterium Corynebacterium glutamicum (drug-treated cells and mutant strains).\",\"quote\":\"we acquired high-throughput images of a Cglu strain (ATCC13032) grown in controlled medium and exposed bacteria to 18 established drugs\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is microscopy image tiles (63× objective, three channels) in which individual bacterial cells are visible.\",\"quote\":\"50 three-channel (brightfield, FM4-64, and Hoechst 33342) images per condition (i.e., combination of concentration and antibiotic) were acquired\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A custom CNN with an EfficientNet-B0 backbone, implemented in PyTorch, processes the images.\",\"quote\":\"A custom CNN was implemented in PyTorch v2.3.1 based on an EfficientNet-B0 (51) backbone.\",\"page\":13},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The evaluated tasks predict the mode of action of the drug applied (and, via the MLP, the pathway targeted by a drug). This decodes an external treatment condition recorded in the bacterial phenotype, not a bacterial identity, location, count, growth/inhibition or motility, so the borderline rule for external conditions applies.\",\"quote\":\"We train our DL model to distinguish between MoAs directly from high-throughput images.\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E8\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We train our DL model to distinguish between MoAs directly from high-throughput images.\",\"quote_page\":1,\"confidence\":\"medium\",\"notes\":\"Borderline E8. All quantitatively evaluated tasks classify the antibiotic mode of action, or the drug-to-mutant pathway, from images of treated C. glutamicum. The class is the treatment applied, not a property of the bacteria; the labels are known drug MoAs, not a bacterial reference. The 'control' class means untreated or inactive drug, not a scored growth/no-growth judgement. No AST or growth-inhibition readout is evaluated: MICs were measured by agar/broth dilution, not by the model. Mutant clustering and adjacency analyses are qualitative. A human may judge MoA classification differently.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R00862\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 25 September 2026, after 2015 and before the search date of 13 October 2026.\",\"quote\":\"Submitted 25 February 2026 Accepted 12 August 2026 Published 25 September 2026\",\"page\":15},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here, we develop a deep learning (DL) model to screen drug-treated Corynebacterium glutamicum (Cglu), a surrogate for Mycobacterium tuberculosis.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a peer-reviewed research article in Science Advances.\",\"quote\":\"S c i e n c e A d va n c e s | R e s e a r c h A r t i c l e\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates a custom CNN on newly acquired image data.\",\"quote\":\"we acquire high-throughput images of Cglu exposed to several known TB drugs and use these images to train a custom CNN for the task of predicting antibiotic MoAs from images alone\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was reported on hold-out test plates (biological replicates) with six rotations, not on the training data.\",\"quote\":\"well-level MoA classification accuracy of 92.75 ± 8.93% cross-validated across the six hold-out test replicates\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The images analysed are of the bacterium Corynebacterium glutamicum (drug-treated cells and mutant strains).\",\"quote\":\"we acquired high-throughput images of a Cglu strain (ATCC13032) grown in controlled medium and exposed bacteria to 18 established drugs\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is microscopy image tiles (63× objective, three channels) in which individual bacterial cells are visible.\",\"quote\":\"50 three-channel (brightfield, FM4-64, and Hoechst 33342) images per condition (i.e., combination of concentration and antibiotic) were acquired\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A custom CNN with an EfficientNet-B0 backbone, implemented in PyTorch, processes the images.\",\"quote\":\"A custom CNN was implemented in PyTorch v2.3.1 based on an EfficientNet-B0 (51) backbone.\",\"page\":13},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The evaluated tasks predict the mode of action of the drug applied (and, via the MLP, the pathway targeted by a drug). This decodes an external treatment condition recorded in the bacterial phenotype, not a bacterial identity, location, count, growth/inhibition or motility, so the borderline rule for external conditions applies.\",\"quote\":\"We train our DL model to distinguish between MoAs directly from high-throughput images.\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E8\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We train our DL model to distinguish between MoAs directly from high-throughput images.\",\"quote_page\":1,\"confidence\":\"medium\",\"notes\":\"Borderline E8. All quantitatively evaluated tasks classify the antibiotic mode of action, or the drug-to-mutant pathway, from images of treated C. glutamicum. The class is the treatment applied, not a property of the bacteria; the labels are known drug MoAs, not a bacterial reference. The 'control' class means untreated or inactive drug, not a scored growth/no-growth judgement. No AST or growth-inhibition readout is evaluated: MICs were measured by agar/broth dilution, not by the model. Mutant clustering and adjacency analyses are qualitative. A human may judge MoA classification differently.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 46769,
+   "output_tokens": 1879,
+   "stop_reason": "end_turn",
+   "latency_s": 17.523,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:59.077+00:00",
+   "finished_at": "2026-12-09T23:06:16.601+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "28e809d14943b31a",
+   "request_file": "requests/A/R00862.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:16+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

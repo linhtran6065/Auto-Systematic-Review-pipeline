@@ -1,0 +1,113 @@
+{
+ "paper_id": "R07306",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "47dad9c230477410",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R07306",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article appeared in Communications Biology in 2019, after 1 January 2015.",
+    "quote": "COMMUNICATIONS BIOLOGY | (2019) 2:269 | https://doi.org/10.1038/s42003-019-0480-9",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Here we describe a combined experimental and multivariate image analysis approach for systematic large-scale phenotyping of morphological dynamics in bacteria.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in the journal Communications Biology.",
+    "quote": "This study demonstrates how multiparametric pheno- typing by high-throughput time-resolved imaging and computer-aided cell classification",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates its own cell-classification models (PLS-DA, SIMCA) on its own image data.",
+    "quote": "a multistep framework was developed to automatically classify cells based on their morphologies",
+    "page": 4
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The intact/lysed model was evaluated on a separate test set of 1650 cells (sensitivity/specificity). The morphology classifier was evaluated by seven-fold cross-validation (82–99% accuracy).",
+    "quote": "Validation per- formed by exploiting an external representative test set of 1650 cells yielded satisfactory results (Supplementary Table 5)",
+    "page": 11
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are single E. coli cells (lysed/intact, morphological classes).",
+    "quote": "Cell classification accuracy based on the cellular descriptors, was estimated by seven-fold cross‐validation to be 82–99%, depending on the cell class",
+    "page": 11
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The classifiers take as input 54 handcrafted intensity/shape/microenvironment descriptors computed by classical image processing, not the image pixels. A model fed only numbers measured from the image does not take the image as input.",
+    "quote": "For every cell, 54 features were computed that quantified their intensity, shape and microenvironment character- istics (see Supplementary Information). The cell descriptors served as input for the supervised classification",
+    "page": 11
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "Only classical methods are used: classical segmentation (histogram equalization, top-hat, thresholding), with PLS-DA and SIMCA for classification. No neural network is described.",
+    "quote": "Cells were first classified as lysed or intact using a well-established discriminant technique, namely PLS-DA",
+    "page": 11
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying bacterial cells as lysed/intact and into morphological classes, scored against manually assigned labels.",
+    "quote": "The model was built on a manually assigned set of 1728 lysed cells (small red dots) and 2017 intact cells",
+    "page": 4
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "supporting_quote": "For every cell, 54 features were computed that quantified their intensity, shape and microenvironment character- istics (see Supplementary Information). The cell descriptors served as input for the supervised classification",
+  "quote_page": 11,
+  "confidence": "high",
+  "notes": "Classical chemometrics study (PLS-DA, SIMCA on handcrafted features). No deep learning, so it also fails E7. Detailed performance tables are in the supplement (Supplementary Tables 5–6).",
+  "flags": [],
+  "partly_eligible_note": ""
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R07306\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appeared in Communications Biology in 2019, after 1 January 2015.\",\"quote\":\"COMMUNICATIONS BIOLOGY | (2019) 2:269 | https://doi.org/10.1038/s42003-019-0480-9\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here we describe a combined experimental and multivariate image analysis approach for systematic large-scale phenotyping of morphological dynamics in bacteria.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Communications Biology.\",\"quote\":\"This study demonstrates how multiparametric pheno- typing by high-throughput time-resolved imaging and computer-aided cell classification\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own cell-classification models (PLS-DA, SIMCA) on its own image data.\",\"quote\":\"a multistep framework was developed to automatically classify cells based on their morphologies\",\"page\":4},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The intact/lysed model was evaluated on a separate test set of 1650 cells (sensitivity/specificity). The morphology classifier was evaluated by seven-fold cross-validation (82–99% accuracy).\",\"quote\":\"Validation per- formed by exploiting an external representative test set of 1650 cells yielded satisfactory results (Supplementary Table 5)\",\"page\":11},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are single E. coli cells (lysed/intact, morphological classes).\",\"quote\":\"Cell classification accuracy based on the cellular descriptors, was estimated by seven-fold cross‐validation to be 82–99%, depending on the cell class\",\"page\":11},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The classifiers take as input 54 handcrafted intensity/shape/microenvironment descriptors computed by classical image processing, not the image pixels. A model fed only numbers measured from the image does not take the image as input.\",\"quote\":\"For every cell, 54 features were computed that quantified their intensity, shape and microenvironment character- istics (see Supplementary Information). The cell descriptors served as input for the supervised classification\",\"page\":11},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical methods are used: classical segmentation (histogram equalization, top-hat, thresholding), with PLS-DA and SIMCA for classification. No neural network is described.\",\"quote\":\"Cells were first classified as lysed or intact using a well-established discriminant technique, namely PLS-DA\",\"page\":11},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying bacterial cells as lysed/intact and into morphological classes, scored against manually assigned labels.\",\"quote\":\"The model was built on a manually assigned set of 1728 lysed cells (small red dots) and 2017 intact cells\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"supporting_quote\":\"For every cell, 54 features were computed that quantified their intensity, shape and microenvironment character- istics (see Supplementary Information). The cell descriptors served as input for the supervised classification\",\"quote_page\":11,\"confidence\":\"high\",\"notes\":\"Classical chemometrics study (PLS-DA, SIMCA on handcrafted features). No deep learning, so it also fails E7. Detailed performance tables are in the supplement (Supplementary Tables 5–6).\",\"flags\":[],\"partly_eligible_note\":\"\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R07306\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appeared in Communications Biology in 2019, after 1 January 2015.\",\"quote\":\"COMMUNICATIONS BIOLOGY | (2019) 2:269 | https://doi.org/10.1038/s42003-019-0480-9\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here we describe a combined experimental and multivariate image analysis approach for systematic large-scale phenotyping of morphological dynamics in bacteria.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Communications Biology.\",\"quote\":\"This study demonstrates how multiparametric pheno- typing by high-throughput time-resolved imaging and computer-aided cell classification\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own cell-classification models (PLS-DA, SIMCA) on its own image data.\",\"quote\":\"a multistep framework was developed to automatically classify cells based on their morphologies\",\"page\":4},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The intact/lysed model was evaluated on a separate test set of 1650 cells (sensitivity/specificity). The morphology classifier was evaluated by seven-fold cross-validation (82–99% accuracy).\",\"quote\":\"Validation per- formed by exploiting an external representative test set of 1650 cells yielded satisfactory results (Supplementary Table 5)\",\"page\":11},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are single E. coli cells (lysed/intact, morphological classes).\",\"quote\":\"Cell classification accuracy based on the cellular descriptors, was estimated by seven-fold cross‐validation to be 82–99%, depending on the cell class\",\"page\":11},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The classifiers take as input 54 handcrafted intensity/shape/microenvironment descriptors computed by classical image processing, not the image pixels. A model fed only numbers measured from the image does not take the image as input.\",\"quote\":\"For every cell, 54 features were computed that quantified their intensity, shape and microenvironment character- istics (see Supplementary Information). The cell descriptors served as input for the supervised classification\",\"page\":11},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical methods are used: classical segmentation (histogram equalization, top-hat, thresholding), with PLS-DA and SIMCA for classification. No neural network is described.\",\"quote\":\"Cells were first classified as lysed or intact using a well-established discriminant technique, namely PLS-DA\",\"page\":11},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying bacterial cells as lysed/intact and into morphological classes, scored against manually assigned labels.\",\"quote\":\"The model was built on a manually assigned set of 1728 lysed cells (small red dots) and 2017 intact cells\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"supporting_quote\":\"For every cell, 54 features were computed that quantified their intensity, shape and microenvironment character- istics (see Supplementary Information). The cell descriptors served as input for the supervised classification\",\"quote_page\":11,\"confidence\":\"high\",\"notes\":\"Classical chemometrics study (PLS-DA, SIMCA on handcrafted features). No deep learning, so it also fails E7. Detailed performance tables are in the supplement (Supplementary Tables 5–6).\",\"flags\":[],\"partly_eligible_note\":\"\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 37401,
+   "output_tokens": 1809,
+   "stop_reason": "end_turn",
+   "latency_s": 15.817,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:12:05.722+00:00",
+   "finished_at": "2026-12-09T23:12:21.539+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "47dad9c230477410",
+   "request_file": "requests/A/R07306.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:12:21+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

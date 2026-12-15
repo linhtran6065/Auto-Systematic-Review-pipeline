@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03667",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "2d847319fb9e255f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03667",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 16 March 2024, which is after 1 January 2015.",
+    "quote": "Available online 16 March 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study investigates the use of advanced computer vision techniques for assessing the severity of Orientia tsutsugamushi bacterial infectivity.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article published in the Elsevier journal Intelligent Systems with Applications.",
+    "quote": "Intelligent Systems with Applications 22 (2024) 200356",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study trains and evaluates its own detection and instance segmentation models (16 variants) on its own image dataset.",
+    "quote": "Sixteen distinct model variations emerge from four different model architectures, each incorporating two backbone types and two floating- point precision levels.",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The models were evaluated on a held-out test set of 312 images against expert annotations, with precision, recall, F1 and mAP reported (Table 1).",
+    "quote": "we selected 1200 images from three plates for the learning and testing phases of our DL model, with 888 designated for training and 312 for testing",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The 'infected cells' class is a host-cell class judged from the presence of Orientia tsutsugamushi bacteria in the cell. Under the borderline rule this counts as a bacterial class, and it has per-class evaluated results.",
+    "quote": "infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is a real fluorescent high-content screening image in which the OT bacteria are directly imaged in a green channel.",
+    "quote": "The imaging process delineated HeLa cell boundaries in red, nuclei in blue, and OT bacteria in green, utilizing three separate fluorescent channels.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks (Faster R-CNN, RetinaNet, Mask R-CNN and Cascade Mask R-CNN with ResNet backbones) process the images. CellProfiler is used only as a classical comparator.",
+    "quote": "Faster R-CNN (Ren et al., 2015): This model represents a significant evolution in OD techniques.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The models detect and classify cells as infected according to whether bacteria are present, and are scored against expert ground truth. This is detection and classification of a bacterial class.",
+    "quote": "Infected cells 0.9305 0.9349 0.9327 2966",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Only the 'infected cells' class counts as bacterial. The detection/classification results for the uninfected and irrelevant host-cell classes, their gene-level counts, and the gene-identification analyses (RBO and Jaccard scores against ground-truth gene lists) do not cover a bacterial target and will not be extracted.",
+  "supporting_quote": "infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)",
+  "quote_page": 3,
+  "confidence": "medium",
+  "notes": "Inclusion relies on the E5 borderline rule: infected host cells are judged from the intracellular bacteria, which are visible in a dedicated fluorescent channel. The bacteria themselves are not detected as separate objects; the task is classifying host cells as infected or uninfected. The test set comes from the same three plates as the training set, so it is an internal held-out split."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03667\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 16 March 2024, which is after 1 January 2015.\",\"quote\":\"Available online 16 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study investigates the use of advanced computer vision techniques for assessing the severity of Orientia tsutsugamushi bacterial infectivity.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the Elsevier journal Intelligent Systems with Applications.\",\"quote\":\"Intelligent Systems with Applications 22 (2024) 200356\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study trains and evaluates its own detection and instance segmentation models (16 variants) on its own image dataset.\",\"quote\":\"Sixteen distinct model variations emerge from four different model architectures, each incorporating two backbone types and two floating- point precision levels.\",\"page\":5},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The models were evaluated on a held-out test set of 312 images against expert annotations, with precision, recall, F1 and mAP reported (Table 1).\",\"quote\":\"we selected 1200 images from three plates for the learning and testing phases of our DL model, with 888 designated for training and 312 for testing\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The 'infected cells' class is a host-cell class judged from the presence of Orientia tsutsugamushi bacteria in the cell. Under the borderline rule this counts as a bacterial class, and it has per-class evaluated results.\",\"quote\":\"infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is a real fluorescent high-content screening image in which the OT bacteria are directly imaged in a green channel.\",\"quote\":\"The imaging process delineated HeLa cell boundaries in red, nuclei in blue, and OT bacteria in green, utilizing three separate fluorescent channels.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks (Faster R-CNN, RetinaNet, Mask R-CNN and Cascade Mask R-CNN with ResNet backbones) process the images. CellProfiler is used only as a classical comparator.\",\"quote\":\"Faster R-CNN (Ren et al., 2015): This model represents a significant evolution in OD techniques.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The models detect and classify cells as infected according to whether bacteria are present, and are scored against expert ground truth. This is detection and classification of a bacterial class.\",\"quote\":\"Infected cells 0.9305 0.9349 0.9327 2966\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"Only the 'infected cells' class counts as bacterial. The detection/classification results for the uninfected and irrelevant host-cell classes, their gene-level counts, and the gene-identification analyses (RBO and Jaccard scores against ground-truth gene lists) do not cover a bacterial target and will not be extracted.\",\"supporting_quote\":\"infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)\",\"quote_page\":3,\"confidence\":\"medium\",\"notes\":\"Inclusion relies on the E5 borderline rule: infected host cells are judged from the intracellular bacteria, which are visible in a dedicated fluorescent channel. The bacteria themselves are not detected as separate objects; the task is classifying host cells as infected or uninfected. The test set comes from the same three plates as the training set, so it is an internal held-out split.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03667\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 16 March 2024, which is after 1 January 2015.\",\"quote\":\"Available online 16 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study investigates the use of advanced computer vision techniques for assessing the severity of Orientia tsutsugamushi bacterial infectivity.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the Elsevier journal Intelligent Systems with Applications.\",\"quote\":\"Intelligent Systems with Applications 22 (2024) 200356\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study trains and evaluates its own detection and instance segmentation models (16 variants) on its own image dataset.\",\"quote\":\"Sixteen distinct model variations emerge from four different model architectures, each incorporating two backbone types and two floating- point precision levels.\",\"page\":5},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The models were evaluated on a held-out test set of 312 images against expert annotations, with precision, recall, F1 and mAP reported (Table 1).\",\"quote\":\"we selected 1200 images from three plates for the learning and testing phases of our DL model, with 888 designated for training and 312 for testing\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The 'infected cells' class is a host-cell class judged from the presence of Orientia tsutsugamushi bacteria in the cell. Under the borderline rule this counts as a bacterial class, and it has per-class evaluated results.\",\"quote\":\"infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is a real fluorescent high-content screening image in which the OT bacteria are directly imaged in a green channel.\",\"quote\":\"The imaging process delineated HeLa cell boundaries in red, nuclei in blue, and OT bacteria in green, utilizing three separate fluorescent channels.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks (Faster R-CNN, RetinaNet, Mask R-CNN and Cascade Mask R-CNN with ResNet backbones) process the images. CellProfiler is used only as a classical comparator.\",\"quote\":\"Faster R-CNN (Ren et al., 2015): This model represents a significant evolution in OD techniques.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The models detect and classify cells as infected according to whether bacteria are present, and are scored against expert ground truth. This is detection and classification of a bacterial class.\",\"quote\":\"Infected cells 0.9305 0.9349 0.9327 2966\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"Only the 'infected cells' class counts as bacterial. The detection/classification results for the uninfected and irrelevant host-cell classes, their gene-level counts, and the gene-identification analyses (RBO and Jaccard scores against ground-truth gene lists) do not cover a bacterial target and will not be extracted.\",\"supporting_quote\":\"infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)\",\"quote_page\":3,\"confidence\":\"medium\",\"notes\":\"Inclusion relies on the E5 borderline rule: infected host cells are judged from the intracellular bacteria, which are visible in a dedicated fluorescent channel. The bacteria themselves are not detected as separate objects; the task is classifying host cells as infected or uninfected. The test set comes from the same three plates as the training set, so it is an internal held-out split.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 28559,
+   "output_tokens": 1747,
+   "stop_reason": "end_turn",
+   "latency_s": 14.837,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:05.237+00:00",
+   "finished_at": "2026-12-09T23:09:20.074+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "2d847319fb9e255f",
+   "request_file": "requests/A/R03667.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:20+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03905",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "d655eb8647ef1225",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03905",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 8 February 2024, within the 2015 to search-date window.",
+    "quote": "accepted Jan. 22, 2024; published Feb. 8, 2024.",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Automated classification of citrus disease on fruits and leaves using convolutional neural network",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a research paper in the Journal of Applied Remote Sensing. It derives from an earlier SPIE proceedings paper, which is a secondary report.",
+    "quote": "Journal of Applied Remote Sensing 014512-1 Jan–Mar 2024 • Vol. 18(1)",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Original development and evaluation of a CNN with SoftMax or SVM classifiers on newly acquired leaf hyperspectral data.",
+    "quote": "train VGG16 with SoftMax and SVM classifiers using the selected five bands for classification of citrus leaves with canker and four other conditions",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Precision, recall, F1 and accuracy are reported on validation data, which was also used for early stopping and for choosing the C parameter.",
+    "quote": "The overall accuracy based on the validation dataset was found to be 82%; the values for precision, recall, and F1-score are summarized in Table 3.",
+    "page": 15
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Citrus canker, caused by Xanthomonas citri, is an evaluated class with per-class metrics.",
+    "quote": "citrus canker is another significant disease; it is caused by the bacterium Xanthomonas citri subsp. citri",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The model input is hyperspectral images of citrus leaves and fruit peels at about 0.33 to 1 mm per pixel. The disease is judged from host-tissue lesions; the bacteria themselves are not imaged (host-tissue rule).",
+    "quote": "Symptoms of this disease manifest as blister-like lesions on fruits and leaves.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A custom VGG16 CNN and a custom shallow CNN process the images, with SVM classifiers on the CNN features.",
+    "quote": "In the case of custom VGG16 with SVM, feature vectors were extracted from the last Max Pooling layer",
+    "page": 10
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying leaves into disease classes, one of which is the bacterial disease canker, with per-class metrics.",
+    "quote": "canker and scab were the most accurately classified with the highest F1-score values of 97% each",
+    "page": 17
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Symptoms of this disease manifest as blister-like lesions on fruits and leaves.",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "Plant-disease classification from leaf and fruit lesions in hyperspectral images. The only bacterial class (citrus canker) is judged from host-tissue appearance, so the host-tissue rule applies under E6. E5 and E8 were answered yes because canker is a bacterial-disease class; one could argue E8 is also not about the bacteria themselves. The fruit analysis (citrus black spot, a fungal disease) has no bacterial class."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03905\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 8 February 2024, within the 2015 to search-date window.\",\"quote\":\"accepted Jan. 22, 2024; published Feb. 8, 2024.\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Automated classification of citrus disease on fruits and leaves using convolutional neural network\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research paper in the Journal of Applied Remote Sensing. It derives from an earlier SPIE proceedings paper, which is a secondary report.\",\"quote\":\"Journal of Applied Remote Sensing 014512-1 Jan–Mar 2024 • Vol. 18(1)\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Original development and evaluation of a CNN with SoftMax or SVM classifiers on newly acquired leaf hyperspectral data.\",\"quote\":\"train VGG16 with SoftMax and SVM classifiers using the selected five bands for classification of citrus leaves with canker and four other conditions\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Precision, recall, F1 and accuracy are reported on validation data, which was also used for early stopping and for choosing the C parameter.\",\"quote\":\"The overall accuracy based on the validation dataset was found to be 82%; the values for precision, recall, and F1-score are summarized in Table 3.\",\"page\":15},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Citrus canker, caused by Xanthomonas citri, is an evaluated class with per-class metrics.\",\"quote\":\"citrus canker is another significant disease; it is caused by the bacterium Xanthomonas citri subsp. citri\",\"page\":2},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is hyperspectral images of citrus leaves and fruit peels at about 0.33 to 1 mm per pixel. The disease is judged from host-tissue lesions; the bacteria themselves are not imaged (host-tissue rule).\",\"quote\":\"Symptoms of this disease manifest as blister-like lesions on fruits and leaves.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A custom VGG16 CNN and a custom shallow CNN process the images, with SVM classifiers on the CNN features.\",\"quote\":\"In the case of custom VGG16 with SVM, feature vectors were extracted from the last Max Pooling layer\",\"page\":10},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying leaves into disease classes, one of which is the bacterial disease canker, with per-class metrics.\",\"quote\":\"canker and scab were the most accurately classified with the highest F1-score values of 97% each\",\"page\":17}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Symptoms of this disease manifest as blister-like lesions on fruits and leaves.\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"Plant-disease classification from leaf and fruit lesions in hyperspectral images. The only bacterial class (citrus canker) is judged from host-tissue appearance, so the host-tissue rule applies under E6. E5 and E8 were answered yes because canker is a bacterial-disease class; one could argue E8 is also not about the bacteria themselves. The fruit analysis (citrus black spot, a fungal disease) has no bacterial class.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03905\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 8 February 2024, within the 2015 to search-date window.\",\"quote\":\"accepted Jan. 22, 2024; published Feb. 8, 2024.\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Automated classification of citrus disease on fruits and leaves using convolutional neural network\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research paper in the Journal of Applied Remote Sensing. It derives from an earlier SPIE proceedings paper, which is a secondary report.\",\"quote\":\"Journal of Applied Remote Sensing 014512-1 Jan–Mar 2024 • Vol. 18(1)\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Original development and evaluation of a CNN with SoftMax or SVM classifiers on newly acquired leaf hyperspectral data.\",\"quote\":\"train VGG16 with SoftMax and SVM classifiers using the selected five bands for classification of citrus leaves with canker and four other conditions\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Precision, recall, F1 and accuracy are reported on validation data, which was also used for early stopping and for choosing the C parameter.\",\"quote\":\"The overall accuracy based on the validation dataset was found to be 82%; the values for precision, recall, and F1-score are summarized in Table 3.\",\"page\":15},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Citrus canker, caused by Xanthomonas citri, is an evaluated class with per-class metrics.\",\"quote\":\"citrus canker is another significant disease; it is caused by the bacterium Xanthomonas citri subsp. citri\",\"page\":2},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is hyperspectral images of citrus leaves and fruit peels at about 0.33 to 1 mm per pixel. The disease is judged from host-tissue lesions; the bacteria themselves are not imaged (host-tissue rule).\",\"quote\":\"Symptoms of this disease manifest as blister-like lesions on fruits and leaves.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A custom VGG16 CNN and a custom shallow CNN process the images, with SVM classifiers on the CNN features.\",\"quote\":\"In the case of custom VGG16 with SVM, feature vectors were extracted from the last Max Pooling layer\",\"page\":10},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying leaves into disease classes, one of which is the bacterial disease canker, with per-class metrics.\",\"quote\":\"canker and scab were the most accurately classified with the highest F1-score values of 97% each\",\"page\":17}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Symptoms of this disease manifest as blister-like lesions on fruits and leaves.\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"Plant-disease classification from leaf and fruit lesions in hyperspectral images. The only bacterial class (citrus canker) is judged from host-tissue appearance, so the host-tissue rule applies under E6. E5 and E8 were answered yes because canker is a bacterial-disease class; one could argue E8 is also not about the bacteria themselves. The fruit analysis (citrus black spot, a fungal disease) has no bacterial class.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 34697,
+   "output_tokens": 1774,
+   "stop_reason": "end_turn",
+   "latency_s": 16.429,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:26.279+00:00",
+   "finished_at": "2026-12-09T23:09:42.707+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "d655eb8647ef1225",
+   "request_file": "requests/A/R03905.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:42+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

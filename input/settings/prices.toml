@@ -1,0 +1,25 @@
+# Prices used by helpers/cost_report.py (main.py cost) to turn the logged token counts into dollars (not used by the pipeline).
+# USD per 1,000,000 tokens. "cache_read" / "cache_write" apply to the part of the input that the provider reports as
+# read from / written to its prompt cache (api_calls.jsonl: cache_read_tokens / cache_write_tokens).
+# Checked 26 Nov 2026. Reasoning ("thinking") tokens are billed as output and are included in output_tokens.
+
+[models."us.anthropic.claude-opus-5-5"]
+input       = 4.00
+output      = 20.00
+cache_read  = 0.20
+cache_write = 5.00     # 5-minute cache: 1.25 x input
+source      = "Anthropic list price for Claude Opus 5.5 ($4 / $20 per MTok; cache reads $0.20; 5-minute cache writes 1.25 x input), from the Claude API reference (models.md, prompt-caching.md), checked 26 Nov 2026. Amazon Bedrock's pricing page (aws.amazon.com/bedrock/pricing, fetched 26 Nov 2026) did not show the table; Bedrock on-demand prices for Claude normally equal Anthropic's list price."
+
+[models."global.openai.gpt-6-astra"]
+input       = 10.00
+output      = 50.00
+cache_read  = 1.00
+cache_write = 10.00
+source      = "OpenAI API pricing, standard tier, short context (developers.openai.com/api/docs/pricing, fetched 26 Nov 2026): gpt-6-astra $10.00 input / $1.00 cached input / $50.00 output per 1M tokens. Amazon Bedrock's pricing page names the model (as GPT-6.2 Astra / gpt-6-astra) but shows no per-token price; OpenAI's list price is used as the closest published price."
+
+[models.mock]
+input = 0.0
+output = 0.0
+cache_read = 0.0
+cache_write = 0.0
+source = "mock runs make no API call"

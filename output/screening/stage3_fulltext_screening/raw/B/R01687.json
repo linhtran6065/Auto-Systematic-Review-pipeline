@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01687",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "f642316c66d0990f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01687",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest stated publication date is 9 October 2025, within the eligible period.",
+    "quote": "Available online 9 October 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this section, we introduce the data collection, the image processing, and the implementation and training procedure",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Engineering Applications of Artificial Intelligence.",
+    "quote": "Engineering Applications of Artificial Intelligence journal homepage: www.elsevier.com/locate/engappai Research paper",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and trained three neural-network models and report original evaluations.",
+    "quote": "For experimental purposes, we trained three individual models, all of them trained with different databases.",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation performance is reported on a separate test set of 140 frames, with numerical accuracy, F1, Dice and AUC results. Validation performance is also reported, and the validation set was explicitly used for hyperparameter selection.",
+    "quote": "Fig. 7 contrasts the ROC curve for all the models in the total test set composed of 140 frames.",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated segmentation targets include Mycobacterium smegmatis and Mycobacterium tuberculosis.",
+    "quote": "The breakdown results by Mycobacteria species dataset (Msm and Mtb) are reported in Table 7.",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Models process real phase-contrast microscopy frames showing bacterial populations. The synthetic component refers to automatically generated annotation masks, not synthetic evaluation images.",
+    "quote": "The input is the original PhC image, and the target is the binary mask.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A modified U-Net convolutional neural network processes the microscopy images.",
+    "quote": "For the detection of bacterial population, we implemented a CNN architecture based on the well-known U-Net.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial pixel segmentation is quantitatively evaluated against manual Msm masks and fluorescence-derived Mtb pseudo-masks, including Dice overlap and classification metrics.",
+    "quote": "The Dice score for all the test frames is depicted in Fig. 6. M1 achieved a DS mean of 71.35%.",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "For the detection of bacterial population, we implemented a CNN architecture based on the well-known U-Net.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "Eligibility rests on quantitatively evaluated bacterial segmentation, not the visually assessed growth-rate curves. Although termed a 'hold-out cross-validation scheme', Table 1 describes fixed train/validation/test splits by video. Mtb ground truth is generated automatically from phase-contrast and Dsred fluorescence images; Msm masks are manually annotated."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01687\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 9 October 2025, within the eligible period.\",\n      \"quote\": \"Available online 9 October 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this section, we introduce the data collection, the image processing, and the implementation and training procedure\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Engineering Applications of Artificial Intelligence.\",\n      \"quote\": \"Engineering Applications of Artificial Intelligence journal homepage: www.elsevier.com/locate/engappai Research paper\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and trained three neural-network models and report original evaluations.\",\n      \"quote\": \"For experimental purposes, we trained three individual models, all of them trained with different databases.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Segmentation performance is reported on a separate test set of 140 frames, with numerical accuracy, F1, Dice and AUC results. Validation performance is also reported, and the validation set was explicitly used for hyperparameter selection.\",\n      \"quote\": \"Fig. 7 contrasts the ROC curve for all the models in the total test set composed of 140 frames.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated segmentation targets include Mycobacterium smegmatis and Mycobacterium tuberculosis.\",\n      \"quote\": \"The breakdown results by Mycobacteria species dataset (Msm and Mtb) are reported in Table 7.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Models process real phase-contrast microscopy frames showing bacterial populations. The synthetic component refers to automatically generated annotation masks, not synthetic evaluation images.\",\n      \"quote\": \"The input is the original PhC image, and the target is the binary mask.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A modified U-Net convolutional neural network processes the microscopy images.\",\n      \"quote\": \"For the detection of bacterial population, we implemented a CNN architecture based on the well-known U-Net.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial pixel segmentation is quantitatively evaluated against manual Msm masks and fluorescence-derived Mtb pseudo-masks, including Dice overlap and classification metrics.\",\n      \"quote\": \"The Dice score for all the test frames is depicted in Fig. 6. M1 achieved a DS mean of 71.35%.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"For the detection of bacterial population, we implemented a CNN architecture based on the well-known U-Net.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on quantitatively evaluated bacterial segmentation, not the visually assessed growth-rate curves. Although termed a 'hold-out cross-validation scheme', Table 1 describes fixed train/validation/test splits by video. Mtb ground truth is generated automatically from phase-contrast and Dsred fluorescence images; Msm masks are manually annotated.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01687\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 9 October 2025, within the eligible period.\",\n      \"quote\": \"Available online 9 October 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this section, we introduce the data collection, the image processing, and the implementation and training procedure\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Engineering Applications of Artificial Intelligence.\",\n      \"quote\": \"Engineering Applications of Artificial Intelligence journal homepage: www.elsevier.com/locate/engappai Research paper\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and trained three neural-network models and report original evaluations.\",\n      \"quote\": \"For experimental purposes, we trained three individual models, all of them trained with different databases.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Segmentation performance is reported on a separate test set of 140 frames, with numerical accuracy, F1, Dice and AUC results. Validation performance is also reported, and the validation set was explicitly used for hyperparameter selection.\",\n      \"quote\": \"Fig. 7 contrasts the ROC curve for all the models in the total test set composed of 140 frames.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated segmentation targets include Mycobacterium smegmatis and Mycobacterium tuberculosis.\",\n      \"quote\": \"The breakdown results by Mycobacteria species dataset (Msm and Mtb) are reported in Table 7.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Models process real phase-contrast microscopy frames showing bacterial populations. The synthetic component refers to automatically generated annotation masks, not synthetic evaluation images.\",\n      \"quote\": \"The input is the original PhC image, and the target is the binary mask.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A modified U-Net convolutional neural network processes the microscopy images.\",\n      \"quote\": \"For the detection of bacterial population, we implemented a CNN architecture based on the well-known U-Net.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial pixel segmentation is quantitatively evaluated against manual Msm masks and fluorescence-derived Mtb pseudo-masks, including Dice overlap and classification metrics.\",\n      \"quote\": \"The Dice score for all the test frames is depicted in Fig. 6. M1 achieved a DS mean of 71.35%.\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"For the detection of bacterial population, we implemented a CNN architecture based on the well-known U-Net.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on quantitatively evaluated bacterial segmentation, not the visually assessed growth-rate curves. Although termed a 'hold-out cross-validation scheme', Table 1 describes fixed train/validation/test splits by video. Mtb ground truth is generated automatically from phase-contrast and Dsred fluorescence images; Msm masks are manually annotated.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 18900,
+   "output_tokens": 908,
+   "stop_reason": "end_turn",
+   "latency_s": 10.059,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:28.446+00:00",
+   "finished_at": "2026-12-09T23:06:38.504+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "f642316c66d0990f",
+   "request_file": "requests/B/R01687.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:38+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

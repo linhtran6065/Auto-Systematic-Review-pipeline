@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00011",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "6efcb4209aa6cd10",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00011",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is shown as published in SLAS Technology in 2017, which is after 1 January 2015.",
+    "quote": "SLAS Technology 2017, Vol. 22(6) 662–674",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Development of MAST: A Microscopy-Based Antimicrobial Susceptibility Testing Platform",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a journal article reporting original research (labelled 'Original Report' in SLAS Technology).",
+    "quote": "journals.sagepub.com/home/jla Original Report",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own ConvNet-based MAST pipeline using newly collected data.",
+    "quote": "Here we describe the development and validation of the MAST prototype.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The ConvNet was evaluated on a held-out validation set (90% crop accuracy). The full pipeline was evaluated on an independent verification dataset against broth microdilution MICs (essential agreement 95.8%, categorical agreement 98.3%).",
+    "quote": "A verification dataset, independent of the training, validation, and optimization datasets, was collected using the MAST assay on 3 separate days",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are bacteria: growth or inhibition of five Gram-negative bacterial species, and their MICs.",
+    "quote": "Escherichia coli ATCC 25922, Enterobacter cloacae ATCC 13047, Klebsiella pneumoniae ATCC 13883, Pseudomonas aeruginosa ATCC 27853, and Acinetobacter baumannii 17978",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real bright-field 40x microscopy images, in which individual bacterial cells are resolved, are cropped and fed directly to the network as image input.",
+    "quote": "This approach takes a raw image as input and learns to extract relevant features for the particular task at hand.",
+    "page": 7
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A VGG-style convolutional neural network with eight convolutional layers processes the image crops.",
+    "quote": "ConvNet architecture followed the Visual Geometry Group (VGG) style^{17} with small (3 × 3 px) stacked convolutional kernels",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is AST: images are classified as growth or inhibition, and the resulting MICs and S/I/R categories are compared with the broth microdilution reference.",
+    "quote": "Notably, MAST MIC essential agreement (±1 twofold dilution) was 95.8% compared with BMD.",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Each of these 1800 images was evaluated using our ConvNet-based pipeline, and MICs for the 180 dilution series were calculated using the optimal parameter and thresholds",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The per-crop accuracy of 90% is a 'peak' accuracy on a 20% held-out validation split, which may have been used for model selection; hence the flag. The validation split was made at crop/augmented-image level, so crops from the same image may appear in both training and validation. The main AST result comes from a separate verification dataset collected on different days, with thresholds set on a separate optimization dataset, scored against the broth microdilution reference. The dispensing precision analyses (R²) are not model evaluations."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R00011\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is shown as published in SLAS Technology in 2017, which is after 1 January 2015.\",\"quote\":\"SLAS Technology 2017, Vol. 22(6) 662–674\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Development of MAST: A Microscopy-Based Antimicrobial Susceptibility Testing Platform\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a journal article reporting original research (labelled 'Original Report' in SLAS Technology).\",\"quote\":\"journals.sagepub.com/home/jla Original Report\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors developed and evaluated their own ConvNet-based MAST pipeline using newly collected data.\",\"quote\":\"Here we describe the development and validation of the MAST prototype.\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The ConvNet was evaluated on a held-out validation set (90% crop accuracy). The full pipeline was evaluated on an independent verification dataset against broth microdilution MICs (essential agreement 95.8%, categorical agreement 98.3%).\",\"quote\":\"A verification dataset, independent of the training, validation, and optimization datasets, was collected using the MAST assay on 3 separate days\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are bacteria: growth or inhibition of five Gram-negative bacterial species, and their MICs.\",\"quote\":\"Escherichia coli ATCC 25922, Enterobacter cloacae ATCC 13047, Klebsiella pneumoniae ATCC 13883, Pseudomonas aeruginosa ATCC 27853, and Acinetobacter baumannii 17978\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Real bright-field 40x microscopy images, in which individual bacterial cells are resolved, are cropped and fed directly to the network as image input.\",\"quote\":\"This approach takes a raw image as input and learns to extract relevant features for the particular task at hand.\",\"page\":7},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A VGG-style convolutional neural network with eight convolutional layers processes the image crops.\",\"quote\":\"ConvNet architecture followed the Visual Geometry Group (VGG) style^{17} with small (3 × 3 px) stacked convolutional kernels\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is AST: images are classified as growth or inhibition, and the resulting MICs and S/I/R categories are compared with the broth microdilution reference.\",\"quote\":\"Notably, MAST MIC essential agreement (±1 twofold dilution) was 95.8% compared with BMD.\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Each of these 1800 images was evaluated using our ConvNet-based pipeline, and MICs for the 180 dilution series were calculated using the optimal parameter and thresholds\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The per-crop accuracy of 90% is a 'peak' accuracy on a 20% held-out validation split, which may have been used for model selection; hence the flag. The validation split was made at crop/augmented-image level, so crops from the same image may appear in both training and validation. The main AST result comes from a separate verification dataset collected on different days, with thresholds set on a separate optimization dataset, scored against the broth microdilution reference. The dispensing precision analyses (R²) are not model evaluations.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R00011\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is shown as published in SLAS Technology in 2017, which is after 1 January 2015.\",\"quote\":\"SLAS Technology 2017, Vol. 22(6) 662–674\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Development of MAST: A Microscopy-Based Antimicrobial Susceptibility Testing Platform\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a journal article reporting original research (labelled 'Original Report' in SLAS Technology).\",\"quote\":\"journals.sagepub.com/home/jla Original Report\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors developed and evaluated their own ConvNet-based MAST pipeline using newly collected data.\",\"quote\":\"Here we describe the development and validation of the MAST prototype.\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The ConvNet was evaluated on a held-out validation set (90% crop accuracy). The full pipeline was evaluated on an independent verification dataset against broth microdilution MICs (essential agreement 95.8%, categorical agreement 98.3%).\",\"quote\":\"A verification dataset, independent of the training, validation, and optimization datasets, was collected using the MAST assay on 3 separate days\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are bacteria: growth or inhibition of five Gram-negative bacterial species, and their MICs.\",\"quote\":\"Escherichia coli ATCC 25922, Enterobacter cloacae ATCC 13047, Klebsiella pneumoniae ATCC 13883, Pseudomonas aeruginosa ATCC 27853, and Acinetobacter baumannii 17978\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Real bright-field 40x microscopy images, in which individual bacterial cells are resolved, are cropped and fed directly to the network as image input.\",\"quote\":\"This approach takes a raw image as input and learns to extract relevant features for the particular task at hand.\",\"page\":7},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A VGG-style convolutional neural network with eight convolutional layers processes the image crops.\",\"quote\":\"ConvNet architecture followed the Visual Geometry Group (VGG) style^{17} with small (3 × 3 px) stacked convolutional kernels\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is AST: images are classified as growth or inhibition, and the resulting MICs and S/I/R categories are compared with the broth microdilution reference.\",\"quote\":\"Notably, MAST MIC essential agreement (±1 twofold dilution) was 95.8% compared with BMD.\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Each of these 1800 images was evaluated using our ConvNet-based pipeline, and MICs for the 180 dilution series were calculated using the optimal parameter and thresholds\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The per-crop accuracy of 90% is a 'peak' accuracy on a 20% held-out validation split, which may have been used for model selection; hence the flag. The validation split was made at crop/augmented-image level, so crops from the same image may appear in both training and validation. The main AST result comes from a separate verification dataset collected on different days, with thresholds set on a separate optimization dataset, scored against the broth microdilution reference. The dispensing precision analyses (R²) are not model evaluations.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 27410,
+   "output_tokens": 1665,
+   "stop_reason": "end_turn",
+   "latency_s": 15.47,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.311+00:00",
+   "finished_at": "2026-12-09T23:05:27.780+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "6efcb4209aa6cd10",
+   "request_file": "requests/A/R00011.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:27+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

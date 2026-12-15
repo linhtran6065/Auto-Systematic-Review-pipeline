@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00007",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "0dd92ce4647f1e91",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00007",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The publication date is within the eligible period, before the search date.",
+    "quote": "Published: June 25, 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This was a retrospective study, and the research procedure was approved by the Medical Ethics Committee",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Translational Vision Science & Technology, with journal citation and publication details.",
+    "quote": "Transl Vis Sci Technol. 2026;15(6):31",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop KeraFusionNet and report original evaluations on clinical image datasets.",
+    "quote": "We proposed KeraFusionNet, a modality-aware fusion framework that leverages independent expert subnetworks and a learnable gating mechanism",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative performance is reported on an internal test set and a separately collected external dataset, not just training data.",
+    "quote": "The performance of these algorithms on the internal test dataset demonstrated that KeraFu- sionNet outperformed the others (Fig. 4), achieving the highest accuracy of 87.40%",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated diagnostic class list includes bacterial keratitis, with class-specific accuracy reported. This establishes a bacterial etiologic class, although the images depict host tissue rather than bacteria.",
+    "quote": "the diagnostic accuracy for BK increased markedly from 32.14% to 64.29%",
+    "page": 12
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The model processes slit-lamp images of corneal structure, injury and inflammation, not visible bacteria or bacterial growth. Diagnosis from host-tissue appearance fails E6 even for bacterial keratitis.",
+    "quote": "This modality focuses on small surface damage or irreg- ularities on the cornea, such as scratches, ulcers, or inflammation.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Neural networks directly process the slit-lamp images; the modality-specific experts use a ResNet-50 backbone.",
+    "quote": "we construct an independent expert network with an identical backbone architecture (ResNet-50 by default, unless otherwise specified).",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The evaluated task is diagnosis of corneal diseases from host appearance, not classification or measurement of bacteria themselves. No bacterial identity, location, boundary, count, motility or growth/inhibition task is evaluated.",
+    "quote": "We developed an AI algorithm that can identify different types of corneal disease.",
+    "page": 13
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "This modality focuses on small surface damage or irreg- ularities on the cornea, such as scratches, ulcers, or inflammation.",
+  "quote_page": 5,
+  "confidence": "high",
+  "notes": "Bacterial keratitis is an evaluated diagnostic category, but no evaluated analysis images bacteria directly. The external dataset is separately collected at AGEH; its designation as external validation does not imply a development validation-set result."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00007\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The publication date is within the eligible period, before the search date.\",\n      \"quote\": \"Published: June 25, 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This was a retrospective study, and the research procedure was approved by the Medical Ethics Committee\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Translational Vision Science & Technology, with journal citation and publication details.\",\n      \"quote\": \"Transl Vis Sci Technol. 2026;15(6):31\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop KeraFusionNet and report original evaluations on clinical image datasets.\",\n      \"quote\": \"We proposed KeraFusionNet, a modality-aware fusion framework that leverages independent expert subnetworks and a learnable gating mechanism\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on an internal test set and a separately collected external dataset, not just training data.\",\n      \"quote\": \"The performance of these algorithms on the internal test dataset demonstrated that KeraFu- sionNet outperformed the others (Fig. 4), achieving the highest accuracy of 87.40%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated diagnostic class list includes bacterial keratitis, with class-specific accuracy reported. This establishes a bacterial etiologic class, although the images depict host tissue rather than bacteria.\",\n      \"quote\": \"the diagnostic accuracy for BK increased markedly from 32.14% to 64.29%\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The model processes slit-lamp images of corneal structure, injury and inflammation, not visible bacteria or bacterial growth. Diagnosis from host-tissue appearance fails E6 even for bacterial keratitis.\",\n      \"quote\": \"This modality focuses on small surface damage or irreg- ularities on the cornea, such as scratches, ulcers, or inflammation.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Neural networks directly process the slit-lamp images; the modality-specific experts use a ResNet-50 backbone.\",\n      \"quote\": \"we construct an independent expert network with an identical backbone architecture (ResNet-50 by default, unless otherwise specified).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated task is diagnosis of corneal diseases from host appearance, not classification or measurement of bacteria themselves. No bacterial identity, location, boundary, count, motility or growth/inhibition task is evaluated.\",\n      \"quote\": \"We developed an AI algorithm that can identify different types of corneal disease.\",\n      \"page\": 13\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"This modality focuses on small surface damage or irreg- ularities on the cornea, such as scratches, ulcers, or inflammation.\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Bacterial keratitis is an evaluated diagnostic category, but no evaluated analysis images bacteria directly. The external dataset is separately collected at AGEH; its designation as external validation does not imply a development validation-set result.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00007\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The publication date is within the eligible period, before the search date.\",\n      \"quote\": \"Published: June 25, 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This was a retrospective study, and the research procedure was approved by the Medical Ethics Committee\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Translational Vision Science & Technology, with journal citation and publication details.\",\n      \"quote\": \"Transl Vis Sci Technol. 2026;15(6):31\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop KeraFusionNet and report original evaluations on clinical image datasets.\",\n      \"quote\": \"We proposed KeraFusionNet, a modality-aware fusion framework that leverages independent expert subnetworks and a learnable gating mechanism\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on an internal test set and a separately collected external dataset, not just training data.\",\n      \"quote\": \"The performance of these algorithms on the internal test dataset demonstrated that KeraFu- sionNet outperformed the others (Fig. 4), achieving the highest accuracy of 87.40%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated diagnostic class list includes bacterial keratitis, with class-specific accuracy reported. This establishes a bacterial etiologic class, although the images depict host tissue rather than bacteria.\",\n      \"quote\": \"the diagnostic accuracy for BK increased markedly from 32.14% to 64.29%\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The model processes slit-lamp images of corneal structure, injury and inflammation, not visible bacteria or bacterial growth. Diagnosis from host-tissue appearance fails E6 even for bacterial keratitis.\",\n      \"quote\": \"This modality focuses on small surface damage or irreg- ularities on the cornea, such as scratches, ulcers, or inflammation.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Neural networks directly process the slit-lamp images; the modality-specific experts use a ResNet-50 backbone.\",\n      \"quote\": \"we construct an independent expert network with an identical backbone architecture (ResNet-50 by default, unless otherwise specified).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated task is diagnosis of corneal diseases from host appearance, not classification or measurement of bacteria themselves. No bacterial identity, location, boundary, count, motility or growth/inhibition task is evaluated.\",\n      \"quote\": \"We developed an AI algorithm that can identify different types of corneal disease.\",\n      \"page\": 13\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"This modality focuses on small surface damage or irreg- ularities on the cornea, such as scratches, ulcers, or inflammation.\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Bacterial keratitis is an evaluated diagnostic category, but no evaluated analysis images bacteria directly. The external dataset is separately collected at AGEH; its designation as external validation does not imply a development validation-set result.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 17499,
+   "output_tokens": 944,
+   "stop_reason": "end_turn",
+   "latency_s": 9.67,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.175+00:00",
+   "finished_at": "2026-12-09T23:05:21.845+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "0dd92ce4647f1e91",
+   "request_file": "requests/B/R00007.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:21+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

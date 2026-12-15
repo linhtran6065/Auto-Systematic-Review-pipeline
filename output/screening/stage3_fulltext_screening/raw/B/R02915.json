@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02915",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "49bc0db3ae256729",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02915",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 25 February 2025, within the eligible period.",
+    "quote": "published 25 February 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "To further validate the effectiveness of each module in Hyperformer, we conducted ablation studies on the LBD data set.",
+    "page": 7
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the journal Optica.",
+    "quote": "Research Article Vol. 12, No. 3 / March 2025 / Optica",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed Hyperformer and collected an annotated bacterial image dataset for original model training and evaluation.",
+    "quote": "we propose a fast, cost-effective, and accurate bacterial detection method termed Hyperformer.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Bacterial detection was evaluated using AP and mAP on a held-out 10% test split, against manual annotations; Table 2 reports numerical results.",
+    "quote": "We used 90% of the LBD data set for training, and the remaining 10% for testing.",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated detection targets include four bacterial species, with per-species AP and overall mAP reported.",
+    "quote": "including staphylococcus aureus (SAU), enterococcus faecalis (EFA), escherichia coli (ECO), and pseudomonasaeruginosa (PAE).",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The bacterial detection pipeline takes real RGB microscope images of stained bacterial cells as input and reconstructs hyperspectral image cubes internally. Evaluation is on real bacterial micrographs, not exclusively synthetic images or extracted spectra.",
+    "quote": "We employed a microscope to acquire RGB images of bacteria.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Hyperformer is an explicitly described transformer-based neural network processing images, with convolutional layers and spatial/frequency attention blocks.",
+    "quote": "we pro- posed a transformer-based bacterial detection method termed Hyperformer",
+    "page": 8
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The eligible task detects and identifies bacteria against expert annotations of category, size and location, with quantitative AP and mAP results.",
+    "quote": "We adopted AP as the metric to evaluate bacterial detection performance; mAP represents the average AP across the four bacterial types.",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The separately evaluated hyperspectral reconstruction analysis on the HWBC white-blood-cell dataset uses PSNR and SSIM to assess image reconstruction quality. It does not evaluate bacterial targets or a bacterial analysis task and will not be extracted.",
+  "supporting_quote": "Ours 94.8% 92.2% 90.5% 88.7% 92.4%",
+  "quote_page": 7,
+  "confidence": "high",
+  "notes": "The reported bacterial detection 'accuracy' is mAP, not classification accuracy. The test set is an internal split of the collected LBD dataset; independence at specimen level is not stated. Table 2 reports overall mAP of 92.4%, although its four displayed per-class AP values average to 91.55%."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02915\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 25 February 2025, within the eligible period.\",\n      \"quote\": \"published 25 February 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To further validate the effectiveness of each module in Hyperformer, we conducted ablation studies on the LBD data set.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Optica.\",\n      \"quote\": \"Research Article Vol. 12, No. 3 / March 2025 / Optica\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed Hyperformer and collected an annotated bacterial image dataset for original model training and evaluation.\",\n      \"quote\": \"we propose a fast, cost-effective, and accurate bacterial detection method termed Hyperformer.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial detection was evaluated using AP and mAP on a held-out 10% test split, against manual annotations; Table 2 reports numerical results.\",\n      \"quote\": \"We used 90% of the LBD data set for training, and the remaining 10% for testing.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated detection targets include four bacterial species, with per-species AP and overall mAP reported.\",\n      \"quote\": \"including staphylococcus aureus (SAU), enterococcus faecalis (EFA), escherichia coli (ECO), and pseudomonasaeruginosa (PAE).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The bacterial detection pipeline takes real RGB microscope images of stained bacterial cells as input and reconstructs hyperspectral image cubes internally. Evaluation is on real bacterial micrographs, not exclusively synthetic images or extracted spectra.\",\n      \"quote\": \"We employed a microscope to acquire RGB images of bacteria.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Hyperformer is an explicitly described transformer-based neural network processing images, with convolutional layers and spatial/frequency attention blocks.\",\n      \"quote\": \"we pro- posed a transformer-based bacterial detection method termed Hyperformer\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible task detects and identifies bacteria against expert annotations of category, size and location, with quantitative AP and mAP results.\",\n      \"quote\": \"We adopted AP as the metric to evaluate bacterial detection performance; mAP represents the average AP across the four bacterial types.\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The separately evaluated hyperspectral reconstruction analysis on the HWBC white-blood-cell dataset uses PSNR and SSIM to assess image reconstruction quality. It does not evaluate bacterial targets or a bacterial analysis task and will not be extracted.\",\n  \"supporting_quote\": \"Ours 94.8% 92.2% 90.5% 88.7% 92.4%\",\n  \"quote_page\": 7,\n  \"confidence\": \"high\",\n  \"notes\": \"The reported bacterial detection 'accuracy' is mAP, not classification accuracy. The test set is an internal split of the collected LBD dataset; independence at specimen level is not stated. Table 2 reports overall mAP of 92.4%, although its four displayed per-class AP values average to 91.55%.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02915\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 25 February 2025, within the eligible period.\",\n      \"quote\": \"published 25 February 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To further validate the effectiveness of each module in Hyperformer, we conducted ablation studies on the LBD data set.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Optica.\",\n      \"quote\": \"Research Article Vol. 12, No. 3 / March 2025 / Optica\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed Hyperformer and collected an annotated bacterial image dataset for original model training and evaluation.\",\n      \"quote\": \"we propose a fast, cost-effective, and accurate bacterial detection method termed Hyperformer.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial detection was evaluated using AP and mAP on a held-out 10% test split, against manual annotations; Table 2 reports numerical results.\",\n      \"quote\": \"We used 90% of the LBD data set for training, and the remaining 10% for testing.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated detection targets include four bacterial species, with per-species AP and overall mAP reported.\",\n      \"quote\": \"including staphylococcus aureus (SAU), enterococcus faecalis (EFA), escherichia coli (ECO), and pseudomonasaeruginosa (PAE).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The bacterial detection pipeline takes real RGB microscope images of stained bacterial cells as input and reconstructs hyperspectral image cubes internally. Evaluation is on real bacterial micrographs, not exclusively synthetic images or extracted spectra.\",\n      \"quote\": \"We employed a microscope to acquire RGB images of bacteria.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Hyperformer is an explicitly described transformer-based neural network processing images, with convolutional layers and spatial/frequency attention blocks.\",\n      \"quote\": \"we pro- posed a transformer-based bacterial detection method termed Hyperformer\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible task detects and identifies bacteria against expert annotations of category, size and location, with quantitative AP and mAP results.\",\n      \"quote\": \"We adopted AP as the metric to evaluate bacterial detection performance; mAP represents the average AP across the four bacterial types.\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The separately evaluated hyperspectral reconstruction analysis on the HWBC white-blood-cell dataset uses PSNR and SSIM to assess image reconstruction quality. It does not evaluate bacterial targets or a bacterial analysis task and will not be extracted.\",\n  \"supporting_quote\": \"Ours 94.8% 92.2% 90.5% 88.7% 92.4%\",\n  \"quote_page\": 7,\n  \"confidence\": \"high\",\n  \"notes\": \"The reported bacterial detection 'accuracy' is mAP, not classification accuracy. The test set is an internal split of the collected LBD dataset; independence at specimen level is not stated. Table 2 reports overall mAP of 92.4%, although its four displayed per-class AP values average to 91.55%.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 16680,
+   "output_tokens": 1000,
+   "stop_reason": "end_turn",
+   "latency_s": 10.322,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:34.907+00:00",
+   "finished_at": "2026-12-09T23:07:45.230+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "49bc0db3ae256729",
+   "request_file": "requests/B/R02915.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:45+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

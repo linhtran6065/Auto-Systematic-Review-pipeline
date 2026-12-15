@@ -1,0 +1,113 @@
+{
+ "paper_id": "R05366",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "6ccd2f77ff767dc3",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05366",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The journal article was published on 19 May 2022, within the eligible period.",
+    "quote": "Published: 19 May 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A crowd of volunteers can reproducibly and accurately measure the growth of a bacterial pathogen",
+    "page": 12
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in eLife, with a reviewing editor and published peer-review correspondence.",
+    "quote": "Fowler et al. eLife 2022;11:e75046.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "no",
+    "reason": "This is a human-reader study evaluating volunteers and simple aggregation of their readings, not original model development or evaluation. Machine-learning training is proposed as a future use of the resulting dataset.",
+    "quote": "the primary aim of this study was to assess whether the measurements produced by a crowd of volunteers are sufficiently reproducible and accurate",
+    "page": 14
+   },
+   {
+    "code": "E4b",
+    "answer": "no",
+    "reason": "The quantitative accuracy results evaluate consensus human readings against a reference dataset, not a model on test, validation or cross-validation data.",
+    "quote": "Comparing the consensus measurements from the volunteers to the set of MICs in the Expert+AMyGDA dataset yields a different picture",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated readings concern growth and antibiotic susceptibility of M. tuberculosis, a bacterial target.",
+    "quote": "determine the growth of M. tuberculosis (the causative agent of TB) on a 96-well plate and thence the MICs for 13 different antibiotics",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "Real bacterial-growth photographs are viewed by volunteers, but the evaluated computational consensus methods receive their numerical classifications rather than image pixels. AMyGDA processes images to help construct the reference dataset, rather than serving as the evaluated analysis.",
+    "quote": "We shall therefore limit ourselves here to considering only the mean, median and mode. Since these methods all require the classifications to be numerical",
+    "page": 7
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "The evaluated analysis uses human classifications aggregated by mean, median or mode, with no neural network processing images. Training machine-learning models is discussed only as a potential subsequent application.",
+    "quote": "one could envisage training a light-weight machine-learning algorithm able to run on a mobile device",
+    "page": 14
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The quantitatively evaluated task is AST through measurement of bacterial growth inhibition and MICs, compared with an expert-plus-software reference.",
+    "quote": "The mode exactly agrees with the reference 80.9 ± 0.1% of the time",
+    "page": 8
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E4a",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "the primary aim of this study was to assess whether the measurements produced by a crowd of volunteers are sufficiently reproducible and accurate",
+  "quote_page": 14,
+  "confidence": "high",
+  "notes": "AMyGDA is used with expert readings to construct the reference dataset. Its cited methods paper does not determine eligibility of the evaluated crowd-reading analysis; the paper's original performance results concern volunteers and their consensus readings."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05366\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal article was published on 19 May 2022, within the eligible period.\",\n      \"quote\": \"Published: 19 May 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"A crowd of volunteers can reproducibly and accurately measure the growth of a bacterial pathogen\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in eLife, with a reviewing editor and published peer-review correspondence.\",\n      \"quote\": \"Fowler et al. eLife 2022;11:e75046.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"no\",\n      \"reason\": \"This is a human-reader study evaluating volunteers and simple aggregation of their readings, not original model development or evaluation. Machine-learning training is proposed as a future use of the resulting dataset.\",\n      \"quote\": \"the primary aim of this study was to assess whether the measurements produced by a crowd of volunteers are sufficiently reproducible and accurate\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitative accuracy results evaluate consensus human readings against a reference dataset, not a model on test, validation or cross-validation data.\",\n      \"quote\": \"Comparing the consensus measurements from the volunteers to the set of MICs in the Expert+AMyGDA dataset yields a different picture\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated readings concern growth and antibiotic susceptibility of M. tuberculosis, a bacterial target.\",\n      \"quote\": \"determine the growth of M. tuberculosis (the causative agent of TB) on a 96-well plate and thence the MICs for 13 different antibiotics\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"Real bacterial-growth photographs are viewed by volunteers, but the evaluated computational consensus methods receive their numerical classifications rather than image pixels. AMyGDA processes images to help construct the reference dataset, rather than serving as the evaluated analysis.\",\n      \"quote\": \"We shall therefore limit ourselves here to considering only the mean, median and mode. Since these methods all require the classifications to be numerical\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated analysis uses human classifications aggregated by mean, median or mode, with no neural network processing images. Training machine-learning models is discussed only as a potential subsequent application.\",\n      \"quote\": \"one could envisage training a light-weight machine-learning algorithm able to run on a mobile device\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The quantitatively evaluated task is AST through measurement of bacterial growth inhibition and MICs, compared with an expert-plus-software reference.\",\n      \"quote\": \"The mode exactly agrees with the reference 80.9 ± 0.1% of the time\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4a\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the primary aim of this study was to assess whether the measurements produced by a crowd of volunteers are sufficiently reproducible and accurate\",\n  \"quote_page\": 14,\n  \"confidence\": \"high\",\n  \"notes\": \"AMyGDA is used with expert readings to construct the reference dataset. Its cited methods paper does not determine eligibility of the evaluated crowd-reading analysis; the paper's original performance results concern volunteers and their consensus readings.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05366\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal article was published on 19 May 2022, within the eligible period.\",\n      \"quote\": \"Published: 19 May 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"A crowd of volunteers can reproducibly and accurately measure the growth of a bacterial pathogen\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in eLife, with a reviewing editor and published peer-review correspondence.\",\n      \"quote\": \"Fowler et al. eLife 2022;11:e75046.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"no\",\n      \"reason\": \"This is a human-reader study evaluating volunteers and simple aggregation of their readings, not original model development or evaluation. Machine-learning training is proposed as a future use of the resulting dataset.\",\n      \"quote\": \"the primary aim of this study was to assess whether the measurements produced by a crowd of volunteers are sufficiently reproducible and accurate\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitative accuracy results evaluate consensus human readings against a reference dataset, not a model on test, validation or cross-validation data.\",\n      \"quote\": \"Comparing the consensus measurements from the volunteers to the set of MICs in the Expert+AMyGDA dataset yields a different picture\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated readings concern growth and antibiotic susceptibility of M. tuberculosis, a bacterial target.\",\n      \"quote\": \"determine the growth of M. tuberculosis (the causative agent of TB) on a 96-well plate and thence the MICs for 13 different antibiotics\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"Real bacterial-growth photographs are viewed by volunteers, but the evaluated computational consensus methods receive their numerical classifications rather than image pixels. AMyGDA processes images to help construct the reference dataset, rather than serving as the evaluated analysis.\",\n      \"quote\": \"We shall therefore limit ourselves here to considering only the mean, median and mode. Since these methods all require the classifications to be numerical\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated analysis uses human classifications aggregated by mean, median or mode, with no neural network processing images. Training machine-learning models is discussed only as a potential subsequent application.\",\n      \"quote\": \"one could envisage training a light-weight machine-learning algorithm able to run on a mobile device\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The quantitatively evaluated task is AST through measurement of bacterial growth inhibition and MICs, compared with an expert-plus-software reference.\",\n      \"quote\": \"The mode exactly agrees with the reference 80.9 ± 0.1% of the time\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4a\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the primary aim of this study was to assess whether the measurements produced by a crowd of volunteers are sufficiently reproducible and accurate\",\n  \"quote_page\": 14,\n  \"confidence\": \"high\",\n  \"notes\": \"AMyGDA is used with expert readings to construct the reference dataset. Its cited methods paper does not determine eligibility of the evaluated crowd-reading analysis; the paper's original performance results concern volunteers and their consensus readings.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 23641,
+   "output_tokens": 1080,
+   "stop_reason": "end_turn",
+   "latency_s": 13.062,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:21.888+00:00",
+   "finished_at": "2026-12-09T23:09:34.951+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "6ccd2f77ff767dc3",
+   "request_file": "requests/B/R05366.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:34+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

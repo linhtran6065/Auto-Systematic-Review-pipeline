@@ -1,0 +1,113 @@
+{
+ "paper_id": "R07689",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "4a81b755dad1f97c",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R07689",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The journal publication is dated March 2018, within the eligible period.",
+    "quote": "Journal of Thoracic Disease, Vol 10, No 3 March 2018",
+    "page": 2
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Pathology is one of the most important means for diagnosing TB in clinical practice.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the Journal of Thoracic Disease.",
+    "quote": "Original Article",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own CNN model for recognizing TB bacilli.",
+    "quote": "We built a convolutional neural networks (CNN) model, named tuberculosis AI (TB-AI), specifically to recognize TB bacillus.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The first run quantitatively evaluated 201 test cases separate from the 45 training cases, with agreement and confusion-matrix results against pathologists. Subsequent reuse of the test set does not invalidate the eligible first-run evaluation.",
+    "quote": "In the first run, the diagnoses ... of 154 cases (76.6%) made by TB-AI were consistent with those made by the pathologists",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is acid-fast stained TB bacilli, a bacterial target.",
+    "quote": "the sensitivity and specificity of TB bacilli detection using TB-AI was 97.94% and 83.65% respectively.",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes pixel patches of scanned real tissue slides containing visible stained bacilli, rather than merely host-tissue appearance.",
+    "quote": "Input to the network were 32×32 pixel patches from positive and negative regions of the WSI",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A trained convolutional neural network directly processes the image patches.",
+    "quote": "We adopt a convolutional neural network model pre-trained on the CIFAR-10 dataset as our classification model",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model classifies patches and slides by bacillus presence, with quantitative evaluation against pathologist diagnoses.",
+    "quote": "Patches with bacillus probability >0.5 were considered positive. A slide would be predicted positive if it contained at least one positive patch.",
+    "page": 2
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "We compared the diagnosis of TB-AI to the ground truth result provided by human pathologists",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The test set was reused after reviewing disagreements and modifying the protocol, training data, scanning settings and model framework. Although the authors deny tuning toward test data, the second-run results are not an untouched held-out evaluation; first-run results independently establish eligibility. Reference labels also changed between runs. The reported second-run sensitivity and specificity do not match the straightforward calculations from Table 1."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R07689\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal publication is dated March 2018, within the eligible period.\",\n      \"quote\": \"Journal of Thoracic Disease, Vol 10, No 3 March 2018\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Pathology is one of the most important means for diagnosing TB in clinical practice.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Thoracic Disease.\",\n      \"quote\": \"Original Article\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own CNN model for recognizing TB bacilli.\",\n      \"quote\": \"We built a convolutional neural networks (CNN) model, named tuberculosis AI (TB-AI), specifically to recognize TB bacillus.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The first run quantitatively evaluated 201 test cases separate from the 45 training cases, with agreement and confusion-matrix results against pathologists. Subsequent reuse of the test set does not invalidate the eligible first-run evaluation.\",\n      \"quote\": \"In the first run, the diagnoses ... of 154 cases (76.6%) made by TB-AI were consistent with those made by the pathologists\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is acid-fast stained TB bacilli, a bacterial target.\",\n      \"quote\": \"the sensitivity and specificity of TB bacilli detection using TB-AI was 97.94% and 83.65% respectively.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes pixel patches of scanned real tissue slides containing visible stained bacilli, rather than merely host-tissue appearance.\",\n      \"quote\": \"Input to the network were 32×32 pixel patches from positive and negative regions of the WSI\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A trained convolutional neural network directly processes the image patches.\",\n      \"quote\": \"We adopt a convolutional neural network model pre-trained on the CIFAR-10 dataset as our classification model\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model classifies patches and slides by bacillus presence, with quantitative evaluation against pathologist diagnoses.\",\n      \"quote\": \"Patches with bacillus probability >0.5 were considered positive. A slide would be predicted positive if it contained at least one positive patch.\",\n      \"page\": 2\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"We compared the diagnosis of TB-AI to the ground truth result provided by human pathologists\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"The test set was reused after reviewing disagreements and modifying the protocol, training data, scanning settings and model framework. Although the authors deny tuning toward test data, the second-run results are not an untouched held-out evaluation; first-run results independently establish eligibility. Reference labels also changed between runs. The reported second-run sensitivity and specificity do not match the straightforward calculations from Table 1.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R07689\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal publication is dated March 2018, within the eligible period.\",\n      \"quote\": \"Journal of Thoracic Disease, Vol 10, No 3 March 2018\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Pathology is one of the most important means for diagnosing TB in clinical practice.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Thoracic Disease.\",\n      \"quote\": \"Original Article\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own CNN model for recognizing TB bacilli.\",\n      \"quote\": \"We built a convolutional neural networks (CNN) model, named tuberculosis AI (TB-AI), specifically to recognize TB bacillus.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The first run quantitatively evaluated 201 test cases separate from the 45 training cases, with agreement and confusion-matrix results against pathologists. Subsequent reuse of the test set does not invalidate the eligible first-run evaluation.\",\n      \"quote\": \"In the first run, the diagnoses ... of 154 cases (76.6%) made by TB-AI were consistent with those made by the pathologists\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is acid-fast stained TB bacilli, a bacterial target.\",\n      \"quote\": \"the sensitivity and specificity of TB bacilli detection using TB-AI was 97.94% and 83.65% respectively.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes pixel patches of scanned real tissue slides containing visible stained bacilli, rather than merely host-tissue appearance.\",\n      \"quote\": \"Input to the network were 32×32 pixel patches from positive and negative regions of the WSI\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A trained convolutional neural network directly processes the image patches.\",\n      \"quote\": \"We adopt a convolutional neural network model pre-trained on the CIFAR-10 dataset as our classification model\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model classifies patches and slides by bacillus presence, with quantitative evaluation against pathologist diagnoses.\",\n      \"quote\": \"Patches with bacillus probability >0.5 were considered positive. A slide would be predicted positive if it contained at least one positive patch.\",\n      \"page\": 2\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"We compared the diagnosis of TB-AI to the ground truth result provided by human pathologists\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"The test set was reused after reviewing disagreements and modifying the protocol, training data, scanning settings and model framework. Although the authors deny tuning toward test data, the second-run results are not an untouched held-out evaluation; first-run results independently establish eligibility. Reference labels also changed between runs. The reported second-run sensitivity and specificity do not match the straightforward calculations from Table 1.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 9470,
+   "output_tokens": 860,
+   "stop_reason": "end_turn",
+   "latency_s": 7.206,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:08.675+00:00",
+   "finished_at": "2026-12-09T23:10:15.882+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "4a81b755dad1f97c",
+   "request_file": "requests/B/R07689.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:15+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

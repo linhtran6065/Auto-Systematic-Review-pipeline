@@ -1,0 +1,116 @@
+{
+ "paper_id": "R05311",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "a443c61a52ae0d16",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05311",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published online on 23 June 2021, which is after 1 January 2015.",
+    "quote": "Published online: 23 June 2021",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Rapid and sensitive mycoplasma detection system using image‑based deep learning",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the Journal of Artificial Organs.",
+    "quote": "Journal of Artificial Organs (2022) 25:50–58",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own CNN-based mycoplasma detection program, so this is a primary study.",
+    "quote": "We subsequently developed such a program and found that it yields accurate information concerning mycoplasma infections",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Test images (8:2 split) of samples with known spiked CFU were scored for correctness of the positive/negative call, and test accuracy is reported per epoch. The detailed counts and accuracies appear only in figures.",
+    "quote": "Ratio of images used for training data to those used for test data was 8:2.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Mycoplasma (bacteria) are the target: the program detects mycoplasma, classifies cells as infected, and calls samples mycoplasma-positive or negative against a known CFU inoculum.",
+    "quote": "the program was able to detect as little as 5 CFU mycoplasma contamination and detect the positive sample correctly",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is a DNA-stained fluorescence microscopy image at 400x, in which mycoplasma appear as minute fluorescent spots around the cells.",
+    "quote": "minute fluorescent spots that appear to surround, but are outside, the cell nucleus",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "U-Net and a modified wide residual network, trained in CNTK, process the images.",
+    "quote": "In this part, mycoplasma is detected using U-Net.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated tasks are detection of mycoplasma, classification of infected cells, and the sample-level infection call against a known contamination level.",
+    "quote": "samples infected with 5 CFU were called as positive only by the program",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "The cell counting part (WRN classifying the number of indicator Vero cells into 1/2/3/>3) targets host cells, not bacteria, and is not eligible.",
+  "supporting_quote": "In this study, we hypothesized that a mycoplasma detection program incorporating a convolutional neural network (CNN), which is an AI technology [8, 9], could detect, count and evaluate infection with mycoplasma, based on stained DNA images.",
+  "quote_page": 2,
+  "confidence": "medium",
+  "notes": "The reference standard is the known spiked CFU (positive and negative controls). The infected-cell class counts as bacterial under the host-cell rule. The quantitative results (cell counts, per-part test accuracy) are shown only in Figs 1b, 2b and 4-6; the text states only that the calls were correct. The test split is an image-level 8:2 split with no external validation."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R05311\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published online on 23 June 2021, which is after 1 January 2015.\",\"quote\":\"Published online: 23 June 2021\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid and sensitive mycoplasma detection system using image‑based deep learning\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the Journal of Artificial Organs.\",\"quote\":\"Journal of Artificial Organs (2022) 25:50–58\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own CNN-based mycoplasma detection program, so this is a primary study.\",\"quote\":\"We subsequently developed such a program and found that it yields accurate information concerning mycoplasma infections\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Test images (8:2 split) of samples with known spiked CFU were scored for correctness of the positive/negative call, and test accuracy is reported per epoch. The detailed counts and accuracies appear only in figures.\",\"quote\":\"Ratio of images used for training data to those used for test data was 8:2.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Mycoplasma (bacteria) are the target: the program detects mycoplasma, classifies cells as infected, and calls samples mycoplasma-positive or negative against a known CFU inoculum.\",\"quote\":\"the program was able to detect as little as 5 CFU mycoplasma contamination and detect the positive sample correctly\",\"page\":6},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is a DNA-stained fluorescence microscopy image at 400x, in which mycoplasma appear as minute fluorescent spots around the cells.\",\"quote\":\"minute fluorescent spots that appear to surround, but are outside, the cell nucleus\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"U-Net and a modified wide residual network, trained in CNTK, process the images.\",\"quote\":\"In this part, mycoplasma is detected using U-Net.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks are detection of mycoplasma, classification of infected cells, and the sample-level infection call against a known contamination level.\",\"quote\":\"samples infected with 5 CFU were called as positive only by the program\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\",\"results_not_usable\"],\"partly_eligible_note\":\"The cell counting part (WRN classifying the number of indicator Vero cells into 1/2/3/>3) targets host cells, not bacteria, and is not eligible.\",\"supporting_quote\":\"In this study, we hypothesized that a mycoplasma detection program incorporating a convolutional neural network (CNN), which is an AI technology [8, 9], could detect, count and evaluate infection with mycoplasma, based on stained DNA images.\",\"quote_page\":2,\"confidence\":\"medium\",\"notes\":\"The reference standard is the known spiked CFU (positive and negative controls). The infected-cell class counts as bacterial under the host-cell rule. The quantitative results (cell counts, per-part test accuracy) are shown only in Figs 1b, 2b and 4-6; the text states only that the calls were correct. The test split is an image-level 8:2 split with no external validation.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R05311\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published online on 23 June 2021, which is after 1 January 2015.\",\"quote\":\"Published online: 23 June 2021\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid and sensitive mycoplasma detection system using image‑based deep learning\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the Journal of Artificial Organs.\",\"quote\":\"Journal of Artificial Organs (2022) 25:50–58\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own CNN-based mycoplasma detection program, so this is a primary study.\",\"quote\":\"We subsequently developed such a program and found that it yields accurate information concerning mycoplasma infections\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Test images (8:2 split) of samples with known spiked CFU were scored for correctness of the positive/negative call, and test accuracy is reported per epoch. The detailed counts and accuracies appear only in figures.\",\"quote\":\"Ratio of images used for training data to those used for test data was 8:2.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Mycoplasma (bacteria) are the target: the program detects mycoplasma, classifies cells as infected, and calls samples mycoplasma-positive or negative against a known CFU inoculum.\",\"quote\":\"the program was able to detect as little as 5 CFU mycoplasma contamination and detect the positive sample correctly\",\"page\":6},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is a DNA-stained fluorescence microscopy image at 400x, in which mycoplasma appear as minute fluorescent spots around the cells.\",\"quote\":\"minute fluorescent spots that appear to surround, but are outside, the cell nucleus\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"U-Net and a modified wide residual network, trained in CNTK, process the images.\",\"quote\":\"In this part, mycoplasma is detected using U-Net.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks are detection of mycoplasma, classification of infected cells, and the sample-level infection call against a known contamination level.\",\"quote\":\"samples infected with 5 CFU were called as positive only by the program\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\",\"results_not_usable\"],\"partly_eligible_note\":\"The cell counting part (WRN classifying the number of indicator Vero cells into 1/2/3/>3) targets host cells, not bacteria, and is not eligible.\",\"supporting_quote\":\"In this study, we hypothesized that a mycoplasma detection program incorporating a convolutional neural network (CNN), which is an AI technology [8, 9], could detect, count and evaluate infection with mycoplasma, based on stained DNA images.\",\"quote_page\":2,\"confidence\":\"medium\",\"notes\":\"The reference standard is the known spiked CFU (positive and negative controls). The infected-cell class counts as bacterial under the host-cell rule. The quantitative results (cell counts, per-part test accuracy) are shown only in Figs 1b, 2b and 4-6; the text states only that the calls were correct. The test split is an image-level 8:2 split with no external validation.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 17686,
+   "output_tokens": 1821,
+   "stop_reason": "end_turn",
+   "latency_s": 16.637,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:57.056+00:00",
+   "finished_at": "2026-12-09T23:11:13.693+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a443c61a52ae0d16",
+   "request_file": "requests/A/R05311.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:13+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01687",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "f642316c66d0990f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01687",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 9 October 2025, after 1 January 2015 and before the search date.",
+    "quote": "Available online 9 October 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this paper, we propose a novel approach to automatically detect bacterial cells and infer the growth rate and growth speed over a time-lapse microscopy (TLM) sequence.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a research paper published in the Elsevier journal Engineering Applications of Artificial Intelligence.",
+    "quote": "Engineering Applications of Artiϧcial Intelligence 162 (2025) 112503",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and train their own light U-Net models (M1–M3) on newly collected time-lapse microscopy data.",
+    "quote": "For experimental purposes, we trained three individual models, all of them trained with different databases.",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation accuracy, recall, precision, F1, AUC and AP are reported on held-out test videos and frames. The test set was separate from the validation set used for hyperparameter tuning.",
+    "quote": "M3 reaches a 96.3% test accuracy.",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are Mycobacterium smegmatis and Mycobacterium tuberculosis cells, and mycobacteria count as bacteria.",
+    "quote": "The TLM videos were obtained from the bacterial growth of two different bacterial species, Mycobacterium smegmatis and Mycobacterium tuberculosis.",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real phase-contrast microscopy frames, in which the bacterial cells are visible, are the input to the network.",
+    "quote": "The input is the original PhC image, and the target is the binary mask.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A U-Net CNN with a described encoder–decoder architecture, implemented in TensorFlow/Keras, processes the images.",
+    "quote": "For the detection of bacterial population, we implemented a CNN ar-chitecture based on the well-known U-Net.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model performs pixel-level segmentation of living bacteria and is scored against manual masks (Msm) and fluorescence-derived masks (Mtb).",
+    "quote": "To evaluate the models, we calculate multiple segmentation metrics.",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Reaching a segmentation accuracy of 96.3%, recall of 78.2%, and precision of 85.5% on Mtb detection for the model trained with a mix of manually and synthetically annotated databases.",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The Mtb ground truth is a pseudo-mask derived from DsRed fluorescence by thresholding, not manual annotation; the Msm ground truth is manual. The test set is an internal held-out split by video (2 videos per species), although the authors call it a 'hold-out cross-validation scheme'. The growth-curve and living/dead comparisons are shown only in figures and assessed visually; the extractable results are the segmentation metrics in Tables 5–7."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01687\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 9 October 2025, after 1 January 2015 and before the search date.\",\"quote\":\"Available online 9 October 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this paper, we propose a novel approach to automatically detect bacterial cells and infer the growth rate and growth speed over a time-lapse microscopy (TLM) sequence.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research paper published in the Elsevier journal Engineering Applications of Artificial Intelligence.\",\"quote\":\"Engineering Applications of Artiϧcial Intelligence 162 (2025) 112503\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and train their own light U-Net models (M1–M3) on newly collected time-lapse microscopy data.\",\"quote\":\"For experimental purposes, we trained three individual models, all of them trained with different databases.\",\"page\":5},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation accuracy, recall, precision, F1, AUC and AP are reported on held-out test videos and frames. The test set was separate from the validation set used for hyperparameter tuning.\",\"quote\":\"M3 reaches a 96.3% test accuracy.\",\"page\":8},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium smegmatis and Mycobacterium tuberculosis cells, and mycobacteria count as bacteria.\",\"quote\":\"The TLM videos were obtained from the bacterial growth of two different bacterial species, Mycobacterium smegmatis and Mycobacterium tuberculosis.\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Real phase-contrast microscopy frames, in which the bacterial cells are visible, are the input to the network.\",\"quote\":\"The input is the original PhC image, and the target is the binary mask.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A U-Net CNN with a described encoder–decoder architecture, implemented in TensorFlow/Keras, processes the images.\",\"quote\":\"For the detection of bacterial population, we implemented a CNN ar-chitecture based on the well-known U-Net.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model performs pixel-level segmentation of living bacteria and is scored against manual masks (Msm) and fluorescence-derived masks (Mtb).\",\"quote\":\"To evaluate the models, we calculate multiple segmentation metrics.\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Reaching a segmentation accuracy of 96.3%, recall of 78.2%, and precision of 85.5% on Mtb detection for the model trained with a mix of manually and synthetically annotated databases.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The Mtb ground truth is a pseudo-mask derived from DsRed fluorescence by thresholding, not manual annotation; the Msm ground truth is manual. The test set is an internal held-out split by video (2 videos per species), although the authors call it a 'hold-out cross-validation scheme'. The growth-curve and living/dead comparisons are shown only in figures and assessed visually; the extractable results are the segmentation metrics in Tables 5–7.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01687\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 9 October 2025, after 1 January 2015 and before the search date.\",\"quote\":\"Available online 9 October 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this paper, we propose a novel approach to automatically detect bacterial cells and infer the growth rate and growth speed over a time-lapse microscopy (TLM) sequence.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research paper published in the Elsevier journal Engineering Applications of Artificial Intelligence.\",\"quote\":\"Engineering Applications of Artiϧcial Intelligence 162 (2025) 112503\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and train their own light U-Net models (M1–M3) on newly collected time-lapse microscopy data.\",\"quote\":\"For experimental purposes, we trained three individual models, all of them trained with different databases.\",\"page\":5},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation accuracy, recall, precision, F1, AUC and AP are reported on held-out test videos and frames. The test set was separate from the validation set used for hyperparameter tuning.\",\"quote\":\"M3 reaches a 96.3% test accuracy.\",\"page\":8},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium smegmatis and Mycobacterium tuberculosis cells, and mycobacteria count as bacteria.\",\"quote\":\"The TLM videos were obtained from the bacterial growth of two different bacterial species, Mycobacterium smegmatis and Mycobacterium tuberculosis.\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Real phase-contrast microscopy frames, in which the bacterial cells are visible, are the input to the network.\",\"quote\":\"The input is the original PhC image, and the target is the binary mask.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A U-Net CNN with a described encoder–decoder architecture, implemented in TensorFlow/Keras, processes the images.\",\"quote\":\"For the detection of bacterial population, we implemented a CNN ar-chitecture based on the well-known U-Net.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model performs pixel-level segmentation of living bacteria and is scored against manual masks (Msm) and fluorescence-derived masks (Mtb).\",\"quote\":\"To evaluate the models, we calculate multiple segmentation metrics.\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Reaching a segmentation accuracy of 96.3%, recall of 78.2%, and precision of 85.5% on Mtb detection for the model trained with a mix of manually and synthetically annotated databases.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The Mtb ground truth is a pseudo-mask derived from DsRed fluorescence by thresholding, not manual annotation; the Msm ground truth is manual. The test set is an internal held-out split by video (2 videos per species), although the authors call it a 'hold-out cross-validation scheme'. The growth-curve and living/dead comparisons are shown only in figures and assessed visually; the extractable results are the segmentation metrics in Tables 5–7.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 29209,
+   "output_tokens": 1615,
+   "stop_reason": "end_turn",
+   "latency_s": 14.383,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:06.456+00:00",
+   "finished_at": "2026-12-09T23:07:20.839+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "f642316c66d0990f",
+   "request_file": "requests/A/R01687.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:20+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

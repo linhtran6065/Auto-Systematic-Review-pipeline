@@ -1,0 +1,115 @@
+{
+ "paper_id": "R04927",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "5fd9f8f5bd3f425d",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04927",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 19 January 2023, within the eligible period.",
+    "quote": "Published: 19 January 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study explored species identification of individual bacteria using large-scale cell-level pathogen MDs and deep learning.",
+    "page": 14
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the journal Cells.",
+    "quote": "Cells 2023, 12, 379.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed BI-Net and evaluated it using a newly expanded species-labelled dataset; the results are not solely from earlier work.",
+    "quote": "we developed an end-to-end bacteria identification network (BI-Net) to automatically extract the biometric features encoded in the MDs.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Separate training and testing partitions were used. Table 2 reports test-set accuracy of 92% and Kappa of 0.92 for BI-Net.",
+    "quote": "we split the database of the common species using a ratio of 7:3 for training and testing",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated species-identification results cover bacterial targets, including K. pneumoniae, A. baumannii and S. marcescens.",
+    "quote": "the recognition accuracy for K. pneumoniae, A. baumannii, and S. marcescens were the lowest among the 15 species, at 88%.",
+    "page": 10
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The eligible BI-Net analysis takes real hyperspectral image datacubes of individual cultured bacteria as input, retaining spatial as well as spectral information.",
+    "quote": "The MDs of individual bacterium fed into the BI-Net were cropped from the original MD.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "BI-Net is explicitly described as using a 3D convolutional neural network to process the bacterial image datacubes.",
+    "quote": "Based on the 3D-CNN, the backbone extracted the spatial–spectral features from the bacteria and fused them into a classifier.",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial species identification is quantitatively evaluated against the dataset's species labels using accuracy, Kappa and confusion matrices.",
+    "quote": "We used the deep learning network BI-Net to identify 15 species of common pathogens, with an overall recognition accuracy of 92%",
+    "page": 10
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The evaluated average spectral-profile classification analysis (85% accuracy, Section 3.2) uses a one-dimensional spectrum rather than an image and fails E6; it will not be extracted. The image-datacube BI-Net analyses are eligible.",
+  "supporting_quote": "We used the deep learning network BI-Net to identify 15 species of common pathogens, with an overall recognition accuracy of 92%",
+  "quote_page": 10,
+  "confidence": "high",
+  "notes": "Evaluation uses internal dataset partitions, not external validation; strain-level or original-image-level separation is not specified. Despite the motivation of avoiding culture, the evaluated images were obtained from pure cultures. Section 3.4.2 refers to 'common pathogens' when reporting the overall result under the uncommon-pathogen heading; the discussion confirms 92% accuracy for both groups."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R04927\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 January 2023, within the eligible period.\",\n      \"quote\": \"Published: 19 January 2023\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study explored species identification of individual bacteria using large-scale cell-level pathogen MDs and deep learning.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Cells.\",\n      \"quote\": \"Cells 2023, 12, 379.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed BI-Net and evaluated it using a newly expanded species-labelled dataset; the results are not solely from earlier work.\",\n      \"quote\": \"we developed an end-to-end bacteria identification network (BI-Net) to automatically extract the biometric features encoded in the MDs.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Separate training and testing partitions were used. Table 2 reports test-set accuracy of 92% and Kappa of 0.92 for BI-Net.\",\n      \"quote\": \"we split the database of the common species using a ratio of 7:3 for training and testing\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated species-identification results cover bacterial targets, including K. pneumoniae, A. baumannii and S. marcescens.\",\n      \"quote\": \"the recognition accuracy for K. pneumoniae, A. baumannii, and S. marcescens were the lowest among the 15 species, at 88%.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible BI-Net analysis takes real hyperspectral image datacubes of individual cultured bacteria as input, retaining spatial as well as spectral information.\",\n      \"quote\": \"The MDs of individual bacterium fed into the BI-Net were cropped from the original MD.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"BI-Net is explicitly described as using a 3D convolutional neural network to process the bacterial image datacubes.\",\n      \"quote\": \"Based on the 3D-CNN, the backbone extracted the spatial–spectral features from the bacteria and fused them into a classifier.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial species identification is quantitatively evaluated against the dataset's species labels using accuracy, Kappa and confusion matrices.\",\n      \"quote\": \"We used the deep learning network BI-Net to identify 15 species of common pathogens, with an overall recognition accuracy of 92%\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The evaluated average spectral-profile classification analysis (85% accuracy, Section 3.2) uses a one-dimensional spectrum rather than an image and fails E6; it will not be extracted. The image-datacube BI-Net analyses are eligible.\",\n  \"supporting_quote\": \"We used the deep learning network BI-Net to identify 15 species of common pathogens, with an overall recognition accuracy of 92%\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation uses internal dataset partitions, not external validation; strain-level or original-image-level separation is not specified. Despite the motivation of avoiding culture, the evaluated images were obtained from pure cultures. Section 3.4.2 refers to 'common pathogens' when reporting the overall result under the uncommon-pathogen heading; the discussion confirms 92% accuracy for both groups.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R04927\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 January 2023, within the eligible period.\",\n      \"quote\": \"Published: 19 January 2023\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study explored species identification of individual bacteria using large-scale cell-level pathogen MDs and deep learning.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Cells.\",\n      \"quote\": \"Cells 2023, 12, 379.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed BI-Net and evaluated it using a newly expanded species-labelled dataset; the results are not solely from earlier work.\",\n      \"quote\": \"we developed an end-to-end bacteria identification network (BI-Net) to automatically extract the biometric features encoded in the MDs.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Separate training and testing partitions were used. Table 2 reports test-set accuracy of 92% and Kappa of 0.92 for BI-Net.\",\n      \"quote\": \"we split the database of the common species using a ratio of 7:3 for training and testing\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated species-identification results cover bacterial targets, including K. pneumoniae, A. baumannii and S. marcescens.\",\n      \"quote\": \"the recognition accuracy for K. pneumoniae, A. baumannii, and S. marcescens were the lowest among the 15 species, at 88%.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible BI-Net analysis takes real hyperspectral image datacubes of individual cultured bacteria as input, retaining spatial as well as spectral information.\",\n      \"quote\": \"The MDs of individual bacterium fed into the BI-Net were cropped from the original MD.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"BI-Net is explicitly described as using a 3D convolutional neural network to process the bacterial image datacubes.\",\n      \"quote\": \"Based on the 3D-CNN, the backbone extracted the spatial–spectral features from the bacteria and fused them into a classifier.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial species identification is quantitatively evaluated against the dataset's species labels using accuracy, Kappa and confusion matrices.\",\n      \"quote\": \"We used the deep learning network BI-Net to identify 15 species of common pathogens, with an overall recognition accuracy of 92%\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The evaluated average spectral-profile classification analysis (85% accuracy, Section 3.2) uses a one-dimensional spectrum rather than an image and fails E6; it will not be extracted. The image-datacube BI-Net analyses are eligible.\",\n  \"supporting_quote\": \"We used the deep learning network BI-Net to identify 15 species of common pathogens, with an overall recognition accuracy of 92%\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation uses internal dataset partitions, not external validation; strain-level or original-image-level separation is not specified. Despite the motivation of avoiding culture, the evaluated images were obtained from pure cultures. Section 3.4.2 refers to 'common pathogens' when reporting the overall result under the uncommon-pathogen heading; the discussion confirms 92% accuracy for both groups.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15028,
+   "output_tokens": 1015,
+   "stop_reason": "end_turn",
+   "latency_s": 10.633,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:54.864+00:00",
+   "finished_at": "2026-12-09T23:09:05.498+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "5fd9f8f5bd3f425d",
+   "request_file": "requests/B/R04927.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:05+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

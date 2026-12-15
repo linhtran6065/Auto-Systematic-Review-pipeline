@@ -1,0 +1,115 @@
+{
+ "paper_id": "R05350",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "75b32c11a7b01c76",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05350",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 14 March 2022, within the eligible period.",
+    "quote": "Published: 14 March 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study compared bacteriology and AI-supported pathology in TBLB to validate the clinical usefulness of AI in supporting the pathological diagnosis of mycobacteriosis.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the journal Diagnostics.",
+    "quote": "Diagnostics 2022, 12, 709. https://doi.org/10.3390/ diagnostics12030709",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed an AFB-detection model using annotated specimens and evaluated AI-assisted pathology on clinical specimens.",
+    "quote": "We used HALO AI (CNN, Dense network) to construct an AI-assisted pathology using WSI annotated on the HALO software",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The methods explicitly identify validation cases not used for training, and quantitative sensitivity and specificity are reported for AI-supported pathology. The reported validation cohort size differs between sections, but non-training evaluation is described.",
+    "quote": "Subsequently, 14 consecutive cases that were not used as training data were selected as validation data",
+    "page": 2
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated targets are acid-fast bacilli, including Mycobacterium tuberculosis and nontuberculous mycobacteria.",
+    "quote": "When limited to TB, AI-supported pathology had significantly better sensitivity com- pared with bacteriological testing using bronchoscopy (86% vs. 29%; p = 0.046).",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes real whole-slide images of Ziehl–Neelsen-stained specimens containing directly visible AFB, rather than inferring infection solely from host-tissue morphology.",
+    "quote": "Subsequently, the WSIs of these patients were comprehensively analyzed using the constructed AI to iden- tify AFB.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "HALO AI is explicitly described as a DenseNet-121 neural network with a custom semantic segmentation head processing image patches.",
+    "quote": "This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet back- bone with the firt max pooling layer removed",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is detecting AFB and classifying specimens as positive or negative after expert review of model annotations. Sensitivity is measured against the final mycobacteriosis diagnosis, not merely an experimental condition.",
+    "quote": "The histopathological and bacteriological examinations sensitivities were compared with the final diagnosis (ground truth)",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "When limited to TB, AI-supported pathology had significantly better sensitivity com- pared with bacteriological testing using bronchoscopy (86% vs. 29%; p = 0.046).",
+  "quote_page": 6,
+  "confidence": "medium",
+  "notes": "Section 2.1 describes 14 non-training validation patients, whereas section 2.4 and the results describe 42 validation patients; the relationship between these cohorts is not explained. Reported diagnostic performance is for AI-supported pathology with consensus human adjudication of predicted AFB, not the standalone network. Although the stated reference standard requires confirmed mycobacteriosis, the results include two strongly suspected but unconfirmed cases among the 16 positives."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05350\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 14 March 2022, within the eligible period.\",\n      \"quote\": \"Published: 14 March 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study compared bacteriology and AI-supported pathology in TBLB to validate the clinical usefulness of AI in supporting the pathological diagnosis of mycobacteriosis.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Diagnostics.\",\n      \"quote\": \"Diagnostics 2022, 12, 709. https://doi.org/10.3390/ diagnostics12030709\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed an AFB-detection model using annotated specimens and evaluated AI-assisted pathology on clinical specimens.\",\n      \"quote\": \"We used HALO AI (CNN, Dense network) to construct an AI-assisted pathology using WSI annotated on the HALO software\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The methods explicitly identify validation cases not used for training, and quantitative sensitivity and specificity are reported for AI-supported pathology. The reported validation cohort size differs between sections, but non-training evaluation is described.\",\n      \"quote\": \"Subsequently, 14 consecutive cases that were not used as training data were selected as validation data\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets are acid-fast bacilli, including Mycobacterium tuberculosis and nontuberculous mycobacteria.\",\n      \"quote\": \"When limited to TB, AI-supported pathology had significantly better sensitivity com- pared with bacteriological testing using bronchoscopy (86% vs. 29%; p = 0.046).\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real whole-slide images of Ziehl–Neelsen-stained specimens containing directly visible AFB, rather than inferring infection solely from host-tissue morphology.\",\n      \"quote\": \"Subsequently, the WSIs of these patients were comprehensively analyzed using the constructed AI to iden- tify AFB.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"HALO AI is explicitly described as a DenseNet-121 neural network with a custom semantic segmentation head processing image patches.\",\n      \"quote\": \"This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet back- bone with the firt max pooling layer removed\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is detecting AFB and classifying specimens as positive or negative after expert review of model annotations. Sensitivity is measured against the final mycobacteriosis diagnosis, not merely an experimental condition.\",\n      \"quote\": \"The histopathological and bacteriological examinations sensitivities were compared with the final diagnosis (ground truth)\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"When limited to TB, AI-supported pathology had significantly better sensitivity com- pared with bacteriological testing using bronchoscopy (86% vs. 29%; p = 0.046).\",\n  \"quote_page\": 6,\n  \"confidence\": \"medium\",\n  \"notes\": \"Section 2.1 describes 14 non-training validation patients, whereas section 2.4 and the results describe 42 validation patients; the relationship between these cohorts is not explained. Reported diagnostic performance is for AI-supported pathology with consensus human adjudication of predicted AFB, not the standalone network. Although the stated reference standard requires confirmed mycobacteriosis, the results include two strongly suspected but unconfirmed cases among the 16 positives.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05350\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 14 March 2022, within the eligible period.\",\n      \"quote\": \"Published: 14 March 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study compared bacteriology and AI-supported pathology in TBLB to validate the clinical usefulness of AI in supporting the pathological diagnosis of mycobacteriosis.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Diagnostics.\",\n      \"quote\": \"Diagnostics 2022, 12, 709. https://doi.org/10.3390/ diagnostics12030709\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed an AFB-detection model using annotated specimens and evaluated AI-assisted pathology on clinical specimens.\",\n      \"quote\": \"We used HALO AI (CNN, Dense network) to construct an AI-assisted pathology using WSI annotated on the HALO software\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The methods explicitly identify validation cases not used for training, and quantitative sensitivity and specificity are reported for AI-supported pathology. The reported validation cohort size differs between sections, but non-training evaluation is described.\",\n      \"quote\": \"Subsequently, 14 consecutive cases that were not used as training data were selected as validation data\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets are acid-fast bacilli, including Mycobacterium tuberculosis and nontuberculous mycobacteria.\",\n      \"quote\": \"When limited to TB, AI-supported pathology had significantly better sensitivity com- pared with bacteriological testing using bronchoscopy (86% vs. 29%; p = 0.046).\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real whole-slide images of Ziehl–Neelsen-stained specimens containing directly visible AFB, rather than inferring infection solely from host-tissue morphology.\",\n      \"quote\": \"Subsequently, the WSIs of these patients were comprehensively analyzed using the constructed AI to iden- tify AFB.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"HALO AI is explicitly described as a DenseNet-121 neural network with a custom semantic segmentation head processing image patches.\",\n      \"quote\": \"This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet back- bone with the firt max pooling layer removed\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is detecting AFB and classifying specimens as positive or negative after expert review of model annotations. Sensitivity is measured against the final mycobacteriosis diagnosis, not merely an experimental condition.\",\n      \"quote\": \"The histopathological and bacteriological examinations sensitivities were compared with the final diagnosis (ground truth)\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"When limited to TB, AI-supported pathology had significantly better sensitivity com- pared with bacteriological testing using bronchoscopy (86% vs. 29%; p = 0.046).\",\n  \"quote_page\": 6,\n  \"confidence\": \"medium\",\n  \"notes\": \"Section 2.1 describes 14 non-training validation patients, whereas section 2.4 and the results describe 42 validation patients; the relationship between these cohorts is not explained. Reported diagnostic performance is for AI-supported pathology with consensus human adjudication of predicted AFB, not the standalone network. Although the stated reference standard requires confirmed mycobacteriosis, the results include two strongly suspected but unconfirmed cases among the 16 positives.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 13168,
+   "output_tokens": 1058,
+   "stop_reason": "end_turn",
+   "latency_s": 10.33,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:21.226+00:00",
+   "finished_at": "2026-12-09T23:09:31.556+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "75b32c11a7b01c76",
+   "request_file": "requests/B/R05350.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:31+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

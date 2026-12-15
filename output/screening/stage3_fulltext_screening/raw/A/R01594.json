@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01594",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "5dec7af23fea2570",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01594",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 10 March 2026, which is within 2015 to 13 October 2026.",
+    "quote": "Published: 10 March 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A Hybrid MIL Architecture for Multi-Class Classification of Bacterial Microscopic Images",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in the MDPI journal Computers, with editors and received, accepted and published dates.",
+    "quote": "Licensee MDPI, Basel, Switzerland.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop a new hybrid model and evaluate it against baseline models on their own data.",
+    "quote": "In this paper, we propose a hybrid architecture for multi-class classification of bacterial microscopic images",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy, balanced accuracy, Macro-F1 and MCC are reported on a held-out internal test set, which was not used for training or tuning, and on an external test set.",
+    "quote": "the test set serves as an independent set for final evaluation, not involved in training, hyperparameter tuning, or engineering debugging",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are 33 bacterial taxa, e.g. Clostridium perfringens, Neisseria gonorrhoeae and Lactobacillus species.",
+    "quote": "The dataset consists of 2034 images representing 33 taxa",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is real microscopic images of bacteria, in which cells and their morphology are visible; the RGB image is fed to a CNN backbone.",
+    "quote": "the image is passed through a convolutional backbone to form a spatial feature map",
+    "page": 15
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the images: an EfficientNet-B0 backbone with MIL attention, plus ResNet50, DenseNet121, ConvNeXt and Swin. The classical ML models are comparators only.",
+    "quote": "processed by the convolutional feature extractor EfficientNet-B0",
+    "page": 15
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying bacterial images into species/taxa against dataset labels, with test-set metrics reported.",
+    "quote": "Novel_HybridMIL test_internal 205 Yes 0.965854",
+    "page": 18
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Novel_HybridMIL achieves Macro-F1 = 0.71 and accuracy = 0.73 on the test set, outperforming classic ML baselines",
+  "quote_page": 32,
+  "confidence": "high",
+  "notes": "The paper's numbers are internally inconsistent, so extractors should check them. The test-set size is given as 241 in the methods but as 205 in Table 1. The external test set (n = 14,931) has no stated source. The conclusions report test Macro-F1 = 0.71 and accuracy = 0.73, which match neither the internal (~0.96) nor the external (0.25-0.61) values in Tables 1 and 2. The two tables also disagree on the external Macro-F1 for Novel_HybridMIL (0.611913 vs 0.253419)."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01594\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 10 March 2026, which is within 2015 to 13 October 2026.\",\"quote\":\"Published: 10 March 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A Hybrid MIL Architecture for Multi-Class Classification of Bacterial Microscopic Images\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the MDPI journal Computers, with editors and received, accepted and published dates.\",\"quote\":\"Licensee MDPI, Basel, Switzerland.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop a new hybrid model and evaluate it against baseline models on their own data.\",\"quote\":\"In this paper, we propose a hybrid architecture for multi-class classification of bacterial microscopic images\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, balanced accuracy, Macro-F1 and MCC are reported on a held-out internal test set, which was not used for training or tuning, and on an external test set.\",\"quote\":\"the test set serves as an independent set for final evaluation, not involved in training, hyperparameter tuning, or engineering debugging\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are 33 bacterial taxa, e.g. Clostridium perfringens, Neisseria gonorrhoeae and Lactobacillus species.\",\"quote\":\"The dataset consists of 2034 images representing 33 taxa\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real microscopic images of bacteria, in which cells and their morphology are visible; the RGB image is fed to a CNN backbone.\",\"quote\":\"the image is passed through a convolutional backbone to form a spatial feature map\",\"page\":15},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: an EfficientNet-B0 backbone with MIL attention, plus ResNet50, DenseNet121, ConvNeXt and Swin. The classical ML models are comparators only.\",\"quote\":\"processed by the convolutional feature extractor EfficientNet-B0\",\"page\":15},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying bacterial images into species/taxa against dataset labels, with test-set metrics reported.\",\"quote\":\"Novel_HybridMIL test_internal 205 Yes 0.965854\",\"page\":18}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Novel_HybridMIL achieves Macro-F1 = 0.71 and accuracy = 0.73 on the test set, outperforming classic ML baselines\",\"quote_page\":32,\"confidence\":\"high\",\"notes\":\"The paper's numbers are internally inconsistent, so extractors should check them. The test-set size is given as 241 in the methods but as 205 in Table 1. The external test set (n = 14,931) has no stated source. The conclusions report test Macro-F1 = 0.71 and accuracy = 0.73, which match neither the internal (~0.96) nor the external (0.25-0.61) values in Tables 1 and 2. The two tables also disagree on the external Macro-F1 for Novel_HybridMIL (0.611913 vs 0.253419).\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01594\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 10 March 2026, which is within 2015 to 13 October 2026.\",\"quote\":\"Published: 10 March 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A Hybrid MIL Architecture for Multi-Class Classification of Bacterial Microscopic Images\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the MDPI journal Computers, with editors and received, accepted and published dates.\",\"quote\":\"Licensee MDPI, Basel, Switzerland.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop a new hybrid model and evaluate it against baseline models on their own data.\",\"quote\":\"In this paper, we propose a hybrid architecture for multi-class classification of bacterial microscopic images\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, balanced accuracy, Macro-F1 and MCC are reported on a held-out internal test set, which was not used for training or tuning, and on an external test set.\",\"quote\":\"the test set serves as an independent set for final evaluation, not involved in training, hyperparameter tuning, or engineering debugging\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are 33 bacterial taxa, e.g. Clostridium perfringens, Neisseria gonorrhoeae and Lactobacillus species.\",\"quote\":\"The dataset consists of 2034 images representing 33 taxa\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real microscopic images of bacteria, in which cells and their morphology are visible; the RGB image is fed to a CNN backbone.\",\"quote\":\"the image is passed through a convolutional backbone to form a spatial feature map\",\"page\":15},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: an EfficientNet-B0 backbone with MIL attention, plus ResNet50, DenseNet121, ConvNeXt and Swin. The classical ML models are comparators only.\",\"quote\":\"processed by the convolutional feature extractor EfficientNet-B0\",\"page\":15},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying bacterial images into species/taxa against dataset labels, with test-set metrics reported.\",\"quote\":\"Novel_HybridMIL test_internal 205 Yes 0.965854\",\"page\":18}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Novel_HybridMIL achieves Macro-F1 = 0.71 and accuracy = 0.73 on the test set, outperforming classic ML baselines\",\"quote_page\":32,\"confidence\":\"high\",\"notes\":\"The paper's numbers are internally inconsistent, so extractors should check them. The test-set size is given as 241 in the methods but as 205 in Table 1. The external test set (n = 14,931) has no stated source. The conclusions report test Macro-F1 = 0.71 and accuracy = 0.73, which match neither the internal (~0.96) nor the external (0.25-0.61) values in Tables 1 and 2. The two tables also disagree on the external Macro-F1 for Novel_HybridMIL (0.611913 vs 0.253419).\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 41047,
+   "output_tokens": 1637,
+   "stop_reason": "end_turn",
+   "latency_s": 15.732,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:53.940+00:00",
+   "finished_at": "2026-12-09T23:07:09.672+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "5dec7af23fea2570",
+   "request_file": "requests/A/R01594.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:09+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

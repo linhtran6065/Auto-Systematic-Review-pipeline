@@ -1,0 +1,113 @@
+{
+ "paper_id": "R04217",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "7cb17b87c2463f9f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04217",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is published in 2023, within the eligible date range.",
+    "quote": "COMMUNICATIONS BIOLOGY | (2023) 6:1164",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text, including methods and results, is in English.",
+    "quote": "To segment cells from micrographs, a Mask R-CNN model was built on a ResNet50 backbone",
+    "page": 4
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Communications Biology, with explicit confirmation of peer review.",
+    "quote": "Peer review information Communications Biology thanks Yang Zhang and the other, anonymous, reviewer(s) for their contribution to the peer review of this work.",
+    "page": 12
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated original neural-network segmentation and phenotype-classification models using experimental bacterial images.",
+    "quote": "To classify the phenotypes, we designed a 2-stage deep-learning pipeline",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The segmentation model was quantitatively evaluated against manually curated ground truth in a holdout experiment, reporting 70% mAP at IoU 0.5. Although model selection also used holdout classification accuracy, evaluation was not restricted to parameter-fitting data.",
+    "quote": "Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated segmentation targets are E. coli cells, including treated and untreated MG1655 cells.",
+    "quote": "we characterised the untreated cellular phenotype of lab reference E. coli strain MG1655",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes real fluorescence micrographs in which stained bacterial cells are visible, rather than extracted numerical features.",
+    "quote": "a Mask-Region based Convolutional Neural Network (RCNN) model^{37} segments individual cells from whole micrographs using the image generated using NR stain.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A Mask R-CNN with a ResNet50 backbone processes the bacterial images; DenseNet121 additionally classifies cell phenotypes.",
+    "quote": "a Mask R-CNN model was built on a ResNet50 backbone, and trained for a 2-class segmentation task",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial cell segmentation/detection is quantitatively evaluated against manual annotations, independently satisfying the eligible-task criterion. The study also evaluates bacterial susceptibility phenotype classification.",
+    "quote": "We achieved a mean Average Precision (mAP) of 70 % at the standard IoU threshold of 0.5",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The bacterial segmentation/detection analysis independently meets E5–E8. Despite being described as segmentation performance, the methods specify bounding-box IoU for its precision-recall evaluation. The initial approach called 'cross-validation' is a random train/validation/test split; a separate experiment-level six-fold evaluation is also reported. Pages 4–5 state that holdout data were not used for hyperparameter optimisation, but page 9 says the best pipeline was selected using holdout test classification accuracy; this affects interpretation of robustness, not eligibility. Clinical-isolate identifiers and MIC values are inconsistent across the dose-response text and figure captions and should be checked during extraction."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R04217\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is published in 2023, within the eligible date range.\",\n      \"quote\": \"COMMUNICATIONS BIOLOGY | (2023) 6:1164\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"To segment cells from micrographs, a Mask R-CNN model was built on a ResNet50 backbone\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Communications Biology, with explicit confirmation of peer review.\",\n      \"quote\": \"Peer review information Communications Biology thanks Yang Zhang and the other, anonymous, reviewer(s) for their contribution to the peer review of this work.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated original neural-network segmentation and phenotype-classification models using experimental bacterial images.\",\n      \"quote\": \"To classify the phenotypes, we designed a 2-stage deep-learning pipeline\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The segmentation model was quantitatively evaluated against manually curated ground truth in a holdout experiment, reporting 70% mAP at IoU 0.5. Although model selection also used holdout classification accuracy, evaluation was not restricted to parameter-fitting data.\",\n      \"quote\": \"Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation targets are E. coli cells, including treated and untreated MG1655 cells.\",\n      \"quote\": \"we characterised the untreated cellular phenotype of lab reference E. coli strain MG1655\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real fluorescence micrographs in which stained bacterial cells are visible, rather than extracted numerical features.\",\n      \"quote\": \"a Mask-Region based Convolutional Neural Network (RCNN) model^{37} segments individual cells from whole micrographs using the image generated using NR stain.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A Mask R-CNN with a ResNet50 backbone processes the bacterial images; DenseNet121 additionally classifies cell phenotypes.\",\n      \"quote\": \"a Mask R-CNN model was built on a ResNet50 backbone, and trained for a 2-class segmentation task\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial cell segmentation/detection is quantitatively evaluated against manual annotations, independently satisfying the eligible-task criterion. The study also evaluates bacterial susceptibility phenotype classification.\",\n      \"quote\": \"We achieved a mean Average Precision (mAP) of 70 % at the standard IoU threshold of 0.5\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"The bacterial segmentation/detection analysis independently meets E5–E8. Despite being described as segmentation performance, the methods specify bounding-box IoU for its precision-recall evaluation. The initial approach called 'cross-validation' is a random train/validation/test split; a separate experiment-level six-fold evaluation is also reported. Pages 4–5 state that holdout data were not used for hyperparameter optimisation, but page 9 says the best pipeline was selected using holdout test classification accuracy; this affects interpretation of robustness, not eligibility. Clinical-isolate identifiers and MIC values are inconsistent across the dose-response text and figure captions and should be checked during extraction.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R04217\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is published in 2023, within the eligible date range.\",\n      \"quote\": \"COMMUNICATIONS BIOLOGY | (2023) 6:1164\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"To segment cells from micrographs, a Mask R-CNN model was built on a ResNet50 backbone\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Communications Biology, with explicit confirmation of peer review.\",\n      \"quote\": \"Peer review information Communications Biology thanks Yang Zhang and the other, anonymous, reviewer(s) for their contribution to the peer review of this work.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated original neural-network segmentation and phenotype-classification models using experimental bacterial images.\",\n      \"quote\": \"To classify the phenotypes, we designed a 2-stage deep-learning pipeline\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The segmentation model was quantitatively evaluated against manually curated ground truth in a holdout experiment, reporting 70% mAP at IoU 0.5. Although model selection also used holdout classification accuracy, evaluation was not restricted to parameter-fitting data.\",\n      \"quote\": \"Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated segmentation targets are E. coli cells, including treated and untreated MG1655 cells.\",\n      \"quote\": \"we characterised the untreated cellular phenotype of lab reference E. coli strain MG1655\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real fluorescence micrographs in which stained bacterial cells are visible, rather than extracted numerical features.\",\n      \"quote\": \"a Mask-Region based Convolutional Neural Network (RCNN) model^{37} segments individual cells from whole micrographs using the image generated using NR stain.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A Mask R-CNN with a ResNet50 backbone processes the bacterial images; DenseNet121 additionally classifies cell phenotypes.\",\n      \"quote\": \"a Mask R-CNN model was built on a ResNet50 backbone, and trained for a 2-class segmentation task\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial cell segmentation/detection is quantitatively evaluated against manual annotations, independently satisfying the eligible-task criterion. The study also evaluates bacterial susceptibility phenotype classification.\",\n      \"quote\": \"We achieved a mean Average Precision (mAP) of 70 % at the standard IoU threshold of 0.5\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"The bacterial segmentation/detection analysis independently meets E5–E8. Despite being described as segmentation performance, the methods specify bounding-box IoU for its precision-recall evaluation. The initial approach called 'cross-validation' is a random train/validation/test split; a separate experiment-level six-fold evaluation is also reported. Pages 4–5 state that holdout data were not used for hyperparameter optimisation, but page 9 says the best pipeline was selected using holdout test classification accuracy; this affects interpretation of robustness, not eligibility. Clinical-isolate identifiers and MIC values are inconsistent across the dose-response text and figure captions and should be checked during extraction.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 22128,
+   "output_tokens": 1054,
+   "stop_reason": "end_turn",
+   "latency_s": 10.679,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:28.840+00:00",
+   "finished_at": "2026-12-09T23:08:39.519+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7cb17b87c2463f9f",
+   "request_file": "requests/B/R04217.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:39+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

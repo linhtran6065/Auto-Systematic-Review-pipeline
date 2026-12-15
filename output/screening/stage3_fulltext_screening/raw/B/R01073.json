@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01073",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "4a5e7c8b9365e99e",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01073",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "Published online on 31 August 2026, within the eligible publication window.",
+    "quote": "Published online: 31 August 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this section, we describe the methodology for automatically classifying bacteria from micrographs",
+    "page": 4
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Pattern Analysis and Applications.",
+    "quote": "ORIGINAL ARTICLE Pattern Analysis and Applications (2026) 29:183",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own deep and hybrid models using annotated bacterial microscopy data.",
+    "quote": "We trained multitask convolutional models using a shared visual representation and two prediction heads",
+    "page": 7
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Deep and hybrid classification performance was measured quantitatively on held-out test ROIs, including an original-image-controlled partition. Accuracy and F1 results are available numerically in Table 5.",
+    "quote": "The classifiers were fitted on the training subset, monitored on the validation subset, and evaluated on the test subset.",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated targets include six bacterial morphology classes and bacterial Gram status.",
+    "quote": "For the Gram task, two classes were evaluated, corresponding to Gram-positive and Gram-negative bacteria.",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Models received RGB image crops from real Gram-stained micrographs, with annotated ROIs covering visible bacterial cells, clusters or arrangements. Test images were resized and converted to tensors rather than reduced to handcrafted measurements for the deep models.",
+    "quote": "ROIs were loaded in RGB format, resized to IMG_SIZE = 224 pixels, and converted into tensors using torchvision transformations.",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "EfficientNet-B0 and MobileNet convolutional networks processed ROI images, both directly for classification and as components of hybrid classifiers.",
+    "quote": "The deep models included EfficientNet-B0 and MobileNet, which were selected because they are compact convolutional architectures",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial morphology classification was evaluated against manual annotations reviewed by microbiology experts. EfficientNet-B0 achieved test accuracy 0.9818 and macro-F1 0.9520.",
+    "quote": "Deep-only EfficientNet-B0 0.9818 0.9697 0.9520 0.9823",
+    "page": 10
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Among the evaluated approaches, the best Macro-F1 performance was achieved by Hybrid-emb, with a value of 0.9586",
+  "quote_page": 10,
+  "confidence": "high",
+  "notes": "Evaluation is internal, not external; the study explicitly compares original-image-controlled and potentially leaky ROI-level partitions. The handcrafted-only logistic regression model is a classical comparator. Page 11 calls MobileNet the best deep model by macro-F1, whereas Table 5 reports a slightly higher macro-F1 for EfficientNet-B0; this inconsistency does not affect eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01073\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"Published online on 31 August 2026, within the eligible publication window.\",\n      \"quote\": \"Published online: 31 August 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this section, we describe the methodology for automatically classifying bacteria from micrographs\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Pattern Analysis and Applications.\",\n      \"quote\": \"ORIGINAL ARTICLE Pattern Analysis and Applications (2026) 29:183\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own deep and hybrid models using annotated bacterial microscopy data.\",\n      \"quote\": \"We trained multitask convolutional models using a shared visual representation and two prediction heads\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Deep and hybrid classification performance was measured quantitatively on held-out test ROIs, including an original-image-controlled partition. Accuracy and F1 results are available numerically in Table 5.\",\n      \"quote\": \"The classifiers were fitted on the training subset, monitored on the validation subset, and evaluated on the test subset.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets include six bacterial morphology classes and bacterial Gram status.\",\n      \"quote\": \"For the Gram task, two classes were evaluated, corresponding to Gram-positive and Gram-negative bacteria.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Models received RGB image crops from real Gram-stained micrographs, with annotated ROIs covering visible bacterial cells, clusters or arrangements. Test images were resized and converted to tensors rather than reduced to handcrafted measurements for the deep models.\",\n      \"quote\": \"ROIs were loaded in RGB format, resized to IMG_SIZE = 224 pixels, and converted into tensors using torchvision transformations.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"EfficientNet-B0 and MobileNet convolutional networks processed ROI images, both directly for classification and as components of hybrid classifiers.\",\n      \"quote\": \"The deep models included EfficientNet-B0 and MobileNet, which were selected because they are compact convolutional architectures\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphology classification was evaluated against manual annotations reviewed by microbiology experts. EfficientNet-B0 achieved test accuracy 0.9818 and macro-F1 0.9520.\",\n      \"quote\": \"Deep-only EfficientNet-B0 0.9818 0.9697 0.9520 0.9823\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Among the evaluated approaches, the best Macro-F1 performance was achieved by Hybrid-emb, with a value of 0.9586\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation is internal, not external; the study explicitly compares original-image-controlled and potentially leaky ROI-level partitions. The handcrafted-only logistic regression model is a classical comparator. Page 11 calls MobileNet the best deep model by macro-F1, whereas Table 5 reports a slightly higher macro-F1 for EfficientNet-B0; this inconsistency does not affect eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01073\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"Published online on 31 August 2026, within the eligible publication window.\",\n      \"quote\": \"Published online: 31 August 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this section, we describe the methodology for automatically classifying bacteria from micrographs\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Pattern Analysis and Applications.\",\n      \"quote\": \"ORIGINAL ARTICLE Pattern Analysis and Applications (2026) 29:183\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own deep and hybrid models using annotated bacterial microscopy data.\",\n      \"quote\": \"We trained multitask convolutional models using a shared visual representation and two prediction heads\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Deep and hybrid classification performance was measured quantitatively on held-out test ROIs, including an original-image-controlled partition. Accuracy and F1 results are available numerically in Table 5.\",\n      \"quote\": \"The classifiers were fitted on the training subset, monitored on the validation subset, and evaluated on the test subset.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets include six bacterial morphology classes and bacterial Gram status.\",\n      \"quote\": \"For the Gram task, two classes were evaluated, corresponding to Gram-positive and Gram-negative bacteria.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Models received RGB image crops from real Gram-stained micrographs, with annotated ROIs covering visible bacterial cells, clusters or arrangements. Test images were resized and converted to tensors rather than reduced to handcrafted measurements for the deep models.\",\n      \"quote\": \"ROIs were loaded in RGB format, resized to IMG_SIZE = 224 pixels, and converted into tensors using torchvision transformations.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"EfficientNet-B0 and MobileNet convolutional networks processed ROI images, both directly for classification and as components of hybrid classifiers.\",\n      \"quote\": \"The deep models included EfficientNet-B0 and MobileNet, which were selected because they are compact convolutional architectures\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphology classification was evaluated against manual annotations reviewed by microbiology experts. EfficientNet-B0 achieved test accuracy 0.9818 and macro-F1 0.9520.\",\n      \"quote\": \"Deep-only EfficientNet-B0 0.9818 0.9697 0.9520 0.9823\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Among the evaluated approaches, the best Macro-F1 performance was achieved by Hybrid-emb, with a value of 0.9586\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation is internal, not external; the study explicitly compares original-image-controlled and potentially leaky ROI-level partitions. The handcrafted-only logistic regression model is a classical comparator. Page 11 calls MobileNet the best deep model by macro-F1, whereas Table 5 reports a slightly higher macro-F1 for EfficientNet-B0; this inconsistency does not affect eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 22566,
+   "output_tokens": 973,
+   "stop_reason": "end_turn",
+   "latency_s": 9.376,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:53.986+00:00",
+   "finished_at": "2026-12-09T23:06:03.362+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "4a5e7c8b9365e99e",
+   "request_file": "requests/B/R01073.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:03+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

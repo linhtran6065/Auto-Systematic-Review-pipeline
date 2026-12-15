@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01683",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "ef7f812672e8e9e4",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01683",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The journal citation and copyright identify 2025 as the publication year, within the eligible period.",
+    "quote": "Sci Rep (2025).",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A classifier was developed to predict the presence of microbial cells",
+    "page": 15
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Scientific Reports, supplied as an article-in-press accepted manuscript; this publication status is eligible.",
+    "quote": "Deep learning for microbial life detection in deep subseafloor samples: objective cell recognition. Sci Rep (2025).",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own classifier using newly annotated microscopy data.",
+    "quote": "We developed a novel deep learning-based classifier for coarse-pixel microbial image classification.",
+    "page": 31
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The classifier was quantitatively evaluated against annotations on reserved test data, with 94.1% accuracy reported. These are test-set results, distinct from the validation data used for early stopping.",
+    "quote": "The trained classifier achieved 94.1% accuracy on annotated test data",
+    "page": 23
+   },
+   {
+    "code": "E5",
+    "answer": "no",
+    "reason": "not determinable from the report whether the evaluated microbial-cell class contains bacteria. The report identifies targets only as microbial cells, single cells or multiple cells, without specifying a bacterial taxon or confirming bacterial membership of the evaluated population.",
+    "quote": "",
+    "page": null
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real fluorescence microscopy crops showing the target microbial cells are supplied directly as RGB pixels to the classifier, rather than only numerical features. Whether these cells include bacteria is the separate unresolved population issue under E5.",
+    "quote": "The model accepts 48×48-pixel RGB images, extracting features via deep convolutional layers and residual blocks.",
+    "page": 16
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The image classifier is explicitly a ResNet-18 convolutional neural network.",
+    "quote": "The classified architecture was ResNet-18, a convolutional neural network with 18 layers and shortcut connections",
+    "page": 15
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is cell-versus-non-cell classification against human annotations, an eligible organism-analysis task rather than image enhancement or prediction of an external condition. Bacterial membership remains unconfirmed under E5.",
+    "quote": "The classifier performed better on cell images (2,155/2,201, 98.0% correct) than on non-cellular particle images (665/795, 83.6% correct).",
+    "page": 24
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E5",
+  "flags": [
+   "not_determinable"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "",
+  "quote_page": null,
+  "confidence": "medium",
+  "notes": "Near-miss population exclusion: the sediment origin, small cell size and general microbial terminology do not explicitly establish a bacterial evaluated target. The technical image, network and classification requirements are otherwise demonstrated. The report does not direct the reader to supplementary material for taxonomic identification of the evaluated cells."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01683\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal citation and copyright identify 2025 as the publication year, within the eligible period.\",\n      \"quote\": \"Sci Rep (2025).\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"A classifier was developed to predict the presence of microbial cells\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Scientific Reports, supplied as an article-in-press accepted manuscript; this publication status is eligible.\",\n      \"quote\": \"Deep learning for microbial life detection in deep subseafloor samples: objective cell recognition. Sci Rep (2025).\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own classifier using newly annotated microscopy data.\",\n      \"quote\": \"We developed a novel deep learning-based classifier for coarse-pixel microbial image classification.\",\n      \"page\": 31\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classifier was quantitatively evaluated against annotations on reserved test data, with 94.1% accuracy reported. These are test-set results, distinct from the validation data used for early stopping.\",\n      \"quote\": \"The trained classifier achieved 94.1% accuracy on annotated test data\",\n      \"page\": 23\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"no\",\n      \"reason\": \"not determinable from the report whether the evaluated microbial-cell class contains bacteria. The report identifies targets only as microbial cells, single cells or multiple cells, without specifying a bacterial taxon or confirming bacterial membership of the evaluated population.\",\n      \"quote\": \"\",\n      \"page\": null\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy crops showing the target microbial cells are supplied directly as RGB pixels to the classifier, rather than only numerical features. Whether these cells include bacteria is the separate unresolved population issue under E5.\",\n      \"quote\": \"The model accepts 48×48-pixel RGB images, extracting features via deep convolutional layers and residual blocks.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image classifier is explicitly a ResNet-18 convolutional neural network.\",\n      \"quote\": \"The classified architecture was ResNet-18, a convolutional neural network with 18 layers and shortcut connections\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is cell-versus-non-cell classification against human annotations, an eligible organism-analysis task rather than image enhancement or prediction of an external condition. Bacterial membership remains unconfirmed under E5.\",\n      \"quote\": \"The classifier performed better on cell images (2,155/2,201, 98.0% correct) than on non-cellular particle images (665/795, 83.6% correct).\",\n      \"page\": 24\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E5\",\n  \"flags\": [\n    \"not_determinable\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"\",\n  \"quote_page\": null,\n  \"confidence\": \"medium\",\n  \"notes\": \"Near-miss population exclusion: the sediment origin, small cell size and general microbial terminology do not explicitly establish a bacterial evaluated target. The technical image, network and classification requirements are otherwise demonstrated. The report does not direct the reader to supplementary material for taxonomic identification of the evaluated cells.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01683\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal citation and copyright identify 2025 as the publication year, within the eligible period.\",\n      \"quote\": \"Sci Rep (2025).\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"A classifier was developed to predict the presence of microbial cells\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Scientific Reports, supplied as an article-in-press accepted manuscript; this publication status is eligible.\",\n      \"quote\": \"Deep learning for microbial life detection in deep subseafloor samples: objective cell recognition. Sci Rep (2025).\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own classifier using newly annotated microscopy data.\",\n      \"quote\": \"We developed a novel deep learning-based classifier for coarse-pixel microbial image classification.\",\n      \"page\": 31\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classifier was quantitatively evaluated against annotations on reserved test data, with 94.1% accuracy reported. These are test-set results, distinct from the validation data used for early stopping.\",\n      \"quote\": \"The trained classifier achieved 94.1% accuracy on annotated test data\",\n      \"page\": 23\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"no\",\n      \"reason\": \"not determinable from the report whether the evaluated microbial-cell class contains bacteria. The report identifies targets only as microbial cells, single cells or multiple cells, without specifying a bacterial taxon or confirming bacterial membership of the evaluated population.\",\n      \"quote\": \"\",\n      \"page\": null\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy crops showing the target microbial cells are supplied directly as RGB pixels to the classifier, rather than only numerical features. Whether these cells include bacteria is the separate unresolved population issue under E5.\",\n      \"quote\": \"The model accepts 48×48-pixel RGB images, extracting features via deep convolutional layers and residual blocks.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image classifier is explicitly a ResNet-18 convolutional neural network.\",\n      \"quote\": \"The classified architecture was ResNet-18, a convolutional neural network with 18 layers and shortcut connections\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is cell-versus-non-cell classification against human annotations, an eligible organism-analysis task rather than image enhancement or prediction of an external condition. Bacterial membership remains unconfirmed under E5.\",\n      \"quote\": \"The classifier performed better on cell images (2,155/2,201, 98.0% correct) than on non-cellular particle images (665/795, 83.6% correct).\",\n      \"page\": 24\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E5\",\n  \"flags\": [\n    \"not_determinable\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"\",\n  \"quote_page\": null,\n  \"confidence\": \"medium\",\n  \"notes\": \"Near-miss population exclusion: the sediment origin, small cell size and general microbial terminology do not explicitly establish a bacterial evaluated target. The technical image, network and classification requirements are otherwise demonstrated. The report does not direct the reader to supplementary material for taxonomic identification of the evaluated cells.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 16578,
+   "output_tokens": 1127,
+   "stop_reason": "end_turn",
+   "latency_s": 15.206,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:27.386+00:00",
+   "finished_at": "2026-12-09T23:06:42.592+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "ef7f812672e8e9e4",
+   "request_file": "requests/B/R01683.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:42+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

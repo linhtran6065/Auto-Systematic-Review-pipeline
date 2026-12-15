@@ -1,0 +1,230 @@
+# Settings for the Auto Systematic Review pipeline.
+# - All code loads its settings from this file (through settings_loader.py and review_settings.py); nothing is hard-coded twice.
+# - Paths are relative to this pipeline folder ("Auto Systematic Review pipeline"); run everything from inside it.
+#   Inputs are read from input/ (never changed); all outputs go to output/.
+# - The criteria, the extraction fields and the output schemas live next to this file (helpers/), one file each; the
+#   prompts are in input/prompts/ (see the sections below).
+# - API keys are NEVER written here: each reviewer names an environment variable (api_key_env), filled from the local .env file.
+# - Word lists are matched without regard to upper/lower case.
+# - After editing this file, restart the notebook kernel (settings are read when the scripts are imported).
+
+[paths]
+pdf_dir             = "input/pdfs"                  # stage 3 input: one PDF per paper, named <PaperID>.pdf (read-only); the command line can name another folder (--pdf-dir)
+records_csv = "input/records.csv"  # optional bibliographic records: only the ID, title, DOI and journal columns are read (to confirm each PDF is the right paper); if the file does not exist, those checks are skipped
+output_dir  = "output"                      # everything the pipeline creates goes under this folder (screening's command line can name another one: --out)
+text_dir    = "output/screening/01_text"    # stage 3, step 1 output: <PaperID>.json (machine) + <PaperID>.md (human)
+qa_dir      = "output/screening/01_qa"      # stage 3, step 1 output: qa_report.csv / qa_report.xlsx
+search_dir     = "output/stage1_search"             # stage 1 output (stub): records found by the search
+tiab_dir       = "output/stage2_tiab_screening"     # stage 2 output (stub): title/abstract screening sheets
+screening_dir  = "output/screening/stage3_fulltext_screening"  # stage 3 output: reviewer sheets, merged sheet for the human check, final decisions, included PDFs
+extraction_dir = "output/extraction"                # stage 4 output, one folder per step (0_conversion ... 4_final); a paper set's runs (main.py --set <set>) go to output/<set>/
+log_dir        = "output/screening/logs"            # stage 3 logs: every AI call (api_calls.jsonl) and every other pipeline event (run_events.jsonl); stage 4 logs its calls in its step folders
+
+[records]
+id_column      = "Record_ID"   # column with the record ID (= the PDF file name without .pdf)
+title_column   = "Title"       # used to confirm that each PDF is the right paper
+doi_column     = "DOI"         # used to confirm the PDF is the published version ("" = skip this check)
+journal_column = "Journal"     # if the DOI is not printed, the journal name on the first pages is weaker evidence ("" = skip)
+
+[conversion]
+# Changing any setting in this section, the converter version, or a PDF file makes convert_folder() redo the affected papers.
+converter_version = "1.8"    # bump when pdf_to_text.py changes, so every output can be traced to the code that made it
+
+# How to read the PDF's "ActualText" (replacement text that some PDFs attach, e.g. to hyphenated words). In some PDFs
+# PyMuPDF's normal reading then drops whole paragraphs. "auto" = read each page both ways and use the one with clearly
+# more words; "use" = PyMuPDF's normal reading; "ignore" = always read the printed characters.
+actualtext = "auto"
+
+# Text changes (the text is otherwise exactly the PDF's text layer)
+mark_superscripts           = true   # text the PDF marks as superscript -> ^{...}: "10^{6}", "EfficientDet-D2^{55}" (otherwise it merges: "106", "EfficientDet-D255")
+superscript_max_size        = 0.85   # ... only if its font is at most this times the size of the text it is compared with (text with letters or digits)
+superscript_min_raise       = 0.2    # text PyMuPDF does not flag counts as superscript if its baseline is raised by at least this times the neighbour's font size
+replace_control_characters  = true   # control codes (symbols the PDF's font does not identify: in equations, but also ≤ ≥ ± µ + − in tables and text) -> "�", the standard "unknown character" mark
+remove_invisible_formatting = true   # zero-width spaces, soft hyphens, byte-order marks, word joiners -> removed (they carry no content); a soft hyphen at a line end joins the two halves of the word
+split_ligatures             = true   # typographic ligatures -> normal letters: "ﬁ" -> "fi", "ﬂ" -> "fl", "ﬀ" -> "ff", ...
+
+# Captions: a line that starts with one of these words followed by a number ("Table 2", "Fig. 3"), a Roman numeral ("TABLE IV") or S+number ("Table S1")
+figure_caption_words = ["figure", "fig.", "fig"]
+table_caption_words  = ["table", "tab."]
+caption_prefix_words = ["supplementary", "supplemental", "additional", "extended data"]   # may come first: "Supplementary Table 1", "Extended Data Fig. 2"
+other_caption_words  = ["scheme", "box", "chart", "plate"]   # other numbered items; used only by the reference-list rule below
+
+# Symbols: text in fonts whose name contains one of these parts (e.g. "SymbolMT", "CMSY10", "AdvP4C4E74") often carries
+# wrong or unknown symbols ("µL" shown as "mL", "≤" as "�"). Such pages are sent as page images at extraction.
+symbol_font_name_parts = ["symbol", "math", "advp", "cmsy", "cmmi", "cmex", "msam", "msbm", "mtsy", "mtex", "mt extra",
+                          "euclid", "universal", "stix", "blex", "pxex", "txex", "wingding", "dingbat", "zapf"]
+
+# Reference list
+cut_references = true          # false = always send the whole text, reference list included
+# A line holding only one of these headings (optionally numbered, e.g. "7. References", or with a symbol, e.g. "■REFERENCES"),
+# found after `reference_min_position` of the text, marks the start of the reference list. If there are several, the last one is used.
+reference_headings     = ["references", "bibliography", "literature cited", "reference list", "references and notes", "works cited", "cited literature"]
+reference_min_position = 0.40
+# A "References" line within this many characters after a table caption counts only if a reference entry follows it ("[1]",
+# "1.", "Surname, A."); otherwise it is probably a table's column header
+table_header_window_chars = 400
+# The reference list is cut from the models' text ONLY if everything after the heading looks like references.
+# It is kept whole if any of these comes after the heading (running headers/footers, i.e. lines repeated on at least half of the pages, are ignored):
+#  - a caption (see the caption words above);
+#  - a line starting with one of these back-matter words ("acknowledg" matches "Acknowledgements");
+back_matter_headings = ["appendix", "appendices", "acknowledg", "data availability", "availability of data", "code availability",
+                        "funding", "author contribution", "authors' contribution", "authors’ contribution", "author information",
+                        "credit author", "conflict of interest", "conflicts of interest", "competing interest", "informed consent",
+                        "institutional review board", "supporting information", "additional file", "additional information",
+                        "abbreviations", "glossary", "nomenclature"]
+#  - a line starting with one of these words that can also start a line inside a reference list ("Methods. 2018;153:66–73."),
+#    so they count only on a line that looks like a heading: it starts with a capital letter, has no year, DOI or web address,
+#    is at most `heading_max_chars` characters long and does not end with a comma or semicolon ("Methods", "Supplementary data");
+back_matter_headings_strict = ["method", "online method", "supplement", "extended data", "annex", "declaration", "disclosure",
+                               "ethic", "note", "endnote", "online content", "reporting summary"]
+heading_max_chars = 60
+#  - a stretch of more than this many characters (spaces not counted) with no reference marker (a year, "et al", a DOI, a web address or "[n]");
+reference_max_gap_chars = 600
+#  - running text: a stretch of `prose_window_words` words with more than `reference_max_prose_words` of these words
+#    (measured on this corpus: reference lists have at most 4 per 100 words in 99.9% of stretches; body text has 5 or more in 75%).
+prose_words = ["we", "our", "us", "is", "are", "was", "were", "be", "been", "being", "has", "have", "had", "this", "these", "those",
+               "that", "which", "there", "it", "its", "can", "could", "would", "should", "will", "may", "might", "not", "also",
+               "however", "thus", "therefore", "hence", "whereas", "while", "than", "such"]
+prose_window_words        = 100
+reference_max_prose_words = 4
+# Stretches containing publisher boilerplate (licences, publisher's notes) are left out of the running-text test.
+boilerplate_phrases = ["creative commons", "licensed under", "open access this article", "this is an open-access article",
+                       "this is an open access article", "publisher's note", "publisher’s note", "reprints and permission",
+                       "cite this article", "all rights reserved", "copyright ©", "© the author"]
+# Running headers/footers: only lines among the first or last `header_footer_lines` lines of a page can count as one.
+header_footer_lines = 8
+
+# PyMuPDF warnings: any warning NOT on this harmless list counts as possible damage (so a new kind of problem is never silent)
+harmless_warning_words  = ["bogus font", "could not find any cmaps", "repeated", "jpx", "garbage bytes before version marker",
+                           "circular dependencies", "cid collection"]   # font-mapping problems show up in the garbled checks instead
+text_loss_warning_words = ["text may be lost"]      # a warning that some text may be lost or misplaced (checked separately)
+# Placeholders some publishers leave in the text instead of an equation ("inline-eq-IEq15"): such pages are sent as images
+placeholder_markers = ["inline-eq", "display-eq"]
+
+[quality_check]
+image_only_chars  = 30     # a page with fewer characters is probably scanned or a picture -> CHECK
+low_text_chars    = 200    # a page with fewer characters but with images is image-heavy (figure page) -> INFO
+max_garbled_share = 0.01   # more than 1% unreadable characters ("�", "(cid:n)", private-use symbols) in a paper -> CHECK
+max_garbled_words_share = 0.02  # more than 2% of words with a digit or a symbol between letters ("Characteriza7on", "Arti¯cial") -> CHECK (broken font encoding)
+title_match_chars  = 60    # the first N letters/digits of the record's title must appear in the first pages ...
+title_search_pages = 3     # ... within this many pages (some PDFs start with a cover page)
+# Words on page 1 (and page 2 if page 1 is a cover page) that suggest a version other than the final one
+version_markers = ["article in press", "journal pre-proof", "uncorrected proof", "unedited version", "unedited manuscript", "just accepted manuscript"]
+# Phrases that show page 1 is a cover page added by a website or repository, not part of the article
+cover_page_markers = ["you may also like", "this content was downloaded from", "hal id", "to cite this version",
+                      "hal is a multi-disciplinary open access", "to cite this article", "to link to this article",
+                      "full terms & conditions", "follow this and additional works at", "brought to you for free and open access",
+                      "university repository", "institutional repository", "resource type", "research outputs online",
+                      "end user agreement", "this research paper is available in", "recommended citation"]
+cover_page_max_chars = 2500   # a cover page is short: fewer characters than this
+# Words on page 1 that suggest a preprint rather than the published version
+preprint_markers = ["arxiv", "biorxiv", "medrxiv", "chemrxiv", "research square", "ssrn", "preprint",
+                    "not peer-reviewed", "not peer reviewed", "not been peer reviewed", "not been peer-reviewed"]
+
+
+# =====================================================================================================================
+# Stages 3 and 4: the two AI reviewers, the AI calls, the human check
+# =====================================================================================================================
+# The SAME prompt text goes to both reviewers, so differences between A and B come from the models, not the instructions.
+# AI is called ONLY by full-text screening (stage 3) and extraction (stage 4) (and, later, title/abstract screening).
+# Each reviewer:
+#   provider    = "bedrock"   AWS Bedrock Runtime (Converse API). Key: a Bedrock API key in the environment variable named by
+#                             api_key_env; if that variable is empty, the machine's normal AWS credentials are used instead
+#                             (e.g. an EC2 instance role or ~/.aws/credentials).
+#                 "anthropic" Anthropic API (official SDK); key = an Anthropic API key in api_key_env.
+#                 "openai"    OpenAI API (official SDK); key = an OpenAI API key in api_key_env.
+#                 "mock"      no AI at all: deterministic fake answers, for testing the pipeline without keys (--mock does this).
+#   model       = the model ID exactly as the provider names it (it is logged with every call and in every sheet)
+#   region      = AWS region (bedrock only)
+#   api_key_env = NAME of the environment variable that holds the key (the key itself goes only in .env, never here)
+#   max_tokens  = upper limit on the length of one answer (thinking included, for models that think)
+#   temperature = optional; leave it out for models that do not accept it (current Claude and OpenAI reasoning models
+#                 reject any non-default value, so reproducibility rests on the fixed model ID, prompts and logs)
+#   extra_request_fields = optional provider-specific options, passed through unchanged (bedrock: additionalModelRequestFields;
+#                 anthropic and openai: extra fields of the request body)
+#   cache_system_prompt = optional (bedrock, anthropic): true = the system prompt (the same for every paper) is marked
+#                 for the provider's prompt cache (a cache point after it); later papers read it at a fraction of the
+#                 input price. The text sent does not change, and neither do the saved answers (reuse compares the text).
+#                 On Bedrock, GPT-6-astra needs the cache point too: without it, nothing was read from the cache when
+#                 only the paper part changed (checked 26 Nov 2026).
+
+[reviewers.A]
+label       = "Reviewer A"
+provider    = "bedrock"
+model       = "us.anthropic.claude-opus-5-5"
+region      = "us-west-2"
+api_key_env = "REVIEWER_A_API_KEY"
+max_tokens  = 128000   # Claude Opus 5.5 allows 128K output: "extract everything" from a large paper needs more than 64K (2 papers were cut off at 64K, 26 Nov 2026)
+extra_request_fields = { output_config = { effort = "medium" } }   # fixed reasoning effort (Claude); temperature is not accepted by this model
+cache_system_prompt = true   # the ~14k-token system prompt is read from the prompt cache for later papers (checked: 26 Nov 2026)
+
+[reviewers.B]
+label       = "Reviewer B"
+provider    = "bedrock"
+model       = "global.openai.gpt-6-astra"
+region      = "us-west-2"
+api_key_env = "REVIEWER_B_API_KEY"
+max_tokens  = 64000
+extra_request_fields = { reasoning = { effort = "medium" } }       # fixed reasoning effort (OpenAI); temperature is not accepted by this model
+cache_system_prompt = true   # with a cache point, later papers read the system prompt from the cache (checked: 26 Nov 2026)
+
+[ai_calls]
+max_parallel_papers     = 12      # papers sent at the same time PER reviewer (the two reviewers always run side by side, independently)
+api_retries             = 3       # retries after a temporary API error (rate limit, server error, timeout, lost connection); then the row is flagged
+retry_wait_seconds      = 10      # wait before the first retry; it doubles each time (times a random 1-1.5, so parallel retries spread out)
+format_retries          = 1       # extra calls when an answer is not valid JSON or breaks the schema or the rules; then the row is flagged
+request_timeout_seconds = 1800    # longest wait for one answer (a paper with ~100 results takes several minutes to write)
+max_input_tokens        = 200000  # a paper whose text is longer than this (estimated as characters / 4) is not sent; it is flagged for a person
+quote_min_chars         = 12      # a quote shorter than this (letters and digits only) is not checked against the paper text
+
+[fulltext_screening]
+screening_prompt_file     = "screening_prompt.md"           # input/prompts/<file>: the prompt template (same for both reviewers)
+screening_criteria_file   = "screening_criteria.toml"       # input/settings/<file>: the inclusion/exclusion criteria (editable)
+screening_schema_file     = "screening_output.schema.json"  # input/settings/<file>: the JSON schema every screening answer must follow
+screening_prompt_version  = "1.2"                           # bump when the prompt template changes (recorded in every row)
+screening_send_references = false   # true = the reference list is sent too (the text is otherwise cut at the reference heading)
+human_check_agreed_include = 30     # besides every conflict, "unsure" and failed row: this many random papers that both reviewers INCLUDED are checked by a person
+human_check_agreed_exclude = 30     # ... and this many random papers that both reviewers EXCLUDED
+human_check_seed           = 2026   # fixed seed, so the random sample can be reproduced
+included_pdf_folder        = "pdfs_included"   # sub-folder of screening_dir that receives COPIES of the included PDFs (stage 4 input)
+
+[extraction]
+# Stage 4, the extraction (main.py step0 ... finalize): each page is read from its image by both AIs (step 1), each AI
+# extracts the data from its own reading (step 2), and code merges the two; a person decides where they differ (step 3).
+# Prompts: input/prompts/page_reading.md (step 1), input/prompts/context.md and input/prompts/results.md (step 2). A saved answer is
+# reused when the prompt it was asked with and the model are the same, so a rerun pays only for what changed.
+extraction_fields_file      = "extraction_fields.toml"   # input/settings/<file>: the field list (what is extracted, with each field's rule)
+page_image_dpi              = 200     # step 1: resolution of the page images (agreed 5 Dec 2026: 200 dpi read the smallest labels that 150 dpi missed)
+max_image_long_edge         = 2576    # step 1: a page image with a longer edge is scaled down to this (Claude's largest image edge)
+parallel_calls              = 10      # steps 1 and 2: AI calls at the same time (the command line can change it: --workers)
+not_reported_value          = "not reported"   # what the final workbook shows for a value the paper does not report
+loose_text_min_word_overlap = 0.6     # final tables: two descriptive texts say the same when they hold the same numbers and share at least this share of their words
+
+[page_text]
+# Stage 4, step 0 (helpers/extraction/page_text.py): each page's text from the PDF's text layer (the code checks what the AIs read
+# against it) and the pages the AIs read (all but those that hold only reference entries; a page that is only a picture
+# is read too). It uses the settings of [conversion] above (screening's converter, helpers/screening/pdf_to_text.py), except:
+page_text_version          = "2.0"   # bump when page_text.py changes (recorded in every step-0 output)
+extra_back_matter_headings = ["authors and affiliations", "affiliations", "author details", "about the authors",
+                              "biographies of authors", "author biographies", "biographies"]   # added to back_matter_headings: a last-page list of affiliations or biographies ends the reference list (page-by-page check, 28 Nov 2026)
+
+[mock]
+# Only used with --mock (provider "mock"). Simulated failures, to test that the run never crashes:
+# "<PaperID>:<reviewer>:<kind>" separated by ";" where kind = malformed (invalid JSON twice), malformed_once (invalid, then valid),
+# api_error (the API keeps failing), refusal. The environment variable MOCK_FAILURES, if set, replaces this value.
+mock_failures = ""
+
+[tiab_screening]
+# Stage 2 (stub, not built yet): title/abstract screening with the same two reviewers and the same merge pattern.
+tiab_prompt_file   = "tiab_screening_prompt.md"    # input/prompts/<file>
+tiab_criteria_file = "screening_criteria.toml"   # the same criteria, applied leniently to titles and abstracts
+
+[search]
+# Stage 1 (stub, not built yet): database searches.
+search_strategy_file = "search_strategy.toml"
+
+[screening_validation]
+# Decision D80: before the AI screening is trusted, it is compared with a person's blind screening of about 40 PDFs.
+reference_file  = ""     # CSV with columns paper_id, decision (include/exclude), screened by a person blind to the AI ("" = none yet)
+min_sensitivity = 0.95   # the AI must find at least this share of the person's includes
+min_agreement   = 0.90   # and agree with the person's decision on at least this share of the papers

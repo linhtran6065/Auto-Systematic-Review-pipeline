@@ -1,0 +1,743 @@
+{
+ "paper_id": "R01626",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "d0d4ce7c8ae44b29",
+ "answer": {
+  "paper_id": "R01626",
+  "study": {
+   "first_author": {
+    "value": "Naito",
+    "status": "reported",
+    "quote": "Takao Naito",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2026,
+    "status": "reported",
+    "quote": "Published: July 27, 2026",
+    "location": "page 1, publication information"
+   },
+   "title": {
+    "value": "Dual-input deep learning system for microbial identification from blood agar plates",
+    "status": "reported",
+    "quote": "Dual-input deep learning system for microbial identification from blood agar plates",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To identify ten bacterial species from blood agar colony and tile images using an ensemble of complementary ResNet-50 classifiers.",
+    "status": "reported",
+    "quote": "This study examines the feasibility of automating the identification of pathogenic microbial species from colony images of cultured microorganisms.",
+    "location": "page 1, Abstract, Objective"
+   },
+   "organisms": {
+    "value": "Bacillus subtilis; Campylobacter jejuni; Enterococcus casseliflavus; Escherichia coli; Klebsiella pneumoniae; Moraxella catarrhalis; Pseudomonas aeruginosa; Proteus mirabilis; Staphylococcus aureus; Streptococcus pneumoniae",
+    "status": "reported",
+    "quote": "Species and strain distribution in training and test data.",
+    "location": "page 4, Table 1"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species"
+    ],
+    "status": "reported",
+    "quote": "Ten clinically relevant species isolated from the clinical microbiology laboratory of the Juntendo University Hospital were selected as target organisms",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "n_bacterial_classes": {
+    "value": 10,
+    "status": "reported",
+    "quote": "each extracted colony image into one of the ten target species",
+    "location": "page 6, Evaluation using test data"
+   },
+   "sample_type": {
+    "value": "Clinical laboratory isolates re-grown as single-species cultures on trypticase soy agar supplemented with 5% sheep blood at 35°C",
+    "status": "reported",
+    "quote": "All strains were cultured on trypticase soy agar plates supplemented with 5% sheep blood",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "All strains were cultured on trypticase soy agar plates supplemented with 5% sheep blood",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "This approach is intended as a preliminary screening support tool to assist clinical laboratory staff in the initial assessment of colony identity",
+    "location": "page 3, Introduction"
+   },
+   "image_family": {
+    "value": "culture_plate",
+    "status": "reported",
+    "quote": "We developed two ResNet-based AI models for colony classification using images obtained from blood agar cultures.",
+    "location": "page 2, Introduction"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "Digital loupe photography (4K digital loupe, Shodensha Co., Ltd., Japan); 50 mm fixed-focus lens for whole plates and 25 mm fixed-focus lens for magnified colonies",
+    "status": "reported",
+    "quote": "Colony images were acquired using a 4K digital loupe (Shodensha Co., Ltd., Japan)",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "magnification_resolution": {
+    "value": "Original JPEG images: 5,440 × 3,060 pixels; 50 mm and 25 mm fixed-focus lenses; tiles: 680 × 510 pixels in an 8 × 6 grid",
+    "status": "reported",
+    "quote": "All images were stored in JPEG format at a resolution of 5,440 × 3,060 pixels.",
+    "location": "page 3, Construction of the training datasets; page 4, tile construction"
+   },
+   "stain_or_medium": {
+    "value": "Trypticase soy agar supplemented with 5% sheep blood (Becton, Dickinson Diagnostic Systems, USA)",
+    "status": "reported",
+    "quote": "All strains were cultured on trypticase soy agar plates supplemented with 5% sheep blood (Becton, Dickinson Diagnostic Systems, USA) at 35°C.",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "All images were stored in JPEG format at a resolution of 5,440 × 3,060 pixels.",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "imaging_time_point": {
+    "value": "After species-dependent incubation at 35°C for 6–96 hours, sampling various growth stages",
+    "status": "unclear",
+    "quote": "we prepared an independent test data of 76 strains cultured at 35°C for 6–96 hours",
+    "location": "page 6, Evaluation using test data"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "each extracted colony image into one of the ten target species",
+    "location": "page 6, Evaluation using test data"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "The ResNet-50-based ensemble model achieved a species-level identification accuracy",
+    "location": "page 9, Discussion"
+   },
+   "proposed_model_architecture": {
+    "value": "ResNet-50 ensemble (strain): independently trained colony and tile ResNet-50 classifiers, with strain-level predictions integrated using relative predicted-species counts",
+    "status": "reported",
+    "quote": "Each model was trained independently, and their outputs were integrated using an ensemble approach to leverage the complementary strengths of both representations.",
+    "location": "page 3, Introduction"
+   },
+   "pretraining": {
+    "value": "none",
+    "status": "reported",
+    "quote": "The training was not based on transfer learning. The model was trained from scratch using the dataset generated in this study.",
+    "location": "page 5, Construction of deep learning models"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "Two types of image datasets were constructed from the magnified colony images.",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "the datasets comprised 10,048 colony images and 23,003 tile images, derived from 418 strains in ten microbial species.",
+    "location": "page 5, Construction of the training datasets"
+   },
+   "n_independent_units": {
+    "value": 494,
+    "status": "reported",
+    "quote": "A total of 494 strains were assigned for training (n = 418) and testing (n = 76)",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "independent_unit_type": {
+    "value": "isolate",
+    "status": "reported",
+    "quote": "A total of 494 strains were assigned for training (n = 418) and testing (n = 76)",
+    "location": "page 3, Construction of the training datasets"
+   },
+   "data_split_method": {
+    "value": "418 strains for development and 76 disjoint strains for testing; five-fold cross-validation within development data; fold allocation level and randomization not specified",
+    "status": "reported",
+    "quote": "A total of 494 strains were assigned for training (n = 418) and testing (n = 76)",
+    "location": "page 3, Construction of the training datasets; page 6, cross-validation"
+   },
+   "missing_or_excluded_data": {
+    "value": "No-growth plates; overlapping, reflective, indistinct, blurred or edge-truncated colonies; tiles without identifiable objects; test images with low circularity or short edges. One test strain lacked valid colony crops. Polymicrobial cultures and residual-medium artifacts were not considered.",
+    "status": "reported",
+    "quote": "Colonies with overlapping contours, strong specular reflections, or indistinct borders with adjacent colonies were excluded.",
+    "location": "page 4, dataset construction; pages 3, 5, 8 and 11"
+   },
+   "augmentation_used": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "oped code and data used in this study is available from https://www.kaggle.com/datasets/takaonaitojuntendo/microbial-colonies-and-tiles.",
+    "location": "page 1, Data availability statement"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "oped code and data used in this study is available from https://www.kaggle.com/datasets/takaonaitojuntendo/microbial-colonies-and-tiles.",
+    "location": "page 1, Data availability statement"
+   },
+   "results_in_supplement": {
+    "value": "Full CNN and ResNet-50 five-fold cross-validation metrics in S1 and S2 Tables; cross-validation confusion matrices in S2 Fig and test confusion matrices in S3 Fig. Selected cross-validation metrics are also reported in the main text.",
+    "status": "reported",
+    "quote": "we generated confusion matrices (S2 Fig) and calculated classification metrics using 5-fold cross-validation (S1 and S2 Tables).",
+    "location": "page 8, Results; pages 11–12, Supporting information"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "Colony cross-validation",
+    "dataset": "own data",
+    "evaluation_set": "Five-fold cross-validation on 10,048 colony crops from the 418 development strains",
+    "evaluation_design": "cross_validation",
+    "split_level": null,
+    "n_evaluation_units": 10048,
+    "evaluation_unit": "patch",
+    "reference_standard_method": "maldi_tof",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "we generated confusion matrices (S2 Fig) and calculated classification metrics using 5-fold cross-validation (S1 and S2 Tables).",
+    "location": "page 8, Construction and evaluation of deep learning models",
+    "notes": "MALDI Microflex LT/SH and MBT Compass 4.1 identities were verified by clinical technologists. Fold assignment by image versus strain is not stated. Cross-validation informed architecture and training-duration selection."
+   },
+   {
+    "name": "Tile cross-validation",
+    "dataset": "own data",
+    "evaluation_set": "Five-fold cross-validation on 23,003 tiles from the 418 development strains",
+    "evaluation_design": "cross_validation",
+    "split_level": null,
+    "n_evaluation_units": 23003,
+    "evaluation_unit": "patch",
+    "reference_standard_method": "maldi_tof",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "we generated confusion matrices (S2 Fig) and calculated classification metrics using 5-fold cross-validation (S1 and S2 Tables).",
+    "location": "page 8, Construction and evaluation of deep learning models",
+    "notes": "MALDI Microflex LT/SH and MBT Compass 4.1 identities were verified by clinical technologists. Fold assignment by image versus strain is not stated. Cross-validation informed architecture and training-duration selection."
+   },
+   {
+    "name": "Independent-strain test",
+    "dataset": "own data",
+    "evaluation_set": "Held-out test of 76 strains across ten species; colony-only predictions available for 75 strains",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 76,
+    "evaluation_unit": "sample_specimen",
+    "reference_standard_method": "maldi_tof",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "A total of 494 strains were assigned for training (n = 418) and testing (n = 76)",
+    "location": "page 3, Construction of the training datasets; page 6, Evaluation using test data",
+    "notes": "Disjoint strains from the same collection, not an external collection. Predictions are pooled per strain. One strain had no valid colony image and is omitted from colony-only scoring, not represented as a separate evaluation. S3 Fig's supplementary caption calls this five-fold cross-validation on 76 images, conflicting with the main methods and test results; the latter establish the held-out strain-level design."
+   }
+  ],
+  "models": [
+   {
+    "name": "ResNet-50 colony (patch)",
+    "model": "ResNet-50 colony (patch)",
+    "model_role": "proposed",
+    "setting": "Colony-crop branch scored on individual crops during five-fold cross-validation; trained from scratch",
+    "unclear": [],
+    "quote": "Separate ResNet-50–based models were trained in each dataset, and their outputs were integrated to evaluate the classification performance.",
+    "location": "page 1, Abstract, Methods",
+    "notes": "Separately scored image-classification stage of the proposed pipeline. Distinguished from strain-level majority aggregation."
+   },
+   {
+    "name": "ResNet-50 tile (patch)",
+    "model": "ResNet-50 tile (patch)",
+    "model_role": "proposed",
+    "setting": "Tile branch scored on individual tiles during five-fold cross-validation; trained from scratch",
+    "unclear": [],
+    "quote": "Separate ResNet-50–based models were trained in each dataset, and their outputs were integrated to evaluate the classification performance.",
+    "location": "page 1, Abstract, Methods",
+    "notes": "Separately scored image-classification stage of the proposed pipeline. Distinguished from strain-level majority aggregation."
+   },
+   {
+    "name": "ResNet-50 ensemble (strain)",
+    "model": "ResNet-50 ensemble (strain)",
+    "model_role": "proposed",
+    "setting": "Final dual-input method; independently trained colony and tile branches, each trained from scratch for 20 epochs on all development data, combined per strain",
+    "unclear": [],
+    "quote": "When α_{1} ≥ α_{2}, the final predicted species was x_{1}; otherwise, x_{2} was chosen.",
+    "location": "page 7, Fig 3 caption",
+    "notes": "Full proposed system. Fig 3 specifies selection using the larger within-branch winning-species fraction; prose elsewhere less precisely describes counts or scores and majority voting."
+   },
+   {
+    "name": "CNN tile (patch)",
+    "model": "CNN tile (patch)",
+    "model_role": "comparator",
+    "setting": "Four-layer CNN trained from scratch on tiles, scored on individual tiles during five-fold cross-validation",
+    "unclear": [],
+    "quote": "The CNN model achieved a sensitivity of 0.797 and an F1 score of 0.791 for the tile image dataset",
+    "location": "page 8, Construction and evaluation of deep learning models",
+    "notes": "CNN colony cross-validation has no eligible numeric metric in the supplied main paper; its full results are supplement-only."
+   },
+   {
+    "name": "ResNet-50 colony (strain)",
+    "model": "ResNet-50 colony (strain)",
+    "model_role": "proposed",
+    "setting": "Colony branch trained from scratch for 20 epochs on all development data; most frequent predicted species across extracted colonies gives one prediction per strain",
+    "unclear": [],
+    "quote": "For each strain, the predicted species labels were tallied separately for the two models and the most frequently predicted species was selected",
+    "location": "page 6, Evaluation using test data",
+    "notes": "Separately evaluated colony branch of the proposed pipeline. One test strain lacked valid colony crops."
+   },
+   {
+    "name": "ResNet-50 tile (strain)",
+    "model": "ResNet-50 tile (strain)",
+    "model_role": "proposed",
+    "setting": "Tile branch trained from scratch for 20 epochs on all development data; most frequent predicted species across tiles gives one prediction per strain",
+    "unclear": [],
+    "quote": "For each strain, the predicted species labels were tallied separately for the two models and the most frequently predicted species was selected",
+    "location": "page 6, Evaluation using test data",
+    "notes": "Separately evaluated tile branch of the proposed pipeline."
+   },
+   {
+    "name": "CNN colony (strain)",
+    "model": "CNN colony (strain)",
+    "model_role": "comparator",
+    "setting": "Four-layer CNN trained from scratch on colony crops for 20 epochs; predictions aggregated per strain",
+    "unclear": [],
+    "quote": "Table 3. Identification performance of three models by CNN and ResNet-50.",
+    "location": "page 8, Table 3",
+    "notes": "The test workflow describes aggregation for both CNN and ResNet-50, although subsequent narrative focuses on ResNet-50."
+   },
+   {
+    "name": "CNN tile (strain)",
+    "model": "CNN tile (strain)",
+    "model_role": "comparator",
+    "setting": "Four-layer CNN trained from scratch on tiles for 20 epochs; predictions aggregated per strain",
+    "unclear": [],
+    "quote": "Table 3. Identification performance of three models by CNN and ResNet-50.",
+    "location": "page 8, Table 3",
+    "notes": "Distinct from patch-level CNN cross-validation."
+   },
+   {
+    "name": "CNN ensemble (strain)",
+    "model": "CNN ensemble (strain)",
+    "model_role": "comparator",
+    "setting": "Four-layer CNN colony and tile branches trained from scratch for 20 epochs; combined using the ensemble test workflow",
+    "unclear": [],
+    "quote": "Table 3. Identification performance of three models by CNN and ResNet-50.",
+    "location": "page 8, Table 3",
+    "notes": "CNN counterpart of the final ResNet-50 ensemble."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "Patch sensitivity",
+    "task": "classification",
+    "target": "Species identity of a colony crop or tile (10 classes)",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Sensitivity = true positive / (true positive + false negative); cross-validation averaging not specified",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "The sensitivity was calculated as true positive / (true positive + false negative)",
+    "location": "page 6, Evaluation of the model using training data",
+    "notes": "Main text and abstract provide aggregate cross-validation sensitivity, without specifying class weighting."
+   },
+   {
+    "name": "Patch specificity",
+    "task": "classification",
+    "target": "Species identity of a colony crop or tile (10 classes)",
+    "metric": "specificity",
+    "metric_as_reported": "Specificity = true negative / (true negative + false positive); cross-validation averaging not specified",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "the specificity was true negative / (true negative + false positive)",
+    "location": "page 6, Evaluation of the model using training data",
+    "notes": "Cross-validation specificity is printed in the abstract for the two ResNet-50 branches."
+   },
+   {
+    "name": "Strain sensitivity",
+    "task": "classification",
+    "target": "Species identity per strain (10 classes)",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Sensitivity = TP/(TP+FN); per species and unweighted average across ten classes",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "Species-level performance metrics were averaged across 10 classes and summarized in Table 4.",
+    "location": "page 8, Evaluation using the test data; page 6, metric definitions",
+    "notes": "The whole-set average is macro sensitivity, not the separately reported overall identification accuracy."
+   },
+   {
+    "name": "Strain specificity",
+    "task": "classification",
+    "target": "Species identity per strain (10 classes)",
+    "metric": "specificity",
+    "metric_as_reported": "Specificity = TN/(TN+FP); per species and unweighted average across ten classes",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "Species-level performance metrics were averaged across 10 classes and summarized in Table 4.",
+    "location": "page 8, Evaluation using the test data; page 6, metric definitions",
+    "notes": ""
+   },
+   {
+    "name": "Patch F1",
+    "task": "classification",
+    "target": "Species identity of a colony crop or tile (10 classes)",
+    "metric": "f1",
+    "metric_as_reported": "F1 score = 2 × sensitivity × precision / (sensitivity + precision); cross-validation averaging not specified",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "the F1 score was 2 × sensitiv- ity × precision / (sensitivity + precision).",
+    "location": "page 6, Evaluation of the model using training data",
+    "notes": "Eligible printed cross-validation F1 results appear in the page 8 running text."
+   },
+   {
+    "name": "Strain accuracy",
+    "task": "classification",
+    "target": "Species identity per strain (10 classes)",
+    "metric": "accuracy",
+    "metric_as_reported": "Accuracy (%) / correct identification rate: correctly identified strains divided by strains evaluated",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "The colony and tile models achieved correct identification rates",
+    "location": "page 8, Evaluation using the test data and Table 3",
+    "notes": "Colony-only scoring excludes the strain with no valid crop. Table 3 reports both CNN and ResNet-50 models."
+   },
+   {
+    "name": "Strain precision",
+    "task": "classification",
+    "target": "Species identity per strain (10 classes)",
+    "metric": "precision_ppv",
+    "metric_as_reported": "Precision = TP/(TP+FP); per species and unweighted average across ten classes",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "the precision was true positive / (true positive + false positive)",
+    "location": "page 6, metric definitions; page 8, test-results averaging",
+    "notes": ""
+   },
+   {
+    "name": "Strain F1",
+    "task": "classification",
+    "target": "Species identity per strain (10 classes)",
+    "metric": "f1",
+    "metric_as_reported": "F1 score = 2 × sensitivity × precision / (sensitivity + precision); per species and unweighted average across ten classes",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "Species-level performance metrics were averaged across 10 classes and summarized in Table 4.",
+    "location": "page 8, Evaluation using the test data; page 6, metric definitions",
+    "notes": ""
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "image representation",
+    "component_tags": null,
+    "description": "ResNet-50 trained and cross-validated on individual colony crops is compared with ResNet-50 trained and cross-validated on grid tiles.",
+    "differences": "colony crops versus grid tiles; number and selection of training patches; evaluation patches",
+    "baseline_model": "ResNet-50 colony (patch)",
+    "baseline_evaluation": "Colony cross-validation",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 tile (patch)",
+    "comparison_evaluation": "Tile cross-validation",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The colony image dataset yielded higher classification performance than the tile image dataset",
+    "location": "page 10, Discussion",
+    "notes": "Authors explicitly compare the two representations. The independently trained networks use different numbers of patches and are evaluated on different patch sets; this is not a one-factor matched-test comparison."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "ensembling",
+    "component_tags": null,
+    "description": "The colony-only ResNet-50 strain prediction is compared with the full colony-plus-tile ensemble.",
+    "differences": "addition of tile-branch predictions through ensembling",
+    "baseline_model": "ResNet-50 colony (strain)",
+    "baseline_evaluation": "Independent-strain test",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 ensemble (strain)",
+    "comparison_evaluation": "Independent-strain test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "three models were compared: the colony image model, the tile image model, and the integrated ensemble model.",
+    "location": "page 8, Evaluation using the test data",
+    "notes": "Headline comparison. Colony-only metrics omit one strain for which no valid crop was extracted; the full ensemble covers all 76 strains."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "ensembling",
+    "component_tags": null,
+    "description": "The tile-only ResNet-50 strain prediction is compared with the full colony-plus-tile ensemble.",
+    "differences": "addition of colony-branch predictions through ensembling",
+    "baseline_model": "ResNet-50 tile (strain)",
+    "baseline_evaluation": "Independent-strain test",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 ensemble (strain)",
+    "comparison_evaluation": "Independent-strain test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "three models were compared: the colony image model, the tile image model, and the integrated ensemble model.",
+    "location": "page 8, Evaluation using the test data",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "image representation",
+    "component_tags": null,
+    "description": "Colony-based and tile-based ResNet-50 strain identification are compared on the held-out strains.",
+    "differences": "colony crops versus grid tiles for training and prediction; number and selection of training patches",
+    "baseline_model": "ResNet-50 colony (strain)",
+    "baseline_evaluation": "Independent-strain test",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 tile (strain)",
+    "comparison_evaluation": "Independent-strain test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "three models were compared: the colony image model, the tile image model, and the integrated ensemble model.",
+    "location": "page 8, Evaluation using the test data",
+    "notes": "Not tiled versus whole-image inference: the branches are trained on different representations and neither takes a whole plate as its classification input. Colony-only scoring omits one strain lacking valid crops."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "ensembling",
+    "component_tags": null,
+    "description": "The colony-only CNN strain prediction is compared with the CNN colony-plus-tile ensemble.",
+    "differences": "addition of tile-branch predictions through ensembling",
+    "baseline_model": "CNN colony (strain)",
+    "baseline_evaluation": "Independent-strain test",
+    "baseline_subgroup": null,
+    "comparison_model": "CNN ensemble (strain)",
+    "comparison_evaluation": "Independent-strain test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Table 3. Identification performance of three models by CNN and ResNet-50.",
+    "location": "page 8, Table 3",
+    "notes": "CNN implementation of the authors' dual-input ensemble. Colony-extraction failure affects the colony-only workflow."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "ensembling",
+    "component_tags": null,
+    "description": "The tile-only CNN strain prediction is compared with the CNN colony-plus-tile ensemble.",
+    "differences": "addition of colony-branch predictions through ensembling",
+    "baseline_model": "CNN tile (strain)",
+    "baseline_evaluation": "Independent-strain test",
+    "baseline_subgroup": null,
+    "comparison_model": "CNN ensemble (strain)",
+    "comparison_evaluation": "Independent-strain test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Table 3. Identification performance of three models by CNN and ResNet-50.",
+    "location": "page 8, Table 3",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "image representation",
+    "component_tags": null,
+    "description": "Colony-based and tile-based CNN strain identification are compared on the held-out strains.",
+    "differences": "colony crops versus grid tiles for training and prediction; number and selection of training patches",
+    "baseline_model": "CNN colony (strain)",
+    "baseline_evaluation": "Independent-strain test",
+    "baseline_subgroup": null,
+    "comparison_model": "CNN tile (strain)",
+    "comparison_evaluation": "Independent-strain test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Table 3. Identification performance of three models by CNN and ResNet-50.",
+    "location": "page 8, Table 3",
+    "notes": "Colony-only scoring omits the strain lacking valid crops. Colony and tile representations differ in training-set size as well as preprocessing."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Table 1.",
+    "reports_results": "no",
+    "why_not": "Species, incubation times and numbers of strains; no model performance metrics.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig 1.",
+    "reports_results": "no",
+    "why_not": "Image acquisition and dataset-construction examples; no quantitative performance results.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 2",
+    "reports_results": "no",
+    "why_not": "Development-dataset composition and patch counts, not performance.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig 2.",
+    "reports_results": "no",
+    "why_not": "Training workflow diagram; printed numbers are species labels and tiling configuration.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig 3.",
+    "reports_results": "no",
+    "why_not": "Prediction and ensemble decision workflow, not performance results.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 3.",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Independent-strain test"
+    ],
+    "models": [
+     "CNN colony (strain)",
+     "CNN tile (strain)",
+     "CNN ensemble (strain)",
+     "ResNet-50 colony (strain)",
+     "ResNet-50 tile (strain)",
+     "ResNet-50 ensemble (strain)"
+    ],
+    "metrics": [
+     "Strain accuracy"
+    ]
+   },
+   {
+    "source": "Fig 4.",
+    "reports_results": "no",
+    "why_not": "Training accuracy and loss curves without printed result values; training performance and curve-read values are excluded.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 4",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Independent-strain test"
+    ],
+    "models": [
+     "ResNet-50 colony (strain)",
+     "ResNet-50 tile (strain)",
+     "ResNet-50 ensemble (strain)"
+    ],
+    "metrics": [
+     "Strain sensitivity",
+     "Strain specificity",
+     "Strain precision",
+     "Strain F1"
+    ]
+   },
+   {
+    "source": "Fig 5.",
+    "reports_results": "no",
+    "why_not": "Qualitative t-SNE visualization of training-data features; no quantitative eligible performance metric.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Colony cross-validation",
+     "Tile cross-validation"
+    ],
+    "models": [
+     "ResNet-50 colony (patch)",
+     "ResNet-50 tile (patch)",
+     "CNN tile (patch)"
+    ],
+    "metrics": [
+     "Patch sensitivity",
+     "Patch specificity",
+     "Patch F1"
+    ]
+   }
+  ],
+  "notes": "No performance values are extracted in this call. The text source covers cross-validation metrics printed in the abstract and page 8 but not in the supplied main tables: sensitivity and specificity for both ResNet-50 branches, and sensitivity and F1 for the CNN tile branch and both ResNet-50 branches. It is not a Cartesian product: no CNN tile specificity is printed. Test metrics repeated in the abstract, discussion and results are already represented by Tables 3 and 4. Table 4 includes all ten named bacterial species and an average row for each of the three ResNet-50 configurations and four metrics. Its strain-level unit follows the methods, numbers and test narrative despite the caption's colony-level/tile-level terminology. Separately scored stages of the proposed system have role proposed; the full final method is ResNet-50 ensemble (strain). Patch-level cross-validation and final strain-level aggregation are distinct configurations; no aggregation comparison is inferred because their evaluation data also differ. The image total cannot be established: reported development counts are crops and tiles, not original photographs, and original test-image counts are absent. The development and test strains are laboratory re-cultures of earlier clinical isolates, not a prospective routine-specimen workflow. Incubation text on page 3 says 16–96 hours, whereas Table 1 includes Proteus mirabilis at 6–17 hours and page 6 gives 6–96 hours for testing. Table 2 swaps the Pseudomonas aeruginosa and Proteus mirabilis development-strain counts relative to Table 1; the total remains unchanged. S3 Fig's caption conflicts with the main held-out test description. Supplement-only metrics were not guessed. No no-call-rate metric is listed because only an excluded-strain count is printed. Confusion matrices, training results, unquantified t-SNE comparisons, and the cited Cascade R-CNN/AGAR results are excluded; Candida albicans appears only in discussion of that other study."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 26481,
+   "output_tokens": 8863,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 61.0
+}

@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01322",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "1401d52ed774927b",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01322",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 19 February 2026, within the eligible date range.",
+    "quote": "Published: 19 February 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "To evaluate the classification performance of the model, we used Accuracy, Precision, Recall, F1-score, and Kappa coefficient",
+    "page": 15
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in J. Imaging, with journal publication details and acknowledgment of peer review.",
+    "quote": "The authors deeply thank the anonymous reviewers for their insightful suggestions and constructive comments",
+    "page": 23
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed MDF2Former and evaluated it using their newly constructed wound-bacteria hyperspectral dataset.",
+    "quote": "A multi-scale dual-domain feature fusion transformer (MDF2Former) was proposed for the classification of hyperspectral images of bacterial infections on mouse wounds.",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative classification results were reported across six animal-level cross-validation rounds, with separate training, validation and test animals. MDF2Former achieved 91.94% accuracy.",
+    "quote": "All results are averaged over 6-fold animal-level cross-validation.",
+    "page": 17
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classification covers eight bacterial species, including Acinetobacter baumannii and Staphylococcus epidermidis.",
+    "quote": "The experiment targeted eight common pathogenic bacteria associated with clinical wound infections, including Acinetobacter baumannii (AB), Staphylococcus epidermidis (SE)",
+    "page": 11
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model receives real hyperspectral image patches from wound ROIs explicitly described as containing dense bacterial colonies. The input retains spatial pixels and spectral channels rather than using only ROI mean spectra.",
+    "quote": "wound areas where bacterial colonies were relatively dense and uniformly distributed ... a sliding-window approach was applied to the ROIs to generate multiple image patches with a size of 10 × 10 pixels.",
+    "page": 13
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "MDF2Former is an explicitly described CNN–Transformer neural network processing hyperspectral images.",
+    "quote": "MDF2Former is designed as a CNN-Transformer-based network to extract and model multi-scale spatial–spectral information from HSIs effectively.",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task identifies bacterial species against the dataset's bacterial labels, with accuracy, precision, recall, F1 and Kappa reported.",
+    "quote": "These metrics provide a comprehensive evaluation of model performance by measuring the agreement between the predicted results and the actual labels.",
+    "page": 15
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "wound areas where bacterial colonies were relatively dense and uniformly distributed ... a sliding-window approach was applied to the ROIs to generate multiple image patches with a size of 10 × 10 pixels.",
+  "quote_page": 13,
+  "confidence": "medium",
+  "notes": "E6 rests on the methods' explicit description of colony-containing ROIs, not merely the claim of bacterial identification from wound images. Host tissue also contributes to the spectral response, but the report describes colonies within the selected regions and image-patch input. ROI mean spectra are presented descriptively, not as the proposed network's input. Evaluation is internal animal-level cross-validation, not external validation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01322\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 February 2026, within the eligible date range.\",\n      \"quote\": \"Published: 19 February 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To evaluate the classification performance of the model, we used Accuracy, Precision, Recall, F1-score, and Kappa coefficient\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in J. Imaging, with journal publication details and acknowledgment of peer review.\",\n      \"quote\": \"The authors deeply thank the anonymous reviewers for their insightful suggestions and constructive comments\",\n      \"page\": 23\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed MDF2Former and evaluated it using their newly constructed wound-bacteria hyperspectral dataset.\",\n      \"quote\": \"A multi-scale dual-domain feature fusion transformer (MDF2Former) was proposed for the classification of hyperspectral images of bacterial infections on mouse wounds.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification results were reported across six animal-level cross-validation rounds, with separate training, validation and test animals. MDF2Former achieved 91.94% accuracy.\",\n      \"quote\": \"All results are averaged over 6-fold animal-level cross-validation.\",\n      \"page\": 17\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification covers eight bacterial species, including Acinetobacter baumannii and Staphylococcus epidermidis.\",\n      \"quote\": \"The experiment targeted eight common pathogenic bacteria associated with clinical wound infections, including Acinetobacter baumannii (AB), Staphylococcus epidermidis (SE)\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model receives real hyperspectral image patches from wound ROIs explicitly described as containing dense bacterial colonies. The input retains spatial pixels and spectral channels rather than using only ROI mean spectra.\",\n      \"quote\": \"wound areas where bacterial colonies were relatively dense and uniformly distributed ... a sliding-window approach was applied to the ROIs to generate multiple image patches with a size of 10 × 10 pixels.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"MDF2Former is an explicitly described CNN–Transformer neural network processing hyperspectral images.\",\n      \"quote\": \"MDF2Former is designed as a CNN-Transformer-based network to extract and model multi-scale spatial–spectral information from HSIs effectively.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task identifies bacterial species against the dataset's bacterial labels, with accuracy, precision, recall, F1 and Kappa reported.\",\n      \"quote\": \"These metrics provide a comprehensive evaluation of model performance by measuring the agreement between the predicted results and the actual labels.\",\n      \"page\": 15\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"wound areas where bacterial colonies were relatively dense and uniformly distributed ... a sliding-window approach was applied to the ROIs to generate multiple image patches with a size of 10 × 10 pixels.\",\n  \"quote_page\": 13,\n  \"confidence\": \"medium\",\n  \"notes\": \"E6 rests on the methods' explicit description of colony-containing ROIs, not merely the claim of bacterial identification from wound images. Host tissue also contributes to the spectral response, but the report describes colonies within the selected regions and image-patch input. ROI mean spectra are presented descriptively, not as the proposed network's input. Evaluation is internal animal-level cross-validation, not external validation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01322\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 February 2026, within the eligible date range.\",\n      \"quote\": \"Published: 19 February 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To evaluate the classification performance of the model, we used Accuracy, Precision, Recall, F1-score, and Kappa coefficient\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in J. Imaging, with journal publication details and acknowledgment of peer review.\",\n      \"quote\": \"The authors deeply thank the anonymous reviewers for their insightful suggestions and constructive comments\",\n      \"page\": 23\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed MDF2Former and evaluated it using their newly constructed wound-bacteria hyperspectral dataset.\",\n      \"quote\": \"A multi-scale dual-domain feature fusion transformer (MDF2Former) was proposed for the classification of hyperspectral images of bacterial infections on mouse wounds.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification results were reported across six animal-level cross-validation rounds, with separate training, validation and test animals. MDF2Former achieved 91.94% accuracy.\",\n      \"quote\": \"All results are averaged over 6-fold animal-level cross-validation.\",\n      \"page\": 17\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification covers eight bacterial species, including Acinetobacter baumannii and Staphylococcus epidermidis.\",\n      \"quote\": \"The experiment targeted eight common pathogenic bacteria associated with clinical wound infections, including Acinetobacter baumannii (AB), Staphylococcus epidermidis (SE)\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model receives real hyperspectral image patches from wound ROIs explicitly described as containing dense bacterial colonies. The input retains spatial pixels and spectral channels rather than using only ROI mean spectra.\",\n      \"quote\": \"wound areas where bacterial colonies were relatively dense and uniformly distributed ... a sliding-window approach was applied to the ROIs to generate multiple image patches with a size of 10 × 10 pixels.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"MDF2Former is an explicitly described CNN–Transformer neural network processing hyperspectral images.\",\n      \"quote\": \"MDF2Former is designed as a CNN-Transformer-based network to extract and model multi-scale spatial–spectral information from HSIs effectively.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task identifies bacterial species against the dataset's bacterial labels, with accuracy, precision, recall, F1 and Kappa reported.\",\n      \"quote\": \"These metrics provide a comprehensive evaluation of model performance by measuring the agreement between the predicted results and the actual labels.\",\n      \"page\": 15\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"wound areas where bacterial colonies were relatively dense and uniformly distributed ... a sliding-window approach was applied to the ROIs to generate multiple image patches with a size of 10 × 10 pixels.\",\n  \"quote_page\": 13,\n  \"confidence\": \"medium\",\n  \"notes\": \"E6 rests on the methods' explicit description of colony-containing ROIs, not merely the claim of bacterial identification from wound images. Host tissue also contributes to the spectral response, but the report describes colonies within the selected regions and image-patch input. ROI mean spectra are presented descriptively, not as the proposed network's input. Evaluation is internal animal-level cross-validation, not external validation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 21626,
+   "output_tokens": 1069,
+   "stop_reason": "end_turn",
+   "latency_s": 10.053,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:10.492+00:00",
+   "finished_at": "2026-12-09T23:06:20.545+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "1401d52ed774927b",
+   "request_file": "requests/B/R01322.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:20+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

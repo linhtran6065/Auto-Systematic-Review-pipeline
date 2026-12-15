@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00079",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "15245b350e975011",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00079",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is 23 June 2026, within the eligible period. The repository PDF issue date is not the article publication date.",
+    "quote": "Published 23 June 2026",
+    "page": 2
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text, including methods and results, is in English.",
+    "quote": "This is a retrospective observational study using clinical specimens from two tertiary care hospitals",
+    "page": 11
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Microbiology Spectrum, with an explicit open peer-review history and a version-of-record designation.",
+    "quote": "| Open Peer Review | Clinical Microbiology | Research Article",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors report an original retrospective evaluation comparing their CAD model with microbiology specialists on blood-culture images.",
+    "quote": "This study examined the diagnostic accuracy of Gram-stained images from positive blood culture specimens, aerobic bottles (AE) and anaerobic bottles (AN)",
+    "page": 11
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Test images explicitly did not overlap with training images. Quantitative CAD results include morphological classification accuracy of 75.4% for aerobic and 76.7% for anaerobic samples, with additional per-class metrics.",
+    "quote": "The images used did not overlap with those used as training data for building an AI model.",
+    "page": 12
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated bacterial targets include Gram-positive and Gram-negative morphological groups and named bacterial species, with per-class performance reported.",
+    "quote": "AE-02 Listeria monocytogenes NA 0.0% NA 92.3% 66.7% 77.4%",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes real digital microscopy images of Gram-stained blood-culture specimens, in which bacterial morphology is directly visible.",
+    "quote": "MS and CAD determine the morphology of the bacteria (Class 1) and the specific species of bacteria (Class 2) from a single digital image",
+    "page": 14
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The authors explicitly constructed the image model in PyTorch and PyTorch Lightning as a deep-learning framework and describe image-based training. This meets the framework-based confirmation rule even though architecture details are in the supplement.",
+    "quote": "PyTorch Lightning (https://lightning.ai/pytorch-lightning) as the deep-learning framework to construct the AI model.",
+    "page": 12
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial morphology classification and species identification are quantitatively evaluated against characteristic Gram-stain appearances and final culture identifications.",
+    "quote": "results were considered accurate when the predicted data matched either the characteristic Gram-stain appearance or the organism name identified in the final culture results.",
+    "page": 13
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Separate per-class results for yeast/Candida spp. are non-bacterial and will not be extracted. Bacterial classification results and overall mixed-class results covering bacteria are eligible.",
+  "supporting_quote": "MS and CAD determine the morphology of the bacteria (Class 1) and the specific species of bacteria (Class 2) from a single digital image",
+  "quote_page": 14,
+  "confidence": "high",
+  "notes": "Architecture details are deferred to Appendix S1 and Table S1, but the main text independently establishes construction and training in a deep-learning framework. Evaluation uses a separate collection period at the same two institutions used for training data. The methods broadly claim non-inferiority, whereas the results establish it only for aerobic Class 2 classification."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00079\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 23 June 2026, within the eligible period. The repository PDF issue date is not the article publication date.\",\n      \"quote\": \"Published 23 June 2026\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"This is a retrospective observational study using clinical specimens from two tertiary care hospitals\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Microbiology Spectrum, with an explicit open peer-review history and a version-of-record designation.\",\n      \"quote\": \"| Open Peer Review | Clinical Microbiology | Research Article\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report an original retrospective evaluation comparing their CAD model with microbiology specialists on blood-culture images.\",\n      \"quote\": \"This study examined the diagnostic accuracy of Gram-stained images from positive blood culture specimens, aerobic bottles (AE) and anaerobic bottles (AN)\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Test images explicitly did not overlap with training images. Quantitative CAD results include morphological classification accuracy of 75.4% for aerobic and 76.7% for anaerobic samples, with additional per-class metrics.\",\n      \"quote\": \"The images used did not overlap with those used as training data for building an AI model.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated bacterial targets include Gram-positive and Gram-negative morphological groups and named bacterial species, with per-class performance reported.\",\n      \"quote\": \"AE-02 Listeria monocytogenes NA 0.0% NA 92.3% 66.7% 77.4%\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real digital microscopy images of Gram-stained blood-culture specimens, in which bacterial morphology is directly visible.\",\n      \"quote\": \"MS and CAD determine the morphology of the bacteria (Class 1) and the specific species of bacteria (Class 2) from a single digital image\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors explicitly constructed the image model in PyTorch and PyTorch Lightning as a deep-learning framework and describe image-based training. This meets the framework-based confirmation rule even though architecture details are in the supplement.\",\n      \"quote\": \"PyTorch Lightning (https://lightning.ai/pytorch-lightning) as the deep-learning framework to construct the AI model.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphology classification and species identification are quantitatively evaluated against characteristic Gram-stain appearances and final culture identifications.\",\n      \"quote\": \"results were considered accurate when the predicted data matched either the characteristic Gram-stain appearance or the organism name identified in the final culture results.\",\n      \"page\": 13\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Separate per-class results for yeast/Candida spp. are non-bacterial and will not be extracted. Bacterial classification results and overall mixed-class results covering bacteria are eligible.\",\n  \"supporting_quote\": \"MS and CAD determine the morphology of the bacteria (Class 1) and the specific species of bacteria (Class 2) from a single digital image\",\n  \"quote_page\": 14,\n  \"confidence\": \"high\",\n  \"notes\": \"Architecture details are deferred to Appendix S1 and Table S1, but the main text independently establishes construction and training in a deep-learning framework. Evaluation uses a separate collection period at the same two institutions used for training data. The methods broadly claim non-inferiority, whereas the results establish it only for aerobic Class 2 classification.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00079\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 23 June 2026, within the eligible period. The repository PDF issue date is not the article publication date.\",\n      \"quote\": \"Published 23 June 2026\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"This is a retrospective observational study using clinical specimens from two tertiary care hospitals\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Microbiology Spectrum, with an explicit open peer-review history and a version-of-record designation.\",\n      \"quote\": \"| Open Peer Review | Clinical Microbiology | Research Article\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report an original retrospective evaluation comparing their CAD model with microbiology specialists on blood-culture images.\",\n      \"quote\": \"This study examined the diagnostic accuracy of Gram-stained images from positive blood culture specimens, aerobic bottles (AE) and anaerobic bottles (AN)\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Test images explicitly did not overlap with training images. Quantitative CAD results include morphological classification accuracy of 75.4% for aerobic and 76.7% for anaerobic samples, with additional per-class metrics.\",\n      \"quote\": \"The images used did not overlap with those used as training data for building an AI model.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated bacterial targets include Gram-positive and Gram-negative morphological groups and named bacterial species, with per-class performance reported.\",\n      \"quote\": \"AE-02 Listeria monocytogenes NA 0.0% NA 92.3% 66.7% 77.4%\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes real digital microscopy images of Gram-stained blood-culture specimens, in which bacterial morphology is directly visible.\",\n      \"quote\": \"MS and CAD determine the morphology of the bacteria (Class 1) and the specific species of bacteria (Class 2) from a single digital image\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors explicitly constructed the image model in PyTorch and PyTorch Lightning as a deep-learning framework and describe image-based training. This meets the framework-based confirmation rule even though architecture details are in the supplement.\",\n      \"quote\": \"PyTorch Lightning (https://lightning.ai/pytorch-lightning) as the deep-learning framework to construct the AI model.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphology classification and species identification are quantitatively evaluated against characteristic Gram-stain appearances and final culture identifications.\",\n      \"quote\": \"results were considered accurate when the predicted data matched either the characteristic Gram-stain appearance or the organism name identified in the final culture results.\",\n      \"page\": 13\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Separate per-class results for yeast/Candida spp. are non-bacterial and will not be extracted. Bacterial classification results and overall mixed-class results covering bacteria are eligible.\",\n  \"supporting_quote\": \"MS and CAD determine the morphology of the bacteria (Class 1) and the specific species of bacteria (Class 2) from a single digital image\",\n  \"quote_page\": 14,\n  \"confidence\": \"high\",\n  \"notes\": \"Architecture details are deferred to Appendix S1 and Table S1, but the main text independently establishes construction and training in a deep-learning framework. Evaluation uses a separate collection period at the same two institutions used for training data. The methods broadly claim non-inferiority, whereas the results establish it only for aerobic Class 2 classification.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 19464,
+   "output_tokens": 1046,
+   "stop_reason": "end_turn",
+   "latency_s": 10.425,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.437+00:00",
+   "finished_at": "2026-12-09T23:05:22.862+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "15245b350e975011",
+   "request_file": "requests/B/R00079.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:22+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00862",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "28e809d14943b31a",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00862",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 25 September 2026, before the search date and within the eligible period.",
+    "quote": "Published 25 September 2026",
+    "page": 15
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "To obtain a dataset for training and testing our DL model, we acquired high-throughput images",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Science Advances.",
+    "quote": "Krentzel et al., Sci. Adv. 12, eaeg6806 (2026)     25 September 2026",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors collected new bacterial imaging datasets and developed and evaluated a CNN for predicting antibiotic modes of action.",
+    "quote": "we acquire high-throughput images of Cglu exposed to several known TB drugs and use these images to train a custom CNN",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative MoA classification performance was evaluated across six rotations of held-out biological replicate plates, with a reported well-level accuracy of 92.75 ± 8.93%.",
+    "quote": "a well-level MoA classification accuracy of 92.75 ± 8.93% cross-validated across the six hold-out test replicates",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated images and phenotypic signatures concern Corynebacterium glutamicum bacteria, including drug-treated cultures and mutant strains.",
+    "quote": "we used high-throughput images of Cglu bacteria exposed to 11 antibiotics",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real microscopy images directly showing stained bacterial cells were used as image inputs, including at held-out evaluation.",
+    "quote": "trained on three-channel images (brightfield, FM4-64, and Hoechst 33342) of bacteria exposed to antibiotics at 10× MIC and tested on unseen images",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A custom CNN with an EfficientNet-B0 backbone processes image tiles directly.",
+    "quote": "A custom CNN was implemented in PyTorch v2.3.1 based on an EfficientNet-B0 (51) backbone.",
+    "page": 13
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The quantitatively scored task predicts antibiotic modes of action from bacterial responses, rather than an eligible bacterial identity, location, boundary, count, motility or growth/inhibition outcome. The additional analyses link drugs to disrupted pathways or explore gene-function relationships; they do not provide an eligible bacterial analysis task scored against a reference.",
+    "quote": "Together, these results show that our DL model can robustly clas- sify drugs by their MoA from images alone",
+    "page": 5
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E8",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Together, these results show that our DL model can robustly clas- sify drugs by their MoA from images alone",
+  "quote_page": 5,
+  "confidence": "medium",
+  "notes": "The scope distinction is between classifying antibiotic MoAs from bacterial phenotypic responses and evaluating an eligible property of bacteria. MICs were determined experimentally to set exposure concentrations, not predicted by the network or used to score image-based AST. Mutant-to-drug mapping predicts disrupted pathways, while the cell-cycle analysis examines embedding similarities rather than quantitatively validating bacterial classification, tracking or morphology measurements."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00862\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 25 September 2026, before the search date and within the eligible period.\",\n      \"quote\": \"Published 25 September 2026\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To obtain a dataset for training and testing our DL model, we acquired high-throughput images\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Science Advances.\",\n      \"quote\": \"Krentzel et al., Sci. Adv. 12, eaeg6806 (2026)     25 September 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors collected new bacterial imaging datasets and developed and evaluated a CNN for predicting antibiotic modes of action.\",\n      \"quote\": \"we acquire high-throughput images of Cglu exposed to several known TB drugs and use these images to train a custom CNN\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative MoA classification performance was evaluated across six rotations of held-out biological replicate plates, with a reported well-level accuracy of 92.75 ± 8.93%.\",\n      \"quote\": \"a well-level MoA classification accuracy of 92.75 ± 8.93% cross-validated across the six hold-out test replicates\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated images and phenotypic signatures concern Corynebacterium glutamicum bacteria, including drug-treated cultures and mutant strains.\",\n      \"quote\": \"we used high-throughput images of Cglu bacteria exposed to 11 antibiotics\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real microscopy images directly showing stained bacterial cells were used as image inputs, including at held-out evaluation.\",\n      \"quote\": \"trained on three-channel images (brightfield, FM4-64, and Hoechst 33342) of bacteria exposed to antibiotics at 10× MIC and tested on unseen images\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A custom CNN with an EfficientNet-B0 backbone processes image tiles directly.\",\n      \"quote\": \"A custom CNN was implemented in PyTorch v2.3.1 based on an EfficientNet-B0 (51) backbone.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively scored task predicts antibiotic modes of action from bacterial responses, rather than an eligible bacterial identity, location, boundary, count, motility or growth/inhibition outcome. The additional analyses link drugs to disrupted pathways or explore gene-function relationships; they do not provide an eligible bacterial analysis task scored against a reference.\",\n      \"quote\": \"Together, these results show that our DL model can robustly clas- sify drugs by their MoA from images alone\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E8\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Together, these results show that our DL model can robustly clas- sify drugs by their MoA from images alone\",\n  \"quote_page\": 5,\n  \"confidence\": \"medium\",\n  \"notes\": \"The scope distinction is between classifying antibiotic MoAs from bacterial phenotypic responses and evaluating an eligible property of bacteria. MICs were determined experimentally to set exposure concentrations, not predicted by the network or used to score image-based AST. Mutant-to-drug mapping predicts disrupted pathways, while the cell-cycle analysis examines embedding similarities rather than quantitatively validating bacterial classification, tracking or morphology measurements.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00862\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 25 September 2026, before the search date and within the eligible period.\",\n      \"quote\": \"Published 25 September 2026\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To obtain a dataset for training and testing our DL model, we acquired high-throughput images\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Science Advances.\",\n      \"quote\": \"Krentzel et al., Sci. Adv. 12, eaeg6806 (2026)     25 September 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors collected new bacterial imaging datasets and developed and evaluated a CNN for predicting antibiotic modes of action.\",\n      \"quote\": \"we acquire high-throughput images of Cglu exposed to several known TB drugs and use these images to train a custom CNN\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative MoA classification performance was evaluated across six rotations of held-out biological replicate plates, with a reported well-level accuracy of 92.75 ± 8.93%.\",\n      \"quote\": \"a well-level MoA classification accuracy of 92.75 ± 8.93% cross-validated across the six hold-out test replicates\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated images and phenotypic signatures concern Corynebacterium glutamicum bacteria, including drug-treated cultures and mutant strains.\",\n      \"quote\": \"we used high-throughput images of Cglu bacteria exposed to 11 antibiotics\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real microscopy images directly showing stained bacterial cells were used as image inputs, including at held-out evaluation.\",\n      \"quote\": \"trained on three-channel images (brightfield, FM4-64, and Hoechst 33342) of bacteria exposed to antibiotics at 10× MIC and tested on unseen images\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A custom CNN with an EfficientNet-B0 backbone processes image tiles directly.\",\n      \"quote\": \"A custom CNN was implemented in PyTorch v2.3.1 based on an EfficientNet-B0 (51) backbone.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively scored task predicts antibiotic modes of action from bacterial responses, rather than an eligible bacterial identity, location, boundary, count, motility or growth/inhibition outcome. The additional analyses link drugs to disrupted pathways or explore gene-function relationships; they do not provide an eligible bacterial analysis task scored against a reference.\",\n      \"quote\": \"Together, these results show that our DL model can robustly clas- sify drugs by their MoA from images alone\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E8\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Together, these results show that our DL model can robustly clas- sify drugs by their MoA from images alone\",\n  \"quote_page\": 5,\n  \"confidence\": \"medium\",\n  \"notes\": \"The scope distinction is between classifying antibiotic MoAs from bacterial phenotypic responses and evaluating an eligible property of bacteria. MICs were determined experimentally to set exposure concentrations, not predicted by the network or used to score image-based AST. Mutant-to-drug mapping predicts disrupted pathways, while the cell-cycle analysis examines embedding similarities rather than quantitatively validating bacterial classification, tracking or morphology measurements.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 30354,
+   "output_tokens": 1089,
+   "stop_reason": "end_turn",
+   "latency_s": 12.687,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:41.803+00:00",
+   "finished_at": "2026-12-09T23:05:54.490+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "28e809d14943b31a",
+   "request_file": "requests/B/R00862.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:54+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

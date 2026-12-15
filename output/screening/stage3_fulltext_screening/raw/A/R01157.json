@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01157",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "3d865805c93371a4",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01157",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article states it was published on June 2, 2026, which is between 2015 and the search date.",
+    "quote": "Published: June 2, 2026",
+    "page": 14
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Tracking bacterial active matter in complex environments using deep learning",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a research article published in the journal Cell Reports Physical Science.",
+    "quote": "Grant et al., 2026, Cell Reports Physical Science 7, 103338",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study that applies deep learning networks to the authors' own experimental videos to track bacteria.",
+    "quote": "we use deep learning of neural networks to develop a tracking method that can track individual bacteria across a variety of densities and complex environments",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "no",
+    "reason": "No metric compares the model's output with a ground truth. Quality is judged by visual inspection, by linearity of detections with density, by qualitative agreement with earlier PIV results, and by detection and trajectory counts compared with Trackpy; the authors state that ground truth was not available.",
+    "quote": "Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.",
+    "page": 10
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The targets are bacterial cells (E. coli and B. subtilis), which are detected and tracked.",
+    "quote": "The tracking method (methods) was applied to track individual E. coli in the circular microstructures",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is bright-field video microscopy in which the bacterial cells are visible; the image frames are the input to LodeSTAR.",
+    "quote": "Videos were recorded on an Olympus AX70 bright-field microscope (50× objective, NA 0.50) with a CMOS camera at 30 frames per second",
+    "page": 13
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks are used: LodeSTAR (convolutional layers) for detection and MAGIK (a graph neural network) for linking.",
+    "quote": "Each training image is processed through several convolutional layers to extract predicted positions of the particle.",
+    "page": 13
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is detection and tracking of individual bacteria, which is a bacterial analysis task. Its evaluation is not against a reference, which is handled under E4b.",
+    "quote": "(1) detect individual particles in single images using LodeSTAR and (2) link those detections across frames into trajectories using MAGIK",
+    "page": 3
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E4b",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.",
+  "quote_page": 10,
+  "confidence": "medium",
+  "notes": "The deep-learning tracking of bacteria in video otherwise fits the scope. However, all assessments are without a reference standard: visual inspection of trajectories; detections per frame against density (correlation with an experimental condition); detection and trajectory counts compared with Trackpy; qualitative similarity to PIV velocities reported by Wioland et al.; and a 0.1 μm positional difference from Trackpy on the few overlapping trajectories, which is agreement with another method, not with ground truth. A checker may consider whether agreement with Trackpy or PIV counts as a reference."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01157\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states it was published on June 2, 2026, which is between 2015 and the search date.\",\"quote\":\"Published: June 2, 2026\",\"page\":14},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Tracking bacterial active matter in complex environments using deep learning\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a research article published in the journal Cell Reports Physical Science.\",\"quote\":\"Grant et al., 2026, Cell Reports Physical Science 7, 103338\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that applies deep learning networks to the authors' own experimental videos to track bacteria.\",\"quote\":\"we use deep learning of neural networks to develop a tracking method that can track individual bacteria across a variety of densities and complex environments\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"no\",\"reason\":\"No metric compares the model's output with a ground truth. Quality is judged by visual inspection, by linearity of detections with density, by qualitative agreement with earlier PIV results, and by detection and trajectory counts compared with Trackpy; the authors state that ground truth was not available.\",\"quote\":\"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\"page\":10},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The targets are bacterial cells (E. coli and B. subtilis), which are detected and tracked.\",\"quote\":\"The tracking method (methods) was applied to track individual E. coli in the circular microstructures\",\"page\":4},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is bright-field video microscopy in which the bacterial cells are visible; the image frames are the input to LodeSTAR.\",\"quote\":\"Videos were recorded on an Olympus AX70 bright-field microscope (50× objective, NA 0.50) with a CMOS camera at 30 frames per second\",\"page\":13},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks are used: LodeSTAR (convolutional layers) for detection and MAGIK (a graph neural network) for linking.\",\"quote\":\"Each training image is processed through several convolutional layers to extract predicted positions of the particle.\",\"page\":13},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and tracking of individual bacteria, which is a bacterial analysis task. Its evaluation is not against a reference, which is handled under E4b.\",\"quote\":\"(1) detect individual particles in single images using LodeSTAR and (2) link those detections across frames into trajectories using MAGIK\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E4b\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\"quote_page\":10,\"confidence\":\"medium\",\"notes\":\"The deep-learning tracking of bacteria in video otherwise fits the scope. However, all assessments are without a reference standard: visual inspection of trajectories; detections per frame against density (correlation with an experimental condition); detection and trajectory counts compared with Trackpy; qualitative similarity to PIV velocities reported by Wioland et al.; and a 0.1 μm positional difference from Trackpy on the few overlapping trajectories, which is agreement with another method, not with ground truth. A checker may consider whether agreement with Trackpy or PIV counts as a reference.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01157\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article states it was published on June 2, 2026, which is between 2015 and the search date.\",\"quote\":\"Published: June 2, 2026\",\"page\":14},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Tracking bacterial active matter in complex environments using deep learning\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a research article published in the journal Cell Reports Physical Science.\",\"quote\":\"Grant et al., 2026, Cell Reports Physical Science 7, 103338\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that applies deep learning networks to the authors' own experimental videos to track bacteria.\",\"quote\":\"we use deep learning of neural networks to develop a tracking method that can track individual bacteria across a variety of densities and complex environments\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"no\",\"reason\":\"No metric compares the model's output with a ground truth. Quality is judged by visual inspection, by linearity of detections with density, by qualitative agreement with earlier PIV results, and by detection and trajectory counts compared with Trackpy; the authors state that ground truth was not available.\",\"quote\":\"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\"page\":10},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The targets are bacterial cells (E. coli and B. subtilis), which are detected and tracked.\",\"quote\":\"The tracking method (methods) was applied to track individual E. coli in the circular microstructures\",\"page\":4},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is bright-field video microscopy in which the bacterial cells are visible; the image frames are the input to LodeSTAR.\",\"quote\":\"Videos were recorded on an Olympus AX70 bright-field microscope (50× objective, NA 0.50) with a CMOS camera at 30 frames per second\",\"page\":13},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks are used: LodeSTAR (convolutional layers) for detection and MAGIK (a graph neural network) for linking.\",\"quote\":\"Each training image is processed through several convolutional layers to extract predicted positions of the particle.\",\"page\":13},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and tracking of individual bacteria, which is a bacterial analysis task. Its evaluation is not against a reference, which is handled under E4b.\",\"quote\":\"(1) detect individual particles in single images using LodeSTAR and (2) link those detections across frames into trajectories using MAGIK\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E4b\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\"quote_page\":10,\"confidence\":\"medium\",\"notes\":\"The deep-learning tracking of bacteria in video otherwise fits the scope. However, all assessments are without a reference standard: visual inspection of trajectories; detections per frame against density (correlation with an experimental condition); detection and trajectory counts compared with Trackpy; qualitative similarity to PIV velocities reported by Wioland et al.; and a 0.1 μm positional difference from Trackpy on the few overlapping trajectories, which is agreement with another method, not with ground truth. A checker may consider whether agreement with Trackpy or PIV counts as a reference.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 32090,
+   "output_tokens": 1834,
+   "stop_reason": "end_turn",
+   "latency_s": 16.686,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:24.317+00:00",
+   "finished_at": "2026-12-09T23:06:41.003+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "3d865805c93371a4",
+   "request_file": "requests/A/R01157.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:41+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

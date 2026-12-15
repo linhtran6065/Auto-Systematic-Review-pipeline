@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03880",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "56a8a336aae7b60a",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03880",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 27 February 2024, which falls within 2015 to the search date.",
+    "quote": "Available online: 27 February 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Comparison of CNN Architectures for Mycobacterium Tuberculosis Classification in Sputum Images",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in the journal Ingénierie des Systèmes d'Information, with a volume, issue and DOI.",
+    "quote": "Ingénierie des Systèmes d’Information Vol. 29, No. 1, February, 2024, pp. 49-56",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors train and compare their own CNN models on a dataset they collected, so this is a primary study.",
+    "quote": "Each CNN model was trained using deep learning techniques on the prepared dataset.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy is reported on a 30% test split (380 images) not used for training.",
+    "quote": "This test divides the data into 70% training data and 30% testing data. 866 data were used for training and 380 data were used for testing.",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are TB bacteria (Mycobacterium tuberculosis) versus non-TB bacteria; mycobacteria count as bacteria.",
+    "quote": "The first class is TB Bacteria and the second class is Non-TB Bacteria.",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is real Ziehl-Neelsen-stained sputum microscopy images taken at 1000x, in which the bacteria are visible; image patches of detected bacteria are fed to the CNN.",
+    "quote": "These images were obtained through the Ziehl-Neelsen (ZN) staining method.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named CNNs (AlexNet, ResNet-18, ResNet-50, VGG-16) process the images.",
+    "quote": "using a Convolutional Neural Network (CNN) with several architecture experiments including ResNet-18, ResNet-50, AlexNet, and VGG-16",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying the bacteria (TB bacteria vs non-TB bacteria) and is scored by accuracy.",
+    "quote": "ResNet-18 achieved 86.32% accuracy, AlexNet achieved 93.42% accuracy, ResNet-50 achieved 90.53% accuracy and VGG-16 achieved 50.00% accuracy",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "The aim of this research is to compare the performance of each model in recognizing and classifying sputum images containing Mycobacterium tuberculosis bacteria and those without TB bacteria.",
+  "quote_page": 1,
+  "confidence": "medium",
+  "notes": "The abstract and conclusion call the 93.42% result the 'best validation accuracy'. The methods and results describe only a 70/30 train/test split with no separate validation set. The reported accuracy may be the best over epochs 1-5 on the same split, so the flag was added conservatively. The reference standard for the TB / non-TB labels is not described beyond dataset labels."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03880\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 27 February 2024, which falls within 2015 to the search date.\",\"quote\":\"Available online: 27 February 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Comparison of CNN Architectures for Mycobacterium Tuberculosis Classification in Sputum Images\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Ingénierie des Systèmes d'Information, with a volume, issue and DOI.\",\"quote\":\"Ingénierie des Systèmes d’Information Vol. 29, No. 1, February, 2024, pp. 49-56\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors train and compare their own CNN models on a dataset they collected, so this is a primary study.\",\"quote\":\"Each CNN model was trained using deep learning techniques on the prepared dataset.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a 30% test split (380 images) not used for training.\",\"quote\":\"This test divides the data into 70% training data and 30% testing data. 866 data were used for training and 380 data were used for testing.\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are TB bacteria (Mycobacterium tuberculosis) versus non-TB bacteria; mycobacteria count as bacteria.\",\"quote\":\"The first class is TB Bacteria and the second class is Non-TB Bacteria.\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real Ziehl-Neelsen-stained sputum microscopy images taken at 1000x, in which the bacteria are visible; image patches of detected bacteria are fed to the CNN.\",\"quote\":\"These images were obtained through the Ziehl-Neelsen (ZN) staining method.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs (AlexNet, ResNet-18, ResNet-50, VGG-16) process the images.\",\"quote\":\"using a Convolutional Neural Network (CNN) with several architecture experiments including ResNet-18, ResNet-50, AlexNet, and VGG-16\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying the bacteria (TB bacteria vs non-TB bacteria) and is scored by accuracy.\",\"quote\":\"ResNet-18 achieved 86.32% accuracy, AlexNet achieved 93.42% accuracy, ResNet-50 achieved 90.53% accuracy and VGG-16 achieved 50.00% accuracy\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The aim of this research is to compare the performance of each model in recognizing and classifying sputum images containing Mycobacterium tuberculosis bacteria and those without TB bacteria.\",\"quote_page\":1,\"confidence\":\"medium\",\"notes\":\"The abstract and conclusion call the 93.42% result the 'best validation accuracy'. The methods and results describe only a 70/30 train/test split with no separate validation set. The reported accuracy may be the best over epochs 1-5 on the same split, so the flag was added conservatively. The reference standard for the TB / non-TB labels is not described beyond dataset labels.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03880\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 27 February 2024, which falls within 2015 to the search date.\",\"quote\":\"Available online: 27 February 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Comparison of CNN Architectures for Mycobacterium Tuberculosis Classification in Sputum Images\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Ingénierie des Systèmes d'Information, with a volume, issue and DOI.\",\"quote\":\"Ingénierie des Systèmes d’Information Vol. 29, No. 1, February, 2024, pp. 49-56\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors train and compare their own CNN models on a dataset they collected, so this is a primary study.\",\"quote\":\"Each CNN model was trained using deep learning techniques on the prepared dataset.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a 30% test split (380 images) not used for training.\",\"quote\":\"This test divides the data into 70% training data and 30% testing data. 866 data were used for training and 380 data were used for testing.\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are TB bacteria (Mycobacterium tuberculosis) versus non-TB bacteria; mycobacteria count as bacteria.\",\"quote\":\"The first class is TB Bacteria and the second class is Non-TB Bacteria.\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real Ziehl-Neelsen-stained sputum microscopy images taken at 1000x, in which the bacteria are visible; image patches of detected bacteria are fed to the CNN.\",\"quote\":\"These images were obtained through the Ziehl-Neelsen (ZN) staining method.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs (AlexNet, ResNet-18, ResNet-50, VGG-16) process the images.\",\"quote\":\"using a Convolutional Neural Network (CNN) with several architecture experiments including ResNet-18, ResNet-50, AlexNet, and VGG-16\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying the bacteria (TB bacteria vs non-TB bacteria) and is scored by accuracy.\",\"quote\":\"ResNet-18 achieved 86.32% accuracy, AlexNet achieved 93.42% accuracy, ResNet-50 achieved 90.53% accuracy and VGG-16 achieved 50.00% accuracy\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The aim of this research is to compare the performance of each model in recognizing and classifying sputum images containing Mycobacterium tuberculosis bacteria and those without TB bacteria.\",\"quote_page\":1,\"confidence\":\"medium\",\"notes\":\"The abstract and conclusion call the 93.42% result the 'best validation accuracy'. The methods and results describe only a 70/30 train/test split with no separate validation set. The reported accuracy may be the best over epochs 1-5 on the same split, so the flag was added conservatively. The reference standard for the TB / non-TB labels is not described beyond dataset labels.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 15556,
+   "output_tokens": 1674,
+   "stop_reason": "end_turn",
+   "latency_s": 14.792,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:20.918+00:00",
+   "finished_at": "2026-12-09T23:09:35.710+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "56a8a336aae7b60a",
+   "request_file": "requests/A/R03880.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:35+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,2284 @@
+{
+ "paper_id": "R02531",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "102f164298c579de",
+ "answer": {
+  "paper_id": "R02531",
+  "study": {
+   "first_author": {
+    "value": "Ebert",
+    "status": "reported",
+    "quote": "Nikolas Ebert ^{a,b,*}, Didier Stricker ^{b}, Oliver Wasenmüller ^{a}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "Available online 19 April 2025",
+    "location": "page 1, footer"
+   },
+   "title": {
+    "value": "Enhancing robustness and generalization in microbiological few-shot detection through synthetic data generation and contrastive learning",
+    "status": "reported",
+    "quote": "Enhancing robustness and generalization in microbiological few-shot detection through synthetic data generation and contrastive learning",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To detect and classify microbial colonies in agar plate photographs with little real training data, using diffusion-generated synthetic colonies for pretraining and a decoupled few-shot feature classifier.",
+    "status": "reported",
+    "quote": "To overcome this limitation, we propose a novel pipeline that combines generative data augmentation with few-shot detection.",
+    "location": "page 1, Abstract"
+   },
+   "organisms": {
+    "value": "S. aureus; B. subtilis; P. aeruginosa; E. coli",
+    "status": "reported",
+    "quote": "high-resolution images of five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates",
+    "location": "page 6, Section 4.1"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species"
+    ],
+    "status": "reported",
+    "quote": "five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans)",
+    "location": "page 6, Section 4.1"
+   },
+   "n_bacterial_classes": {
+    "value": 4,
+    "status": "reported",
+    "quote": "five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates",
+    "location": "page 6, Section 4.1"
+   },
+   "sample_type": {
+    "value": "microbial colonies grown on agar plates (public AGAR dataset)",
+    "status": "reported",
+    "quote": "This collection contains high-resolution images of five different bacterial types (S. aureus, B. subtilis, P. aeruginosa, E. coli, C. albicans) on agar plates.",
+    "location": "page 6, Section 4.1"
+   },
+   "specimen_source": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "setting": {
+    "value": "other",
+    "status": "unclear",
+    "quote": "continuous hygiene monitoring in the pharmaceutical, cosmetics, and food industries",
+    "location": "page 1, Introduction"
+   },
+   "image_family": {
+    "value": "culture_plate",
+    "status": "reported",
+    "quote": "the manual detection of microorganisms in agar dishes by qualified personnel",
+    "location": "page 1, Abstract"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "magnification_resolution": {
+    "value": "AGAR-HR about 4000 x 4000 pixels; AGAR-LR 2048 x 2048 pixels; AGAR-V about 3000 x 3000 pixels; images resized to 1536 x 1536 for the detector",
+    "status": "reported",
+    "quote": "approximately 5200 training images and 1700 validation images with a resolution of about 4000 × 4000 pixels",
+    "location": "page 6, Section 4.1; page 4, Section 3.1"
+   },
+   "stain_or_medium": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "This collection contains high-resolution images of five different bacterial types",
+    "location": "page 6, Section 4.1"
+   },
+   "imaging_time_point": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "primary_task": {
+    "value": "detection",
+    "status": "reported",
+    "quote": "effective and efficient few-shot colony detection (localization via bounding boxes in addition to colony classification)",
+    "location": "page 2, Introduction"
+   },
+   "model_family": {
+    "value": "object_detector",
+    "status": "reported",
+    "quote": "The detection head, which generates the final bounding box predictions, is the anchor-free TOOD [27] detector.",
+    "location": "page 5, Section 3.2"
+   },
+   "proposed_model_architecture": {
+    "value": "Class-agnostic AttnPAFPN detector (PLG-ViT Tiny backbone, AttnPAFPN neck, TOOD head) pretrained on GliGen-inpainted synthetic images, with ROI-Align neck features (P1, P2) classified by a 4-layer feed-forward network (cross-entropy + triplet margin loss)",
+    "status": "reported",
+    "quote": "As backbone ℰ_{ψ} we utilize PLG-ViT Tiny [8,26], an efficient feature extractor for high-resolution applications.",
+    "location": "page 5, Section 3.2"
+   },
+   "pretraining": {
+    "value": "natural_and_domain_images",
+    "status": "unclear",
+    "quote": "network trained from scratch (Fig. 13, blue line), which is exclusively pretrained on COCO [58]",
+    "location": "page 11, Section 4.2.4"
+   },
+   "datasets": {
+    "value": "AGAR (AGAR-HR); AGAR (AGAR-LR); AGAR (AGAR-V); AGAR-HR-C (corrupted AGAR-HR validation set)",
+    "status": "reported",
+    "quote": "The data collection is divided into the high-resolution (AGAR-HR), the low-resolution (AGAR-LR) and the vague (AGAR-V) dataset.",
+    "location": "page 6, Section 4.1"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "The AGAR-HR datasets contains about approximately 5200 training images and 1700 validation images",
+    "location": "page 6, Section 4.1"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": "plate",
+    "status": "unclear",
+    "quote": "a large number of agar dishes have to be analyzed daily",
+    "location": "page 1, Introduction"
+   },
+   "data_split_method": {
+    "value": "Predefined AGAR training/validation split (AGAR-HR: 5240 training, 1747 validation images); nested training subsets of N images per class (N = 5 to 100); 3 base and 2 few-shot classes; validation set used for evaluation",
+    "status": "reported",
+    "quote": "we split all three datasets from the AGAR collection into smaller subsets with a restricted number of images",
+    "location": "page 6, Section 4.1"
+   },
+   "missing_or_excluded_data": {
+    "value": "colonies smaller than 15 x 15 pixels excluded from synthetic image generation; weather-type corruptions excluded from AGAR-HR-C",
+    "status": "reported",
+    "quote": "we exclude colonies smaller than 15 × 15 pixels during the generation process, as they are too small to be accurately synthesized",
+    "location": "page 8, Section 4.2.1"
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "we propose a novel pipeline that combines generative data augmentation with few-shot detection",
+    "location": "page 1, Abstract"
+   },
+   "code_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "performed on the publicly available AGAR dataset collection [4]",
+    "location": "page 6, Section 4.1"
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "AGAR-HR validation",
+    "dataset": "AGAR (AGAR-HR)",
+    "evaluation_set": "AGAR-HR validation set (1747 images; class sets All, Base 933 images, FS 721 images)",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 1747,
+    "evaluation_unit": "image",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level"
+    ],
+    "quote": "For each we use a test set comprising of the 1747 images in the AGAR-HR validation set.",
+    "location": "page 6, Section 4.1; page 12, Table 1",
+    "notes": "The AGAR validation split serves as test set; no separate test set. Ablation choices (mosaic style, 5000 synthetic images, feature stages) were made from results on it. Base/FS class sets are subgroups. Labels are boxes with class labels from the dataset."
+   },
+   {
+    "name": "AGAR-HR-C",
+    "dataset": "AGAR-HR-C (corrupted AGAR-HR validation set)",
+    "evaluation_set": "AGAR-HR-C: 1747 AGAR-HR validation images under 10 corruptions x 5 severity levels (50 variants)",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 1747,
+    "evaluation_unit": "image",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "we propose AGAR-HR-C test set based on the corruptions used for ImageNet-C [59,60] and the AGAR-HR test set",
+    "location": "page 6, Section 4.1",
+    "notes": "Synthetically corrupted versions of the validation images; results reported as mAPC (mean of mAP over all corruptions and severities)."
+   }
+  ],
+  "models": [
+   {
+    "name": "Syn-pretrained detector, FT 5/class",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "multi-class detector pretrained on 5000 GliGen synthetic images (generator trained on 5 images/class), fine-tuned on 5 real images/class (25 images)",
+    "unclear": [],
+    "quote": "our augmentation strategy for training a strong colony detection model achieves a detection accuracy of approximately 0.478 mAP on a subset of the AGAR dataset collection",
+    "location": "page 2, Introduction",
+    "notes": ""
+   },
+   {
+    "name": "Pawłowski-pretrained detector, FT 5/class",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) with Pawłowski et al. synthetic data",
+    "model_role": "comparator",
+    "setting": "pretrained on 5000 copy-paste/style-transfer synthetic images (Pawłowski et al. pipeline), fine-tuned on 5 real images/class",
+    "unclear": [],
+    "quote": "the current state-of-the-art method for colony generation [3] only reaches 0.329 mAP with the same network",
+    "location": "page 2, Introduction",
+    "notes": ""
+   },
+   {
+    "name": "Syn-pretrained detector, FT 100/class",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "multi-class detector pretrained on synthetic images, fine-tuned on 100 real images/class",
+    "unclear": [
+     "setting"
+    ],
+    "quote": "our model trained on synthetic data and 100 real images per class achieves an AP^{50} of 0.937",
+    "location": "page 8, Section 4.2",
+    "notes": "Number of images used to train the generator not stated for these values."
+   },
+   {
+    "name": "RealAll multi-class detector",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "multi-class (5 classes) detector trained on all 5240 real AGAR-HR training images",
+    "unclear": [],
+    "quote": "The baseline shows an mAP of 0.703 for pure multi-class colony detection evaluation.",
+    "location": "page 12, Table 1; page 16, Table 3",
+    "notes": "Table 1 row 1, Table 3 Baseline (All Classes) and Fig. 7 red line (same values).",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "none (multi-class)",
+     "feature_stage": "none",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Class-agnostic direct, all classes real",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "trained directly on super-class Colony, all 5240 real images of all classes",
+    "unclear": [],
+    "quote": "A slight drop in performance is observed, with the mAP decreasing from 0.703 to 0.667 for class-agnostic colony detection.",
+    "location": "page 12, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "Class-agnostic direct, base classes real",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "trained directly on super-class Colony, 2888 real images of the 3 base classes",
+    "unclear": [],
+    "quote": "We first train our colony detection model 𝒪_{ψ} for 26 epochs on all 2888 images containing only the base classes.",
+    "location": "page 12, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "Syn20 multi-class baseline",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "multi-class detector on 3 base classes, synthetic pretraining + 20 real images/class, no class-agnostic fine-tuning, tested on 5 classes",
+    "unclear": [],
+    "quote": "Our baselines are colony detection networks O_{ψ} trained on the three base classes and tested on all five classes of AGAR-HR.",
+    "location": "page 15, Table 2",
+    "notes": "Same values in all three column groups.",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "none (multi-class)",
+     "feature_stage": "none",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 single-class (I)",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "class-agnostic detector, all layers fine-tuned to super-class Colony",
+    "unclear": [],
+    "quote": "(I) All layers of the model are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "none (class-agnostic detection only)",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 single-class (II)",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "class-agnostic detector, neck and head fine-tuned to super-class Colony",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "none (class-agnostic detection only)",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 single-class (III)",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "class-agnostic detector, only head fine-tuned to super-class Colony",
+    "unclear": [],
+    "quote": "(III) only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "none (class-agnostic detection only)",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) S1S2 inst100 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; S1&S2 features; 100 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "The feature classification C_{ξ} is performed using the backbone features (from E_{ψ}) [S1,S2] and neck features (from D_{ψ}) [P1,P2]",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "S1&S2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) S1S2 inst1000 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; S1&S2 features; 1000 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "The feature classification C_{ξ} is performed using the backbone features (from E_{ψ}) [S1,S2] and neck features (from D_{ψ}) [P1,P2]",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "S1&S2",
+     "instances": "1000/1000",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) P1P2 inst100 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; P1&P2 features; 100 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "The feature classification C_{ξ} is performed using the backbone features (from E_{ψ}) [S1,S2] and neck features (from D_{ψ}) [P1,P2]",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) P1P2 inst1000 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; P1&P2 features; 1000 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "The feature classification C_{ξ} is performed using the backbone features (from E_{ψ}) [S1,S2] and neck features (from D_{ψ}) [P1,P2]",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) P1P2 inst100 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; P1&P2 features; 100 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "limit the feature extraction to a single pre-selected image per class",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) P1P2 inst1000 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; P1&P2 features; 1000 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "limit the feature extraction to a single pre-selected image per class",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) P1P2 inst100 imgs20/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; P1&P2 features; 100 instances/class; features from 20 images (base) / 1 image (few-shot)",
+    "unclear": [],
+    "quote": "For base classes, features from all 20 real images per class are used for classifier training, while for few-shot classes, only features from a single predefined image are utilized.",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (I) P1P2 inst1000 imgs20/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "all layers fine-tuned; P1&P2 features; 1000 instances/class; features from 20 images (base) / 1 image (few-shot)",
+    "unclear": [],
+    "quote": "For base classes, features from all 20 real images per class are used for classifier training, while for few-shot classes, only features from a single predefined image are utilized.",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "all",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "20/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) S1S2 inst100 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; S1&S2 features; 100 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "S1&S2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) S1S2 inst1000 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; S1&S2 features; 1000 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "S1&S2",
+     "instances": "1000/1000",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) P1P2 inst100 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; P1&P2 features; 100 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) P1P2 inst1000 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; P1&P2 features; 1000 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) P1P2 inst100 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; P1&P2 features; 100 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) P1P2 inst1000 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; P1&P2 features; 1000 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) P1P2 inst100 imgs20/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; P1&P2 features; 100 instances/class; features from 20/1 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (II) P1P2 inst1000 imgs20/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "neck & head fine-tuned; P1&P2 features; 1000 instances/class; features from 20/1 images",
+    "unclear": [],
+    "quote": "(II) only the neck and the head (without the backbone) of the network are fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "neck & head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "20/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) S1S2 inst100 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "head fine-tuned; S1&S2 features; 100 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(III) only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "S1&S2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) S1S2 inst1000 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "head fine-tuned; S1&S2 features; 1000 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(III) only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "S1&S2",
+     "instances": "1000/1000",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 inst100 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "head fine-tuned; P1&P2 features; 100 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(III) only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 inst1000 imgs20/20",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "head fine-tuned; P1&P2 features; 1000 instances/class; features from 20/20 images",
+    "unclear": [],
+    "quote": "(III) only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "20/20",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 inst100 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "head fine-tuned; P1&P2 features; 100 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "(III) only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 inst1000 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "head fine-tuned; P1&P2 features; 1000 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "(III) only the network head is fine-tuned",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 inst100 imgs20/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "head fine-tuned; P1&P2 features; 100 instances/class; features from 20/1 images",
+    "unclear": [],
+    "quote": "with a fine-tuned head alone achieving an mAP of 0.446",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 inst1000 imgs20/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "proposed",
+    "setting": "synthetic pretraining + 20 real/class base classes; head fine-tuned class-agnostic; P1&P2 features; 1000 instances/class; features from 20 images (base) / 1 image (few-shot)",
+    "unclear": [
+     "model_role"
+    ],
+    "quote": "Finally, we evaluate a scenario that is particularly relevant for practical applications.",
+    "location": "page 15, Table 2",
+    "notes": "Chosen as proposed because its values match the abstract/discussion headline (0.45 mAP, 0.7 AP50 in few-shot detection); whether the classifier here used the contrastive loss is not stated (Table 4 with CL is an alternative reading of the full method).",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "20/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll single-class (head)",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "multi-class trained on all real images of all classes, then head fine-tuned to super-class Colony",
+    "unclear": [],
+    "quote": "When only the head of the network O_{ψ} is fine-tuned for class-agnostic detection, the network still achieves an mAP of 0.699.",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "none (class-agnostic detection only)",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll S1S2 inst100 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; S1&S2; 100 instances/class; features from all images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "S1&S2",
+     "instances": "100/100",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll S1S2 inst1000 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; S1&S2; 1000 instances/class; features from all images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "S1&S2",
+     "instances": "1000/1000",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll P1P2 inst100 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; P1&P2; 100 instances/class; features from all images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll P1P2 inst1000 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; P1&P2; 1000 instances/class; features from all images",
+    "unclear": [],
+    "quote": "using the features of P1 and P2 increases performance by approximately +0.1 mAP, reaching 0.696",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll P1P2 inst100 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; P1&P2; 100 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "when only one image per class is used for all classes, the pipeline's accuracy drops to 0.621",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll P1P2 inst1000 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; P1&P2; 1000 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll P1P2 inst100 imgsAll/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; P1&P2; 100 instances/class; features from all images (base) / 1 image (few-shot)",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "All/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealAll P1P2 inst1000 imgsAll/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real all classes, head fine-tuned; P1&P2; 1000 instances/class; features from all images (base) / 1 image (few-shot)",
+    "unclear": [],
+    "quote": "the accuracy remains close to the baseline, achieving an mAP of 0.694",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real all classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "All/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase multi-class detector",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "multi-class detector trained on 2888 real images of the 3 base classes, tested on 5 classes",
+    "unclear": [],
+    "quote": "Our baselines are colony detection networks 𝒪_{ψ} trained on all classes/the three base classes and tested on all five classes of AGAR-HR.",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "none (multi-class)",
+     "feature_stage": "none",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase single-class (head)",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD)",
+    "model_role": "variant",
+    "setting": "multi-class trained on real base-class images, then head fine-tuned to super-class Colony",
+    "unclear": [],
+    "quote": "In both scenarios, only the detection head of the model is fine-tuned for class-agnostic colony detection.",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "none (class-agnostic detection only)",
+     "instances": "none",
+     "feature_images": "none",
+     "contrastive": "none",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase S1S2 inst100 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; S1&S2; 100 instances/class; features from all images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "S1&S2",
+     "instances": "100/100",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase S1S2 inst1000 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; S1&S2; 1000 instances/class; features from all images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "S1&S2",
+     "instances": "1000/1000",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase P1P2 inst100 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; P1&P2; 100 instances/class; features from all images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase P1P2 inst1000 imgsAll/All",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; P1&P2; 1000 instances/class; features from all images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "All/All",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase P1P2 inst100 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; P1&P2; 100 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase P1P2 inst1000 imgs1/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; P1&P2; 1000 instances/class; features from 1/1 images",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "1/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase P1P2 inst100 imgsAll/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; P1&P2; 100 instances/class; features from all images (base) / 1 image (few-shot)",
+    "unclear": [],
+    "quote": "The models for colony detection 𝒪_{ψ} are trained on all images of all classes (left) and the base classes (right) of AGAR-HR [4].",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "All/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "RealBase P1P2 inst1000 imgsAll/1",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "real base classes, head fine-tuned; P1&P2; 1000 instances/class; features from all images (base) / 1 image (few-shot)",
+    "unclear": [],
+    "quote": "increases from an mAP of 0.417 to 0.446",
+    "location": "page 16, Table 3 and Section 4.4.2",
+    "notes": "",
+    "factors": {
+     "detector_training": "real base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "1000/1000",
+     "feature_images": "All/1",
+     "contrastive": "not stated",
+     "runs": "single"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots1 noCL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "1 instance per few-shot class (100 per base class); without contrastive loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/1",
+     "feature_images": "20/20",
+     "contrastive": "no",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots1 CL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "1 instance per few-shot class; with triplet margin loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/1",
+     "feature_images": "20/20",
+     "contrastive": "yes",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots2 noCL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "2 instances per few-shot class; without contrastive loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/2",
+     "feature_images": "20/20",
+     "contrastive": "no",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots2 CL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "2 instances per few-shot class; with triplet margin loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/2",
+     "feature_images": "20/20",
+     "contrastive": "yes",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots5 noCL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "5 instances per few-shot class; without contrastive loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/5",
+     "feature_images": "20/20",
+     "contrastive": "no",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots5 CL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "5 instances per few-shot class; with triplet margin loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/5",
+     "feature_images": "20/20",
+     "contrastive": "yes",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots10 noCL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "10 instances per few-shot class; without contrastive loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/10",
+     "feature_images": "20/20",
+     "contrastive": "no",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots10 CL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "10 instances per few-shot class; with triplet margin loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/10",
+     "feature_images": "20/20",
+     "contrastive": "yes",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots15 noCL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "15 instances per few-shot class; without contrastive loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/15",
+     "feature_images": "20/20",
+     "contrastive": "no",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots15 CL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "15 instances per few-shot class; with triplet margin loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "reaching a total mAP of 0.426",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/15",
+     "feature_images": "20/20",
+     "contrastive": "yes",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots20 noCL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "20 instances per few-shot class; without contrastive loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/20",
+     "feature_images": "20/20",
+     "contrastive": "no",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots20 CL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "20 instances per few-shot class; with triplet margin loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/20",
+     "feature_images": "20/20",
+     "contrastive": "yes",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots100 noCL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "100 instances per few-shot class; without contrastive loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "Same configuration as Syn20 (III) P1P2 inst100 imgs20/20 of Table 2 (same mAP 0.482), but reported as a mean of 5 seeds.",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "no",
+     "runs": "mean of 5 seeds"
+    }
+   },
+   {
+    "name": "Syn20 (III) P1P2 shots100 CL",
+    "model": "AttnPAFPN (PLG-ViT Tiny, TOOD) + FFN feature classifier",
+    "model_role": "variant",
+    "setting": "100 instances per few-shot class; with triplet margin loss; mean of 5 seeds",
+    "unclear": [],
+    "quote": "Evaluation of the complete few-shot colony detection pipeline using neck features 𝒟_{ψ} [P1, P2], trained with and without contrastive learning (CL).",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "factors": {
+     "detector_training": "synthetic + 20 real/class base classes",
+     "finetune_layers": "head",
+     "feature_stage": "P1&P2",
+     "instances": "100/100",
+     "feature_images": "20/20",
+     "contrastive": "yes",
+     "runs": "mean of 5 seeds"
+    }
+   }
+  ],
+  "metrics": [
+   {
+    "name": "mAP (5-class)",
+    "task": "detection",
+    "target": "colony bounding boxes with class (5 AGAR classes)",
+    "metric": "average_precision_map",
+    "metric_as_reported": "mAP over IoU 0.5:0.95 (COCO); on AGAR-HR-C reported as mAPC = mean mAP over 10 corruptions x 5 severity levels",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "we use the mean Average Precision (mAP) at the ten standard IOU (Intersection over Union) thresholds between 0.5 and 0.95, following the convention established by the COCO-Challenge",
+    "location": "page 6, Section 4.1; page 7, Eq. 4",
+    "notes": "mAPC values belong to evaluation AGAR-HR-C under this metric record."
+   },
+   {
+    "name": "AP50 (5-class)",
+    "task": "detection",
+    "target": "colony bounding boxes with class (5 AGAR classes)",
+    "metric": "average_precision_map",
+    "metric_as_reported": "AP at IoU 0.5 (AP50)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "Additionally, we use the mAP at an IOU threshold of 0.5 (AP^{50}), since exact localization is of secondary importance.",
+    "location": "page 6, Section 4.1",
+    "notes": ""
+   },
+   {
+    "name": "mAP (class-agnostic)",
+    "task": "detection",
+    "target": "colony bounding boxes, single super-class Colony",
+    "metric": "average_precision_map",
+    "metric_as_reported": "mAP over IoU 0.5:0.95 for super-class Colony; on AGAR-HR-C reported as mAPC",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "All classes are combined into the super-class Colony, if #classes refers to 1.",
+    "location": "page 12, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "AP50 (class-agnostic)",
+    "task": "detection",
+    "target": "colony bounding boxes, single super-class Colony",
+    "metric": "average_precision_map",
+    "metric_as_reported": "AP at IoU 0.5 for super-class Colony",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "All classes are combined into the super-class Colony, if #classes refers to 1.",
+    "location": "page 12, Table 1",
+    "notes": ""
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq3_difference",
+    "factor_type": "new_class",
+    "sub_category": "unseen species",
+    "component_tags": null,
+    "description": "Class-agnostic detector trained only on base classes, evaluated on base-class images vs images with the unseen few-shot classes (E. coli, C. albicans).",
+    "differences": "test classes not seen in training",
+    "baseline_model": "Class-agnostic direct, base classes real",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": "Base classes",
+    "comparison_model": "Class-agnostic direct, base classes real",
+    "comparison_evaluation": "AGAR-HR validation",
+    "comparison_subgroup": "Few-shot classes",
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": "no",
+    "fallback_level": "other",
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "For images with colonies from the unknown few-shot classes, the mAP is still nearly 0.6.",
+    "location": "page 12, Table 1",
+    "notes": "Fallback: unseen colonies detected as super-class Colony. FS class set includes C. albicans (yeast)."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "acquisition",
+    "sub_category": "image corruption",
+    "component_tags": null,
+    "description": "The proposed pipeline tested on clean AGAR-HR validation images and on synthetically corrupted versions (noise, blur, brightness, compression; AGAR-HR-C).",
+    "differences": "test images with synthetic corruptions",
+    "baseline_model": "Syn20 (III) P1P2 inst1000 imgs20/1",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "Syn20 (III) P1P2 inst1000 imgs20/1",
+    "comparison_evaluation": "AGAR-HR-C",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The colony detection model 𝒪_{ψ} is trained only on clean training images, without these corruptions as additional data augmentation.",
+    "location": "page 6, Section 4.1; page 15, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "acquisition",
+    "sub_category": "image corruption",
+    "component_tags": null,
+    "description": "The multi-class detector trained on all real images tested on clean and corrupted AGAR-HR validation images.",
+    "differences": "test images with synthetic corruptions",
+    "baseline_model": "RealAll multi-class detector",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "RealAll multi-class detector",
+    "comparison_evaluation": "AGAR-HR-C",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The baseline shows an mAP of 0.703 for pure multi-class colony detection evaluation.",
+    "location": "page 16, Table 3",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "synthetic data",
+    "component_tags": null,
+    "description": "The same detector pretrained on the authors' diffusion-inpainted synthetic images vs on Pawłowski et al.'s copy-paste synthetic images, both fine-tuned on 5 real images per class.",
+    "differences": "synthetic data generation method",
+    "baseline_model": "Pawłowski-pretrained detector, FT 5/class",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "Syn-pretrained detector, FT 5/class",
+    "comparison_evaluation": "AGAR-HR validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "In comparison, the current state-of-the-art method for colony generation [3] only reaches 0.329 mAP with the same network.",
+    "location": "page 2, Introduction",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-set size",
+    "component_tags": null,
+    "description": "Detector with synthetic pretraining and 100 real images per class vs detector trained on all ~5200 real images.",
+    "differences": "training-set size (500 vs 5240 real images); synthetic pretraining",
+    "baseline_model": "Syn-pretrained detector, FT 100/class",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "RealAll multi-class detector",
+    "comparison_evaluation": "AGAR-HR validation",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "This benchmark is not yet attainable for a model 𝒪_{ψ} trained on a maximum of 100 real images per class, which achieves a maximum mAP of 0.645.",
+    "location": "page 8, Section 4.2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training classes",
+    "component_tags": null,
+    "description": "Class-agnostic detector trained on base-class images only vs on all images of all classes, evaluated on all classes.",
+    "differences": "training classes (3 vs 5); training-set size (2888 vs 5240 images)",
+    "baseline_model": "Class-agnostic direct, base classes real",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "Class-agnostic direct, all classes real",
+    "comparison_evaluation": "AGAR-HR validation",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "We observe only a minimal drop in mAP (−0.027) compared to training on all images, which can be attributed to the use of fewer overall training images.",
+    "location": "page 12, Table 1",
+    "notes": "Compare the All class-set results."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "two-stage training",
+    "component_tags": null,
+    "description": "Class-agnostic detector trained directly on super-class Colony vs multi-class trained then only head fine-tuned to Colony (all real data).",
+    "differences": "training strategy (direct class-agnostic vs multi-class then head fine-tuning)",
+    "baseline_model": "Class-agnostic direct, all classes real",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "RealAll single-class (head)",
+    "comparison_evaluation": "AGAR-HR validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "This demonstrates the advantage of the two-stage training strategy. If all layers of the colony detection model O_{ψ} are directly trained for class-agnostic detection, the performance would be significantly worse",
+    "location": "page 15, Section 4.4.2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "decoupled classification",
+    "component_tags": null,
+    "description": "Headline: multi-class detector trained on base classes vs the full pipeline with class-agnostic head fine-tuning and few-shot FFN feature classifier, tested on all 5 classes.",
+    "differences": "class-agnostic head fine-tuning; decoupled FFN feature classifier trained with few-shot class examples",
+    "baseline_model": "Syn20 multi-class baseline",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "Syn20 (III) P1P2 inst1000 imgs20/1",
+    "comparison_evaluation": "AGAR-HR validation",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "This baseline displayed particularly low performance, with a mAP of only 0.124",
+    "location": "page 15, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "synthetic data",
+    "component_tags": null,
+    "description": "Pipeline with detector trained on all real base-class images vs pipeline with detector pretrained on synthetic data and 20 real images per class.",
+    "differences": "synthetic pretraining; real detector training images (2888 vs 60); classifier features from all vs 20 base-class images",
+    "baseline_model": "RealBase P1P2 inst1000 imgsAll/1",
+    "baseline_evaluation": "AGAR-HR validation",
+    "baseline_subgroup": null,
+    "comparison_model": "Syn20 (III) P1P2 inst1000 imgs20/1",
+    "comparison_evaluation": "AGAR-HR validation",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "increases from an mAP of 0.417 to 0.446. This highlights the synergy between using synthetic data and the detached classification of colonies.",
+    "location": "page 16, Section 4.4.2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "fine-tuned layers",
+    "component_tags": null,
+    "description": "Fine-tuning all layers vs neck and head vs only the head for class-agnostic detection.",
+    "differences": "layers fine-tuned for class-agnostic detection",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The results indicate an increase in accuracy when fewer layers are trained exclusively on this super-class.",
+    "location": "page 15, Table 2",
+    "notes": "",
+    "vary": {
+     "factor": "finetune_layers",
+     "baseline": "all",
+     "levels": [
+      "neck & head",
+      "head"
+     ],
+     "novel_levels": [
+      "head"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "feature stage",
+    "component_tags": null,
+    "description": "Backbone features (S1, S2) vs neck features (P1, P2) as input of the feature classifier.",
+    "differences": "feature stage",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "In almost all cases, the features from the neck outperform those from the backbone given the same number of training examples per class.",
+    "location": "page 15, Tables 2 and 3",
+    "notes": "",
+    "vary": {
+     "factor": "feature_stage",
+     "baseline": "S1&S2",
+     "levels": [
+      "P1&P2"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-set size",
+    "component_tags": null,
+    "description": "100 vs 1000 feature instances per class to train the classifier.",
+    "differences": "number of training instances per class",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "the results indicate that using more features per class during classifier C_{ξ} training significantly improves performance",
+    "location": "page 15, Tables 2 and 3",
+    "notes": "",
+    "vary": {
+     "factor": "instances",
+     "baseline": "100/100",
+     "levels": [
+      "1000/1000"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-set size",
+    "component_tags": null,
+    "description": "Classifier features extracted from one image per class vs from all training images (or all for base classes and one for few-shot classes).",
+    "differences": "number of images from which classifier features are taken",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "but limit the feature extraction to a single pre-selected image per class, regardless of whether it belongs to a base or few-shot class",
+    "location": "page 15, Tables 2 and 3",
+    "notes": "",
+    "vary": {
+     "factor": "feature_images",
+     "baseline": "1/1",
+     "levels": [
+      "20/1",
+      "20/20",
+      "All/1",
+      "All/All"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training classes",
+    "component_tags": null,
+    "description": "Detector trained on real images of the 3 base classes vs of all 5 classes, in the pipeline without synthetic data.",
+    "differences": "detector training classes (3 vs 5); detector training-set size (2888 vs 5240 images)",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "In the second part of our experiment, we train the colony detection model O_{ψ} only on the base classes, keeping the training strategy the same.",
+    "location": "page 16, Table 3",
+    "notes": "",
+    "vary": {
+     "factor": "detector_training",
+     "baseline": "real base classes",
+     "levels": [
+      "real all classes"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "synthetic data",
+    "component_tags": null,
+    "description": "Detector trained on all real base-class images vs pretrained on synthetic images and fine-tuned on 20 real images per base class.",
+    "differences": "synthetic pretraining; real detector training images (2888 vs 60)",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Direct comparison with the pipeline from Table 2 ... shows improved performance for the pipeline pretrained with synthetic data.",
+    "location": "page 16, Section 4.4.2",
+    "notes": "",
+    "vary": {
+     "factor": "detector_training",
+     "baseline": "real base classes",
+     "levels": [
+      "synthetic + 20 real/class base classes"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "loss function",
+    "component_tags": null,
+    "description": "Feature classifier trained with vs without the triplet margin (contrastive) loss.",
+    "differences": "contrastive triplet margin loss",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "This experiment highlights the significant contribution of contrastive learning (CL) to improving results",
+    "location": "page 16, Table 4",
+    "notes": "",
+    "vary": {
+     "factor": "contrastive",
+     "baseline": "no",
+     "levels": [
+      "yes"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "few-shot examples",
+    "component_tags": null,
+    "description": "Number of training instances per few-shot class (1 to 100) for the feature classifier.",
+    "differences": "number of few-shot training instances per class",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "selecting {1, 2, 5, 10, 15} instances per class for few-shot classes and 100 randomly selected instances for base classes",
+    "location": "page 14, Section 4.3.3; page 16, Table 4",
+    "notes": "",
+    "vary": {
+     "factor": "instances",
+     "baseline": "100/1",
+     "levels": [
+      "100/2",
+      "100/5",
+      "100/10",
+      "100/15",
+      "100/20",
+      "100/100"
+     ]
+    }
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "no",
+    "why_not": "pipeline diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "no",
+    "why_not": "generator architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "example synthetic images",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "model diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "no",
+    "why_not": "loss diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 6",
+    "reports_results": "no",
+    "why_not": "example corruption images; numbers are severity levels",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 7",
+    "reports_results": "no",
+    "why_not": "curves without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 8",
+    "reports_results": "no",
+    "why_not": "standard deviations, no printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 9",
+    "reports_results": "no",
+    "why_not": "ablation curves without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 10",
+    "reports_results": "no",
+    "why_not": "example images",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 11",
+    "reports_results": "no",
+    "why_not": "AGAR-LR/AGAR-V curves without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 12",
+    "reports_results": "no",
+    "why_not": "bar charts without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 13",
+    "reports_results": "no",
+    "why_not": "curves without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation"
+    ],
+    "models": [
+     "RealAll multi-class detector",
+     "Class-agnostic direct, all classes real",
+     "Class-agnostic direct, base classes real"
+    ],
+    "metrics": [
+     "mAP (5-class)",
+     "AP50 (5-class)",
+     "mAP (class-agnostic)",
+     "AP50 (class-agnostic)"
+    ]
+   },
+   {
+    "source": "Fig. 14",
+    "reports_results": "no",
+    "why_not": "feature classification accuracy curves without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 15",
+    "reports_results": "no",
+    "why_not": "accuracy curves without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 16",
+    "reports_results": "no",
+    "why_not": "training scheme diagram; numbers are training settings",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 17",
+    "reports_results": "no",
+    "why_not": "accuracy curves without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation",
+     "AGAR-HR-C"
+    ],
+    "models": [
+     "Syn20 multi-class baseline",
+     "Syn20 single-class (I)",
+     "Syn20 single-class (II)",
+     "Syn20 single-class (III)",
+     "Syn20 (I) S1S2 inst100 imgs20/20",
+     "Syn20 (I) S1S2 inst1000 imgs20/20",
+     "Syn20 (I) P1P2 inst100 imgs20/20",
+     "Syn20 (I) P1P2 inst1000 imgs20/20",
+     "Syn20 (I) P1P2 inst100 imgs1/1",
+     "Syn20 (I) P1P2 inst1000 imgs1/1",
+     "Syn20 (I) P1P2 inst100 imgs20/1",
+     "Syn20 (I) P1P2 inst1000 imgs20/1",
+     "Syn20 (II) S1S2 inst100 imgs20/20",
+     "Syn20 (II) S1S2 inst1000 imgs20/20",
+     "Syn20 (II) P1P2 inst100 imgs20/20",
+     "Syn20 (II) P1P2 inst1000 imgs20/20",
+     "Syn20 (II) P1P2 inst100 imgs1/1",
+     "Syn20 (II) P1P2 inst1000 imgs1/1",
+     "Syn20 (II) P1P2 inst100 imgs20/1",
+     "Syn20 (II) P1P2 inst1000 imgs20/1",
+     "Syn20 (III) S1S2 inst100 imgs20/20",
+     "Syn20 (III) S1S2 inst1000 imgs20/20",
+     "Syn20 (III) P1P2 inst100 imgs20/20",
+     "Syn20 (III) P1P2 inst1000 imgs20/20",
+     "Syn20 (III) P1P2 inst100 imgs1/1",
+     "Syn20 (III) P1P2 inst1000 imgs1/1",
+     "Syn20 (III) P1P2 inst100 imgs20/1",
+     "Syn20 (III) P1P2 inst1000 imgs20/1"
+    ],
+    "metrics": [
+     "mAP (5-class)",
+     "AP50 (5-class)",
+     "mAP (class-agnostic)",
+     "AP50 (class-agnostic)"
+    ]
+   },
+   {
+    "source": "Table 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation",
+     "AGAR-HR-C"
+    ],
+    "models": [
+     "RealAll multi-class detector",
+     "RealAll single-class (head)",
+     "RealAll S1S2 inst100 imgsAll/All",
+     "RealAll S1S2 inst1000 imgsAll/All",
+     "RealAll P1P2 inst100 imgsAll/All",
+     "RealAll P1P2 inst1000 imgsAll/All",
+     "RealAll P1P2 inst100 imgs1/1",
+     "RealAll P1P2 inst1000 imgs1/1",
+     "RealAll P1P2 inst100 imgsAll/1",
+     "RealAll P1P2 inst1000 imgsAll/1",
+     "RealBase multi-class detector",
+     "RealBase single-class (head)",
+     "RealBase S1S2 inst100 imgsAll/All",
+     "RealBase S1S2 inst1000 imgsAll/All",
+     "RealBase P1P2 inst100 imgsAll/All",
+     "RealBase P1P2 inst1000 imgsAll/All",
+     "RealBase P1P2 inst100 imgs1/1",
+     "RealBase P1P2 inst1000 imgs1/1",
+     "RealBase P1P2 inst100 imgsAll/1",
+     "RealBase P1P2 inst1000 imgsAll/1"
+    ],
+    "metrics": [
+     "mAP (5-class)",
+     "AP50 (5-class)",
+     "mAP (class-agnostic)",
+     "AP50 (class-agnostic)"
+    ]
+   },
+   {
+    "source": "Table 4",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation"
+    ],
+    "models": [
+     "Syn20 (III) P1P2 shots1 noCL",
+     "Syn20 (III) P1P2 shots1 CL",
+     "Syn20 (III) P1P2 shots2 noCL",
+     "Syn20 (III) P1P2 shots2 CL",
+     "Syn20 (III) P1P2 shots5 noCL",
+     "Syn20 (III) P1P2 shots5 CL",
+     "Syn20 (III) P1P2 shots10 noCL",
+     "Syn20 (III) P1P2 shots10 CL",
+     "Syn20 (III) P1P2 shots15 noCL",
+     "Syn20 (III) P1P2 shots15 CL",
+     "Syn20 (III) P1P2 shots20 noCL",
+     "Syn20 (III) P1P2 shots20 CL",
+     "Syn20 (III) P1P2 shots100 noCL",
+     "Syn20 (III) P1P2 shots100 CL"
+    ],
+    "metrics": [
+     "mAP (5-class)",
+     "AP50 (5-class)"
+    ]
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "AGAR-HR validation"
+    ],
+    "models": [
+     "Syn-pretrained detector, FT 5/class",
+     "Pawłowski-pretrained detector, FT 5/class",
+     "Syn-pretrained detector, FT 100/class"
+    ],
+    "metrics": [
+     "mAP (5-class)",
+     "AP50 (5-class)"
+    ]
+   }
+  ],
+  "notes": "C. albicans (yeast) is one of the 5 AGAR classes and part of the 5-class metrics and the few-shot class set; not listed as a bacterium. Setting coded other: pharmaceutical/cosmetics/food hygiene monitoring (also food industry mentioned). n_images_total left null: AGAR-HR 5240 train + 1747 val = 6987 exactly; AGAR-LR (~3300 + ~1100) and AGAR-V (640 + 210) approximate; only AGAR-HR has printed results (AGAR-LR/V only in Fig. 11 without values). mAPC on AGAR-HR-C is recorded under the mAP metric records with evaluation AGAR-HR-C. Feature-classification accuracies (Figs. 14, 15, 17) are given in text only as approximations/bounds (~78%, ~96%, over 97%, maximum 94%) and differences; not extracted. Text values given as gaps (+0.45, +0.15, 0.149, 0.42 mAP) or bounds (over 0.26, over 0.53, approx. 0.05) not extracted. Whether Tables 2/3 classifiers used contrastive loss is not stated; Table 4 row 100 without CL equals Table 2 r5 (III). Proposed model chosen as Table 2 (III) P1P2 1000 instances 20/1 images because it matches the abstract headline (0.45 mAP, 0.7 AP50)."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 65802,
+   "output_tokens": 49050,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 370.7
+}

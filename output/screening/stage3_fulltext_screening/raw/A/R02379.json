@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02379",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "dd0f0adc8049ce31",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02379",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 16 June 2025, which falls within 2015 to the search date.",
+    "quote": "Available online 16 June 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study proposed a rapid, non-destructive, and environmentally friendly method for detecting Escherichia coli (E. coli) in fresh pork",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in a peer-reviewed journal (Journal of Agriculture and Food Research).",
+    "quote": "Journal of Agriculture and Food Research 23 (2025) 102107",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates CNN-SVM and machine-learning models on its own data.",
+    "quote": "The CNN-SVM model based on particle swarm optimization (PSO) was proposed to develop a detection method for E. coli concentrations in fresh pork",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy and recall are reported on a testing set produced by an SPXY 4:1 split, and cross-validation results are also reported.",
+    "quote": "VISSA-PSO-CNN-SVM 100.00 % 87.50 % 87.50 %",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are E. coli contamination and E. coli concentration classes, which are bacterial.",
+    "quote": "Fig. 3(b) displays the average spectral curves for different concentrations of E. coli (2, 4, 6, and 7 log CFU/mL, respectively)",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "Although hyperspectral images were acquired, every model was fed the average reflectance spectrum of each sample's ROI (a 1D signal), not the image. The pixel-level visualization was not evaluated quantitatively.",
+    "quote": "The average reflectance of each sample was obtained by defining the region of interest (ROI).",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A neural network with a described architecture (a 1D-CNN with Conv-BN-ReLU blocks feeding an SVM) is used in the evaluated concentration analysis, although it processes spectra rather than images.",
+    "quote": "Therefore, a 1D-CNN model was proposed in this study for quantitative detection of E. coli concentrations in the pork samples.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying the E. coli concentration level against known inoculation levels, which is a bacterial quantification task.",
+    "quote": "In the testing set, class-specific accuracies were 100.00 % (Category 1) and 83.33 % (Categories 2–4), yielding an overall accuracy of 87.50 %",
+    "page": 5
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The average reflectance of each sample was obtained by defining the region of interest (ROI).",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "The title says 'hyperspectral imaging-based deep learning', but the inputs are ROI mean spectra: the 1D-CNN 'focuses on the spectral sequence features'. The pixel-level visualization (Fig. 6) is only compared visually with annotations, with no metric. The contamination identification analysis used classical ML only."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02379\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 16 June 2025, which falls within 2015 to the search date.\",\"quote\":\"Available online 16 June 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study proposed a rapid, non-destructive, and environmentally friendly method for detecting Escherichia coli (E. coli) in fresh pork\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in a peer-reviewed journal (Journal of Agriculture and Food Research).\",\"quote\":\"Journal of Agriculture and Food Research 23 (2025) 102107\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates CNN-SVM and machine-learning models on its own data.\",\"quote\":\"The CNN-SVM model based on particle swarm optimization (PSO) was proposed to develop a detection method for E. coli concentrations in fresh pork\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy and recall are reported on a testing set produced by an SPXY 4:1 split, and cross-validation results are also reported.\",\"quote\":\"VISSA-PSO-CNN-SVM 100.00 % 87.50 % 87.50 %\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are E. coli contamination and E. coli concentration classes, which are bacterial.\",\"quote\":\"Fig. 3(b) displays the average spectral curves for different concentrations of E. coli (2, 4, 6, and 7 log CFU/mL, respectively)\",\"page\":4},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"Although hyperspectral images were acquired, every model was fed the average reflectance spectrum of each sample's ROI (a 1D signal), not the image. The pixel-level visualization was not evaluated quantitatively.\",\"quote\":\"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A neural network with a described architecture (a 1D-CNN with Conv-BN-ReLU blocks feeding an SVM) is used in the evaluated concentration analysis, although it processes spectra rather than images.\",\"quote\":\"Therefore, a 1D-CNN model was proposed in this study for quantitative detection of E. coli concentrations in the pork samples.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying the E. coli concentration level against known inoculation levels, which is a bacterial quantification task.\",\"quote\":\"In the testing set, class-specific accuracies were 100.00 % (Category 1) and 83.33 % (Categories 2–4), yielding an overall accuracy of 87.50 %\",\"page\":5}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The title says 'hyperspectral imaging-based deep learning', but the inputs are ROI mean spectra: the 1D-CNN 'focuses on the spectral sequence features'. The pixel-level visualization (Fig. 6) is only compared visually with annotations, with no metric. The contamination identification analysis used classical ML only.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02379\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 16 June 2025, which falls within 2015 to the search date.\",\"quote\":\"Available online 16 June 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study proposed a rapid, non-destructive, and environmentally friendly method for detecting Escherichia coli (E. coli) in fresh pork\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in a peer-reviewed journal (Journal of Agriculture and Food Research).\",\"quote\":\"Journal of Agriculture and Food Research 23 (2025) 102107\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates CNN-SVM and machine-learning models on its own data.\",\"quote\":\"The CNN-SVM model based on particle swarm optimization (PSO) was proposed to develop a detection method for E. coli concentrations in fresh pork\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy and recall are reported on a testing set produced by an SPXY 4:1 split, and cross-validation results are also reported.\",\"quote\":\"VISSA-PSO-CNN-SVM 100.00 % 87.50 % 87.50 %\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are E. coli contamination and E. coli concentration classes, which are bacterial.\",\"quote\":\"Fig. 3(b) displays the average spectral curves for different concentrations of E. coli (2, 4, 6, and 7 log CFU/mL, respectively)\",\"page\":4},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"Although hyperspectral images were acquired, every model was fed the average reflectance spectrum of each sample's ROI (a 1D signal), not the image. The pixel-level visualization was not evaluated quantitatively.\",\"quote\":\"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A neural network with a described architecture (a 1D-CNN with Conv-BN-ReLU blocks feeding an SVM) is used in the evaluated concentration analysis, although it processes spectra rather than images.\",\"quote\":\"Therefore, a 1D-CNN model was proposed in this study for quantitative detection of E. coli concentrations in the pork samples.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying the E. coli concentration level against known inoculation levels, which is a bacterial quantification task.\",\"quote\":\"In the testing set, class-specific accuracies were 100.00 % (Category 1) and 83.33 % (Categories 2–4), yielding an overall accuracy of 87.50 %\",\"page\":5}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The title says 'hyperspectral imaging-based deep learning', but the inputs are ROI mean spectra: the 1D-CNN 'focuses on the spectral sequence features'. The pixel-level visualization (Fig. 6) is only compared visually with annotations, with no metric. The contamination identification analysis used classical ML only.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 19579,
+   "output_tokens": 1547,
+   "stop_reason": "end_turn",
+   "latency_s": 13.456,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:45.398+00:00",
+   "finished_at": "2026-12-09T23:07:58.854+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "dd0f0adc8049ce31",
+   "request_file": "requests/A/R02379.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:58+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

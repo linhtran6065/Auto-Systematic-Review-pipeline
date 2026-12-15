@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00007",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "0dd92ce4647f1e91",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00007",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 25 June 2026, which falls between 2015 and the search date of 13 October 2026.",
+    "quote": "Published: June 25, 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Infectious keratitis (IK) remains one of the leading causes of corneal blindness worldwide",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Translational Vision Science & Technology (TVST).",
+    "quote": "Transl Vis Sci Technol. 2026;15(6):31, https://doi.org/10.1167/tvst.15.6.31",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates a new deep learning model, KeraFusionNet.",
+    "quote": "we propose KeraFusionNet, a novel DL framework that simultaneously processes three imaging modalities",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy, precision, recall, specificity, F1 and AUC are reported on a held-out internal test set and on a separate external dataset from another hospital.",
+    "quote": "The performance of these algorithms on the internal test dataset demonstrated that KeraFusionNet outperformed the others",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Bacterial keratitis is an evaluated class with its own AUC and per-class accuracy, so a bacterial target is covered by an evaluated result.",
+    "quote": "0.9653, 0.9803, and 0.9635 for a healthy cornea, herpes simplex keratitis (HSK), bacterial keratitis (BK), fungal kerati- tis (FK)",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The inputs are slit-lamp photographs of the cornea, so the disease is judged only from the appearance of host tissue and the bacteria themselves are not imaged. The borderline rule for host tissue applies: such studies fail E6 even when the disease is bacterial.",
+    "quote": "KeraFusionNet, a DL model designed for the automated diagnosis of cornea disease using multimodal slit-lamp images",
+    "page": 11
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The images are processed by CNN expert networks (ResNet-50 backbones) combined by a gating network.",
+    "quote": "we construct an independent expert network with an identical backbone architecture (ResNet-50 by default, unless otherwise specified)",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model classifies infection type, including bacterial keratitis, against a clinical diagnosis supported by laboratory tests (smear or culture).",
+    "quote": "BK, FK, and Acanthamoeba keratitis (AK) defined as compatible clinical manifestations with at least one positive labora- tory test result",
+    "page": 4
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "KeraFusionNet, a DL model designed for the automated diagnosis of cornea disease using multimodal slit-lamp images",
+  "quote_page": 11,
+  "confidence": "high",
+  "notes": "This is a host-tissue imaging study: slit-lamp photographs of corneal lesions, with bacterial keratitis as one disease class. Following the E6 borderline rule for host tissue, E5 was answered yes (a bacterial disease class is evaluated) and E6 no. The validation set was used only for checkpoint selection; the reported results come from the test and external sets."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R00007\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 25 June 2026, which falls between 2015 and the search date of 13 October 2026.\",\"quote\":\"Published: June 25, 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Infectious keratitis (IK) remains one of the leading causes of corneal blindness worldwide\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Translational Vision Science & Technology (TVST).\",\"quote\":\"Transl Vis Sci Technol. 2026;15(6):31, https://doi.org/10.1167/tvst.15.6.31\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates a new deep learning model, KeraFusionNet.\",\"quote\":\"we propose KeraFusionNet, a novel DL framework that simultaneously processes three imaging modalities\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, precision, recall, specificity, F1 and AUC are reported on a held-out internal test set and on a separate external dataset from another hospital.\",\"quote\":\"The performance of these algorithms on the internal test dataset demonstrated that KeraFusionNet outperformed the others\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Bacterial keratitis is an evaluated class with its own AUC and per-class accuracy, so a bacterial target is covered by an evaluated result.\",\"quote\":\"0.9653, 0.9803, and 0.9635 for a healthy cornea, herpes simplex keratitis (HSK), bacterial keratitis (BK), fungal kerati- tis (FK)\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The inputs are slit-lamp photographs of the cornea, so the disease is judged only from the appearance of host tissue and the bacteria themselves are not imaged. The borderline rule for host tissue applies: such studies fail E6 even when the disease is bacterial.\",\"quote\":\"KeraFusionNet, a DL model designed for the automated diagnosis of cornea disease using multimodal slit-lamp images\",\"page\":11},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The images are processed by CNN expert networks (ResNet-50 backbones) combined by a gating network.\",\"quote\":\"we construct an independent expert network with an identical backbone architecture (ResNet-50 by default, unless otherwise specified)\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model classifies infection type, including bacterial keratitis, against a clinical diagnosis supported by laboratory tests (smear or culture).\",\"quote\":\"BK, FK, and Acanthamoeba keratitis (AK) defined as compatible clinical manifestations with at least one positive labora- tory test result\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"KeraFusionNet, a DL model designed for the automated diagnosis of cornea disease using multimodal slit-lamp images\",\"quote_page\":11,\"confidence\":\"high\",\"notes\":\"This is a host-tissue imaging study: slit-lamp photographs of corneal lesions, with bacterial keratitis as one disease class. Following the E6 borderline rule for host tissue, E5 was answered yes (a bacterial disease class is evaluated) and E6 no. The validation set was used only for checkpoint selection; the reported results come from the test and external sets.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R00007\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 25 June 2026, which falls between 2015 and the search date of 13 October 2026.\",\"quote\":\"Published: June 25, 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Infectious keratitis (IK) remains one of the leading causes of corneal blindness worldwide\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Translational Vision Science & Technology (TVST).\",\"quote\":\"Transl Vis Sci Technol. 2026;15(6):31, https://doi.org/10.1167/tvst.15.6.31\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates a new deep learning model, KeraFusionNet.\",\"quote\":\"we propose KeraFusionNet, a novel DL framework that simultaneously processes three imaging modalities\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, precision, recall, specificity, F1 and AUC are reported on a held-out internal test set and on a separate external dataset from another hospital.\",\"quote\":\"The performance of these algorithms on the internal test dataset demonstrated that KeraFusionNet outperformed the others\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Bacterial keratitis is an evaluated class with its own AUC and per-class accuracy, so a bacterial target is covered by an evaluated result.\",\"quote\":\"0.9653, 0.9803, and 0.9635 for a healthy cornea, herpes simplex keratitis (HSK), bacterial keratitis (BK), fungal kerati- tis (FK)\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The inputs are slit-lamp photographs of the cornea, so the disease is judged only from the appearance of host tissue and the bacteria themselves are not imaged. The borderline rule for host tissue applies: such studies fail E6 even when the disease is bacterial.\",\"quote\":\"KeraFusionNet, a DL model designed for the automated diagnosis of cornea disease using multimodal slit-lamp images\",\"page\":11},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The images are processed by CNN expert networks (ResNet-50 backbones) combined by a gating network.\",\"quote\":\"we construct an independent expert network with an identical backbone architecture (ResNet-50 by default, unless otherwise specified)\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model classifies infection type, including bacterial keratitis, against a clinical diagnosis supported by laboratory tests (smear or culture).\",\"quote\":\"BK, FK, and Acanthamoeba keratitis (AK) defined as compatible clinical manifestations with at least one positive labora- tory test result\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"KeraFusionNet, a DL model designed for the automated diagnosis of cornea disease using multimodal slit-lamp images\",\"quote_page\":11,\"confidence\":\"high\",\"notes\":\"This is a host-tissue imaging study: slit-lamp photographs of corneal lesions, with bacterial keratitis as one disease class. Following the E6 borderline rule for host tissue, E5 was answered yes (a bacterial disease class is evaluated) and E6 no. The validation set was used only for checkpoint selection; the reported results come from the test and external sets.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 27116,
+   "output_tokens": 1645,
+   "stop_reason": "end_turn",
+   "latency_s": 15.353,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.160+00:00",
+   "finished_at": "2026-12-09T23:05:27.514+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "0dd92ce4647f1e91",
+   "request_file": "requests/A/R00007.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:27+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

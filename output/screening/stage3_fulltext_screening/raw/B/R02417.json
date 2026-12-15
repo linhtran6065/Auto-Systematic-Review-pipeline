@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02417",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "165d77ac223acbb5",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02417",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest stated publication date is 24 June 2025, within the eligible period.",
+    "quote": "Available online 24 June 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study introduced a weakly supervised transformer-based framework for automated TB detection in microscopy images",
+    "page": 9
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Computers in Biology and Medicine, with journal publication and acceptance details.",
+    "quote": "Computers in Biology and Medicine 195 (2025) 110554",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own UNI-based feature extraction and Transformer classification pipeline using microscopy datasets.",
+    "quote": "these embeddings, along with the labels of the original images, were used to train the Transformer encoder [23] model",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative performance is reported on reserved test data, including an internal-test PR-AUC of 0.943 and separately collected external data. Development-fold performance is also reported after PR-AUC-based model selection, warranting the validation tuning flag.",
+    "quote": "the ‘‘Internal Test Set’’ was reserved exclusively for performance evaluation after training.",
+    "page": 2
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated positive class is the presence of Mycobacterium tuberculosis bacilli, with technician-verified labels.",
+    "quote": "positive images contain MTB bacilli, as verified by medical technicians using Wellgen Medical’s proprietary AI algorithm.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real sputum-smear microscopy images containing visible bacilli are evaluated. Image patches themselves enter the UNI neural feature extractor, rather than only handcrafted measurements.",
+    "quote": "the patches were processed using UNI, which encoded each patch into a 1024-dimensional feature vector",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "UNI is explicitly a vision Transformer processing microscopy image patches; its embeddings are then classified using a trained Transformer encoder.",
+    "quote": "UNI [22] is a general-purpose, self-supervised vision encoder for pathology based on the vision transformer architecture (ViT-Large or ViT-L).",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is binary image classification for bacillus presence, scored against image-level reference labels using AUC, sensitivity, specificity and other metrics.",
+    "quote": "The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The authors call the task detection, but the evaluated output is image-level presence/absence classification, not object localization. The Internal Test Set and Private Holdout Subset are internal splits; only the additional different-center dataset is external. External class counts conflict: page 2 states 900 positive and 100 negative images, whereas page 5 error counts and percentages imply 100 positive and 900 negative images. This requires checking during extraction but does not affect eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02417\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 24 June 2025, within the eligible period.\",\n      \"quote\": \"Available online 24 June 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study introduced a weakly supervised transformer-based framework for automated TB detection in microscopy images\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Computers in Biology and Medicine, with journal publication and acceptance details.\",\n      \"quote\": \"Computers in Biology and Medicine 195 (2025) 110554\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate their own UNI-based feature extraction and Transformer classification pipeline using microscopy datasets.\",\n      \"quote\": \"these embeddings, along with the labels of the original images, were used to train the Transformer encoder [23] model\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on reserved test data, including an internal-test PR-AUC of 0.943 and separately collected external data. Development-fold performance is also reported after PR-AUC-based model selection, warranting the validation tuning flag.\",\n      \"quote\": \"the ‘‘Internal Test Set’’ was reserved exclusively for performance evaluation after training.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated positive class is the presence of Mycobacterium tuberculosis bacilli, with technician-verified labels.\",\n      \"quote\": \"positive images contain MTB bacilli, as verified by medical technicians using Wellgen Medical’s proprietary AI algorithm.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real sputum-smear microscopy images containing visible bacilli are evaluated. Image patches themselves enter the UNI neural feature extractor, rather than only handcrafted measurements.\",\n      \"quote\": \"the patches were processed using UNI, which encoded each patch into a 1024-dimensional feature vector\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"UNI is explicitly a vision Transformer processing microscopy image patches; its embeddings are then classified using a trained Transformer encoder.\",\n      \"quote\": \"UNI [22] is a general-purpose, self-supervised vision encoder for pathology based on the vision transformer architecture (ViT-Large or ViT-L).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is binary image classification for bacillus presence, scored against image-level reference labels using AUC, sensitivity, specificity and other metrics.\",\n      \"quote\": \"The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"The authors call the task detection, but the evaluated output is image-level presence/absence classification, not object localization. The Internal Test Set and Private Holdout Subset are internal splits; only the additional different-center dataset is external. External class counts conflict: page 2 states 900 positive and 100 negative images, whereas page 5 error counts and percentages imply 100 positive and 900 negative images. This requires checking during extraction but does not affect eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02417\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 24 June 2025, within the eligible period.\",\n      \"quote\": \"Available online 24 June 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study introduced a weakly supervised transformer-based framework for automated TB detection in microscopy images\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Computers in Biology and Medicine, with journal publication and acceptance details.\",\n      \"quote\": \"Computers in Biology and Medicine 195 (2025) 110554\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate their own UNI-based feature extraction and Transformer classification pipeline using microscopy datasets.\",\n      \"quote\": \"these embeddings, along with the labels of the original images, were used to train the Transformer encoder [23] model\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on reserved test data, including an internal-test PR-AUC of 0.943 and separately collected external data. Development-fold performance is also reported after PR-AUC-based model selection, warranting the validation tuning flag.\",\n      \"quote\": \"the ‘‘Internal Test Set’’ was reserved exclusively for performance evaluation after training.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated positive class is the presence of Mycobacterium tuberculosis bacilli, with technician-verified labels.\",\n      \"quote\": \"positive images contain MTB bacilli, as verified by medical technicians using Wellgen Medical’s proprietary AI algorithm.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real sputum-smear microscopy images containing visible bacilli are evaluated. Image patches themselves enter the UNI neural feature extractor, rather than only handcrafted measurements.\",\n      \"quote\": \"the patches were processed using UNI, which encoded each patch into a 1024-dimensional feature vector\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"UNI is explicitly a vision Transformer processing microscopy image patches; its embeddings are then classified using a trained Transformer encoder.\",\n      \"quote\": \"UNI [22] is a general-purpose, self-supervised vision encoder for pathology based on the vision transformer architecture (ViT-Large or ViT-L).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is binary image classification for bacillus presence, scored against image-level reference labels using AUC, sensitivity, specificity and other metrics.\",\n      \"quote\": \"The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"The authors call the task detection, but the evaluated output is image-level presence/absence classification, not object localization. The Internal Test Set and Private Holdout Subset are internal splits; only the additional different-center dataset is external. External class counts conflict: page 2 states 900 positive and 100 negative images, whereas page 5 error counts and percentages imply 100 positive and 900 negative images. This requires checking during extraction but does not affect eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 17423,
+   "output_tokens": 968,
+   "stop_reason": "end_turn",
+   "latency_s": 13.333,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:07.498+00:00",
+   "finished_at": "2026-12-09T23:07:20.831+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "165d77ac223acbb5",
+   "request_file": "requests/B/R02417.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:20+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

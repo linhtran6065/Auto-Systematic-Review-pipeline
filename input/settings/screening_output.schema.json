@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Full-text screening answer for one paper",
+  "description": "Both reviewers must answer in exactly this shape. The code also checks that 'criteria' has one entry per criterion in input/settings/screening_criteria.toml, in the same order, and that 'decision' and 'exclusion_reason' follow the decision rule (any 'no' -> exclude, with the first 'no' code; otherwise any 'unclear' -> unsure; otherwise include). The flags follow the review plan's screening log (§9.6).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "paper_id",
+    "criteria",
+    "decision",
+    "exclusion_reason",
+    "flags",
+    "partly_eligible_note",
+    "supporting_quote",
+    "quote_page",
+    "confidence",
+    "notes"
+  ],
+  "properties": {
+    "paper_id": {
+      "type": "string",
+      "description": "The paper ID given in the prompt, unchanged."
+    },
+    "criteria": {
+      "type": "array",
+      "description": "One entry per criterion, in the order of the criteria list.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "answer",
+          "reason",
+          "quote",
+          "page"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The criterion code, e.g. E1."
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unclear"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "One or two sentences: why this answer."
+          },
+          "quote": {
+            "type": "string",
+            "description": "Exact words copied from the paper that support the answer; empty only if nothing in the paper applies."
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The page (=== PAGE n ===) of the quote; null if there is no quote."
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "include",
+        "exclude",
+        "unsure"
+      ]
+    },
+    "exclusion_reason": {
+      "type": "string",
+      "description": "For 'exclude': the code of the first criterion answered 'no' (e.g. E6). Otherwise an empty string."
+    },
+    "flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "partly_eligible",
+          "results_not_usable",
+          "validation_possibly_used_for_tuning",
+          "not_determinable"
+        ]
+      },
+      "description": "The screening-log flags that apply (review plan §9.6): partly_eligible (some evaluated analyses do not meet the scope criteria), results_not_usable (evaluated, but the numbers cannot be used, e.g. figure only), validation_possibly_used_for_tuning (the reported results are on a validation set that may have been used for tuning), not_determinable (a criterion cannot be answered from the report: answered 'no' with a reason starting 'not determinable from the report'). Empty list if none."
+    },
+    "partly_eligible_note": {
+      "type": "string",
+      "description": "If partly_eligible: which evaluated analyses do not meet the criteria (they will not be extracted). Otherwise an empty string."
+    },
+    "supporting_quote": {
+      "type": "string",
+      "description": "The exact words from the paper that most directly support the decision."
+    },
+    "quote_page": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "The page of supporting_quote; null if there is no quote."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "description": "Anything a human checker should know (borderline points, text problems); empty if nothing."
+    }
+  }
+}

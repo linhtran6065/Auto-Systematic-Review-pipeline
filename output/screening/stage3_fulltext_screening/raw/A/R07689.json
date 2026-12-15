@@ -1,0 +1,113 @@
+{
+ "paper_id": "R07689",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "4a81b755dad1f97c",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R07689",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published in J Thorac Dis in 2018, which is after 1 January 2015.",
+    "quote": "J Thorac Dis 2018;10(3):1936-1940",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "We investigated the clinical efficacy of an artificial intelligence (AI)-assisted detection method for acid-fast stained TB bacillus.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article published in the Journal of Thoracic Disease.",
+    "quote": "Original Article",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that builds and tests its own CNN model on its own data.",
+    "quote": "We built a convolutional neural networks (CNN) model, named tuberculosis AI (TB-AI), specifically to recognize TB bacillus.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The model was evaluated on a separate test set of 201 cases, with sensitivity, specificity and a confusion table scored against the pathologists' diagnoses.",
+    "quote": "Upon training the neural network model, 201 samples (108 positive cases and 93 negative cases) were collected as test set and used to examine TB-AI.",
+    "page": 1
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is Mycobacterium tuberculosis bacilli, and mycobacteria count as bacteria.",
+    "quote": "In this paper, we present a novel method to automatically detect stained TB bacilli using a convolutional neural network model.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The inputs are patches of acid-fast stained whole slide images at 40x, in which the bacilli are visible (about 20×4 pixels).",
+    "quote": "Input to the network were 32×32 pixel patches from positive and negative regions of the WSI",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A CNN (based on CIFAR-10, trained with SGD) classifies the image patches. The random forest added later is an additional filter stage after the CNN.",
+    "quote": "We adopt a convolutional neural network model pre-trained on the CIFAR-10 dataset as our classification model",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model detects or classifies TB bacilli and calls each slide positive or negative, scored against the pathologists' consensus diagnosis.",
+    "quote": "TB-AI achieved 97.94% sensitivity and 83.65% specificity",
+    "page": 1
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "we present a novel method to automatically detect stained TB bacilli using a convolutional neural network model",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "The headline sensitivity and specificity (97.94% / 83.65%) come from a second run on the same test set. Before that run, the authors corrected the test labels, modified the training data and pipeline, and added a random forest, all after reviewing the first-run errors on that test set. The second-run results are therefore not a clean held-out evaluation. The first-run confusion table (Table 1) is a clean held-out result. The headline figures also do not obviously match Table 1."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R07689\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in J Thorac Dis in 2018, which is after 1 January 2015.\",\"quote\":\"J Thorac Dis 2018;10(3):1936-1940\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"We investigated the clinical efficacy of an artificial intelligence (AI)-assisted detection method for acid-fast stained TB bacillus.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the Journal of Thoracic Disease.\",\"quote\":\"Original Article\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that builds and tests its own CNN model on its own data.\",\"quote\":\"We built a convolutional neural networks (CNN) model, named tuberculosis AI (TB-AI), specifically to recognize TB bacillus.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The model was evaluated on a separate test set of 201 cases, with sensitivity, specificity and a confusion table scored against the pathologists' diagnoses.\",\"quote\":\"Upon training the neural network model, 201 samples (108 positive cases and 93 negative cases) were collected as test set and used to examine TB-AI.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Mycobacterium tuberculosis bacilli, and mycobacteria count as bacteria.\",\"quote\":\"In this paper, we present a novel method to automatically detect stained TB bacilli using a convolutional neural network model.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The inputs are patches of acid-fast stained whole slide images at 40x, in which the bacilli are visible (about 20×4 pixels).\",\"quote\":\"Input to the network were 32×32 pixel patches from positive and negative regions of the WSI\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN (based on CIFAR-10, trained with SGD) classifies the image patches. The random forest added later is an additional filter stage after the CNN.\",\"quote\":\"We adopt a convolutional neural network model pre-trained on the CIFAR-10 dataset as our classification model\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model detects or classifies TB bacilli and calls each slide positive or negative, scored against the pathologists' consensus diagnosis.\",\"quote\":\"TB-AI achieved 97.94% sensitivity and 83.65% specificity\",\"page\":1}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"we present a novel method to automatically detect stained TB bacilli using a convolutional neural network model\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The headline sensitivity and specificity (97.94% / 83.65%) come from a second run on the same test set. Before that run, the authors corrected the test labels, modified the training data and pipeline, and added a random forest, all after reviewing the first-run errors on that test set. The second-run results are therefore not a clean held-out evaluation. The first-run confusion table (Table 1) is a clean held-out result. The headline figures also do not obviously match Table 1.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R07689\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in J Thorac Dis in 2018, which is after 1 January 2015.\",\"quote\":\"J Thorac Dis 2018;10(3):1936-1940\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"We investigated the clinical efficacy of an artificial intelligence (AI)-assisted detection method for acid-fast stained TB bacillus.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the Journal of Thoracic Disease.\",\"quote\":\"Original Article\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that builds and tests its own CNN model on its own data.\",\"quote\":\"We built a convolutional neural networks (CNN) model, named tuberculosis AI (TB-AI), specifically to recognize TB bacillus.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The model was evaluated on a separate test set of 201 cases, with sensitivity, specificity and a confusion table scored against the pathologists' diagnoses.\",\"quote\":\"Upon training the neural network model, 201 samples (108 positive cases and 93 negative cases) were collected as test set and used to examine TB-AI.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Mycobacterium tuberculosis bacilli, and mycobacteria count as bacteria.\",\"quote\":\"In this paper, we present a novel method to automatically detect stained TB bacilli using a convolutional neural network model.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The inputs are patches of acid-fast stained whole slide images at 40x, in which the bacilli are visible (about 20×4 pixels).\",\"quote\":\"Input to the network were 32×32 pixel patches from positive and negative regions of the WSI\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN (based on CIFAR-10, trained with SGD) classifies the image patches. The random forest added later is an additional filter stage after the CNN.\",\"quote\":\"We adopt a convolutional neural network model pre-trained on the CIFAR-10 dataset as our classification model\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model detects or classifies TB bacilli and calls each slide positive or negative, scored against the pathologists' consensus diagnosis.\",\"quote\":\"TB-AI achieved 97.94% sensitivity and 83.65% specificity\",\"page\":1}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"we present a novel method to automatically detect stained TB bacilli using a convolutional neural network model\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The headline sensitivity and specificity (97.94% / 83.65%) come from a second run on the same test set. Before that run, the authors corrected the test labels, modified the training data and pipeline, and added a random forest, all after reviewing the first-run errors on that test set. The second-run results are therefore not a clean held-out evaluation. The first-run confusion table (Table 1) is a clean held-out result. The headline figures also do not obviously match Table 1.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 14486,
+   "output_tokens": 1647,
+   "stop_reason": "end_turn",
+   "latency_s": 14.213,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:12:13.620+00:00",
+   "finished_at": "2026-12-09T23:12:27.833+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "4a81b755dad1f97c",
+   "request_file": "requests/A/R07689.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:12:27+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

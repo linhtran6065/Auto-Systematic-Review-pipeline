@@ -1,0 +1,113 @@
+{
+ "paper_id": "R05354",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "4d40d16e0a0f7dca",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05354",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 19 September 2022, within the eligible date range.",
+    "quote": "Published 19 September 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this study, we investigated how preexisting phenotypic diversity in a population of macrophages contributed to the control of intracellular M. tuberculosis.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the journal mBio.",
+    "quote": "September/October 2022 Volume 13 Issue 5 10.1128/mbio.02251-22",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "no",
+    "reason": "This is a wet-lab study of intracellular bacterial growth, not model development or evaluation. Manual image measurements and exponential curve fitting are used to estimate biological growth rates.",
+    "quote": "A manual threshold was set on the fluorescence channel to segment the bacteria.",
+    "page": 9
+   },
+   {
+    "code": "E4b",
+    "answer": "no",
+    "reason": "The quantitative results concern biological growth and host-cell differences, not model performance on test, validation or cross-validation data. Fluorescent area is used as a proxy without a reported accuracy evaluation against independent ground truth.",
+    "quote": "The area above the threshold inside single macrophages was measured and used as a proxy for the number of intracellular bacteria for each time point.",
+    "page": 9
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The bacterial target of the image-based measurements is Mycobacterium tuberculosis, and bacterial growth results are reported.",
+    "quote": "Growth rates of intracellular M. tuberculosis. Each symbol represents a bacterial microcolony inside a single infected macrophage.",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real fluorescence microscopy images directly show bacteria and are used for image analysis, although that analysis is manual and classical rather than a learned model.",
+    "quote": "Bacteria were identified by fluorescence emission on the green (GFP) or red (tdTomato) channel",
+    "page": 9
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "The described analysis uses ImageJ, manual regions and manual fluorescence thresholds; no neural network processes the images.",
+    "quote": "Regions of interest corresponding to individual macrophages were manually drawn onto the phase images and transferred to the fluorescence images.",
+    "page": 9
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "Bacterial segmentation and growth quantification are performed, but neither is quantitatively evaluated against a reference standard. Fitting growth curves to fluorescent-area proxies is not an accuracy evaluation of a bacterial analysis task.",
+    "quote": "To quantify the growth rate of the intracellular bacteria, an exponential curve was fitted to the data.",
+    "page": 9
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E4a",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "A manual threshold was set on the fluorescence channel to segment the bacteria.",
+  "quote_page": 9,
+  "confidence": "high",
+  "notes": "The exponential curve fit estimates growth rates rather than developing a predictive image-analysis model. Biological statistical comparisons should not be interpreted as model-performance evaluation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05354\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 September 2022, within the eligible date range.\",\n      \"quote\": \"Published 19 September 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we investigated how preexisting phenotypic diversity in a population of macrophages contributed to the control of intracellular M. tuberculosis.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal mBio.\",\n      \"quote\": \"September/October 2022 Volume 13 Issue 5 10.1128/mbio.02251-22\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"no\",\n      \"reason\": \"This is a wet-lab study of intracellular bacterial growth, not model development or evaluation. Manual image measurements and exponential curve fitting are used to estimate biological growth rates.\",\n      \"quote\": \"A manual threshold was set on the fluorescence channel to segment the bacteria.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitative results concern biological growth and host-cell differences, not model performance on test, validation or cross-validation data. Fluorescent area is used as a proxy without a reported accuracy evaluation against independent ground truth.\",\n      \"quote\": \"The area above the threshold inside single macrophages was measured and used as a proxy for the number of intracellular bacteria for each time point.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The bacterial target of the image-based measurements is Mycobacterium tuberculosis, and bacterial growth results are reported.\",\n      \"quote\": \"Growth rates of intracellular M. tuberculosis. Each symbol represents a bacterial microcolony inside a single infected macrophage.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show bacteria and are used for image analysis, although that analysis is manual and classical rather than a learned model.\",\n      \"quote\": \"Bacteria were identified by fluorescence emission on the green (GFP) or red (tdTomato) channel\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The described analysis uses ImageJ, manual regions and manual fluorescence thresholds; no neural network processes the images.\",\n      \"quote\": \"Regions of interest corresponding to individual macrophages were manually drawn onto the phase images and transferred to the fluorescence images.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"Bacterial segmentation and growth quantification are performed, but neither is quantitatively evaluated against a reference standard. Fitting growth curves to fluorescent-area proxies is not an accuracy evaluation of a bacterial analysis task.\",\n      \"quote\": \"To quantify the growth rate of the intracellular bacteria, an exponential curve was fitted to the data.\",\n      \"page\": 9\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4a\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"A manual threshold was set on the fluorescence channel to segment the bacteria.\",\n  \"quote_page\": 9,\n  \"confidence\": \"high\",\n  \"notes\": \"The exponential curve fit estimates growth rates rather than developing a predictive image-analysis model. Biological statistical comparisons should not be interpreted as model-performance evaluation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05354\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 September 2022, within the eligible date range.\",\n      \"quote\": \"Published 19 September 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we investigated how preexisting phenotypic diversity in a population of macrophages contributed to the control of intracellular M. tuberculosis.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal mBio.\",\n      \"quote\": \"September/October 2022 Volume 13 Issue 5 10.1128/mbio.02251-22\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"no\",\n      \"reason\": \"This is a wet-lab study of intracellular bacterial growth, not model development or evaluation. Manual image measurements and exponential curve fitting are used to estimate biological growth rates.\",\n      \"quote\": \"A manual threshold was set on the fluorescence channel to segment the bacteria.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitative results concern biological growth and host-cell differences, not model performance on test, validation or cross-validation data. Fluorescent area is used as a proxy without a reported accuracy evaluation against independent ground truth.\",\n      \"quote\": \"The area above the threshold inside single macrophages was measured and used as a proxy for the number of intracellular bacteria for each time point.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The bacterial target of the image-based measurements is Mycobacterium tuberculosis, and bacterial growth results are reported.\",\n      \"quote\": \"Growth rates of intracellular M. tuberculosis. Each symbol represents a bacterial microcolony inside a single infected macrophage.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show bacteria and are used for image analysis, although that analysis is manual and classical rather than a learned model.\",\n      \"quote\": \"Bacteria were identified by fluorescence emission on the green (GFP) or red (tdTomato) channel\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The described analysis uses ImageJ, manual regions and manual fluorescence thresholds; no neural network processes the images.\",\n      \"quote\": \"Regions of interest corresponding to individual macrophages were manually drawn onto the phase images and transferred to the fluorescence images.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"Bacterial segmentation and growth quantification are performed, but neither is quantitatively evaluated against a reference standard. Fitting growth curves to fluorescent-area proxies is not an accuracy evaluation of a bacterial analysis task.\",\n      \"quote\": \"To quantify the growth rate of the intracellular bacteria, an exponential curve was fitted to the data.\",\n      \"page\": 9\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4a\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"A manual threshold was set on the fluorescence channel to segment the bacteria.\",\n  \"quote_page\": 9,\n  \"confidence\": \"high\",\n  \"notes\": \"The exponential curve fit estimates growth rates rather than developing a predictive image-analysis model. Biological statistical comparisons should not be interpreted as model-performance evaluation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15442,
+   "output_tokens": 921,
+   "stop_reason": "end_turn",
+   "latency_s": 9.178,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:21.640+00:00",
+   "finished_at": "2026-12-09T23:09:30.819+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "4d40d16e0a0f7dca",
+   "request_file": "requests/B/R05354.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:30+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00757",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "631015e6d52383ea",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00757",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is a 2026 BMC Microbiology article, accepted April 2026. That is after 2015 and within the search window.",
+    "quote": "Received: 19 February 2026 / Accepted: 22 April 2026",
+    "page": 14
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A novel hybrid approach for microbial detection using deep ensemble learning",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal BMC Microbiology.",
+    "quote": "RESEARCH Open Access BMC Microbiology",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own model, DeepBACT, on a dataset they created themselves.",
+    "quote": "we expound a hybrid ensemble model i.e. DeepBACT, which coalesce three fine-tuned pre-trained models such as VGG19, ResNet50, and InceptionV3",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance is reported on randomized train-test splits and with 5-fold cross-validation, using accuracy, precision, recall and F1.",
+    "quote": "The approach is evaluated using a randomized train-test split along with the 5-cross validation that demonstrates efficacy of DeepBACT with an F1-score of 97% and accuracy of 98.61%",
+    "page": 1
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The four evaluated classes are bacterial strains (Priestia and Bacillus species).",
+    "quote": "contains 320 samples of four types of bacterial images i.e. Priestia aryabhattai strain D5, Bacillus cereus strain NTFB22, Bacillus thuringiensis strain NTFB5, and Bacillus cereus strain NTFB9",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is light-microscopy images of bacteria taken at 100X, cropped to 224x224 image patches.",
+    "quote": "The images were acquired using Carl Zeiss Primo Star microscope with an AxioCam ERc 5 s digital with have used 100X magnification.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Pretrained CNNs (VGG19, ResNet50, InceptionV3) extract features from the images, which are then classified by an SVM. This is deep learning used as a feature extractor.",
+    "quote": "input images are provided to three pretrained deep learning models including VGG19, ResNet50 and InceptionV3 that are adapted for bacteria imaging classification",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying bacterial species and strains, scored against labels from expert annotation and 16S rRNA identification.",
+    "quote": "The bacterial species used in present study were identified using 16S rRNA sequencing.",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The approach is evaluated using a randomized train-test split along with the 5-cross validation that demonstrates efficacy of DeepBACT with an F1-score of 97% and accuracy of 98.61%",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The hyperparameters appear to have been selected by the performance reported in Table 2 (best value 98.61%, the same as the headline result), so the test results may be optimistically biased. Table 4 is called 'Validation accuracy' and '5-cross validation', but it actually lists different train/test split ratios, so the cross-validation description is internally inconsistent. All evaluation is internal; no external validation (the authors say cross-dataset evaluation was not included, despite claiming cross-sensor/cross-data settings). The authors call the task 'detection', but it is image classification."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R00757\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is a 2026 BMC Microbiology article, accepted April 2026. That is after 2015 and within the search window.\",\"quote\":\"Received: 19 February 2026 / Accepted: 22 April 2026\",\"page\":14},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A novel hybrid approach for microbial detection using deep ensemble learning\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal BMC Microbiology.\",\"quote\":\"RESEARCH Open Access BMC Microbiology\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own model, DeepBACT, on a dataset they created themselves.\",\"quote\":\"we expound a hybrid ensemble model i.e. DeepBACT, which coalesce three fine-tuned pre-trained models such as VGG19, ResNet50, and InceptionV3\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance is reported on randomized train-test splits and with 5-fold cross-validation, using accuracy, precision, recall and F1.\",\"quote\":\"The approach is evaluated using a randomized train-test split along with the 5-cross validation that demonstrates efficacy of DeepBACT with an F1-score of 97% and accuracy of 98.61%\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The four evaluated classes are bacterial strains (Priestia and Bacillus species).\",\"quote\":\"contains 320 samples of four types of bacterial images i.e. Priestia aryabhattai strain D5, Bacillus cereus strain NTFB22, Bacillus thuringiensis strain NTFB5, and Bacillus cereus strain NTFB9\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is light-microscopy images of bacteria taken at 100X, cropped to 224x224 image patches.\",\"quote\":\"The images were acquired using Carl Zeiss Primo Star microscope with an AxioCam ERc 5 s digital with have used 100X magnification.\",\"page\":5},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Pretrained CNNs (VGG19, ResNet50, InceptionV3) extract features from the images, which are then classified by an SVM. This is deep learning used as a feature extractor.\",\"quote\":\"input images are provided to three pretrained deep learning models including VGG19, ResNet50 and InceptionV3 that are adapted for bacteria imaging classification\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying bacterial species and strains, scored against labels from expert annotation and 16S rRNA identification.\",\"quote\":\"The bacterial species used in present study were identified using 16S rRNA sequencing.\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The approach is evaluated using a randomized train-test split along with the 5-cross validation that demonstrates efficacy of DeepBACT with an F1-score of 97% and accuracy of 98.61%\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The hyperparameters appear to have been selected by the performance reported in Table 2 (best value 98.61%, the same as the headline result), so the test results may be optimistically biased. Table 4 is called 'Validation accuracy' and '5-cross validation', but it actually lists different train/test split ratios, so the cross-validation description is internally inconsistent. All evaluation is internal; no external validation (the authors say cross-dataset evaluation was not included, despite claiming cross-sensor/cross-data settings). The authors call the task 'detection', but it is image classification.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R00757\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is a 2026 BMC Microbiology article, accepted April 2026. That is after 2015 and within the search window.\",\"quote\":\"Received: 19 February 2026 / Accepted: 22 April 2026\",\"page\":14},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A novel hybrid approach for microbial detection using deep ensemble learning\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal BMC Microbiology.\",\"quote\":\"RESEARCH Open Access BMC Microbiology\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own model, DeepBACT, on a dataset they created themselves.\",\"quote\":\"we expound a hybrid ensemble model i.e. DeepBACT, which coalesce three fine-tuned pre-trained models such as VGG19, ResNet50, and InceptionV3\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance is reported on randomized train-test splits and with 5-fold cross-validation, using accuracy, precision, recall and F1.\",\"quote\":\"The approach is evaluated using a randomized train-test split along with the 5-cross validation that demonstrates efficacy of DeepBACT with an F1-score of 97% and accuracy of 98.61%\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The four evaluated classes are bacterial strains (Priestia and Bacillus species).\",\"quote\":\"contains 320 samples of four types of bacterial images i.e. Priestia aryabhattai strain D5, Bacillus cereus strain NTFB22, Bacillus thuringiensis strain NTFB5, and Bacillus cereus strain NTFB9\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is light-microscopy images of bacteria taken at 100X, cropped to 224x224 image patches.\",\"quote\":\"The images were acquired using Carl Zeiss Primo Star microscope with an AxioCam ERc 5 s digital with have used 100X magnification.\",\"page\":5},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Pretrained CNNs (VGG19, ResNet50, InceptionV3) extract features from the images, which are then classified by an SVM. This is deep learning used as a feature extractor.\",\"quote\":\"input images are provided to three pretrained deep learning models including VGG19, ResNet50 and InceptionV3 that are adapted for bacteria imaging classification\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying bacterial species and strains, scored against labels from expert annotation and 16S rRNA identification.\",\"quote\":\"The bacterial species used in present study were identified using 16S rRNA sequencing.\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The approach is evaluated using a randomized train-test split along with the 5-cross validation that demonstrates efficacy of DeepBACT with an F1-score of 97% and accuracy of 98.61%\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The hyperparameters appear to have been selected by the performance reported in Table 2 (best value 98.61%, the same as the headline result), so the test results may be optimistically biased. Table 4 is called 'Validation accuracy' and '5-cross validation', but it actually lists different train/test split ratios, so the cross-validation description is internally inconsistent. All evaluation is internal; no external validation (the authors say cross-dataset evaluation was not included, despite claiming cross-sensor/cross-data settings). The authors call the task 'detection', but it is image classification.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 26148,
+   "output_tokens": 1800,
+   "stop_reason": "end_turn",
+   "latency_s": 16.464,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:44.796+00:00",
+   "finished_at": "2026-12-09T23:06:01.260+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "631015e6d52383ea",
+   "request_file": "requests/A/R00757.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:01+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

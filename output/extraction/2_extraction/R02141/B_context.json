@@ -1,0 +1,644 @@
+{
+ "paper_id": "R02141",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "7908f601206d2089",
+ "answer": {
+  "paper_id": "R02141",
+  "study": {
+   "first_author": {
+    "value": "English",
+    "status": "reported",
+    "quote": "Paul English and Muir J. Morrison contributed equally to this article.",
+    "location": "page 1, author notes"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "Published 23 June 2025",
+    "location": "page 1, publication information"
+   },
+   "title": {
+    "value": "Use of a convolutional neural network for direct detection of acid-fast bacilli from clinical specimens",
+    "status": "reported",
+    "quote": "Use of a convolutional neural network for direct detection of acid-fast bacilli from clinical specimens",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To detect acid-fast bacilli in digitized Kinyoun-stained clinical smears and classify slides for clinical screening using predicted bacillary density.",
+    "status": "reported",
+    "quote": "our laboratory developed a process for automated identification of AFB direct from Kinyoun-stained clinical specimens",
+    "location": "page 3, Introduction"
+   },
+   "organisms": {
+    "value": "Mycobacterium tuberculosis complex; Mycobacterium avium complex; Mycobacterium abscessus; Mycobacterium kansasii complex; Mycobacterium simiae; Mycobacterium cosmeticum",
+    "status": "reported",
+    "quote": "MTBC, Mycobacterium tuberculosis complex; MAC, Mycobacterium avium complex; MABS, Mycobacterium abscessus; MKC, Mycobacterium kansasii complex.",
+    "location": "page 4, Table 2 and note a"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "other"
+    ],
+    "status": "reported",
+    "quote": "Objects were labeled as either “AFB,” “mimic,” “non-AFB,” or “unknown”; however, almost all annotated objects were AFBs.",
+    "location": "page 5, Manual AFB annotation"
+   },
+   "n_bacterial_classes": {
+    "value": 1,
+    "status": "reported",
+    "quote": "a deep learning object detection model to detect individual AFB",
+    "location": "page 6, Algorithm and model development"
+   },
+   "sample_type": {
+    "value": "Kinyoun-stained, heat-fixed direct smears of digested and decontaminated clinical specimens, including sputum, bronchoalveolar lavage, aspirates, wounds, tissues, body fluids, and isolates submitted for AFB identification",
+    "status": "reported",
+    "quote": "Specimens came from a variety of sources including sputum, bronchoalveolar lavage (BAL), aspirates, wounds, tissues, body fluids, and isolates sent for AFB identification.",
+    "location": "page 3, Clinical slide set"
+   },
+   "specimen_source": {
+    "value": "clinical",
+    "status": "reported",
+    "quote": "During routine operations at our United States based national reference laboratory between August 2023 and June 2024 a total of 231 specimens",
+    "location": "page 3, Clinical slide set"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "the intended use case at the start of the project was an algorithm that could reduce tech time and volume by correctly screening out true negatives",
+    "location": "page 10, Discussion"
+   },
+   "image_family": {
+    "value": "stained_smear_microscopy",
+    "status": "reported",
+    "quote": "detect AFB from Kinyoun-stained direct patient smears using bright-field WSI.",
+    "location": "page 9, Discussion"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "Bright-field whole-slide scanning: NanoZoomer S360 and NanoZoomer S20 (Hamamatsu); HT-2 (Pramana)",
+    "status": "reported",
+    "quote": "The NanoZoomer S360, NanoZoomer S20, and HT-2 were identified as the most successful at scanning the AFB slides",
+    "location": "page 4, Slide scanning"
+   },
+   "magnification_resolution": {
+    "value": "40x scans; Hamamatsu 0.23 µm/pixel; Pramana 0.247 or 0.288 µm/pixel; standardized 256 × 256-pixel tiles at 0.2878 µm/pixel; 80x scans initially investigated",
+    "status": "reported",
+    "quote": "all tiles were resized to 256 × 256 pixels at a consistent resolution of 0.2878 microns per pixel (MPP).",
+    "location": "page 5, Image extraction and standardization"
+   },
+   "stain_or_medium": {
+    "value": "Kinyoun acid-fast stain",
+    "status": "reported",
+    "quote": "detect acid-fast bacilli (AFB) from Kinyoun acid-fast stained slides.",
+    "location": "page 1, Abstract"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "Portable network graphics (.PNG) images were extracted from each scanned WSI across a consistent grid of small tiles.",
+    "location": "page 5, Image extraction and standardization"
+   },
+   "imaging_time_point": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "For aggregating object level detections into WSI-level classification, a simple decision rule based on thresholding the estimated AFB density was used.",
+    "location": "page 7, Whole slide predictions"
+   },
+   "model_family": {
+    "value": "object_detector",
+    "status": "unclear",
+    "quote": "FCOS (25) with standard ConvNeXt (26) backbone pretrained on ImageNet1k",
+    "location": "page 6, Object detection training"
+   },
+   "proposed_model_architecture": {
+    "value": "FCOS-ConvNeXt WSI classifier: FCOS with ImageNet1k-pretrained ConvNeXt backbone, whole-slide non-maximum suppression, and AFB-density thresholding",
+    "status": "reported",
+    "quote": "FCOS (25) with standard ConvNeXt (26) backbone pretrained on ImageNet1k",
+    "location": "page 6, Object detection training"
+   },
+   "pretraining": {
+    "value": "natural_images",
+    "status": "reported",
+    "quote": "Since the backbone was ImageNet-pretrained and the FCOS head was randomly initialized",
+    "location": "page 7, Training epochs"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "The residual sample material not used for clinical testing was used to create additional slides for training and testing of our computer vision model.",
+    "location": "page 4, Clinical slide set"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "Each specimen could have multiple glass slides created from it, and each glass slide could have multiple WSI scans and tiles created from it.",
+    "location": "page 5, Data set creation"
+   },
+   "n_independent_units": {
+    "value": 231,
+    "status": "reported",
+    "quote": "We collected 231 clinical specimens between August 2023 and June 2024.",
+    "location": "page 1, Abstract"
+   },
+   "independent_unit_type": {
+    "value": "specimen",
+    "status": "reported",
+    "quote": "We collected 231 clinical specimens between August 2023 and June 2024.",
+    "location": "page 1, Abstract"
+   },
+   "data_split_method": {
+    "value": "Random specimen sampling stratified by sample type, source, AFB positivity and grade; all scans of each physical glass slide kept in one split; split proportions in Table S2",
+    "status": "reported",
+    "quote": "all WSI scans of a given physical glass slide were placed in the same data set.",
+    "location": "page 5, Data set creation"
+   },
+   "missing_or_excluded_data": {
+    "value": "Further development used 40x rather than 80x scans because of scan time; WSI classification validation used only HT-2 scans; added unannotated WSIs were excluded from object-level validation",
+    "status": "reported",
+    "quote": "These added specimens were not part of the object-level validation set because they had no object-level annotations.",
+    "location": "page 5, Data set creation"
+   },
+   "augmentation_used": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Code for this project as well as supplemental material is provided on GitHub",
+    "location": "page 13, Data availability"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Additionally, the model and dataset are available at https://huggingface.co/arup-ri/afb.",
+    "location": "page 13, Data availability"
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "Object detection validation",
+    "dataset": "own data",
+    "evaluation_set": "Second-round object-level validation: 5,072 tiles, including 408 AFB-positive tiles and hard negative tiles; scans from HT-2, NanoZoomer S20 and NanoZoomer S360",
+    "evaluation_design": "validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 5072,
+    "evaluation_unit": "patch",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_set",
+     "n_evaluation_units"
+    ],
+    "quote": "The second round-validation set contained 5,072 tiles, including 408 AFB positive tiles",
+    "location": "page 6, Object detection validation",
+    "notes": "Final model and epoch-comparison results are assigned to the second-round validation set, but the results section does not explicitly repeat the round. Splitting kept scans of each glass slide together; specimen-level separation across different slides is less explicit. Human boxes were drawn by trained, certified AFB laboratory staff. Validation was enriched for positive and hard-negative tiles, rather than an unbiased routine-slide sample."
+   },
+   {
+    "name": "HT-2 WSI culture validation",
+    "dataset": "own data",
+    "evaluation_set": "HT-2 whole-slide classification validation against final culture, including 117 added WSIs from 53 specimens; total WSI count not stated",
+    "evaluation_design": "validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "culture",
+    "reference_standard_establishes": "presence_growth",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "For the validation set assessing WSI-level prediction performance, only WSI from HT-2 was included.",
+    "location": "page 5, Data set creation",
+    "notes": "The added WSIs are part of the combined validation analysis, not separately scored. Final culture is the target; the model does not identify species. Glass-slide-level separation is explicit, while isolation of all slides from a specimen is less explicit. The reported 105 specimens cannot be substituted for the unstated number of evaluated WSIs."
+   },
+   {
+    "name": "Specimen AO validation",
+    "dataset": "own data",
+    "evaluation_set": "105 validation specimens compared with manual auramine O reads; source subgroups are 28 sputum and 77 non-sputum specimens",
+    "evaluation_design": "validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 105,
+    "evaluation_unit": "sample_specimen",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "presence_growth",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "Overall, the final validation set contained 105 specimens analyzed by the model.",
+    "location": "page 9, AI prediction vs manual AO",
+    "notes": "Reference is the human AO smear reading, not culture. Sputum and non-sputum results are subgroups of this evaluation. Any positive WSI at the M48 1+ threshold makes the specimen AI-positive. Scans of each slide were kept together, but specimen-level separation across multiple slides is not explicitly guaranteed."
+   }
+  ],
+  "models": [
+   {
+    "name": "FCOS-ConvNeXt WSI classifier",
+    "model": "FCOS-ConvNeXt WSI classifier",
+    "model_role": "proposed",
+    "setting": "Final epoch-19 detector, overlapping-tile predictions aggregated with WSI-global non-maximum suppression and AFB-density thresholding",
+    "unclear": [],
+    "quote": "For aggregating object level detections into WSI-level classification, a simple decision rule based on thresholding the estimated AFB density was used.",
+    "location": "page 7, Whole slide predictions",
+    "notes": "Full proposed pipeline. Density thresholds are operating points of this model, not separate models."
+   },
+   {
+    "name": "FCOS-ConvNeXt detector (epoch 19)",
+    "model": "FCOS-ConvNeXt detector (epoch 19)",
+    "model_role": "proposed",
+    "setting": "Final object-detection stage; second-round hard-negative training; checkpoint at epoch 19",
+    "unclear": [],
+    "quote": "we used the model checkpoint from epoch 19 for downstream analysis.",
+    "location": "page 7, Training epochs",
+    "notes": "Separately scored neural-network stage of the proposed pipeline. Backbone pretrained on ImageNet1k; FCOS head initially random; backbone frozen for the first three training epochs."
+   },
+   {
+    "name": "FCOS-ConvNeXt specimen classifier",
+    "model": "FCOS-ConvNeXt specimen classifier",
+    "model_role": "variant",
+    "setting": "Any-positive aggregation across all WSIs of a specimen, using the final WSI classifier at the M48 1+ density threshold",
+    "unclear": [],
+    "quote": "if the model predicted positive AFB at a decision threshold set to M48 1+, on any WSI, the specimen was counted as AI-positive.",
+    "location": "page 9, AI prediction vs manual AO",
+    "notes": "Same trained network as the final WSI classifier, but a different inference aggregation level."
+   },
+   {
+    "name": "FCOS-ConvNeXt detector (epoch 0)",
+    "model": "FCOS-ConvNeXt detector (epoch 0)",
+    "model_role": "variant",
+    "setting": "Checkpoint labeled epoch 0 in the training-epoch comparison",
+    "unclear": [],
+    "quote": "Each line is color-coded by epoch number.",
+    "location": "page 9, Figure 3B caption and legend",
+    "notes": "Epoch numbering is retained as printed; epoch 0 is not assumed to mean an entirely untrained network."
+   },
+   {
+    "name": "FCOS-ConvNeXt detector (epoch 2)",
+    "model": "FCOS-ConvNeXt detector (epoch 2)",
+    "model_role": "variant",
+    "setting": "Checkpoint labeled epoch 2 in the training-epoch comparison",
+    "unclear": [],
+    "quote": "Each line is color-coded by epoch number.",
+    "location": "page 9, Figure 3B caption and legend",
+    "notes": ""
+   },
+   {
+    "name": "FCOS-ConvNeXt detector (epoch 3)",
+    "model": "FCOS-ConvNeXt detector (epoch 3)",
+    "model_role": "variant",
+    "setting": "Checkpoint labeled epoch 3 in the training-epoch comparison",
+    "unclear": [],
+    "quote": "Each line is color-coded by epoch number.",
+    "location": "page 9, Figure 3B caption and legend",
+    "notes": ""
+   },
+   {
+    "name": "FCOS-ConvNeXt detector (epoch 27)",
+    "model": "FCOS-ConvNeXt detector (epoch 27)",
+    "model_role": "variant",
+    "setting": "Checkpoint labeled epoch 27 in the training-epoch comparison",
+    "unclear": [],
+    "quote": "Note the drop in performance at epoch 27 compared to epoch 19.",
+    "location": "page 9, Figure 3B caption",
+    "notes": ""
+   }
+  ],
+  "metrics": [
+   {
+    "name": "Maximum object F1",
+    "task": "detection",
+    "target": "AFB bounding boxes",
+    "metric": "f1",
+    "metric_as_reported": "Maximum F1 score over object-confidence thresholds; harmonic mean of precision and recall",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "we used the maximum F1 score achieved as the primary metric",
+    "location": "page 7, Model evaluation and selection",
+    "notes": "Bounding-box matching/IoU criterion is not stated. Only explicitly printed model F1 values are eligible; gray iso-F1 reference curves are not results."
+   },
+   {
+    "name": "WSI accuracy",
+    "task": "classification",
+    "target": "AFB-positive versus AFB-negative WSI, referenced to final culture",
+    "metric": "accuracy",
+    "metric_as_reported": "Percentage of validation slides correctly predicting the final culture result",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "Using an estimated AFB density of 10^{−2} AFB/1,000 x FOV (1+) or greater to predict the final culture result",
+    "location": "page 7, WSI predictions",
+    "notes": "Reported at two density operating points: 10^-2 and 4 × 10^-2 AFB/1000xFOV. A counted item is a WSI, not a specimen."
+   },
+   {
+    "name": "WSI sensitivity",
+    "task": "classification",
+    "target": "AFB-positive versus AFB-negative WSI, referenced to final culture",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Sensitivity for detection of AFB at the specified WSI AFB-density threshold",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "Model-predicted WSI-level classification results on our validation set.",
+    "location": "page 10, Figure 4 caption",
+    "notes": "Reported at 10^-2 and 4 × 10^-2 AFB/1000xFOV. Thresholds are result subgroups/operating points."
+   },
+   {
+    "name": "WSI specificity",
+    "task": "classification",
+    "target": "AFB-positive versus AFB-negative WSI, referenced to final culture",
+    "metric": "specificity",
+    "metric_as_reported": "Specificity / true negative rate at the specified WSI AFB-density threshold",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "The blue line represents the true negative rate, with the percentage of true negatives on the Y-axis.",
+    "location": "page 10, Figure 4 caption",
+    "notes": "Reported at 10^-2 and 4 × 10^-2 AFB/1000xFOV. No additional values are read from plotted lines."
+   },
+   {
+    "name": "WSI AUC",
+    "task": "classification",
+    "target": "AFB-positive versus AFB-negative WSI, referenced to final culture",
+    "metric": "auc_roc",
+    "metric_as_reported": "Area under the true-negative-rate versus false-negative-rate curve as AFB-density threshold varies",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "The x-axis shows false negative rate, and the y-axis shows a true negative rate.",
+    "location": "page 10, Figure 4 caption",
+    "notes": "The reversed-class ROC convention is explicit. Text and figure report the same central estimate but different uncertainty magnitudes; the text calls its uncertainty SD, while the figure caption describes bootstrap percentile bands."
+   },
+   {
+    "name": "Specimen sensitivity",
+    "task": "classification",
+    "target": "AFB-positive versus AFB-negative specimen, referenced to human AO reading",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Sensitivity of AI specimen predictions compared to human AO reads at the M48 1+ threshold",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "The overall sensitivity of the AI prediction compared to human AO reads",
+    "location": "page 9, AI prediction vs manual AO",
+    "notes": "Whole-set and sputum/non-sputum subgroup values use this metric."
+   },
+   {
+    "name": "Specimen specificity",
+    "task": "classification",
+    "target": "AFB-positive versus AFB-negative specimen, referenced to human AO reading",
+    "metric": "specificity",
+    "metric_as_reported": "Specificity of AI specimen predictions compared to human AO reads at the M48 1+ threshold",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "For non-sputum specimen types, AI prediction compared to human AO reads",
+    "location": "page 9, AI prediction vs manual AO",
+    "notes": "Whole-set and sputum/non-sputum subgroup values use this metric."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "training epochs",
+    "component_tags": null,
+    "description": "Compare the epoch-0 and epoch-2 checkpoints of the FCOS-ConvNeXt detector on the object validation set.",
+    "differences": "training checkpoint epoch",
+    "baseline_model": "FCOS-ConvNeXt detector (epoch 0)",
+    "baseline_evaluation": "Object detection validation",
+    "baseline_subgroup": null,
+    "comparison_model": "FCOS-ConvNeXt detector (epoch 2)",
+    "comparison_evaluation": "Object detection validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Evolution of the model’s performance on the validation set as training epochs progress.",
+    "location": "page 9, Figure 3B caption",
+    "notes": "Maximum F1 values are explicitly printed in the legend, not estimated from curve positions."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "training epochs",
+    "component_tags": null,
+    "description": "Compare the epoch-0 and epoch-3 checkpoints of the FCOS-ConvNeXt detector on the object validation set.",
+    "differences": "training checkpoint epoch",
+    "baseline_model": "FCOS-ConvNeXt detector (epoch 0)",
+    "baseline_evaluation": "Object detection validation",
+    "baseline_subgroup": null,
+    "comparison_model": "FCOS-ConvNeXt detector (epoch 3)",
+    "comparison_evaluation": "Object detection validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Evolution of the model’s performance on the validation set as training epochs progress.",
+    "location": "page 9, Figure 3B caption",
+    "notes": "The common training schedule freezes the backbone for the initial three epochs and subsequently unfreezes it."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "training epochs",
+    "component_tags": null,
+    "description": "Compare the epoch-0 checkpoint with the selected epoch-19 FCOS-ConvNeXt detector on the object validation set.",
+    "differences": "training checkpoint epoch",
+    "baseline_model": "FCOS-ConvNeXt detector (epoch 0)",
+    "baseline_evaluation": "Object detection validation",
+    "baseline_subgroup": null,
+    "comparison_model": "FCOS-ConvNeXt detector (epoch 19)",
+    "comparison_evaluation": "Object detection validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Evolution of the model’s performance on the validation set as training epochs progress.",
+    "location": "page 9, Figure 3B caption",
+    "notes": "Epoch 19 was selected using this validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "training epochs",
+    "component_tags": null,
+    "description": "Compare the epoch-0 and epoch-27 checkpoints of the FCOS-ConvNeXt detector on the object validation set.",
+    "differences": "training checkpoint epoch",
+    "baseline_model": "FCOS-ConvNeXt detector (epoch 0)",
+    "baseline_evaluation": "Object detection validation",
+    "baseline_subgroup": null,
+    "comparison_model": "FCOS-ConvNeXt detector (epoch 27)",
+    "comparison_evaluation": "Object detection validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Evolution of the model’s performance on the validation set as training epochs progress.",
+    "location": "page 9, Figure 3B caption",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "training epochs",
+    "component_tags": null,
+    "description": "Compare the selected epoch-19 checkpoint with epoch 27, the overtraining comparison explicitly highlighted by the authors.",
+    "differences": "training checkpoint epoch",
+    "baseline_model": "FCOS-ConvNeXt detector (epoch 19)",
+    "baseline_evaluation": "Object detection validation",
+    "baseline_subgroup": null,
+    "comparison_model": "FCOS-ConvNeXt detector (epoch 27)",
+    "comparison_evaluation": "Object detection validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Note the drop in performance at epoch 27 compared to epoch 19.",
+    "location": "page 9, Figure 3B caption",
+    "notes": "Included in addition to lowest-epoch baseline contrasts because the paper explicitly emphasizes this comparison."
+   }
+  ],
+  "sources": [
+   {
+    "source": "FIG 1",
+    "reports_results": "no",
+    "why_not": "Workflow diagram, scanner settings and turnaround times; no eligible model performance metric.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 1",
+    "reports_results": "no",
+    "why_not": "Specimen distribution and AO/culture counts, not model performance results.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 2",
+    "reports_results": "no",
+    "why_not": "Species composition of culture-positive samples, not model performance results.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIG 2",
+    "reports_results": "no",
+    "why_not": "Illustrative detections with prediction confidence scores; confidence scores and individual true/false detections are not performance metrics.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIG 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Object detection validation"
+    ],
+    "models": [
+     "FCOS-ConvNeXt detector (epoch 19)",
+     "FCOS-ConvNeXt detector (epoch 0)",
+     "FCOS-ConvNeXt detector (epoch 2)",
+     "FCOS-ConvNeXt detector (epoch 3)",
+     "FCOS-ConvNeXt detector (epoch 27)"
+    ],
+    "metrics": [
+     "Maximum object F1"
+    ]
+   },
+   {
+    "source": "FIG 4",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "HT-2 WSI culture validation"
+    ],
+    "models": [
+     "FCOS-ConvNeXt WSI classifier"
+    ],
+    "metrics": [
+     "WSI sensitivity",
+     "WSI specificity",
+     "WSI AUC"
+    ]
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Object detection validation",
+     "HT-2 WSI culture validation",
+     "Specimen AO validation"
+    ],
+    "models": [
+     "FCOS-ConvNeXt detector (epoch 19)",
+     "FCOS-ConvNeXt WSI classifier",
+     "FCOS-ConvNeXt specimen classifier"
+    ],
+    "metrics": [
+     "Maximum object F1",
+     "WSI accuracy",
+     "WSI sensitivity",
+     "WSI specificity",
+     "WSI AUC",
+     "Specimen sensitivity",
+     "Specimen specificity"
+    ]
+   }
+  ],
+  "notes": "The main clinical endpoint is WSI classification against culture, while the neural network itself is an FCOS object detector with a separately evaluated detection stage. The model_family value is therefore marked unclear: object_detector best describes the actual architecture, although the headline clinical evaluation scores slide classifications. The taxa listed in organisms describe the collected positive samples; species-specific allocation to validation is not reported. The evaluated bacterial target is the pooled AFB class, not species identity, and is coded other for taxonomic level. One culture-positive organism could not be identified. The 231 specimens are the full collection, not a reported count of distinct glass slides or patients. Original image total cannot be reconstructed: the paper reports 109 annotated WSIs and 117 added unannotated validation WSIs, but does not enumerate all negative training/validation WSIs and scans. Overlapping tiling and resizing are described, but are not treated as reported augmentation. The first-round detector, Faster R-CNN and ResNet have no eligible printed quantitative performance, so no records are created for them. Manual AO-versus-culture performance is a human-reader analysis and is excluded as a model; AO readings remain the reference for the eligible specimen-level AI results. Scanner scan-time/file-size comparisons, acquisition quality, registration performance and energy use are excluded. Supplementary Table S1 concerns scanner settings/performance, Table S2 dataset splits, and Figure S1 representative tiles; no additional eligible quantitative model result is explicitly said to be available only in the supplement. No quantitative scanner-domain comparison is reported. Code repository: https://github.com/ARUP-RI/afb_detection; model/data repository: https://huggingface.co/arup-ri/afb. WSI operating-point subgroups should retain the two stated density thresholds; specimen results should retain full-set, sputum and non-sputum scopes. The AUC uncertainty in text and Figure 4 differs and should be preserved with its respective labeling during result extraction."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 27274,
+   "output_tokens": 8251,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 75.5
+}

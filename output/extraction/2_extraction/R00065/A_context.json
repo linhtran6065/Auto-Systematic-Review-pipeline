@@ -1,0 +1,530 @@
+{
+ "paper_id": "R00065",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "c0314f23ddd37ab4",
+ "answer": {
+  "paper_id": "R00065",
+  "study": {
+   "first_author": {
+    "value": "Zhang",
+    "status": "reported",
+    "quote": "Mingxing Zhang^{1,4}, Ji Zhang^{1,4}, Yibo Wang^{1,4}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2020,
+    "status": "reported",
+    "quote": "Received: 18 June 2020; Accepted: 26 October 2020; Published online: 01 December 2020",
+    "location": "page 11, dates"
+   },
+   "title": {
+    "value": "Non-invasive single-cell morphometry in living bacterial biofilms",
+    "status": "reported",
+    "quote": "Non-invasive single-cell morphometry in living bacterial biofilms",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To segment, count and classify single bacterial cells in 3D lattice light sheet fluorescence images of biofilms with 3D U-Nets trained on simulated images plus LCuts post-processing.",
+    "status": "reported",
+    "quote": "we present Bacterial Cell Morphometry 3D (BCM3D), an image analysis workflow that combines deep learning with mathematical image analysis to accurately segment and classify single bacterial cells in 3D fluorescence images",
+    "location": "page 1, Abstract"
+   },
+   "organisms": {
+    "value": "Escherichia coli; Myxococcus xanthus; Staphylococcus aureus",
+    "status": "unclear",
+    "quote": "we analyzed a small patch of a Myxococcus xanthus biofilm ... rod-shaped and spherical bacterial cells consistent, with shapes of E. coli and Staphylococcus aureus in simulated images",
+    "location": "page 5 and page 7, Results"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species",
+     "other"
+    ],
+    "status": "unclear",
+    "quote": "we trained CNNs that classify pixels into five different classes",
+    "location": "page 7, Results"
+   },
+   "n_bacterial_classes": {
+    "value": 1,
+    "status": "reported",
+    "quote": "We trained CNNs by classifying each voxel as \"background\", \"cell interior\", or as \"cell boundary\"",
+    "location": "page 10, Methods"
+   },
+   "sample_type": {
+    "value": "live E. coli and M. xanthus biofilms grown on glass coverslips in 24-well plates and imaged in the LLSM sample basin; simulated 3D biofilm fluorescence images",
+    "status": "reported",
+    "quote": "Round glass coverslips with the diameter of 5 mm were put into a 24-well plate (Falcon) and 400 µl of cell culture was added to the well.",
+    "location": "page 9, Methods"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "Ampicillin-resistant E. coli K12, constitutively expressing GFP^{61}, were cultured at 37 °C overnight in LB medium",
+    "location": "page 9, Methods"
+   },
+   "setting": {
+    "value": "research_laboratory",
+    "status": "reported",
+    "quote": "This capability will launch a new era for bacterial biofilm research",
+    "location": "page 2, Introduction"
+   },
+   "image_family": {
+    "value": "fluorescence_microscopy",
+    "status": "reported",
+    "quote": "Fluorescence images of bacterial biofilms were acquired on a home-built LLSM.",
+    "location": "page 9, Methods"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "lattice light sheet fluorescence microscopy (home-built LLSM), sCMOS detector (Hamamatsu ORCA Flash v2), piezo stage (Physik Instrumente P-621.1CD)",
+    "status": "reported",
+    "quote": "Widefield fluorescence images corresponding to each illuminated specimen plane are recorded on a sCMOS detector (Hamamatsu ORCA Flash v2).",
+    "location": "page 9, Methods"
+   },
+   "magnification_resolution": {
+    "value": "3D stacks with 200 nm axial steps (400 planes per stack; 20 planes for mixed population); simulated training images ~9 million voxels",
+    "status": "reported",
+    "quote": "3D biofilm images were acquired by translating the specimen through the light sheet in 200 nm steps",
+    "location": "page 9, Methods"
+   },
+   "stain_or_medium": {
+    "value": "GFP-expressing E. coli; FM4-64 membrane dye; tdTomato-expressing M. xanthus; mScarlet-expressing E. coli",
+    "status": "reported",
+    "quote": "WT cells were stained directly in the 24-well plate with 5 ng/ml FM4-64 (Thermo Fisher) dye.",
+    "location": "page 9, Methods"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "we acquired time-lapse images of GFP expressing E. coli biofilms every 30 min for 10 h",
+    "location": "page 4, Results"
+   },
+   "imaging_time_point": {
+    "value": "E. coli biofilms every 30 min for 10 h (20 time points), annotated at t = 300, 360 and 600 min; mixed E. coli co-culture after overnight incubation at 30 °C",
+    "status": "reported",
+    "quote": "We then manually annotated one 2D slice in the 3D images at the t = 300, 360, and 600-min time points",
+    "location": "page 4, Results"
+   },
+   "primary_task": {
+    "value": "segmentation",
+    "status": "reported",
+    "quote": "a generally applicable workflow for single-cell segmentation and shape determination in high-resolution 3D images of bacterial biofilms",
+    "location": "page 2, Introduction"
+   },
+   "model_family": {
+    "value": "segmentation_network",
+    "status": "reported",
+    "quote": "We trained 3D U-Net CNNs for voxel-level classification tasks^{72} within the NiftyNet platform",
+    "location": "page 10, Methods"
+   },
+   "proposed_model_architecture": {
+    "value": "BCM3D: 3D U-Net (NiftyNet; depth 4, 32 initial feature maps) with confidence-map thresholding and refined LCuts graph-based post-processing",
+    "status": "reported",
+    "quote": "network architecture depth 4, convolution kernel size 3, ReLU activation function, 32 initial feature maps, and random dropout of 0.5 during training",
+    "location": "page 10, Methods"
+   },
+   "pretraining": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "datasets": {
+    "value": "own data (simulated biofilm images); own data (experimental LLSM biofilm images)",
+    "status": "reported",
+    "quote": "BCM3D uses CNNs, in silico-trained with computationally simulated biofilm images",
+    "location": "page 2, Introduction"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "we trained these networks using five to ten simulated biofilm images with randomly selected cell densities and SBRs",
+    "location": "page 10, Methods"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_split_method": {
+    "value": "CNNs trained on 5-10 simulated images; tested on newly simulated images (N = 10 replicate datasets per SBR/density condition) and on manually annotated experimental images",
+    "status": "reported",
+    "quote": "Performance of BCM3D using in silico-trained CNNs only on previously unseen simulated biofilm images.",
+    "location": "page 4, Fig. 2 caption"
+   },
+   "missing_or_excluded_data": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "For data augmentation, we applied NiftyNet's built-in scaling, rotation, and elastic deformation functions.",
+    "location": "page 10, Methods"
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The code for running all the modules of BCM3D, as well as training and test data is available at https://github.com/GahlmannLab/BCM3D.git",
+    "location": "page 11, Code availability"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "unclear",
+    "quote": "as well as training and test data is available at https://github.com/GahlmannLab/BCM3D.git",
+    "location": "page 11, Code availability"
+   },
+   "results_in_supplement": {
+    "value": "segmentation results of other methods on experimental E. coli data and other annotators (Supplementary Fig. S4); LCuts vs thresholding/watershed post-processing (Supplementary Fig. S3); further LCuts results on cytosolic data (Supplementary Fig. S2)",
+    "status": "reported",
+    "quote": "LCuts thus provides an important benefit in improving the cell counting accuracy to an extent not achieved by currently available thresholding- or watershed-based post-processing algorithms (Supplementary Fig. S3).",
+    "location": "page 4, Results"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "simulated cytosolic-labeled biofilms",
+    "dataset": "own data (simulated biofilm images)",
+    "evaluation_set": "previously unseen simulated biofilm images with cytosolic fluorophores, N = 10 replicate datasets per SBR x density condition (10 SBRs x 5 densities)",
+    "evaluation_design": "held_out_test",
+    "split_level": null,
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "other",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level"
+    ],
+    "quote": "b The cell counting accuracy (using an IoU matching threshold of 0.5 for each segmented object, see \"Methods\" section) averaged over N = 10 replicate datasets for cells labeled with cytosolic fluorophores",
+    "location": "page 4, Fig. 2 caption",
+    "notes": "Reference = known simulation ground truth. Newly simulated test images; how they relate to the 5-10 training simulations is not stated. SBR/density conditions are subgroups."
+   },
+   {
+    "name": "simulated membrane-labeled biofilms",
+    "dataset": "own data (simulated biofilm images)",
+    "evaluation_set": "previously unseen simulated biofilm images with membrane-localized fluorophores, N = 10 replicate datasets per SBR x density condition",
+    "evaluation_design": "held_out_test",
+    "split_level": null,
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "other",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level"
+    ],
+    "quote": "d Voxel-level segmentation accuracy and e cell counting accuracy averaged over N = 10 replicate datasets for cells labeled with membrane-localized fluorophores",
+    "location": "page 4, Fig. 2 caption",
+    "notes": "Reference = simulation ground truth. Subgroups are SBR/density conditions."
+   },
+   {
+    "name": "experimental mixed E. coli two-strain biofilm",
+    "dataset": "own data (experimental LLSM biofilm images)",
+    "evaluation_set": "multiple manually annotated 2D slices of a 3D image stack of mixed FM4-64-stained E. coli and FM4-64-stained GFP-expressing E. coli (mixing ratio ~1:1)",
+    "evaluation_design": "external",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "Multiple 2D slices from the 3D image stack were manually annotated and compared with the results obtained by BCM3D.",
+    "location": "page 7, Results",
+    "notes": "Training on simulated images, test on experimental images; annotations by three researchers, results averaged."
+   }
+  ],
+  "models": [
+   {
+    "name": "BCM3D CNN only (cytosolic)",
+    "model": "BCM3D (CNN only)",
+    "model_role": "variant",
+    "setting": "3D U-Net trained on simulated cytosolic-labeled images, thresholded confidence map, no LCuts post-processing",
+    "unclear": [],
+    "quote": "Performance of BCM3D using in silico-trained CNNs only on previously unseen simulated biofilm images.",
+    "location": "page 4, Fig. 2 caption",
+    "notes": ""
+   },
+   {
+    "name": "BCM3D CNN only (membrane)",
+    "model": "BCM3D (CNN only)",
+    "model_role": "variant",
+    "setting": "3D U-Net trained on simulated membrane-labeled images, thresholded confidence map, no LCuts post-processing",
+    "unclear": [],
+    "quote": "CNNs trained on membrane-stained cells are more prone to erroneously identifying speckled background noise as fluorescence signals",
+    "location": "page 3, Results",
+    "notes": ""
+   },
+   {
+    "name": "BCM3D CNN + LCuts (cytosolic)",
+    "model": "BCM3D (CNN + LCuts)",
+    "model_role": "proposed",
+    "setting": "3D U-Net trained on simulated cytosolic-labeled images with LCuts post-processing",
+    "unclear": [],
+    "quote": "Performance of BCM3D (in silico-trained CNNs and additional post-processing by LCuts) on previously unseen simulated data.",
+    "location": "page 5, Fig. 3 caption",
+    "notes": ""
+   },
+   {
+    "name": "BCM3D CNN + LCuts (membrane)",
+    "model": "BCM3D (CNN + LCuts)",
+    "model_role": "proposed",
+    "setting": "3D U-Net trained on simulated membrane-labeled images with LCuts post-processing",
+    "unclear": [],
+    "quote": "d Voxel-level segmentation accuracy and e cell counting accuracy averaged over N = 10 replicate datasets for cells labeled with membrane-localized fluorophores",
+    "location": "page 5, Fig. 3 caption",
+    "notes": ""
+   },
+   {
+    "name": "BCM3D CNN + LCuts (two-population membrane/cytosol)",
+    "model": "BCM3D (CNN + LCuts)",
+    "model_role": "proposed",
+    "setting": "3D U-Net with five voxel classes trained on simulated mixtures of membrane-labeled and membrane+cytosol-labeled cells, with LCuts",
+    "unclear": [
+     "model"
+    ],
+    "quote": "Consistent with the single-species experimental data, a cell counting accuracy of 50% is achieved for each cell type at a 0.5 IoU matching threshold",
+    "location": "page 7, Results",
+    "notes": "Text does not say whether the 50% value is for CNN only or CNN + LCuts (Fig. 6c,d show both); assigned to the full version. The text also does not say explicitly which trained CNN was used for the experimental mixed images."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "cell counting accuracy (IoU 0.5)",
+    "task": "segmentation",
+    "target": "single-cell instance masks",
+    "metric": "other",
+    "metric_as_reported": "cell (object) counting accuracy TP/(TP+FP+FN), objects matched at IoU threshold 0.5",
+    "direction": "higher_is_better",
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "The cell (object) counting accuracy was then defined as TP/(TP + FP + FN).",
+    "location": "page 11, Methods",
+    "notes": "Curves over other IoU thresholds (Figs 2g-i, 4, 5, 6) have no printed values."
+   },
+   {
+    "name": "voxel-level segmentation accuracy (mean IoU)",
+    "task": "segmentation",
+    "target": "single-cell voxel masks",
+    "metric": "iou_jaccard",
+    "metric_as_reported": "voxel-level segmentation accuracy: average IoU over all segmented objects in the image (unmatched objects IoU = 0)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "The average IoU value over all segmented objects in the image quantifies the voxel-level segmentation accuracy",
+    "location": "page 11, Methods",
+    "notes": "Fig. 2 caption describes it as whether each voxel is assigned to the correct class; Methods definition used."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "post-processing",
+    "component_tags": null,
+    "description": "BCM3D CNN output with vs without LCuts post-processing on simulated cytosolic-labeled biofilms.",
+    "differences": "LCuts post-processing",
+    "baseline_model": "BCM3D CNN only (cytosolic)",
+    "baseline_evaluation": "simulated cytosolic-labeled biofilms",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D CNN + LCuts (cytosolic)",
+    "comparison_evaluation": "simulated cytosolic-labeled biofilms",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Improvements in cell counting accuracy of up to 15% and 36% are observed for cells labeled with cytosolic fluorophores",
+    "location": "page 3, Results",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "post-processing",
+    "component_tags": null,
+    "description": "BCM3D CNN output with vs without LCuts post-processing on simulated membrane-labeled biofilms.",
+    "differences": "LCuts post-processing",
+    "baseline_model": "BCM3D CNN only (membrane)",
+    "baseline_evaluation": "simulated membrane-labeled biofilms",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D CNN + LCuts (membrane)",
+    "comparison_evaluation": "simulated membrane-labeled biofilms",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "membrane-localized fluorophores (Fig. 3d–f), respectively. The more substantial improvement for membrane-stained cells",
+    "location": "page 3, Results",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "labeling method",
+    "component_tags": null,
+    "description": "BCM3D CNN only trained and tested on cytosolic-labeled vs membrane-labeled simulated biofilms.",
+    "differences": "fluorescent labeling of training images; test images with other labeling",
+    "baseline_model": "BCM3D CNN only (cytosolic)",
+    "baseline_evaluation": "simulated cytosolic-labeled biofilms",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D CNN only (membrane)",
+    "comparison_evaluation": "simulated membrane-labeled biofilms",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The variation is more prominent for membrane-stained cells, because intercellular fluorescence intensity minima are less pronounced",
+    "location": "page 3, Results",
+    "notes": "Cytosolic taken as reference level."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "labeling method",
+    "component_tags": null,
+    "description": "BCM3D CNN + LCuts trained and tested on cytosolic-labeled vs membrane-labeled simulated biofilms.",
+    "differences": "fluorescent labeling of training images; test images with other labeling",
+    "baseline_model": "BCM3D CNN + LCuts (cytosolic)",
+    "baseline_evaluation": "simulated cytosolic-labeled biofilms",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D CNN + LCuts (membrane)",
+    "comparison_evaluation": "simulated membrane-labeled biofilms",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The more substantial improvement for membrane-stained cells is due to fact that CNNs trained on membrane-stained cells are more prone",
+    "location": "page 3, Results",
+    "notes": ""
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "no",
+    "why_not": "illustration of simulated images and annotation maps",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "simulated cytosolic-labeled biofilms",
+     "simulated membrane-labeled biofilms"
+    ],
+    "models": [
+     "BCM3D CNN only (cytosolic)",
+     "BCM3D CNN only (membrane)"
+    ],
+    "metrics": [
+     "voxel-level segmentation accuracy (mean IoU)",
+     "cell counting accuracy (IoU 0.5)"
+    ]
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "simulated cytosolic-labeled biofilms",
+     "simulated membrane-labeled biofilms"
+    ],
+    "models": [
+     "BCM3D CNN + LCuts (cytosolic)",
+     "BCM3D CNN + LCuts (membrane)"
+    ],
+    "metrics": [
+     "voxel-level segmentation accuracy (mean IoU)",
+     "cell counting accuracy (IoU 0.5)"
+    ]
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "line plots without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "no",
+    "why_not": "line plot without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 6",
+    "reports_results": "no",
+    "why_not": "bar and line plots without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "experimental mixed E. coli two-strain biofilm"
+    ],
+    "models": [
+     "BCM3D CNN + LCuts (two-population membrane/cytosol)"
+    ],
+    "metrics": [
+     "cell counting accuracy (IoU 0.5)"
+    ]
+   }
+  ],
+  "notes": "Fig. 2 and Fig. 3 heat maps give values per SBR x density condition (subgroups). Fig. 3c,f 'improvement' maps are differences between CNN+LCuts and CNN only, not separate results. Comparators Cellpose, Hartmann et al., Seg3D and Yan et al., and the experimental single-species E. coli (Fig. 4) and M. xanthus (Fig. 5) evaluations have no printed values; the text gives only bounds (>75%, >70%, <50%, >90%, 60-70%), so they are not listed. The S. aureus class exists only as simulated spherical cells; the rod vs sphere classes are morphotypes. Data availability statement says data on request, but the code statement says training and test data are on GitHub."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 52855,
+   "output_tokens": 12410,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 95.9
+}

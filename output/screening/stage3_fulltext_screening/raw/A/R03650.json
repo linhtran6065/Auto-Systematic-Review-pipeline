@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03650",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "cf6a6bddcee634f8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03650",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was first published online in February 2024, which is after 1 January 2015.",
+    "quote": "Available online 29 February 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Automatic bright-field smear microscopy for diagnosis of pulmonary tuberculosis",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in the journal Computers in Biology and Medicine. It extends the authors' earlier conference paper [22].",
+    "quote": "Computers in Biology and Medicine 172 (2024) 108167",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops and evaluates its own new segmentation encoders and filtering pipeline on its own datasets. Its results are not taken only from the authors' earlier work.",
+    "quote": "In this work, we evaluate 2 other encoder blocks for the network shown in Fig. 7: one using a SENet channel attention mechanism and other using depth-wise separable convolution.",
+    "page": 8
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation was evaluated on a test split in which patient slides were kept separate from training. TB diagnosis was evaluated on DDS4, built from different slides (S16–S25). Precision, recall and F1 are reported.",
+    "quote": "We ensured that patient slides used for training were not used for testing.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are Mycobacterium tuberculosis bacilli (acid-fast bacilli). Mycobacteria count as bacteria.",
+    "quote": "TB is caused by the agent Mycobacterium tuberculosis, referred to as Koch’s bacillus",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is a 400×400-pixel patch of a real bright-field smear image in which the bacilli are directly visible.",
+    "quote": "One 400 × 400-pixel image is used as input to the CNN that implements the semantic segmentation step.",
+    "page": 8
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A CNN encoder-decoder (with depth-wise separable or SENet encoders) and a U-Net segment the images. A further CNN acts as the colour filter.",
+    "quote": "the bacilli are segmented using a convolutional neural network (CNN1)",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacilli segmentation is evaluated against expert annotation (accuracy, precision, sensitivity, specificity, F1). Bacilli counts are also turned into WHO grades and scored against the expert-annotated grades.",
+    "quote": "Network with depth-wise separable convolution layers 50,064 140 49,610 225 0.9964 0.9972 0.9955 0.9972 0.9964",
+    "page": 11
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The Random Forest shape filter is evaluated on its own (test accuracy 95.24%). It takes geometric features computed from segmented objects, not the image, so it fails E6/E7.",
+  "supporting_quote": "Network with depth-wise separable convolution layers 50,064 140 49,610 225 0.9964 0.9972 0.9955 0.9972 0.9964",
+  "quote_page": 11,
+  "confidence": "high",
+  "notes": "The DDS3 split is reported inconsistently: Table 2 gives 50/25/25 (train/validation/test), while the text gives 80/20. A test set is reported in either case. The reference standard is expert annotation, not culture."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03650\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was first published online in February 2024, which is after 1 January 2015.\",\"quote\":\"Available online 29 February 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Automatic bright-field smear microscopy for diagnosis of pulmonary tuberculosis\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Computers in Biology and Medicine. It extends the authors' earlier conference paper [22].\",\"quote\":\"Computers in Biology and Medicine 172 (2024) 108167\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study develops and evaluates its own new segmentation encoders and filtering pipeline on its own datasets. Its results are not taken only from the authors' earlier work.\",\"quote\":\"In this work, we evaluate 2 other encoder blocks for the network shown in Fig. 7: one using a SENet channel attention mechanism and other using depth-wise separable convolution.\",\"page\":8},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation was evaluated on a test split in which patient slides were kept separate from training. TB diagnosis was evaluated on DDS4, built from different slides (S16–S25). Precision, recall and F1 are reported.\",\"quote\":\"We ensured that patient slides used for training were not used for testing.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium tuberculosis bacilli (acid-fast bacilli). Mycobacteria count as bacteria.\",\"quote\":\"TB is caused by the agent Mycobacterium tuberculosis, referred to as Koch’s bacillus\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is a 400×400-pixel patch of a real bright-field smear image in which the bacilli are directly visible.\",\"quote\":\"One 400 × 400-pixel image is used as input to the CNN that implements the semantic segmentation step.\",\"page\":8},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN encoder-decoder (with depth-wise separable or SENet encoders) and a U-Net segment the images. A further CNN acts as the colour filter.\",\"quote\":\"the bacilli are segmented using a convolutional neural network (CNN1)\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Bacilli segmentation is evaluated against expert annotation (accuracy, precision, sensitivity, specificity, F1). Bacilli counts are also turned into WHO grades and scored against the expert-annotated grades.\",\"quote\":\"Network with depth-wise separable convolution layers 50,064 140 49,610 225 0.9964 0.9972 0.9955 0.9972 0.9964\",\"page\":11}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The Random Forest shape filter is evaluated on its own (test accuracy 95.24%). It takes geometric features computed from segmented objects, not the image, so it fails E6/E7.\",\"supporting_quote\":\"Network with depth-wise separable convolution layers 50,064 140 49,610 225 0.9964 0.9972 0.9955 0.9972 0.9964\",\"quote_page\":11,\"confidence\":\"high\",\"notes\":\"The DDS3 split is reported inconsistently: Table 2 gives 50/25/25 (train/validation/test), while the text gives 80/20. A test set is reported in either case. The reference standard is expert annotation, not culture.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03650\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was first published online in February 2024, which is after 1 January 2015.\",\"quote\":\"Available online 29 February 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Automatic bright-field smear microscopy for diagnosis of pulmonary tuberculosis\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Computers in Biology and Medicine. It extends the authors' earlier conference paper [22].\",\"quote\":\"Computers in Biology and Medicine 172 (2024) 108167\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study develops and evaluates its own new segmentation encoders and filtering pipeline on its own datasets. Its results are not taken only from the authors' earlier work.\",\"quote\":\"In this work, we evaluate 2 other encoder blocks for the network shown in Fig. 7: one using a SENet channel attention mechanism and other using depth-wise separable convolution.\",\"page\":8},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation was evaluated on a test split in which patient slides were kept separate from training. TB diagnosis was evaluated on DDS4, built from different slides (S16–S25). Precision, recall and F1 are reported.\",\"quote\":\"We ensured that patient slides used for training were not used for testing.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium tuberculosis bacilli (acid-fast bacilli). Mycobacteria count as bacteria.\",\"quote\":\"TB is caused by the agent Mycobacterium tuberculosis, referred to as Koch’s bacillus\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is a 400×400-pixel patch of a real bright-field smear image in which the bacilli are directly visible.\",\"quote\":\"One 400 × 400-pixel image is used as input to the CNN that implements the semantic segmentation step.\",\"page\":8},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A CNN encoder-decoder (with depth-wise separable or SENet encoders) and a U-Net segment the images. A further CNN acts as the colour filter.\",\"quote\":\"the bacilli are segmented using a convolutional neural network (CNN1)\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Bacilli segmentation is evaluated against expert annotation (accuracy, precision, sensitivity, specificity, F1). Bacilli counts are also turned into WHO grades and scored against the expert-annotated grades.\",\"quote\":\"Network with depth-wise separable convolution layers 50,064 140 49,610 225 0.9964 0.9972 0.9955 0.9972 0.9964\",\"page\":11}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The Random Forest shape filter is evaluated on its own (test accuracy 95.24%). It takes geometric features computed from segmented objects, not the image, so it fails E6/E7.\",\"supporting_quote\":\"Network with depth-wise separable convolution layers 50,064 140 49,610 225 0.9964 0.9972 0.9955 0.9972 0.9964\",\"quote_page\":11,\"confidence\":\"high\",\"notes\":\"The DDS3 split is reported inconsistently: Table 2 gives 50/25/25 (train/validation/test), while the text gives 80/20. A test set is reported in either case. The reference standard is expert annotation, not culture.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 37074,
+   "output_tokens": 1731,
+   "stop_reason": "end_turn",
+   "latency_s": 15.82,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:02.441+00:00",
+   "finished_at": "2026-12-09T23:09:18.261+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "cf6a6bddcee634f8",
+   "request_file": "requests/A/R03650.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:18+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

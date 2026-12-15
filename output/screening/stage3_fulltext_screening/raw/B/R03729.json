@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03729",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "ab98e12f4d5c44f0",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03729",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is dated February 2024, within the eligible publication window.",
+    "quote": "Vol. 13, No. 1, February 2024, pp. 598~606",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this section, we introduce our CNN based model to detect tuberculosis bacilli.",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in a named journal, with volume, issue, pagination and article acceptance history.",
+    "quote": "Bulletin of Electrical Engineering and Informatics Vol. 13, No. 1, February 2024, pp. 598~606",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop TBNet and evaluate it against other object-detection networks on their sputum-smear dataset.",
+    "quote": "Then, we present a deep learning model with deep supervision designed specifically for TB detection called TBnet.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Table 2 reports quantitative average-precision results, and the accompanying text identifies the evaluated images as test images run through the trained models. The training/test partition procedure is not described.",
+    "quote": "We ran our test images in a single pass for each model training result.",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "TB bacilli are an explicitly annotated and quantitatively evaluated bacterial target, with a separate average-precision result in Table 2.",
+    "quote": "We use two labels to annotate images, which are: TB bacilli and debris.",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "TBNet processes real microscopic sputum-smear images containing directly visible bacilli, rather than derived numerical features.",
+    "quote": "The main difference is our model network consist only one branch to incorporate single image coming from input side.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "TBNet is explicitly a CNN, and the report describes its convolutional feature-extraction and prediction blocks.",
+    "quote": "The first layer in comb block involving two convolutional layer and one max pooling layer.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The eligible task is locating TB bacilli with bounding boxes, evaluated using average precision against human annotations checked by experts. Table 2 reports TBNet's TB-bacillus AP as 75.87%.",
+    "quote": "TBNet 76.42 75.87 76.97",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The separately evaluated debris-detection class is not bacterial and will not be extracted; the TB-bacillus detection results are eligible.",
+  "supporting_quote": "We ran our test images in a single pass for each model training result.",
+  "quote_page": 5,
+  "confidence": "medium",
+  "notes": "Quantitative evaluation is accepted on the report's explicit description of test images, but split sizes and separation procedures are absent. The additional images described as outside the dataset are illustrated qualitatively; the text does not clearly link the Table 2 metrics to these images or establish external validation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03729\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is dated February 2024, within the eligible publication window.\",\n      \"quote\": \"Vol. 13, No. 1, February 2024, pp. 598~606\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this section, we introduce our CNN based model to detect tuberculosis bacilli.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in a named journal, with volume, issue, pagination and article acceptance history.\",\n      \"quote\": \"Bulletin of Electrical Engineering and Informatics Vol. 13, No. 1, February 2024, pp. 598~606\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop TBNet and evaluate it against other object-detection networks on their sputum-smear dataset.\",\n      \"quote\": \"Then, we present a deep learning model with deep supervision designed specifically for TB detection called TBnet.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Table 2 reports quantitative average-precision results, and the accompanying text identifies the evaluated images as test images run through the trained models. The training/test partition procedure is not described.\",\n      \"quote\": \"We ran our test images in a single pass for each model training result.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"TB bacilli are an explicitly annotated and quantitatively evaluated bacterial target, with a separate average-precision result in Table 2.\",\n      \"quote\": \"We use two labels to annotate images, which are: TB bacilli and debris.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"TBNet processes real microscopic sputum-smear images containing directly visible bacilli, rather than derived numerical features.\",\n      \"quote\": \"The main difference is our model network consist only one branch to incorporate single image coming from input side.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"TBNet is explicitly a CNN, and the report describes its convolutional feature-extraction and prediction blocks.\",\n      \"quote\": \"The first layer in comb block involving two convolutional layer and one max pooling layer.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible task is locating TB bacilli with bounding boxes, evaluated using average precision against human annotations checked by experts. Table 2 reports TBNet's TB-bacillus AP as 75.87%.\",\n      \"quote\": \"TBNet 76.42 75.87 76.97\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The separately evaluated debris-detection class is not bacterial and will not be extracted; the TB-bacillus detection results are eligible.\",\n  \"supporting_quote\": \"We ran our test images in a single pass for each model training result.\",\n  \"quote_page\": 5,\n  \"confidence\": \"medium\",\n  \"notes\": \"Quantitative evaluation is accepted on the report's explicit description of test images, but split sizes and separation procedures are absent. The additional images described as outside the dataset are illustrated qualitatively; the text does not clearly link the Table 2 metrics to these images or establish external validation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03729\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is dated February 2024, within the eligible publication window.\",\n      \"quote\": \"Vol. 13, No. 1, February 2024, pp. 598~606\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this section, we introduce our CNN based model to detect tuberculosis bacilli.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in a named journal, with volume, issue, pagination and article acceptance history.\",\n      \"quote\": \"Bulletin of Electrical Engineering and Informatics Vol. 13, No. 1, February 2024, pp. 598~606\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop TBNet and evaluate it against other object-detection networks on their sputum-smear dataset.\",\n      \"quote\": \"Then, we present a deep learning model with deep supervision designed specifically for TB detection called TBnet.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Table 2 reports quantitative average-precision results, and the accompanying text identifies the evaluated images as test images run through the trained models. The training/test partition procedure is not described.\",\n      \"quote\": \"We ran our test images in a single pass for each model training result.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"TB bacilli are an explicitly annotated and quantitatively evaluated bacterial target, with a separate average-precision result in Table 2.\",\n      \"quote\": \"We use two labels to annotate images, which are: TB bacilli and debris.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"TBNet processes real microscopic sputum-smear images containing directly visible bacilli, rather than derived numerical features.\",\n      \"quote\": \"The main difference is our model network consist only one branch to incorporate single image coming from input side.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"TBNet is explicitly a CNN, and the report describes its convolutional feature-extraction and prediction blocks.\",\n      \"quote\": \"The first layer in comb block involving two convolutional layer and one max pooling layer.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible task is locating TB bacilli with bounding boxes, evaluated using average precision against human annotations checked by experts. Table 2 reports TBNet's TB-bacillus AP as 75.87%.\",\n      \"quote\": \"TBNet 76.42 75.87 76.97\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The separately evaluated debris-detection class is not bacterial and will not be extracted; the TB-bacillus detection results are eligible.\",\n  \"supporting_quote\": \"We ran our test images in a single pass for each model training result.\",\n  \"quote_page\": 5,\n  \"confidence\": \"medium\",\n  \"notes\": \"Quantitative evaluation is accepted on the report's explicit description of test images, but split sizes and separation procedures are absent. The additional images described as outside the dataset are illustrated qualitatively; the text does not clearly link the Table 2 metrics to these images or establish external validation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 14071,
+   "output_tokens": 947,
+   "stop_reason": "end_turn",
+   "latency_s": 10.188,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:04.111+00:00",
+   "finished_at": "2026-12-09T23:08:14.299+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "ab98e12f4d5c44f0",
+   "request_file": "requests/B/R03729.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:14+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

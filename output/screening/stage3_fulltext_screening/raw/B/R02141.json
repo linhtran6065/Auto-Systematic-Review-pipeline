@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02141",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "b660852a0ca0a0a5",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02141",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest stated publication date is 23 June 2025, within the eligible period.",
+    "quote": "Published 23 June 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Training and validation data sets were created by randomly sampling specimens",
+    "page": 5
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Microbiology Spectrum.",
+    "quote": "Research Article Microbiology Spectrum",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own AFB detection model using clinical specimen images.",
+    "quote": "our laboratory developed a process for automated identification of AFB direct from Kinyoun-stained clinical specimens",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative object-detection and whole-slide classification results are reported on validation data separated from training by physical slide. The validation set was also used for checkpoint selection.",
+    "quote": "there were correct predictions on 68% of slides in the validation set, with a sensitivity of 79% and specificity of 63%",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are acid-fast bacilli, including Mycobacterium species.",
+    "quote": "with a sensitivity and specificity for detection of AFB of 62% and 80%, respectively",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model processes image tiles extracted from real whole-slide scans of Kinyoun-stained clinical smears, with visible AFB annotated by laboratory staff.",
+    "quote": "Portable network graphics (.PNG) images were extracted from each scanned WSI across a consistent grid of small tiles.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "An FCOS object detector with a ConvNeXt neural-network backbone processes the image tiles and was fine-tuned on the study data.",
+    "quote": "FCOS (25) with standard ConvNeXt (26) backbone pretrained on ImageNet1k",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The study quantitatively evaluates AFB object detection against expert annotations and AFB-positive/negative whole-slide classification against culture results.",
+    "quote": "Using an estimated AFB density of 10^{−2} AFB/1,000 x FOV (1+) or greater to predict the final culture result",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "there were correct predictions on 68% of slides in the validation set, with a sensitivity of 79% and specificity of 63%",
+  "quote_page": 7,
+  "confidence": "high",
+  "notes": "The reported maximum object-detection F1 was 0.53 at epoch 19, and that checkpoint was selected using validation performance. Splitting kept scans of each physical glass slide together, but specimens could yield multiple glass slides; specimen-level independence is not established in the main text. The authors acknowledge that enriched positive and hard-negative validation tiles do not represent unbiased clinical object-detection performance."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02141\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 23 June 2025, within the eligible period.\",\n      \"quote\": \"Published 23 June 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Training and validation data sets were created by randomly sampling specimens\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Microbiology Spectrum.\",\n      \"quote\": \"Research Article Microbiology Spectrum\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own AFB detection model using clinical specimen images.\",\n      \"quote\": \"our laboratory developed a process for automated identification of AFB direct from Kinyoun-stained clinical specimens\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative object-detection and whole-slide classification results are reported on validation data separated from training by physical slide. The validation set was also used for checkpoint selection.\",\n      \"quote\": \"there were correct predictions on 68% of slides in the validation set, with a sensitivity of 79% and specificity of 63%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated targets are acid-fast bacilli, including Mycobacterium species.\",\n      \"quote\": \"with a sensitivity and specificity for detection of AFB of 62% and 80%, respectively\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes image tiles extracted from real whole-slide scans of Kinyoun-stained clinical smears, with visible AFB annotated by laboratory staff.\",\n      \"quote\": \"Portable network graphics (.PNG) images were extracted from each scanned WSI across a consistent grid of small tiles.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"An FCOS object detector with a ConvNeXt neural-network backbone processes the image tiles and was fine-tuned on the study data.\",\n      \"quote\": \"FCOS (25) with standard ConvNeXt (26) backbone pretrained on ImageNet1k\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study quantitatively evaluates AFB object detection against expert annotations and AFB-positive/negative whole-slide classification against culture results.\",\n      \"quote\": \"Using an estimated AFB density of 10^{−2} AFB/1,000 x FOV (1+) or greater to predict the final culture result\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"there were correct predictions on 68% of slides in the validation set, with a sensitivity of 79% and specificity of 63%\",\n  \"quote_page\": 7,\n  \"confidence\": \"high\",\n  \"notes\": \"The reported maximum object-detection F1 was 0.53 at epoch 19, and that checkpoint was selected using validation performance. Splitting kept scans of each physical glass slide together, but specimens could yield multiple glass slides; specimen-level independence is not established in the main text. The authors acknowledge that enriched positive and hard-negative validation tiles do not represent unbiased clinical object-detection performance.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02141\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest stated publication date is 23 June 2025, within the eligible period.\",\n      \"quote\": \"Published 23 June 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Training and validation data sets were created by randomly sampling specimens\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Microbiology Spectrum.\",\n      \"quote\": \"Research Article Microbiology Spectrum\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own AFB detection model using clinical specimen images.\",\n      \"quote\": \"our laboratory developed a process for automated identification of AFB direct from Kinyoun-stained clinical specimens\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative object-detection and whole-slide classification results are reported on validation data separated from training by physical slide. The validation set was also used for checkpoint selection.\",\n      \"quote\": \"there were correct predictions on 68% of slides in the validation set, with a sensitivity of 79% and specificity of 63%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated targets are acid-fast bacilli, including Mycobacterium species.\",\n      \"quote\": \"with a sensitivity and specificity for detection of AFB of 62% and 80%, respectively\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model processes image tiles extracted from real whole-slide scans of Kinyoun-stained clinical smears, with visible AFB annotated by laboratory staff.\",\n      \"quote\": \"Portable network graphics (.PNG) images were extracted from each scanned WSI across a consistent grid of small tiles.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"An FCOS object detector with a ConvNeXt neural-network backbone processes the image tiles and was fine-tuned on the study data.\",\n      \"quote\": \"FCOS (25) with standard ConvNeXt (26) backbone pretrained on ImageNet1k\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study quantitatively evaluates AFB object detection against expert annotations and AFB-positive/negative whole-slide classification against culture results.\",\n      \"quote\": \"Using an estimated AFB density of 10^{−2} AFB/1,000 x FOV (1+) or greater to predict the final culture result\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"there were correct predictions on 68% of slides in the validation set, with a sensitivity of 79% and specificity of 63%\",\n  \"quote_page\": 7,\n  \"confidence\": \"high\",\n  \"notes\": \"The reported maximum object-detection F1 was 0.53 at epoch 19, and that checkpoint was selected using validation performance. Splitting kept scans of each physical glass slide together, but specimens could yield multiple glass slides; specimen-level independence is not established in the main text. The authors acknowledge that enriched positive and hard-negative validation tiles do not represent unbiased clinical object-detection performance.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15843,
+   "output_tokens": 877,
+   "stop_reason": "end_turn",
+   "latency_s": 10.427,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:57.380+00:00",
+   "finished_at": "2026-12-09T23:07:07.807+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "b660852a0ca0a0a5",
+   "request_file": "requests/B/R02141.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:07+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

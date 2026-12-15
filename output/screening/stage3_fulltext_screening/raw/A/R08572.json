@@ -1,0 +1,113 @@
+{
+ "paper_id": "R08572",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "7ac7977a99b0e111",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R08572",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article appears in Microbial Biotechnology 2016, 9(1), with a 2015 copyright and was accepted in August 2015, so it was published after 1 January 2015.",
+    "quote": "Microbial Biotechnology (2016) 9(1), 127–135",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Optical scatter patterns facilitate rapid differentiation of Enterobacteriaceae on CHROMagarTM Orientation medium",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in the journal Microbial Biotechnology (it has a DOI).",
+    "quote": "doi:10.1111/1751-7915.12323",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study that builds scatter image libraries and evaluates a classifier on new data.",
+    "quote": "A total of 36 strains representing 12 genera and 15 species were used to generate colony scatter image library that comprised 1683 scatter images.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Sensitivity, specificity, PPV and NPV are reported from a cross-validation experiment.",
+    "quote": "A cross-validation experiment was also performed to compute sensitivity, specificity, PPV and NPV",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are bacterial genera and species (Klebsiella, Proteus, Staphylococcus, etc.).",
+    "quote": "The sensitivity values for the pathogens belonging to KECS, PMP and PAS groups were very high",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The model input is the forward laser scatter pattern of a colony, not an image in which the bacteria are visible; scatter patterns are excluded under E6.",
+    "quote": "when the laser shines on the centre of a colony, it instantly generates a forward scatter image captured by a CCD camera",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "Classification relies on hand-crafted scatter features (Zernike moments, Haralick textures) matched against a library. No neural network is described or named, so deep learning is not confirmed.",
+    "quote": "overlapping scatter features (Zernike moments, ring and spoke patterns; Haralick textures, image texture) among the test strains",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is identifying or classifying bacterial colonies by genus or species.",
+    "quote": "BARDOT successfully differentiated the major genera",
+    "page": 1
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "when the laser shines on the centre of a colony, it instantly generates a forward scatter image captured by a CCD camera",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "BARDOT laser scatter patterns are the input. The classifier uses classical features. The image classifier method is cited to Ahmed et al. 2013, but the features described are classical, so no deep learning."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R08572\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appears in Microbial Biotechnology 2016, 9(1), with a 2015 copyright and was accepted in August 2015, so it was published after 1 January 2015.\",\"quote\":\"Microbial Biotechnology (2016) 9(1), 127–135\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Optical scatter patterns facilitate rapid differentiation of Enterobacteriaceae on CHROMagarTM Orientation medium\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Microbial Biotechnology (it has a DOI).\",\"quote\":\"doi:10.1111/1751-7915.12323\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that builds scatter image libraries and evaluates a classifier on new data.\",\"quote\":\"A total of 36 strains representing 12 genera and 15 species were used to generate colony scatter image library that comprised 1683 scatter images.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity, specificity, PPV and NPV are reported from a cross-validation experiment.\",\"quote\":\"A cross-validation experiment was also performed to compute sensitivity, specificity, PPV and NPV\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are bacterial genera and species (Klebsiella, Proteus, Staphylococcus, etc.).\",\"quote\":\"The sensitivity values for the pathogens belonging to KECS, PMP and PAS groups were very high\",\"page\":4},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is the forward laser scatter pattern of a colony, not an image in which the bacteria are visible; scatter patterns are excluded under E6.\",\"quote\":\"when the laser shines on the centre of a colony, it instantly generates a forward scatter image captured by a CCD camera\",\"page\":2},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Classification relies on hand-crafted scatter features (Zernike moments, Haralick textures) matched against a library. No neural network is described or named, so deep learning is not confirmed.\",\"quote\":\"overlapping scatter features (Zernike moments, ring and spoke patterns; Haralick textures, image texture) among the test strains\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is identifying or classifying bacterial colonies by genus or species.\",\"quote\":\"BARDOT successfully differentiated the major genera\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"when the laser shines on the centre of a colony, it instantly generates a forward scatter image captured by a CCD camera\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"BARDOT laser scatter patterns are the input. The classifier uses classical features. The image classifier method is cited to Ahmed et al. 2013, but the features described are classical, so no deep learning.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R08572\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appears in Microbial Biotechnology 2016, 9(1), with a 2015 copyright and was accepted in August 2015, so it was published after 1 January 2015.\",\"quote\":\"Microbial Biotechnology (2016) 9(1), 127–135\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Optical scatter patterns facilitate rapid differentiation of Enterobacteriaceae on CHROMagarTM Orientation medium\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the journal Microbial Biotechnology (it has a DOI).\",\"quote\":\"doi:10.1111/1751-7915.12323\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that builds scatter image libraries and evaluates a classifier on new data.\",\"quote\":\"A total of 36 strains representing 12 genera and 15 species were used to generate colony scatter image library that comprised 1683 scatter images.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity, specificity, PPV and NPV are reported from a cross-validation experiment.\",\"quote\":\"A cross-validation experiment was also performed to compute sensitivity, specificity, PPV and NPV\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are bacterial genera and species (Klebsiella, Proteus, Staphylococcus, etc.).\",\"quote\":\"The sensitivity values for the pathogens belonging to KECS, PMP and PAS groups were very high\",\"page\":4},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is the forward laser scatter pattern of a colony, not an image in which the bacteria are visible; scatter patterns are excluded under E6.\",\"quote\":\"when the laser shines on the centre of a colony, it instantly generates a forward scatter image captured by a CCD camera\",\"page\":2},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Classification relies on hand-crafted scatter features (Zernike moments, Haralick textures) matched against a library. No neural network is described or named, so deep learning is not confirmed.\",\"quote\":\"overlapping scatter features (Zernike moments, ring and spoke patterns; Haralick textures, image texture) among the test strains\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is identifying or classifying bacterial colonies by genus or species.\",\"quote\":\"BARDOT successfully differentiated the major genera\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"when the laser shines on the centre of a colony, it instantly generates a forward scatter image captured by a CCD camera\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"BARDOT laser scatter patterns are the input. The classifier uses classical features. The image classifier method is cited to Ahmed et al. 2013, but the features described are classical, so no deep learning.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 25994,
+   "output_tokens": 1319,
+   "stop_reason": "end_turn",
+   "latency_s": 12.342,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:12:38.341+00:00",
+   "finished_at": "2026-12-09T23:12:50.683+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7ac7977a99b0e111",
+   "request_file": "requests/A/R08572.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:12:50+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

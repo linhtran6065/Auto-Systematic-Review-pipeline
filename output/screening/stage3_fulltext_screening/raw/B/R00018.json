@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00018",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "f3c11d3928577a32",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00018",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article's publication year is 2022, within the eligible date range.",
+    "quote": "Scientific Reports |         (2022) 12:2392",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this study, to collect the fecal contamination information, we used a handheld contamination, sanitization inspection, and disinfection device (CSI-D).",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Scientific Reports.",
+    "quote": "Scientific Reports |         (2022) 12:2392",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors collected carcass images and developed and evaluated neural-network classification and segmentation models.",
+    "quote": "We then employed a state-of-the-art CNN model (EfficientNet) for classification between clean and contamination frames.",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative classification performance was evaluated on a held-out 10% test split, with 97.32% accuracy. Segmentation was also evaluated on a test split against annotated ground truth.",
+    "quote": "When tested on the remaining 10% of the images, classification results yielded a 97.32% accuracy",
+    "page": 10
+   },
+   {
+    "code": "E5",
+    "answer": "no",
+    "reason": "The evaluated targets are fecal contamination and background, not bacteria. Mentioning pathogens potentially hosted by feces does not establish an evaluated bacterial class.",
+    "quote": "the ground truth labels consisted of two classes of contamination and background, and all pixels were labeled accordingly.",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The real image inputs show fecal residues on carcasses through fluorescence of chlorophyll, its metabolites and other fecal fluorophores; they do not directly image bacteria or bacterial growth.",
+    "quote": "able to detect chlorophyll and its metabolites as well as other fluorophores within fecal matter and ingesta.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named convolutional neural networks process the images: EfficientNet-B0 for classification and U-Net for segmentation.",
+    "quote": "To accomplish the semantic segmentation task, we used U-Net, a CNN model initially developed for biomedical image segmentation",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The quantitatively evaluated tasks classify and segment fecal residues, not bacterial identity, location, boundaries, counts, motion, growth or inhibition.",
+    "quote": "The segmentation of areas of fecal matter in meat surface images is used to determine the presence and the exact location of contamination.",
+    "page": 7
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E5",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "the ground truth labels consisted of two classes of contamination and background, and all pixels were labeled accordingly.",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "Bacterial pathogens are discussed as a food-safety motivation, but neither evaluated model targets bacteria. The test data are randomly held-out frames from the collected dataset, not external validation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00018\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article's publication year is 2022, within the eligible date range.\",\n      \"quote\": \"Scientific Reports |         (2022) 12:2392\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, to collect the fecal contamination information, we used a handheld contamination, sanitization inspection, and disinfection device (CSI-D).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Scientific Reports.\",\n      \"quote\": \"Scientific Reports |         (2022) 12:2392\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors collected carcass images and developed and evaluated neural-network classification and segmentation models.\",\n      \"quote\": \"We then employed a state-of-the-art CNN model (EfficientNet) for classification between clean and contamination frames.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification performance was evaluated on a held-out 10% test split, with 97.32% accuracy. Segmentation was also evaluated on a test split against annotated ground truth.\",\n      \"quote\": \"When tested on the remaining 10% of the images, classification results yielded a 97.32% accuracy\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated targets are fecal contamination and background, not bacteria. Mentioning pathogens potentially hosted by feces does not establish an evaluated bacterial class.\",\n      \"quote\": \"the ground truth labels consisted of two classes of contamination and background, and all pixels were labeled accordingly.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The real image inputs show fecal residues on carcasses through fluorescence of chlorophyll, its metabolites and other fecal fluorophores; they do not directly image bacteria or bacterial growth.\",\n      \"quote\": \"able to detect chlorophyll and its metabolites as well as other fluorophores within fecal matter and ingesta.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named convolutional neural networks process the images: EfficientNet-B0 for classification and U-Net for segmentation.\",\n      \"quote\": \"To accomplish the semantic segmentation task, we used U-Net, a CNN model initially developed for biomedical image segmentation\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively evaluated tasks classify and segment fecal residues, not bacterial identity, location, boundaries, counts, motion, growth or inhibition.\",\n      \"quote\": \"The segmentation of areas of fecal matter in meat surface images is used to determine the presence and the exact location of contamination.\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E5\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the ground truth labels consisted of two classes of contamination and background, and all pixels were labeled accordingly.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"Bacterial pathogens are discussed as a food-safety motivation, but neither evaluated model targets bacteria. The test data are randomly held-out frames from the collected dataset, not external validation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00018\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article's publication year is 2022, within the eligible date range.\",\n      \"quote\": \"Scientific Reports |         (2022) 12:2392\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, to collect the fecal contamination information, we used a handheld contamination, sanitization inspection, and disinfection device (CSI-D).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Scientific Reports.\",\n      \"quote\": \"Scientific Reports |         (2022) 12:2392\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors collected carcass images and developed and evaluated neural-network classification and segmentation models.\",\n      \"quote\": \"We then employed a state-of-the-art CNN model (EfficientNet) for classification between clean and contamination frames.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification performance was evaluated on a held-out 10% test split, with 97.32% accuracy. Segmentation was also evaluated on a test split against annotated ground truth.\",\n      \"quote\": \"When tested on the remaining 10% of the images, classification results yielded a 97.32% accuracy\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated targets are fecal contamination and background, not bacteria. Mentioning pathogens potentially hosted by feces does not establish an evaluated bacterial class.\",\n      \"quote\": \"the ground truth labels consisted of two classes of contamination and background, and all pixels were labeled accordingly.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The real image inputs show fecal residues on carcasses through fluorescence of chlorophyll, its metabolites and other fecal fluorophores; they do not directly image bacteria or bacterial growth.\",\n      \"quote\": \"able to detect chlorophyll and its metabolites as well as other fluorophores within fecal matter and ingesta.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named convolutional neural networks process the images: EfficientNet-B0 for classification and U-Net for segmentation.\",\n      \"quote\": \"To accomplish the semantic segmentation task, we used U-Net, a CNN model initially developed for biomedical image segmentation\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively evaluated tasks classify and segment fecal residues, not bacterial identity, location, boundaries, counts, motion, growth or inhibition.\",\n      \"quote\": \"The segmentation of areas of fecal matter in meat surface images is used to determine the presence and the exact location of contamination.\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E5\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the ground truth labels consisted of two classes of contamination and background, and all pixels were labeled accordingly.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"Bacterial pathogens are discussed as a food-safety motivation, but neither evaluated model targets bacteria. The test data are randomly held-out frames from the collected dataset, not external validation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 16320,
+   "output_tokens": 861,
+   "stop_reason": "end_turn",
+   "latency_s": 7.68,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.381+00:00",
+   "finished_at": "2026-12-09T23:05:20.061+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "f3c11d3928577a32",
+   "request_file": "requests/B/R00018.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:20+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

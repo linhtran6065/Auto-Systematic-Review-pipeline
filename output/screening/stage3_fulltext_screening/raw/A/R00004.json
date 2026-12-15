@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00004",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "7c2ac1b8e5d35872",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00004",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 19 September 2020, which is after 1 January 2015.",
+    "quote": "Available online 19 September 2020",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Here we validate a scanning and analysis system that combines fully-automated microscopy with deep-learning based image analysis.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article published in the journal Tuberculosis (Elsevier).",
+    "quote": "Tuberculosis 125 (2020) 101993",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops a CNN classifier and validates it clinically on new slides.",
+    "quote": "Keras (version 2.2.4) [14] with TensorFlow (version 1.12.0) [15] as backend was used to train a custom convolutional neural net on the training set.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Per-tile performance is reported on a held-out test set. Per-slide sensitivity and specificity are reported on 531 separate clinical validation slides against culture. Validation-set results are also reported in Table 3.",
+    "quote": "When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The target is acid-fast mycobacteria, which count as bacteria.",
+    "quote": "manually labeled as either “positive” or “negative”, depending on whether they contained acid-fast bacteria or not.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is fluorescence microscopy image tiles of auramine-stained smears in which the bacteria are visible.",
+    "quote": "each camera field was cut into 560 image tiles (144 pixel * 144 pixel each). These image tiles were then used as input for the deep neural network classifier.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A custom convolutional neural network trained in Keras/TensorFlow processes the image tiles. Under the borderline rule, a self-built and self-trained network counts as deep learning.",
+    "quote": "used to train a custom convolutional neural net on the training set",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying tiles and slides for the presence of acid-fast bacteria. It is scored against expert tile labels and, per slide, against culture.",
+    "quote": "The system alone missed only 4% (2 from 56) of positive slides, which corresponds to a sensitivity of 96%.",
+    "page": 3
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "Table 3 reports validation-set results alongside test-set results, hence the flag; the test set and the clinical validation set are independent of tuning. The per-slide probability threshold was chosen on the 82 training slides. The 531 clinical validation slides came from the same hospital and period, so they are internal and not external validation. Machine-assisted microscopy results involve a human reader; the automated-proposal-alone results are the model's own. Grade agreement on the 6-grade scale was compared only against manual microscopy, not culture."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R00004\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 19 September 2020, which is after 1 January 2015.\",\"quote\":\"Available online 19 September 2020\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here we validate a scanning and analysis system that combines fully-automated microscopy with deep-learning based image analysis.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the journal Tuberculosis (Elsevier).\",\"quote\":\"Tuberculosis 125 (2020) 101993\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops a CNN classifier and validates it clinically on new slides.\",\"quote\":\"Keras (version 2.2.4) [14] with TensorFlow (version 1.12.0) [15] as backend was used to train a custom convolutional neural net on the training set.\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Per-tile performance is reported on a held-out test set. Per-slide sensitivity and specificity are reported on 531 separate clinical validation slides against culture. Validation-set results are also reported in Table 3.\",\"quote\":\"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The target is acid-fast mycobacteria, which count as bacteria.\",\"quote\":\"manually labeled as either “positive” or “negative”, depending on whether they contained acid-fast bacteria or not.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is fluorescence microscopy image tiles of auramine-stained smears in which the bacteria are visible.\",\"quote\":\"each camera field was cut into 560 image tiles (144 pixel * 144 pixel each). These image tiles were then used as input for the deep neural network classifier.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A custom convolutional neural network trained in Keras/TensorFlow processes the image tiles. Under the borderline rule, a self-built and self-trained network counts as deep learning.\",\"quote\":\"used to train a custom convolutional neural net on the training set\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying tiles and slides for the presence of acid-fast bacteria. It is scored against expert tile labels and, per slide, against culture.\",\"quote\":\"The system alone missed only 4% (2 from 56) of positive slides, which corresponds to a sensitivity of 96%.\",\"page\":3}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Table 3 reports validation-set results alongside test-set results, hence the flag; the test set and the clinical validation set are independent of tuning. The per-slide probability threshold was chosen on the 82 training slides. The 531 clinical validation slides came from the same hospital and period, so they are internal and not external validation. Machine-assisted microscopy results involve a human reader; the automated-proposal-alone results are the model's own. Grade agreement on the 6-grade scale was compared only against manual microscopy, not culture.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R00004\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 19 September 2020, which is after 1 January 2015.\",\"quote\":\"Available online 19 September 2020\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here we validate a scanning and analysis system that combines fully-automated microscopy with deep-learning based image analysis.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the journal Tuberculosis (Elsevier).\",\"quote\":\"Tuberculosis 125 (2020) 101993\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops a CNN classifier and validates it clinically on new slides.\",\"quote\":\"Keras (version 2.2.4) [14] with TensorFlow (version 1.12.0) [15] as backend was used to train a custom convolutional neural net on the training set.\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Per-tile performance is reported on a held-out test set. Per-slide sensitivity and specificity are reported on 531 separate clinical validation slides against culture. Validation-set results are also reported in Table 3.\",\"quote\":\"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The target is acid-fast mycobacteria, which count as bacteria.\",\"quote\":\"manually labeled as either “positive” or “negative”, depending on whether they contained acid-fast bacteria or not.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is fluorescence microscopy image tiles of auramine-stained smears in which the bacteria are visible.\",\"quote\":\"each camera field was cut into 560 image tiles (144 pixel * 144 pixel each). These image tiles were then used as input for the deep neural network classifier.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A custom convolutional neural network trained in Keras/TensorFlow processes the image tiles. Under the borderline rule, a self-built and self-trained network counts as deep learning.\",\"quote\":\"used to train a custom convolutional neural net on the training set\",\"page\":2},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying tiles and slides for the presence of acid-fast bacteria. It is scored against expert tile labels and, per slide, against culture.\",\"quote\":\"The system alone missed only 4% (2 from 56) of positive slides, which corresponds to a sensitivity of 96%.\",\"page\":3}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Table 3 reports validation-set results alongside test-set results, hence the flag; the test set and the clinical validation set are independent of tuning. The per-slide probability threshold was chosen on the 82 training slides. The 531 clinical validation slides came from the same hospital and period, so they are internal and not external validation. Machine-assisted microscopy results involve a human reader; the automated-proposal-alone results are the model's own. Grade agreement on the 6-grade scale was compared only against manual microscopy, not culture.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 21071,
+   "output_tokens": 1642,
+   "stop_reason": "end_turn",
+   "latency_s": 15.418,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.126+00:00",
+   "finished_at": "2026-12-09T23:05:27.544+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7c2ac1b8e5d35872",
+   "request_file": "requests/A/R00004.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:27+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

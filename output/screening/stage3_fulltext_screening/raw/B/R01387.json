@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01387",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "afb4cef803fb8c48",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01387",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 26 April 2026, within the eligible date range.",
+    "quote": "Published: 26 April 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study presents a controlled investigation of YOLOv8-based designs for bacterial microcolony detection in microscopy images.",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Applied Sciences, with publication and editorial information.",
+    "quote": "Appl. Sci. 2026, 16, 4241",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate new EfficientNetV2-based detector configurations. Although the YOLOv8x baseline results come from prior work, the new configurations constitute original model development and evaluation.",
+    "quote": "To assess the effect of backbone design on bacterial detection performance, we replace the CSP-Darknet backbone with EfficientNetV2 [19].",
+    "page": 9
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Precision, recall and mAP are reported on a held-out test split, separate from training and validation data; Table 1 supplies numerical results.",
+    "quote": "This section presents quantitative and qualitative evaluation results on the held-out test split.",
+    "page": 14
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated detection classes are Salmonella and E. coli microcolonies, with overall test results covering both classes.",
+    "quote": "Annotations are provided in YOLO detection format, where each bacterial microcolony is represented by a single bounding box and assigned to one of two classes: Salmonella or E. coli.",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The detectors take real microscopy images containing visible bacterial microcolonies as input, resized to 640 × 640 pixels.",
+    "quote": "We acquired images using an IX73 inverted microscope equipped with an Olympus LC35 digital color camera and stored them in RGB .tif format",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "YOLOv8 detectors with EfficientNetV2 convolutional backbones process the microscopy images and are fine-tuned end-to-end.",
+    "quote": "The complete detection models were then fine-tuned end-to-end on the microscopy dataset under identical training settings for all variants.",
+    "page": 9
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is localization and classification of bacterial microcolonies, scored using detection metrics against expert-reviewed manual bounding-box annotations.",
+    "quote": "The task is formulated as a supervised object detection problem on microscopy images, where the objective is to localize and classify bacterial microcolonies",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "EffNetV2-S + YOLOv8 neck 0.976 0.968 0.987 0.887",
+  "quote_page": 15,
+  "confidence": "high",
+  "notes": "Evaluation is internal held-out testing, not external validation: 1663 training, 240 validation and 478 test images from the same dataset. Only single-species images from 1.5–4.0 h were evaluated; mixed-species and background-only images were excluded. The YOLOv8x baseline results are explicitly reused from prior work, whereas the architectural variants provide original eligible results."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01387\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 26 April 2026, within the eligible date range.\",\n      \"quote\": \"Published: 26 April 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study presents a controlled investigation of YOLOv8-based designs for bacterial microcolony detection in microscopy images.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Applied Sciences, with publication and editorial information.\",\n      \"quote\": \"Appl. Sci. 2026, 16, 4241\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate new EfficientNetV2-based detector configurations. Although the YOLOv8x baseline results come from prior work, the new configurations constitute original model development and evaluation.\",\n      \"quote\": \"To assess the effect of backbone design on bacterial detection performance, we replace the CSP-Darknet backbone with EfficientNetV2 [19].\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Precision, recall and mAP are reported on a held-out test split, separate from training and validation data; Table 1 supplies numerical results.\",\n      \"quote\": \"This section presents quantitative and qualitative evaluation results on the held-out test split.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated detection classes are Salmonella and E. coli microcolonies, with overall test results covering both classes.\",\n      \"quote\": \"Annotations are provided in YOLO detection format, where each bacterial microcolony is represented by a single bounding box and assigned to one of two classes: Salmonella or E. coli.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The detectors take real microscopy images containing visible bacterial microcolonies as input, resized to 640 × 640 pixels.\",\n      \"quote\": \"We acquired images using an IX73 inverted microscope equipped with an Olympus LC35 digital color camera and stored them in RGB .tif format\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"YOLOv8 detectors with EfficientNetV2 convolutional backbones process the microscopy images and are fine-tuned end-to-end.\",\n      \"quote\": \"The complete detection models were then fine-tuned end-to-end on the microscopy dataset under identical training settings for all variants.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is localization and classification of bacterial microcolonies, scored using detection metrics against expert-reviewed manual bounding-box annotations.\",\n      \"quote\": \"The task is formulated as a supervised object detection problem on microscopy images, where the objective is to localize and classify bacterial microcolonies\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"EffNetV2-S + YOLOv8 neck 0.976 0.968 0.987 0.887\",\n  \"quote_page\": 15,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation is internal held-out testing, not external validation: 1663 training, 240 validation and 478 test images from the same dataset. Only single-species images from 1.5–4.0 h were evaluated; mixed-species and background-only images were excluded. The YOLOv8x baseline results are explicitly reused from prior work, whereas the architectural variants provide original eligible results.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01387\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 26 April 2026, within the eligible date range.\",\n      \"quote\": \"Published: 26 April 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study presents a controlled investigation of YOLOv8-based designs for bacterial microcolony detection in microscopy images.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Applied Sciences, with publication and editorial information.\",\n      \"quote\": \"Appl. Sci. 2026, 16, 4241\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and evaluate new EfficientNetV2-based detector configurations. Although the YOLOv8x baseline results come from prior work, the new configurations constitute original model development and evaluation.\",\n      \"quote\": \"To assess the effect of backbone design on bacterial detection performance, we replace the CSP-Darknet backbone with EfficientNetV2 [19].\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Precision, recall and mAP are reported on a held-out test split, separate from training and validation data; Table 1 supplies numerical results.\",\n      \"quote\": \"This section presents quantitative and qualitative evaluation results on the held-out test split.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated detection classes are Salmonella and E. coli microcolonies, with overall test results covering both classes.\",\n      \"quote\": \"Annotations are provided in YOLO detection format, where each bacterial microcolony is represented by a single bounding box and assigned to one of two classes: Salmonella or E. coli.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The detectors take real microscopy images containing visible bacterial microcolonies as input, resized to 640 × 640 pixels.\",\n      \"quote\": \"We acquired images using an IX73 inverted microscope equipped with an Olympus LC35 digital color camera and stored them in RGB .tif format\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"YOLOv8 detectors with EfficientNetV2 convolutional backbones process the microscopy images and are fine-tuned end-to-end.\",\n      \"quote\": \"The complete detection models were then fine-tuned end-to-end on the microscopy dataset under identical training settings for all variants.\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is localization and classification of bacterial microcolonies, scored using detection metrics against expert-reviewed manual bounding-box annotations.\",\n      \"quote\": \"The task is formulated as a supervised object detection problem on microscopy images, where the objective is to localize and classify bacterial microcolonies\",\n      \"page\": 8\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"EffNetV2-S + YOLOv8 neck 0.976 0.968 0.987 0.887\",\n  \"quote_page\": 15,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation is internal held-out testing, not external validation: 1663 training, 240 validation and 478 test images from the same dataset. Only single-species images from 1.5–4.0 h were evaluated; mixed-species and background-only images were excluded. The YOLOv8x baseline results are explicitly reused from prior work, whereas the architectural variants provide original eligible results.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 18468,
+   "output_tokens": 929,
+   "stop_reason": "end_turn",
+   "latency_s": 6.807,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:12.948+00:00",
+   "finished_at": "2026-12-09T23:06:19.755+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "afb4cef803fb8c48",
+   "request_file": "requests/B/R01387.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:19+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

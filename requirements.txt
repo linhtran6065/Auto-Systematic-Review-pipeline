@@ -1,0 +1,30 @@
+# Python packages for the Auto Systematic Review pipeline (install into .venv inside this folder).
+# Versions are pinned so that a fresh install reproduces the same text conversion and the same behaviour:
+# changing the PyMuPDF version makes step 1 re-convert every PDF (it records the version in every output).
+#
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# --- reading PDFs and writing sheets -----------------------------------------------------------------------
+pymupdf==2.1            # reads the PDFs: text layer per page, page images
+pandas==3.1.1           # tables and reports
+numpy==2.5.4            # used by pandas
+openpyxl==3.1.5         # Excel sheets (reviewer sheets, merged sheets for the human check, final sheets)
+
+# --- AI calls (screening and extraction only) ----------------------------------------------------------------
+boto3==1.43.127         # provider "bedrock": AWS Bedrock Runtime (Claude, OpenAI and other models hosted on AWS)
+botocore==1.43.127
+anthropic==2.14.0       # provider "anthropic": Anthropic API (official SDK)
+openai==3.60.0           # provider "openai": OpenAI API (official SDK)
+python-dotenv==1.2.4    # reads the API keys from the local .env file
+jsonschema==4.26.0      # checks every AI answer against the output schema in helpers/screening/
+
+# --- notebook front end and tests ----------------------------------------------------------------------------
+ipykernel==7.4.0        # lets VS Code / Jupyter run review_pipeline.ipynb with this environment
+nbformat==5.11.1        # reading and writing the notebook file
+nbclient==0.11.0        # runs the notebook headlessly (end-to-end test)
+nbconvert==7.17.2       # runs the notebook and saves its outputs: jupyter nbconvert --to notebook --execute --inplace
+pytest==9.2.0           # automatic tests in tests/ (run: .venv/bin/python -m pytest tests -q)
+
+# --- synthesis notebook (tables and figures from the final extraction sheet; no AI) ------------------------
+matplotlib==3.11.2      # figures
+scipy==1.18.1           # exact sign tests and confidence intervals

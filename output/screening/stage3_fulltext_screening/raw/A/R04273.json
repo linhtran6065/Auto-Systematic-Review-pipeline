@@ -1,0 +1,113 @@
+{
+ "paper_id": "R04273",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "64a359068f04ba4e",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04273",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 13 October 2023, which is within the 2015 to search-date window.",
+    "quote": "Available online 13 October 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Localization and phenotyping of tuberculosis bacteria using a combination of deep learning and SVMs",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the journal Computers in Biology and Medicine.",
+    "quote": "Computers in Biology and Medicine 167 (2023) 107573",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates an adapted UNet and a CNN+MSVR regression model on its own annotated dataset.",
+    "quote": "We introduce an adapted variation of the UNet model to efficiently localising bacteria within FOVs stained by two fluorescence dyes",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation performance (Dice/Jaccard) is reported on a held-out 20% test split of the FOVs.",
+    "quote": "80% of the FOVs were utilised for training, while the remaining 20% were used for testing and assessment.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The segmented targets are Mycobacterium tuberculosis cells; mycobacteria count as bacteria.",
+    "quote": "Locate Mtb cells within given FOVs on Auramine-O and LTR stained fluorescence microscopy images",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is fluorescence microscopy field-of-view images in which individual Mtb cells are visible, converted to greyscale.",
+    "quote": "viewed at ×1000 using an oil immersion lens of a Leica DM5500 microscope with a DFC 300G camera attachment",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "An adapted UNet (a CNN encoder-decoder) segments the images; a CNN is also used as a feature extractor for the MSVR.",
+    "quote": "We adapt and apply UNet [30] since it is an effective choice for learning to collect important information about objects of interest and generate a binarised image.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Segmentation of bacteria is evaluated against microscopist annotations using the Dice coefficient and Jaccard index.",
+    "quote": "The evaluation metrics used in the assessment of semantic segmentation are the Jaccard index [53] and Dice coefficient [54].",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The evaluation metrics used in the assessment of semantic segmentation are the Jaccard index [53] and Dice coefficient [54].",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "The included analysis is UNet segmentation of Mtb cells on the held-out test set (Table 1). The paper also reports cell length/width regression (CNN feature extractor + MSVR, RMSE/MAE on an 80/20 split) and a green-red co-localisation distance evaluation. Length/width estimation is a morphological measurement that is not explicitly listed among the E8 tasks; a person may wish to decide whether it is in scope, in which case partly_eligible could apply. In Table 1 the Jaccard and Dice values appear swapped relative to the text (the text gives 97.00% and 96.06% in that order)."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04273\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 13 October 2023, which is within the 2015 to search-date window.\",\"quote\":\"Available online 13 October 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Localization and phenotyping of tuberculosis bacteria using a combination of deep learning and SVMs\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article published in the journal Computers in Biology and Medicine.\",\"quote\":\"Computers in Biology and Medicine 167 (2023) 107573\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates an adapted UNet and a CNN+MSVR regression model on its own annotated dataset.\",\"quote\":\"We introduce an adapted variation of the UNet model to efficiently localising bacteria within FOVs stained by two fluorescence dyes\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation performance (Dice/Jaccard) is reported on a held-out 20% test split of the FOVs.\",\"quote\":\"80% of the FOVs were utilised for training, while the remaining 20% were used for testing and assessment.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The segmented targets are Mycobacterium tuberculosis cells; mycobacteria count as bacteria.\",\"quote\":\"Locate Mtb cells within given FOVs on Auramine-O and LTR stained fluorescence microscopy images\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is fluorescence microscopy field-of-view images in which individual Mtb cells are visible, converted to greyscale.\",\"quote\":\"viewed at ×1000 using an oil immersion lens of a Leica DM5500 microscope with a DFC 300G camera attachment\",\"page\":6},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"An adapted UNet (a CNN encoder-decoder) segments the images; a CNN is also used as a feature extractor for the MSVR.\",\"quote\":\"We adapt and apply UNet [30] since it is an effective choice for learning to collect important information about objects of interest and generate a binarised image.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Segmentation of bacteria is evaluated against microscopist annotations using the Dice coefficient and Jaccard index.\",\"quote\":\"The evaluation metrics used in the assessment of semantic segmentation are the Jaccard index [53] and Dice coefficient [54].\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The evaluation metrics used in the assessment of semantic segmentation are the Jaccard index [53] and Dice coefficient [54].\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"The included analysis is UNet segmentation of Mtb cells on the held-out test set (Table 1). The paper also reports cell length/width regression (CNN feature extractor + MSVR, RMSE/MAE on an 80/20 split) and a green-red co-localisation distance evaluation. Length/width estimation is a morphological measurement that is not explicitly listed among the E8 tasks; a person may wish to decide whether it is in scope, in which case partly_eligible could apply. In Table 1 the Jaccard and Dice values appear swapped relative to the text (the text gives 97.00% and 96.06% in that order).\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04273\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 13 October 2023, which is within the 2015 to search-date window.\",\"quote\":\"Available online 13 October 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Localization and phenotyping of tuberculosis bacteria using a combination of deep learning and SVMs\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article published in the journal Computers in Biology and Medicine.\",\"quote\":\"Computers in Biology and Medicine 167 (2023) 107573\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates an adapted UNet and a CNN+MSVR regression model on its own annotated dataset.\",\"quote\":\"We introduce an adapted variation of the UNet model to efficiently localising bacteria within FOVs stained by two fluorescence dyes\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation performance (Dice/Jaccard) is reported on a held-out 20% test split of the FOVs.\",\"quote\":\"80% of the FOVs were utilised for training, while the remaining 20% were used for testing and assessment.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The segmented targets are Mycobacterium tuberculosis cells; mycobacteria count as bacteria.\",\"quote\":\"Locate Mtb cells within given FOVs on Auramine-O and LTR stained fluorescence microscopy images\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is fluorescence microscopy field-of-view images in which individual Mtb cells are visible, converted to greyscale.\",\"quote\":\"viewed at ×1000 using an oil immersion lens of a Leica DM5500 microscope with a DFC 300G camera attachment\",\"page\":6},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"An adapted UNet (a CNN encoder-decoder) segments the images; a CNN is also used as a feature extractor for the MSVR.\",\"quote\":\"We adapt and apply UNet [30] since it is an effective choice for learning to collect important information about objects of interest and generate a binarised image.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Segmentation of bacteria is evaluated against microscopist annotations using the Dice coefficient and Jaccard index.\",\"quote\":\"The evaluation metrics used in the assessment of semantic segmentation are the Jaccard index [53] and Dice coefficient [54].\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The evaluation metrics used in the assessment of semantic segmentation are the Jaccard index [53] and Dice coefficient [54].\",\"quote_page\":6,\"confidence\":\"high\",\"notes\":\"The included analysis is UNet segmentation of Mtb cells on the held-out test set (Table 1). The paper also reports cell length/width regression (CNN feature extractor + MSVR, RMSE/MAE on an 80/20 split) and a green-red co-localisation distance evaluation. Length/width estimation is a morphological measurement that is not explicitly listed among the E8 tasks; a person may wish to decide whether it is in scope, in which case partly_eligible could apply. In Table 1 the Jaccard and Dice values appear swapped relative to the text (the text gives 97.00% and 96.06% in that order).\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 22972,
+   "output_tokens": 1659,
+   "stop_reason": "end_turn",
+   "latency_s": 14.873,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:43.634+00:00",
+   "finished_at": "2026-12-09T23:09:58.507+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "64a359068f04ba4e",
+   "request_file": "requests/A/R04273.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:58+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,815 @@
+{
+ "paper_id": "R02778",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "2f155666899df715",
+ "answer": {
+  "paper_id": "R02778",
+  "study": {
+   "first_author": {
+    "value": "McMahon",
+    "status": "reported",
+    "quote": "Jack McMahon,^{1} Naofumi Tomita,^{2} Elizabeth S. Tatishev,^{1}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "Published 24 February 2025",
+    "location": "page 1, publication information"
+   },
+   "title": {
+    "value": "A novel framework for the automated characterization of Gram-stained blood culture slides using a large-scale vision transformer",
+    "status": "reported",
+    "quote": "A novel framework for the automated characterization of Gram-stained blood culture slides using a large-scale vision transformer",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To classify Gram-stained blood culture whole-slide images into bacterial Gram-stain morphology categories without manual patch annotations using GramViT.",
+    "status": "reported",
+    "quote": "In this work, we propose GramViT, a novel vision transformer approach for automating Gram stain analysis",
+    "location": "page 3, Introduction"
+   },
+   "organisms": {
+    "value": "gram-positive cocci in clusters; gram-positive cocci in pairs/chains; gram-positive rods; gram-negative rods; gram-positive bacteria; gram-negative bacteria",
+    "status": "reported",
+    "quote": "gram-positive cocci in clusters, gram-positive cocci in pairs/chains, gram-positive rods, gram-negative rods",
+    "location": "page 1, Abstract"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "gram_type",
+     "other"
+    ],
+    "status": "reported",
+    "quote": "we focused on binary classification between gram-positive and gram-negative bacteria",
+    "location": "page 4, Data sets"
+   },
+   "n_bacterial_classes": {
+    "value": 4,
+    "status": "reported",
+    "quote": "gram-positive cocci in clusters, gram-positive cocci in pairs/chains, gram-positive rods, gram-negative rods, and slides with no bacteria",
+    "location": "page 1, Abstract"
+   },
+   "sample_type": {
+    "value": "Gram-stained slides from patient blood cultures flagged positive for potential bacterial growth; external Gram-stained slides from blood cultures and other infection sites, including wounds and cerebrospinal fluid; Gram-stain crops from sepsis patients",
+    "status": "reported",
+    "quote": "These include blood culture infections and samples from various other infection sites, such as wounds and cerebrospinal fluid.",
+    "location": "page 4, Data sets"
+   },
+   "specimen_source": {
+    "value": "clinical",
+    "status": "reported",
+    "quote": "Gram-stained blood culture slides obtained during routine patient care were collected",
+    "location": "page 4, Data sets"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "An automated solution for Gram stain characterization can free up valuable time in clinical microbiology laboratories",
+    "location": "page 2, Introduction"
+   },
+   "image_family": {
+    "value": "stained_smear_microscopy",
+    "status": "reported",
+    "quote": "Gram-stained blood culture slides obtained during routine patient care were collected",
+    "location": "page 4, Data sets"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "Digitized Gram-stain microscopy: Grundium OCUS40 microscope scanner for own data (DHMC); MoticEasyScan Infinity Scanner for own data (Stanford); scanner unspecified for MHU",
+    "status": "reported",
+    "quote": "digitized into WSIs using a Grundium OCUS40 microscope scanner (Grundium, Tampere, Finland) at 40× magnification (0.25 µm/pixel)",
+    "location": "page 4, Data sets"
+   },
+   "magnification_resolution": {
+    "value": "own data (DHMC): 40×, 0.25 µm/pixel; own data (Stanford): 80×, downsampled to 40×; GramViT inputs 4096 × 4096 pixels, with 1024 × 1024 and 20× ablations; MHU resolution unspecified",
+    "status": "reported",
+    "quote": "The experimental setup used 40× magnification and a region size of 4,096 × 4,096 pixels.",
+    "location": "page 7, Results"
+   },
+   "stain_or_medium": {
+    "value": "Gram stain",
+    "status": "reported",
+    "quote": "The remaining 475 Gram-stained slides were included in the study",
+    "location": "page 4, Data sets"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "The remaining 475 Gram-stained slides were included in the study",
+    "location": "page 4, Data sets"
+   },
+   "imaging_time_point": {
+    "value": "Slides prepared after blood culture monitoring flagged potential bacterial growth; incubation duration and interval to imaging unspecified",
+    "status": "reported",
+    "quote": "Slides were prepared from patient samples reported positive for potential bacterial growth by the BD BACTEC Blood Culture System",
+    "location": "page 4, Data sets"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "This study proposes GramViT, a framework that applies vision transformer-based methodologies to the classification of Gram-stained WSIs.",
+    "location": "page 10, Discussion"
+   },
+   "model_family": {
+    "value": "transformer",
+    "status": "reported",
+    "quote": "Our pipeline uses the LongViT vision transformer architecture",
+    "location": "page 5, GramViT training pipeline"
+   },
+   "proposed_model_architecture": {
+    "value": "GramViT: pre-trained LongViT encoder with a linear classification layer on 384-dimensional embeddings and average pooling of regional class predictions",
+    "status": "reported",
+    "quote": "a linear classification layer that maps the 384-dimensional embedding output of LongViT to the five output classes",
+    "location": "page 6, GramViT training pipeline"
+   },
+   "pretraining": {
+    "value": "domain_images",
+    "status": "reported",
+    "quote": "pre-trained using The Cancer Genome Atlas data set to extract histopathological features",
+    "location": "page 5, GramViT training pipeline"
+   },
+   "datasets": {
+    "value": "own data (DHMC); own data (Stanford); MHU",
+    "status": "reported",
+    "quote": "To demonstrate the generalizability of our approach, we utilized two external data sets for additional validation",
+    "location": "page 4, Data sets"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "This data set contains one to three large images per slide",
+    "location": "page 4, Data sets"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "unclear",
+    "quote": "details regarding the distribution of images per slide, the scan resolution, and the scanner model were not provided",
+    "location": "page 4, Data sets"
+   },
+   "independent_unit_type": {
+    "value": "slide",
+    "status": "reported",
+    "quote": "After excluding slides with multiple or no bacterial labels, 27 slides remained in the Stanford data set.",
+    "location": "page 4, Data sets"
+   },
+   "data_split_method": {
+    "value": "Fivefold nested cross-validation by WSI on own data (DHMC), with 60% training, 20% validation and 20% testing per iteration; independent external testing on own data (Stanford) and MHU without fine-tuning",
+    "status": "reported",
+    "quote": "60% of the data were used for training, with 20% used for validation and 20% used for testing",
+    "location": "page 7, Results"
+   },
+   "missing_or_excluded_data": {
+    "value": "DHMC: 26 slides excluded for rare categories and 15 for digitization/staining artifacts or poor focus; low-stained and blurry regions filtered. Stanford: slides with multiple or no bacterial labels excluded, leaving 27 of 32 slides.",
+    "status": "reported",
+    "quote": "15 other scanned slides were excluded due to digitization or staining artifacts, or poor image focus quality",
+    "location": "page 4, Data sets"
+   },
+   "augmentation_used": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The code for GramViT is available at: https://github.com/BMIRDS/GramViT.",
+    "location": "page 13, Data availability"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The second external data set is a publicly available test set comprising 1,000 small image crops",
+    "location": "page 4, Data sets"
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "DHMC test cross-validation",
+    "dataset": "own data (DHMC)",
+    "evaluation_set": "Test folds of fivefold nested cross-validation on 475 WSIs; 20% tested per iteration, with results aggregated across folds",
+    "evaluation_design": "cross_validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 475,
+    "evaluation_unit": "sample_specimen",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "Testing results aggregate performance on the test set across each of the five folds",
+    "location": "page 7, Results",
+    "notes": "WSI-level splitting is described; separation by patient is not established. Reference labels are the final clinical laboratory Gram-stain report, including review when culture growth disagreed with the initial reading."
+   },
+   {
+    "name": "Stanford external test",
+    "dataset": "own data (Stanford)",
+    "evaluation_set": "27 slides, with one to three image crops per slide pooled for a slide-level binary Gram classification",
+    "evaluation_design": "external",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 27,
+    "evaluation_unit": "sample_specimen",
+    "reference_standard_method": null,
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "After excluding slides with multiple or no bacterial labels, 27 slides remained in the Stanford data set.",
+    "location": "page 4, Data sets",
+    "notes": "Labels were provided but their establishment is not described. Images from another institution and scanner include non-blood infection sites; 80× scans were downsampled to 40×."
+   },
+   {
+    "name": "MHU external test",
+    "dataset": "MHU",
+    "evaluation_set": "Public test set of 1000 small Gram-stain image crops from sepsis patients, evaluated individually for binary Gram classification",
+    "evaluation_design": "external",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 1000,
+    "evaluation_unit": "patch",
+    "reference_standard_method": "dataset_label",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "a publicly available test set comprising 1,000 small image crops collected at Medical Faculty Mannheim, Heidelberg University",
+    "location": "page 4, Data sets",
+    "notes": "Images collected between 2015 and 2019. No slide-level information, acquisition resolution, scanner model or label-generation method is reported."
+   },
+   {
+    "name": "DHMC ablation validation folds",
+    "dataset": "own data (DHMC)",
+    "evaluation_set": "Validation folds of fivefold cross-validation, totaling 475 slides, for input-size and resolution ablations",
+    "evaluation_design": "cross_validation",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 475,
+    "evaluation_unit": "sample_specimen",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "Models were trained for 30 epochs using five-fold cross-validation and evaluated for performance on the validation sets, totaling 475 slides across all folds.",
+    "location": "page 10, Table 5 footnote",
+    "notes": "Separate from the reported test-fold results in Tables 3 and 4. Coded cross_validation because the result aggregates validation folds; these results assess and support the selected configuration."
+   }
+  ],
+  "models": [
+   {
+    "name": "GramViT",
+    "model": "GramViT",
+    "model_role": "proposed",
+    "setting": "4096 × 4096 pixel regions at 40×; one region per sampled WSI during training; systematic region prediction and average pooling during slide-level inference; trained on own data (DHMC)",
+    "factors": {
+     "region_size": "4096 × 4096",
+     "resolution": "40×"
+    },
+    "unclear": [],
+    "quote": "The experimental setup used 40× magnification and a region size of 4,096 × 4,096 pixels.",
+    "location": "page 7, Results",
+    "notes": "External evaluations use this DHMC-trained method without fine-tuning. MHU crops are characterized independently rather than pooled into slides."
+   },
+   {
+    "name": "Deepslide",
+    "model": "Deepslide",
+    "model_role": "comparator",
+    "setting": "CNN sliding-window framework trained on own data (DHMC) using 224 × 224 pixel patches without patch-level annotations",
+    "unclear": [],
+    "quote": "Deepslide is a sliding window based framework for microscopy image classification that we trained on the DHMC data set",
+    "location": "page 7, Results",
+    "notes": "The same stain-filtering extraction and fivefold nested cross-validation methodology were used. Applied to both external datasets without fine-tuning; CNN backbone not specified."
+   },
+   {
+    "name": "GramViT 1024 20x",
+    "model": "GramViT 1024 20x",
+    "model_role": "variant",
+    "setting": "1024 × 1024 pixel regions at 20×; 16 regions per sampled WSI during training; 30 epochs",
+    "factors": {
+     "region_size": "1024 × 1024",
+     "resolution": "20×"
+    },
+    "unclear": [],
+    "quote": "1,024 × 1,024 at 20×",
+    "location": "page 10, Table 5",
+    "notes": "20× inputs are downsampled from the original 40× data."
+   },
+   {
+    "name": "GramViT 1024 40x",
+    "model": "GramViT 1024 40x",
+    "model_role": "variant",
+    "setting": "1024 × 1024 pixel regions at 40×; 16 regions per sampled WSI during training; 30 epochs",
+    "factors": {
+     "region_size": "1024 × 1024",
+     "resolution": "40×"
+    },
+    "unclear": [],
+    "quote": "1,024 × 1,024 at 40×",
+    "location": "page 10, Table 5",
+    "notes": ""
+   },
+   {
+    "name": "GramViT 4096 20x",
+    "model": "GramViT 4096 20x",
+    "model_role": "variant",
+    "setting": "4096 × 4096 pixel regions at 20×; one region per sampled WSI during training; 30 epochs",
+    "factors": {
+     "region_size": "4096 × 4096",
+     "resolution": "20×"
+    },
+    "unclear": [],
+    "quote": "4,096 × 4,096 at 20×",
+    "location": "page 10, Table 5",
+    "notes": "20× inputs are downsampled from the original 40× data."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "slide accuracy",
+    "task": "classification",
+    "target": "Slide-level Gram-stain category: five morphology/presence classes internally, or binary Gram-positive versus Gram-negative externally",
+    "metric": "accuracy",
+    "metric_as_reported": "Accuracy; also micro-averaged recall/sensitivity for the mutually exclusive multiclass slide predictions",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "Average metrics are reported using micro-averaging to account for class imbalances",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": "Table 3 micro-average recall is accuracy under the stated micro-averaging. Per-class recall uses a separate metric. Abstract and main results conflict for the main internal accuracy; retain the main results and flag the conflict during value extraction."
+   },
+   {
+    "name": "slide AUC",
+    "task": "classification",
+    "target": "Slide-level Gram-stain category: five morphology/presence classes internally, or binary Gram-positive versus Gram-negative externally",
+    "metric": "auc_roc",
+    "metric_as_reported": "Area under the receiver operating characteristic curve (AUC); macro-averaged for overall results, with class-specific AUCs in Figure 5",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "The exception is AUC, which is reported using macro-averaging.",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": "Class-specific results use this same metric with per-class scope. Stanford AUC is printed at greater precision in the text than in Table 6."
+   },
+   {
+    "name": "slide F1",
+    "task": "classification",
+    "target": "Slide-level Gram-stain category: five morphology/presence classes internally, or binary Gram-positive versus Gram-negative externally",
+    "metric": "f1",
+    "metric_as_reported": "F1 score; micro-averaged overall and separately reported per class",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "We report model performance using F1 score, accuracy, and area under the receiver operating characteristic curve",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": ""
+   },
+   {
+    "name": "slide precision",
+    "task": "classification",
+    "target": "Five-class slide-level Gram-stain morphology/presence classification",
+    "metric": "precision_ppv",
+    "metric_as_reported": "Precision; per-class and micro-average",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "as well as precision, recall, sensitivity, and specificity on a per-class basis",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": "Includes Table 3 micro-average precision as reported."
+   },
+   {
+    "name": "slide class recall",
+    "task": "classification",
+    "target": "Five-class slide-level Gram-stain morphology/presence classification",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Recall/Sensitivity, per class",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "as well as precision, recall, sensitivity, and specificity on a per-class basis",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": "Micro-average recall is represented by slide accuracy, not by this metric."
+   },
+   {
+    "name": "slide specificity",
+    "task": "classification",
+    "target": "Five-class slide-level Gram-stain morphology/presence classification",
+    "metric": "specificity",
+    "metric_as_reported": "Specificity; per-class and micro-average",
+    "direction": null,
+    "unit_of_analysis": "sample_specimen",
+    "unclear": [],
+    "quote": "as well as precision, recall, sensitivity, and specificity on a per-class basis",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": ""
+   },
+   {
+    "name": "patch accuracy",
+    "task": "classification",
+    "target": "Gram-positive versus Gram-negative bacteria in an individual image crop",
+    "metric": "accuracy",
+    "metric_as_reported": "Accuracy",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "Since the MHU data set contains small image crops and does not include slide-level information, each crop was characterized independently.",
+    "location": "page 9, Evaluation on external data set",
+    "notes": "Separate from slide accuracy because the counted item is an individual crop."
+   },
+   {
+    "name": "patch F1",
+    "task": "classification",
+    "target": "Gram-positive versus Gram-negative bacteria in an individual image crop",
+    "metric": "f1",
+    "metric_as_reported": "F1 score; micro-averaged",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "Average metrics are reported using micro-averaging to account for class imbalances",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": "Applied to the MHU results in Table 6."
+   },
+   {
+    "name": "patch AUC",
+    "task": "classification",
+    "target": "Gram-positive versus Gram-negative bacteria in an individual image crop",
+    "metric": "auc_roc",
+    "metric_as_reported": "Area under the receiver operating characteristic curve (AUC); macro-averaged",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "The exception is AUC, which is reported using macro-averaging.",
+    "location": "page 7, Evaluation metrics and statistical analysis",
+    "notes": "Applied to the MHU results in Table 6; GramViT AUC is given at greater precision in the running text."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other site",
+    "component_tags": "acquisition; population; annotation",
+    "description": "DHMC-trained GramViT is evaluated internally and on Stanford slides acquired with another scanner and including other infection sites; the external task uses binary Gram labels.",
+    "differences": "test images and labels from another institution",
+    "baseline_model": "GramViT",
+    "baseline_evaluation": "DHMC test cross-validation",
+    "baseline_subgroup": null,
+    "comparison_model": "GramViT",
+    "comparison_evaluation": "Stanford external test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "GramViT was trained on the DHMC data set and then applied directly to characterize slides without any fine-tuning",
+    "location": "page 9, Evaluation on external data set",
+    "notes": "Internal classification has five categories whereas external classification is binary; metric changes should not be interpreted as pure domain-shift effects. The exact fold checkpoint or aggregation used for external testing is not specified."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other site",
+    "component_tags": "acquisition; annotation",
+    "description": "DHMC-trained GramViT is evaluated internally on whole slides and externally on small MHU crops with binary Gram labels and unspecified acquisition details.",
+    "differences": "test images and labels from another institution",
+    "baseline_model": "GramViT",
+    "baseline_evaluation": "DHMC test cross-validation",
+    "baseline_subgroup": null,
+    "comparison_model": "GramViT",
+    "comparison_evaluation": "MHU external test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "For both data sets, GramViT was trained on the DHMC data set and then applied directly to characterize slides without any fine-tuning",
+    "location": "page 9, Evaluation on external data set",
+    "notes": "Internal and external evaluations differ in class definition and counted item: slide versus crop. Separate unit-specific metrics prevent treating these as identical measurements."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other site",
+    "component_tags": "acquisition; population; annotation",
+    "description": "DHMC-trained Deepslide is evaluated internally and on Stanford slides acquired with another scanner and including other infection sites, without fine-tuning.",
+    "differences": "test images and labels from another institution",
+    "baseline_model": "Deepslide",
+    "baseline_evaluation": "DHMC test cross-validation",
+    "baseline_subgroup": null,
+    "comparison_model": "Deepslide",
+    "comparison_evaluation": "Stanford external test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Both models were trained on the DHMC and evaluated for binary classification on external data sets without fine-tuning.",
+    "location": "page 9, Evaluation on external data set",
+    "notes": "Internal classification has five categories whereas external classification is binary."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other site",
+    "component_tags": "acquisition; annotation",
+    "description": "DHMC-trained Deepslide is evaluated internally on whole slides and externally on small MHU crops with binary Gram labels, without fine-tuning.",
+    "differences": "test images and labels from another institution",
+    "baseline_model": "Deepslide",
+    "baseline_evaluation": "DHMC test cross-validation",
+    "baseline_subgroup": null,
+    "comparison_model": "Deepslide",
+    "comparison_evaluation": "MHU external test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Both models were trained on the DHMC and evaluated for binary classification on external data sets without fine-tuning.",
+    "location": "page 9, Evaluation on external data set",
+    "notes": "The classification target and unit of analysis differ between the internal slide evaluation and external crop evaluation."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "input resolution",
+    "component_tags": null,
+    "description": "The factorial ablation compares downsampled 20× inputs with 40× inputs at each fixed region size.",
+    "differences": "input resolution",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "resolution",
+     "baseline": "20×",
+     "levels": [
+      "40×"
+     ]
+    },
+    "unclear": [],
+    "quote": "Investigating the effect of different input resolutions aims to determine whether down sampling, a technique that could lead to faster processing and training times",
+    "location": "page 8, Ablation study",
+    "notes": "All pairs use DHMC ablation validation folds."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "region size",
+    "component_tags": null,
+    "description": "The factorial ablation compares 1024 × 1024 with 4096 × 4096 regions at each resolution, compensating with 16 versus one region per sampled WSI.",
+    "differences": "region size; number of training regions per sampled WSI",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "region_size",
+     "baseline": "1024 × 1024",
+     "levels": [
+      "4096 × 4096"
+     ]
+    },
+    "unclear": [],
+    "quote": "the 1,024 × 1,024 pixel models were trained on 16 regions per sampled WSI",
+    "location": "page 8, Ablation study",
+    "notes": "The number of training regions also changes to balance the training data per epoch. All pairs use DHMC ablation validation folds."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "input configuration",
+    "component_tags": null,
+    "description": "The smallest downsampled configuration is compared with the final large-region, high-resolution GramViT configuration.",
+    "differences": "region size; input resolution; number of training regions per sampled WSI",
+    "baseline_model": "GramViT 1024 20x",
+    "baseline_evaluation": "DHMC ablation validation folds",
+    "baseline_subgroup": null,
+    "comparison_model": "GramViT",
+    "comparison_evaluation": "DHMC ablation validation folds",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "our study provides evidence that Gram stain interpretation benefits from using larger input regions at higher resolution",
+    "location": "page 11, Discussion",
+    "notes": "Explicit combined-configuration comparison, in addition to the factorial single-factor records; not a one-factor contrast."
+   }
+  ],
+  "sources": [
+   {
+    "source": "FIG 1",
+    "reports_results": "no",
+    "why_not": "Representative images and scale comparison, not quantitative model performance.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 1",
+    "reports_results": "no",
+    "why_not": "Dataset class counts only.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 2",
+    "reports_results": "no",
+    "why_not": "External dataset sizes, labels and classification scope only.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIG 2",
+    "reports_results": "no",
+    "why_not": "Representative image region and inset examples only.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIG 3",
+    "reports_results": "no",
+    "why_not": "Method diagram; printed values describe input dimensions.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIG 4",
+    "reports_results": "no",
+    "why_not": "Confusion-matrix cells and percentages restating those counts are excluded by the extraction rules.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "DHMC test cross-validation"
+    ],
+    "models": [
+     "GramViT"
+    ],
+    "metrics": [
+     "slide F1",
+     "slide precision",
+     "slide class recall",
+     "slide specificity",
+     "slide accuracy"
+    ]
+   },
+   {
+    "source": "FIG 5",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "DHMC test cross-validation"
+    ],
+    "models": [
+     "GramViT"
+    ],
+    "metrics": [
+     "slide AUC"
+    ]
+   },
+   {
+    "source": "TABLE 4",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "DHMC test cross-validation"
+    ],
+    "models": [
+     "Deepslide",
+     "GramViT"
+    ],
+    "metrics": [
+     "slide accuracy",
+     "slide F1",
+     "slide AUC"
+    ]
+   },
+   {
+    "source": "TABLE 5",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "DHMC ablation validation folds"
+    ],
+    "models": [
+     "GramViT 1024 20x",
+     "GramViT 1024 40x",
+     "GramViT 4096 20x",
+     "GramViT"
+    ],
+    "metrics": [
+     "slide accuracy",
+     "slide F1",
+     "slide AUC"
+    ]
+   },
+   {
+    "source": "TABLE 6",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Stanford external test",
+     "MHU external test"
+    ],
+    "models": [
+     "Deepslide",
+     "GramViT"
+    ],
+    "metrics": [
+     "slide accuracy",
+     "slide F1",
+     "slide AUC",
+     "patch accuracy",
+     "patch F1",
+     "patch AUC"
+    ]
+   },
+   {
+    "source": "T8 (no label)",
+    "reports_results": "no",
+    "why_not": "Funding information only.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "DHMC test cross-validation",
+     "Stanford external test",
+     "MHU external test"
+    ],
+    "models": [
+     "GramViT"
+    ],
+    "metrics": [
+     "slide accuracy",
+     "slide AUC",
+     "patch AUC"
+    ]
+   }
+  ],
+  "notes": "The primary input is a stained blood-culture smear, not a histological tissue section, despite being called a whole-slide image. Main output categories combine Gram type with morphology (taxonomic level other); the fifth output, No bacteria, is not included in the bacterial-class count or per-class extraction. Whole-set metrics still include that output. Per-class No bacteria values in Table 3 and Figure 5 are excluded. Yeast, gram-negative cocci and mixed-morphology slides were excluded from development. The study uses 475 DHMC WSIs, 27 Stanford slides with an unspecified number of crops, and 1000 MHU crops whose original slide/image count is unspecified; therefore neither total original images nor total independent slides can be determined. The known slide subtotal is 502, calculated as 475 + 27, but it is not the full study total. Access to MHU establishes data_available=yes; access to the two newly assembled datasets is not stated. Random region sampling, tiling and minority-class oversampling are described, but conventional image augmentation is not specified. The abstract and main results give conflicting internal accuracy estimates and confidence intervals; use Table 4/main Results and flag the conflict in call 2. Text reports external GramViT AUCs at greater precision than Table 6; these refer to the same results, not additional models or evaluations. The text source is retained for these text-only numerical renderings and the abstract discrepancy. Counts of corrected initial laboratory errors are not extracted as an additional performance metric. PoolFormer and other cited-paper performance are excluded. Table 5 uses validation-fold results, not the test-fold results in Table 4. Exact external checkpoint selection or cross-fold aggregation is not described. The RQ3 comparisons are listed as the authors' internal-to-external evaluations, but internal and external class definitions differ, and MHU also changes the unit of prediction."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 27455,
+   "output_tokens": 8866,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 58.8
+}

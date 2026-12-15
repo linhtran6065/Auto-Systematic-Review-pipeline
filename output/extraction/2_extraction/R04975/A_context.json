@@ -1,0 +1,641 @@
+{
+ "paper_id": "R04975",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "82838da6c1106470",
+ "answer": {
+  "paper_id": "R04975",
+  "study": {
+   "first_author": {
+    "value": "Zhang",
+    "status": "reported",
+    "quote": "Ji Zhang^{1,4}, Yibo Wang^{1,4}, Eric D. Donarski^{1}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2022,
+    "status": "reported",
+    "quote": "Published online: 18 December 2022",
+    "location": "page 12"
+   },
+   "title": {
+    "value": "BCM3D 2.0: accurate segmentation of single bacterial cells in dense biofilms using computationally generated intermediate image representations",
+    "status": "reported",
+    "quote": "BCM3D 2.0: accurate segmentation of single bacterial cells in dense biofilms using computationally generated intermediate image representations",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To segment and track single bacterial cells in dense 3D fluorescence biofilm images with CNNs that generate intermediate image representations, trained on simulated biofilms.",
+    "status": "reported",
+    "quote": "We, therefore, sought to specifically improve bacterial cell segmentation accuracy for high cell density and low SBR biofilm images.",
+    "location": "page 2, Results"
+   },
+   "organisms": {
+    "value": "E. coli; S. oneidensis MR-1",
+    "status": "reported",
+    "quote": "namely (1 μm, 3 μm) for E. coli^{50}, and (0.6 μm, 2 μm) for S. oneidensis^{51}",
+    "location": "page 9, Methods"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species"
+    ],
+    "status": "reported",
+    "quote": "Kanamycin-resistant S. oneidensis MR-1, constitutively expressing GFP",
+    "location": "page 9, Methods"
+   },
+   "n_bacterial_classes": {
+    "value": 1,
+    "status": "reported",
+    "quote": "accurate segmentation of single bacterial cells in dense biofilms",
+    "location": "page 1, title"
+   },
+   "sample_type": {
+    "value": "computationally simulated 3D fluorescence biofilm images (cytosolic or membrane labelling); S. oneidensis MR-1 GFP biofilms grown on poly-L-lysine-coated coverslips in 24-well plates, imaged live",
+    "status": "reported",
+    "quote": "Poly-l-lysine-coated round glass coverslips with a diameter of 5 mm were put into a 24-well plate (Falcon)",
+    "location": "page 9, Methods"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "Kanamycin-resistant S. oneidensis MR-1, constitutively expressing GFP, were cultured at 30 °C overnight in LB medium",
+    "location": "page 9, Methods"
+   },
+   "setting": {
+    "value": "research_laboratory",
+    "status": "reported",
+    "quote": "This capability opens the door to investigating time-dependent phenomena in bacterial biofilms at the cellular level.",
+    "location": "page 1, Abstract"
+   },
+   "image_family": {
+    "value": "fluorescence_microscopy",
+    "status": "reported",
+    "quote": "Fluorescence images of bacterial biofilms were acquired on a home-built lattice light sheet microscope (LLSM).",
+    "location": "page 9, Methods"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "lattice light sheet fluorescence microscopy (home-built LLSM), sCMOS detector (Hamamatsu ORCA Flash v2); simulated 3D fluorescence images",
+    "status": "reported",
+    "quote": "Widefield fluorescence images of illuminated planes in the specimen are recorded on an sCMOS detector (Hamamatsu ORCA Flash v2).",
+    "location": "page 9, Methods"
+   },
+   "magnification_resolution": {
+    "value": "z-steps of 200 nm or 235 nm; exposure 5 or 10 ms per slice",
+    "status": "reported",
+    "quote": "3D biofilm stacks were acquired by translating the specimen through the light sheet in 200 nm or 235 nm steps.",
+    "location": "page 9, Methods"
+   },
+   "stain_or_medium": {
+    "value": "GFP-expressing cells (cytosolic); simulated cytosolic or membrane-localized fluorophores",
+    "status": "reported",
+    "quote": "constitutively expressing GFP",
+    "location": "page 9, Methods"
+   },
+   "video": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Time-lapse images were recorded every 30 s for 15 min or 5 min for 5 h",
+    "location": "page 9, Methods"
+   },
+   "imaging_time_point": {
+    "value": "biofilms grown 72–96 h at 30 °C; time-lapse after 24 or 48 h attachment, every 30 s for 15 min or every 5 min for 5 h",
+    "status": "reported",
+    "quote": "The well plate was set in a 30 °C chamber for 72–96 h to allow dense biofilms to develop.",
+    "location": "page 9, Methods"
+   },
+   "primary_task": {
+    "value": "segmentation",
+    "status": "reported",
+    "quote": "accurate segmentation of single bacterial cells in dense biofilms",
+    "location": "page 1, title"
+   },
+   "model_family": {
+    "value": "segmentation_network",
+    "status": "reported",
+    "quote": "we trained 3D U-Net-based CNNs with residual blocks using the CSBDeep Python package",
+    "location": "page 10, Methods"
+   },
+   "proposed_model_architecture": {
+    "value": "BCM3D 2.0: 3D U-Net-based CNNs with residual blocks (CSBDeep) predicting distance and proximity-enhanced boundary representations, followed by Otsu thresholding and seeded watershed",
+    "status": "reported",
+    "quote": "we trained 3D U-Net-based CNNs with residual blocks using the CSBDeep Python package",
+    "location": "page 10, Methods"
+   },
+   "pretraining": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "datasets": {
+    "value": "own data (simulated biofilm images); own data (experimental S. oneidensis biofilm images); previously published E. coli biofilm image",
+    "status": "reported",
+    "quote": "we first tested BCM3D 2.0 on a previously published E.coli biofilm image, for which manual annotation masks are available",
+    "location": "page 2, Results"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "we trained this network using ten to twenty simulated biofilm images with randomly selected cell densities and SBR",
+    "location": "page 10-11, Methods"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_split_method": {
+    "value": "CNNs trained on 10–20 simulated images (with validation set); tested on separately simulated unseen images (10 replicates per SBR/density condition) and on experimental images",
+    "status": "reported",
+    "quote": "averaged over N = 10 replicate datasets for cells labeled with cytosolic fluorophores",
+    "location": "page 3, Fig. 1 caption"
+   },
+   "missing_or_excluded_data": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "augmentation_used": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The code for running all modules is available in a public repository on GitHub: https://github.com/GahlmannLab/BCM3D-2.0",
+    "location": "page 12, Code availability"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "Ground truth, raw images, and segmentation results generated in this study are available at Open Science Framework (OSF)",
+    "location": "page 12, Data availability"
+   },
+   "results_in_supplement": {
+    "value": "comparison on previously published E. coli biofilm image (Supplementary Fig. 8); comparison on S. oneidensis biofilm (Supplementary Fig. 9); U-Net depth/feature tests (Supplementary Fig. 5)",
+    "status": "reported",
+    "quote": "BCM3D 2.0 performed on par with BCM3D 1.0 (CNN + LCuts), but again outperformed Omnipose and Cellpose 2 (Supplementary Fig. 8)",
+    "location": "page 2, Results"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "Simulated test, cytosolic labeling",
+    "dataset": "own data (simulated biofilm images)",
+    "evaluation_set": "previously unseen simulated biofilm images with cytosolic labeling, 5 SBRs x 4 cell densities, N = 10 replicates each",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "other",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level"
+    ],
+    "quote": "Performance of BCM3D 2.0 on previously unseen simulated biofilm images.",
+    "location": "page 3, Fig. 1 caption",
+    "notes": "Reference = simulation ground truth. SBR/density conditions treated as subgroups."
+   },
+   {
+    "name": "Simulated test, membrane labeling",
+    "dataset": "own data (simulated biofilm images)",
+    "evaluation_set": "previously unseen simulated biofilm images with membrane labeling, 5 SBRs x 4 cell densities, N = 10 replicates each",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "other",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level"
+    ],
+    "quote": "averaged over N = 10 replicate datasets for cells labeled with membrane-localized fluorophores",
+    "location": "page 3, Fig. 1 caption",
+    "notes": "Reference = simulation ground truth."
+   },
+   {
+    "name": "Simulated time-lapse tracking",
+    "dataset": "own data (simulated biofilm images)",
+    "evaluation_set": "simulated 3D fluorescence time-lapse images of growing E. coli-like biofilm (SBR ~1.65)",
+    "evaluation_design": "held_out_test",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "other",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level",
+     "reference_standard_establishes"
+    ],
+    "quote": "Simulated fluorescence time-lapse images of growing E. coli-like biofilm. The SBRs of these images are ~1.65.",
+    "location": "page 6, Fig. 3 caption",
+    "notes": "Reference = simulated ground-truth lineage graph (tracking)."
+   },
+   {
+    "name": "Experimental S. oneidensis time-lapse, 30 s",
+    "dataset": "own data (experimental S. oneidensis biofilm images)",
+    "evaluation_set": "15-min 3D time-lapse at 30 s resolution; manually traced subset (583 cell-cell and 3 parent-daughter linkages)",
+    "evaluation_design": "external",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "reference_standard_establishes"
+    ],
+    "quote": "Manual determination of cell-to-cell correspondences in consecutive image volumes generated 583 cell-cell and 3 parent-daughter linkages.",
+    "location": "page 7, Results",
+    "notes": "Models trained on simulated images; experimental images are independent."
+   },
+   {
+    "name": "Experimental S. oneidensis time-lapse, 5 min",
+    "dataset": "own data (experimental S. oneidensis biofilm images)",
+    "evaluation_set": "5-h 3D time-lapse at 5 min resolution; manually traced founder cells (262 cell-cell and 17 parent-daughter linkages)",
+    "evaluation_design": "external",
+    "split_level": "independent_unit",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "reference_standard_establishes"
+    ],
+    "quote": "We manually traced a subset of founder cells over the course of the experiment, generating 262 cell-cell and 17 parent-daughter linkages.",
+    "location": "page 7, Results",
+    "notes": ""
+   }
+  ],
+  "models": [
+   {
+    "name": "BCM3D 2.0",
+    "model": "BCM3D 2.0",
+    "model_role": "proposed",
+    "setting": null,
+    "unclear": [],
+    "quote": "Here, we present BCM3D 2.0 to address this challenge.",
+    "location": "page 1, Abstract",
+    "notes": ""
+   },
+   {
+    "name": "BCM3D 1.0 (CNN + LCuts)",
+    "model": "BCM3D 1.0 (CNN + LCuts)",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "Comparison of segmentation accuracies achieved by BCM3D 1.0 (CNN + LCuts), Omnipose trained from scratch, Cellpose 2 fine-tuned and BCM3D 2.0",
+    "location": "page 3, Fig. 1 caption",
+    "notes": "Fig. 1a/c parenthesized values assumed to be BCM3D 1.0 (not labeled in caption; consistent with text)."
+   },
+   {
+    "name": "Omnipose",
+    "model": "Omnipose",
+    "model_role": "comparator",
+    "setting": "trained from scratch on the same simulated training data",
+    "unclear": [],
+    "quote": "We note that we trained Omnipose, Cellpose 2, and BCM3D 2.0 using the same simulated training data for this comparison.",
+    "location": "page 2, Results",
+    "notes": ""
+   },
+   {
+    "name": "Cellpose 2",
+    "model": "Cellpose 2",
+    "model_role": "comparator",
+    "setting": "fine-tuned on the same simulated training data",
+    "unclear": [],
+    "quote": "Omnipose trained from scratch, Cellpose 2 fine-tuned and BCM3D 2.0",
+    "location": "page 3, Fig. 1 caption",
+    "notes": ""
+   },
+   {
+    "name": "BCM3D 2.0 + NN tracking",
+    "model": "BCM3D 2.0 segmentation + nearest neighbor tracking (Simpletracker)",
+    "model_role": "proposed",
+    "setting": "every frame",
+    "unclear": [],
+    "quote": "We used the nearest neighbor algorithm to associate the centroids of segmented objects in subsequent frames",
+    "location": "page 11, Methods",
+    "notes": "Tracking stage of the proposed pipeline; distance thresholds 1 µm (simulated) and 1.5 µm (experimental)."
+   },
+   {
+    "name": "BCM3D 2.0 + NN tracking, every 2nd frame",
+    "model": "BCM3D 2.0 segmentation + nearest neighbor tracking",
+    "model_role": "variant",
+    "setting": "time resolution decreased by factor of two (every 2nd frame)",
+    "unclear": [],
+    "quote": "When the time resolution is decreased by a factor of two and three, the TRA_edge metrics decrease from 91% to 87% and 81%, respectively.",
+    "location": "page 6, Results",
+    "notes": ""
+   },
+   {
+    "name": "BCM3D 2.0 + NN tracking, every 3rd frame",
+    "model": "BCM3D 2.0 segmentation + nearest neighbor tracking",
+    "model_role": "variant",
+    "setting": "time resolution decreased by factor of three (every 3rd frame)",
+    "unclear": [],
+    "quote": "When the time resolution is decreased by a factor of two and three, the TRA_edge metrics decrease from 91% to 87% and 81%, respectively.",
+    "location": "page 6, Results",
+    "notes": ""
+   }
+  ],
+  "metrics": [
+   {
+    "name": "cell counting accuracy (IoU 0.5)",
+    "task": "segmentation",
+    "target": "3D single-cell instance masks",
+    "metric": "other",
+    "metric_as_reported": "cell counting accuracy CA = TP/(TP+FP+FN), IoU matching threshold 0.5",
+    "direction": "higher_is_better",
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "Cell counting accuracy (using an Intersection-over-Union (IoU) matching threshold of 0.5 for each segmented object)",
+    "location": "page 3, Fig. 1 caption",
+    "notes": ""
+   },
+   {
+    "name": "SSA",
+    "task": "segmentation",
+    "target": "3D single-cell instance masks",
+    "metric": "iou_jaccard",
+    "metric_as_reported": "single-cell segmentation accuracy: mean IoU over matched objects (IoU threshold 0.5)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "Single-cell segmentation accuracy (SSA) takes the mean Intersection-over-Union (IoU) value (aka the Jaccard index^{58}) over segments",
+    "location": "page 11, Methods",
+    "notes": ""
+   },
+   {
+    "name": "SBF1",
+    "task": "segmentation",
+    "target": "3D single-cell boundaries",
+    "metric": "f1",
+    "metric_as_reported": "single-cell boundary F1 averaged over matched objects, distance tolerance √3 voxels, IoU threshold 0.5",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "we additionally computed a single-cell boundary F1 score (SBF1)^{35}",
+    "location": "page 11, Methods",
+    "notes": ""
+   },
+   {
+    "name": "TRA_edge",
+    "task": "tracking",
+    "target": "cell linkages across frames (lineage graph)",
+    "metric": "other",
+    "metric_as_reported": "TRA_edge: 1 - normalized AOGM using equally weighted edge operations only",
+    "direction": "higher_is_better",
+    "unit_of_analysis": "other",
+    "unclear": [],
+    "quote": "we used an equally weighted sum of the lowest number of graph operations on edges only (TRA_edge)",
+    "location": "page 11, Methods",
+    "notes": "Unit: graph edges/linkages."
+   },
+   {
+    "name": "EC percentage",
+    "task": "tracking",
+    "target": "parent-daughter linkages",
+    "metric": "other",
+    "metric_as_reported": "edge-correction (EC) error as percentage of total errors",
+    "direction": "lower_is_better",
+    "unit_of_analysis": "other",
+    "unclear": [],
+    "quote": "The percentage of the parent-daughter misassignment error, quantified as the edge-correction (EC) error over the number of total errors",
+    "location": "page 6, Results",
+    "notes": "Unit: graph edges."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "temporal resolution",
+    "component_tags": null,
+    "description": "Tracking of simulated biofilms using every 2nd frame vs every frame.",
+    "differences": "temporal sampling rate",
+    "baseline_model": "BCM3D 2.0 + NN tracking, every 2nd frame",
+    "baseline_evaluation": "Simulated time-lapse tracking",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D 2.0 + NN tracking",
+    "comparison_evaluation": "Simulated time-lapse tracking",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "factor_type"
+    ],
+    "quote": "To quantify these trends, we tested how time resolution affects tracking accuracy.",
+    "location": "page 6, Results",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "temporal resolution",
+    "component_tags": null,
+    "description": "Tracking of simulated biofilms using every 3rd frame vs every frame.",
+    "differences": "temporal sampling rate",
+    "baseline_model": "BCM3D 2.0 + NN tracking, every 3rd frame",
+    "baseline_evaluation": "Simulated time-lapse tracking",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D 2.0 + NN tracking",
+    "comparison_evaluation": "Simulated time-lapse tracking",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "factor_type"
+    ],
+    "quote": "To quantify these trends, we tested how time resolution affects tracking accuracy.",
+    "location": "page 6, Results",
+    "notes": ""
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "simulated vs experimental",
+    "component_tags": "acquisition; manifestation",
+    "description": "Tracking pipeline evaluated on simulated E. coli-like biofilms and on experimental S. oneidensis biofilm images (optical aberrations, broader cell shapes, motility).",
+    "differences": "experimental S. oneidensis images instead of simulated images; CNN training cell parameters and tracking distance thresholds possibly differ",
+    "baseline_model": "BCM3D 2.0 + NN tracking",
+    "baseline_evaluation": "Simulated time-lapse tracking",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D 2.0 + NN tracking",
+    "comparison_evaluation": "Experimental S. oneidensis time-lapse, 30 s",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "same_model"
+    ],
+    "quote": "Cell segmentation and subsequent multi-cell tracking in experimentally acquired 3D images presents additional challenges that were not modeled in the computationally simulated data.",
+    "location": "page 6, Results",
+    "notes": "Thresholds 1 µm vs 1.5 µm; simulated cells E. coli-like vs S. oneidensis parameters."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "temporal resolution",
+    "component_tags": null,
+    "description": "Tracking of experimental S. oneidensis biofilms imaged every 5 min (5 h) vs every 30 s (15 min).",
+    "differences": "time resolution 5 min vs 30 s; different biofilm time-lapse dataset (duration, attachment time, annotated subset)",
+    "baseline_model": "BCM3D 2.0 + NN tracking",
+    "baseline_evaluation": "Experimental S. oneidensis time-lapse, 5 min",
+    "baseline_subgroup": null,
+    "comparison_model": "BCM3D 2.0 + NN tracking",
+    "comparison_evaluation": "Experimental S. oneidensis time-lapse, 30 s",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "To further test the limits of nearest neighbor tracking, we tracked S. oneidensis biofilm growth for five hours at a time resolution of 5 min",
+    "location": "page 7, Results",
+    "notes": ""
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Simulated test, cytosolic labeling",
+     "Simulated test, membrane labeling"
+    ],
+    "models": [
+     "BCM3D 2.0",
+     "BCM3D 1.0 (CNN + LCuts)"
+    ],
+    "metrics": [
+     "cell counting accuracy (IoU 0.5)"
+    ]
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Simulated test, cytosolic labeling",
+     "Simulated test, membrane labeling"
+    ],
+    "models": [
+     "BCM3D 1.0 (CNN + LCuts)",
+     "BCM3D 2.0",
+     "Omnipose",
+     "Cellpose 2"
+    ],
+    "metrics": [
+     "SSA",
+     "SBF1"
+    ]
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "no",
+    "why_not": "PCA and shape distributions; no printed performance values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "plots without printed performance values; printed values are mean doubling cycles, not performance metrics",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "no",
+    "why_not": "growth rates and frame labels, not performance metrics",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "no",
+    "why_not": "simulation method illustration",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Simulated time-lapse tracking",
+     "Experimental S. oneidensis time-lapse, 30 s",
+     "Experimental S. oneidensis time-lapse, 5 min"
+    ],
+    "models": [
+     "BCM3D 2.0 + NN tracking",
+     "BCM3D 2.0 + NN tracking, every 2nd frame",
+     "BCM3D 2.0 + NN tracking, every 3rd frame"
+    ],
+    "metrics": [
+     "TRA_edge",
+     "EC percentage"
+    ]
+   }
+  ],
+  "notes": "Fig. 1a/c heat-map values in parentheses are not labeled; assumed BCM3D 1.0 per text (>20% improvement at low SBR). SBR/density conditions treated as subgroups of each simulated test set. The shape-classifier 3D CNN (97% accuracy on validation set) classifies segmentation objects as rod-shaped or oddly shaped, which is a quality check of the segmentation, not an analysis of the bacteria. It is excluded, as are the rod-shaped fractions for Omnipose (40%) and Cellpose 2 (5%), which have no reference standard. TRA_full is only plotted (Fig. 3c), so it is not listed. The RM values describe dataset difficulty and are not performance results. Results on the E. coli experimental image and the S. oneidensis segmentation comparison are given only in the supplement."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 46969,
+   "output_tokens": 15277,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 116.8
+}

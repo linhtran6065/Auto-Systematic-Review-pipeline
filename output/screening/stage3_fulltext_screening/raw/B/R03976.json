@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03976",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "a1774b50b2887235",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03976",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 9 February 2024, within the eligible date range.",
+    "quote": "PUBLISHED 09 February 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The accuracy was used to evaluate the performance of the model.",
+    "page": 6
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Frontiers in Nutrition, with named reviewers and journal publication details.",
+    "quote": "Front. Nutr. 11:1325934. doi: 10.3389/fnut.2024.1325934",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own CNN and comparator models using experimentally prepared mutton samples.",
+    "quote": "the 1D-CNN network structures suitable for the discrimination of pathogenic bacteria contamination status and species were established in this study",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Numerical accuracies are reported on separate test and validation subsets, not only the parameter-fitting training set. The validation subset was explicitly used for architecture selection.",
+    "quote": "Tanh 100.00% 92.86% 97.62%",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated analyses classify contamination by, and distinguish species of, E. coli, S. aureus and S. typhimurium.",
+    "quote": "the contamination status and species of Escherichia coli (EC), Staphylococcus aureus (SA) and Salmonella typhimurium (ST) contaminated on mutton",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "Models receive average ROI spectra extracted from hyperspectral images of mutton, not images depicting bacteria or their growth. Image-derived one-dimensional spectra are explicitly excluded.",
+    "quote": "the average spectral information of the region of interest for each sample were extracted for modeling analysis",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "A neural network is confirmed, but it processes a one-dimensional spectral vector rather than an image; no evaluated neural network processes images.",
+    "quote": "The spectrum of each sample contained 223 wavelengths, which were converted into a 1× 223 vector.",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial contamination classification and species identification are quantitatively evaluated against labels from the controlled inoculations with known strains. These are bacterial analysis tasks despite the ineligible spectral input.",
+    "quote": "For the full-band model, the accuracy of all datasets of 2D-SVM and all 1D-CNN models was 100.00%",
+    "page": 12
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "the average spectral information of the region of interest for each sample were extracted for modeling analysis",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "The authors' 'external validation set' is a random subset of the same experimental dataset, not independently collected external data (section 2.5). Both the test subset and the so-called external validation subset informed model selection; section 3.2.1 explicitly selects convolution kernel numbers using validation accuracy. All evaluated neural-network analyses use spectral inputs."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03976\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 9 February 2024, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 09 February 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The accuracy was used to evaluate the performance of the model.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Nutrition, with named reviewers and journal publication details.\",\n      \"quote\": \"Front. Nutr. 11:1325934. doi: 10.3389/fnut.2024.1325934\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own CNN and comparator models using experimentally prepared mutton samples.\",\n      \"quote\": \"the 1D-CNN network structures suitable for the discrimination of pathogenic bacteria contamination status and species were established in this study\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Numerical accuracies are reported on separate test and validation subsets, not only the parameter-fitting training set. The validation subset was explicitly used for architecture selection.\",\n      \"quote\": \"Tanh 100.00% 92.86% 97.62%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated analyses classify contamination by, and distinguish species of, E. coli, S. aureus and S. typhimurium.\",\n      \"quote\": \"the contamination status and species of Escherichia coli (EC), Staphylococcus aureus (SA) and Salmonella typhimurium (ST) contaminated on mutton\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"Models receive average ROI spectra extracted from hyperspectral images of mutton, not images depicting bacteria or their growth. Image-derived one-dimensional spectra are explicitly excluded.\",\n      \"quote\": \"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"A neural network is confirmed, but it processes a one-dimensional spectral vector rather than an image; no evaluated neural network processes images.\",\n      \"quote\": \"The spectrum of each sample contained 223 wavelengths, which were converted into a 1× 223 vector.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial contamination classification and species identification are quantitatively evaluated against labels from the controlled inoculations with known strains. These are bacterial analysis tasks despite the ineligible spectral input.\",\n      \"quote\": \"For the full-band model, the accuracy of all datasets of 2D-SVM and all 1D-CNN models was 100.00%\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\n  \"quote_page\": 3,\n  \"confidence\": \"high\",\n  \"notes\": \"The authors' 'external validation set' is a random subset of the same experimental dataset, not independently collected external data (section 2.5). Both the test subset and the so-called external validation subset informed model selection; section 3.2.1 explicitly selects convolution kernel numbers using validation accuracy. All evaluated neural-network analyses use spectral inputs.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03976\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 9 February 2024, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 09 February 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The accuracy was used to evaluate the performance of the model.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Nutrition, with named reviewers and journal publication details.\",\n      \"quote\": \"Front. Nutr. 11:1325934. doi: 10.3389/fnut.2024.1325934\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own CNN and comparator models using experimentally prepared mutton samples.\",\n      \"quote\": \"the 1D-CNN network structures suitable for the discrimination of pathogenic bacteria contamination status and species were established in this study\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Numerical accuracies are reported on separate test and validation subsets, not only the parameter-fitting training set. The validation subset was explicitly used for architecture selection.\",\n      \"quote\": \"Tanh 100.00% 92.86% 97.62%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated analyses classify contamination by, and distinguish species of, E. coli, S. aureus and S. typhimurium.\",\n      \"quote\": \"the contamination status and species of Escherichia coli (EC), Staphylococcus aureus (SA) and Salmonella typhimurium (ST) contaminated on mutton\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"Models receive average ROI spectra extracted from hyperspectral images of mutton, not images depicting bacteria or their growth. Image-derived one-dimensional spectra are explicitly excluded.\",\n      \"quote\": \"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"A neural network is confirmed, but it processes a one-dimensional spectral vector rather than an image; no evaluated neural network processes images.\",\n      \"quote\": \"The spectrum of each sample contained 223 wavelengths, which were converted into a 1× 223 vector.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial contamination classification and species identification are quantitatively evaluated against labels from the controlled inoculations with known strains. These are bacterial analysis tasks despite the ineligible spectral input.\",\n      \"quote\": \"For the full-band model, the accuracy of all datasets of 2D-SVM and all 1D-CNN models was 100.00%\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\n  \"quote_page\": 3,\n  \"confidence\": \"high\",\n  \"notes\": \"The authors' 'external validation set' is a random subset of the same experimental dataset, not independently collected external data (section 2.5). Both the test subset and the so-called external validation subset informed model selection; section 3.2.1 explicitly selects convolution kernel numbers using validation accuracy. All evaluated neural-network analyses use spectral inputs.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 19270,
+   "output_tokens": 970,
+   "stop_reason": "end_turn",
+   "latency_s": 8.807,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:21.157+00:00",
+   "finished_at": "2026-12-09T23:08:29.965+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a1774b50b2887235",
+   "request_file": "requests/B/R03976.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:29+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,115 @@
+{
+ "paper_id": "R04217",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "7cb17b87c2463f9f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04217",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published in Communications Biology in 2023, after 1 January 2015.",
+    "quote": "COMMUNICATIONS BIOLOGY | (2023) 6:1164 | https://doi.org/10.1038/s42003-023-05524-4",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Deep learning and single-cell phenotyping for rapid antimicrobial susceptibility detection in Escherichia coli",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a peer-reviewed original research article in Communications Biology, with received and accepted dates and peer review information.",
+    "quote": "Peer review information Communications Biology thanks Yang Zhang and the other, anonymous, reviewer(s) for their contribution to the peer review of this work.",
+    "page": 12
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study that develops and evaluates Mask R-CNN segmentation and DenseNet121 classification models on newly acquired micrographs.",
+    "quote": "To classify the phenotypes, we designed a 2-stage deep-learning pipeline (Fig. 2F).",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation (mAP, recall) and classification (accuracy) were evaluated on a separate holdout experiment not used for training.",
+    "quote": "We achieved a mean Average Precision (mAP) of 70 % at the standard IoU threshold of 0.5",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are E. coli cells: segmented cells and classified cellular phenotypes.",
+    "quote": "Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is real widefield fluorescence micrographs in which individual stained bacterial cells are visible.",
+    "quote": "A Mask R-CNN segmenter segments single-instance binary masks from the Nile Red channel.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the images: Mask R-CNN on a ResNet50 backbone, and DenseNet121.",
+    "quote": "a Mask R-CNN model was built on a ResNet50 backbone, and trained for a 2-class segmentation task (cell/background)",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Instance segmentation of bacterial cells was scored against manually curated ground truth. Susceptible/resistant phenotype classification (an AST-type task) was also evaluated on holdout data.",
+    "quote": "we achieved an excellent (>84%) single- cell classification accuracy in the holdout experiments across all antibiotic conditions",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "We evaluated the performance of our segmentation on a dataset consisting of all the micrographs across all treatments in a “holdout” experiment – from which no cells or micrographs were used either in training or hyperparameter optimisation.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The paper says the holdout data were not used for hyperparameter optimisation. However, the Methods say the best pipeline was chosen by evaluating classification accuracy on the holdout test set, so the 'holdout' partly acted as a selection set. The flag was added for this reason; a person may judge whether it applies. Classification labels are defined by treatment condition (treated = susceptible, untreated = resistant) on the lab strain. The clinical-isolate analysis compares proportions and dose-response inflection points with E-test MICs. Segmentation against manual annotation clearly meets E5-E8 on its own. Full numerical classification results are in the supplementary tables (S2, S3)."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04217\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in Communications Biology in 2023, after 1 January 2015.\",\"quote\":\"COMMUNICATIONS BIOLOGY | (2023) 6:1164 | https://doi.org/10.1038/s42003-023-05524-4\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Deep learning and single-cell phenotyping for rapid antimicrobial susceptibility detection in Escherichia coli\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a peer-reviewed original research article in Communications Biology, with received and accepted dates and peer review information.\",\"quote\":\"Peer review information Communications Biology thanks Yang Zhang and the other, anonymous, reviewer(s) for their contribution to the peer review of this work.\",\"page\":12},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops and evaluates Mask R-CNN segmentation and DenseNet121 classification models on newly acquired micrographs.\",\"quote\":\"To classify the phenotypes, we designed a 2-stage deep-learning pipeline (Fig. 2F).\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation (mAP, recall) and classification (accuracy) were evaluated on a separate holdout experiment not used for training.\",\"quote\":\"We achieved a mean Average Precision (mAP) of 70 % at the standard IoU threshold of 0.5\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are E. coli cells: segmented cells and classified cellular phenotypes.\",\"quote\":\"Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells\",\"page\":4},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real widefield fluorescence micrographs in which individual stained bacterial cells are visible.\",\"quote\":\"A Mask R-CNN segmenter segments single-instance binary masks from the Nile Red channel.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: Mask R-CNN on a ResNet50 backbone, and DenseNet121.\",\"quote\":\"a Mask R-CNN model was built on a ResNet50 backbone, and trained for a 2-class segmentation task (cell/background)\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Instance segmentation of bacterial cells was scored against manually curated ground truth. Susceptible/resistant phenotype classification (an AST-type task) was also evaluated on holdout data.\",\"quote\":\"we achieved an excellent (>84%) single- cell classification accuracy in the holdout experiments across all antibiotic conditions\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We evaluated the performance of our segmentation on a dataset consisting of all the micrographs across all treatments in a “holdout” experiment – from which no cells or micrographs were used either in training or hyperparameter optimisation.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The paper says the holdout data were not used for hyperparameter optimisation. However, the Methods say the best pipeline was chosen by evaluating classification accuracy on the holdout test set, so the 'holdout' partly acted as a selection set. The flag was added for this reason; a person may judge whether it applies. Classification labels are defined by treatment condition (treated = susceptible, untreated = resistant) on the lab strain. The clinical-isolate analysis compares proportions and dose-response inflection points with E-test MICs. Segmentation against manual annotation clearly meets E5-E8 on its own. Full numerical classification results are in the supplementary tables (S2, S3).\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04217\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in Communications Biology in 2023, after 1 January 2015.\",\"quote\":\"COMMUNICATIONS BIOLOGY | (2023) 6:1164 | https://doi.org/10.1038/s42003-023-05524-4\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Deep learning and single-cell phenotyping for rapid antimicrobial susceptibility detection in Escherichia coli\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a peer-reviewed original research article in Communications Biology, with received and accepted dates and peer review information.\",\"quote\":\"Peer review information Communications Biology thanks Yang Zhang and the other, anonymous, reviewer(s) for their contribution to the peer review of this work.\",\"page\":12},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops and evaluates Mask R-CNN segmentation and DenseNet121 classification models on newly acquired micrographs.\",\"quote\":\"To classify the phenotypes, we designed a 2-stage deep-learning pipeline (Fig. 2F).\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation (mAP, recall) and classification (accuracy) were evaluated on a separate holdout experiment not used for training.\",\"quote\":\"We achieved a mean Average Precision (mAP) of 70 % at the standard IoU threshold of 0.5\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are E. coli cells: segmented cells and classified cellular phenotypes.\",\"quote\":\"Evaluating a total of 155 micrographs containing 13,247 ground-truth, manually curated cells, we detected a total of 12,147 cells\",\"page\":4},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real widefield fluorescence micrographs in which individual stained bacterial cells are visible.\",\"quote\":\"A Mask R-CNN segmenter segments single-instance binary masks from the Nile Red channel.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: Mask R-CNN on a ResNet50 backbone, and DenseNet121.\",\"quote\":\"a Mask R-CNN model was built on a ResNet50 backbone, and trained for a 2-class segmentation task (cell/background)\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"Instance segmentation of bacterial cells was scored against manually curated ground truth. Susceptible/resistant phenotype classification (an AST-type task) was also evaluated on holdout data.\",\"quote\":\"we achieved an excellent (>84%) single- cell classification accuracy in the holdout experiments across all antibiotic conditions\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We evaluated the performance of our segmentation on a dataset consisting of all the micrographs across all treatments in a “holdout” experiment – from which no cells or micrographs were used either in training or hyperparameter optimisation.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The paper says the holdout data were not used for hyperparameter optimisation. However, the Methods say the best pipeline was chosen by evaluating classification accuracy on the holdout test set, so the 'holdout' partly acted as a selection set. The flag was added for this reason; a person may judge whether it applies. Classification labels are defined by treatment condition (treated = susceptible, untreated = resistant) on the lab strain. The clinical-isolate analysis compares proportions and dose-response inflection points with E-test MICs. Segmentation against manual annotation clearly meets E5-E8 on its own. Full numerical classification results are in the supplementary tables (S2, S3).\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 34817,
+   "output_tokens": 2134,
+   "stop_reason": "end_turn",
+   "latency_s": 19.065,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:43.492+00:00",
+   "finished_at": "2026-12-09T23:10:02.557+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7cb17b87c2463f9f",
+   "request_file": "requests/A/R04217.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:02+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

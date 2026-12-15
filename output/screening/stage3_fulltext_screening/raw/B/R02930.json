@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02930",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "a3931955eab7e666",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02930",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 26 May 2025, within the eligible publication period.",
+    "quote": "Available online 26 May 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "To develop and evaluate the TMAS framework, the publicly available dataset provided by the CRyPTIC Consortium was utilised",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Computational and Structural Biotechnology Journal.",
+    "quote": "Computational and Structural Biotechnology Journal 27 (2025) 2208–2218",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors trained and evaluated four deep learning models and developed the TMAS growth-detection and MIC-determination framework.",
+    "quote": "Four advanced Deep Learning models (Faster R-CNN, Mask R-CNN, Inception-ResNet, and YOLOv8) were trained and evaluated",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "MIC prediction was quantitatively evaluated on a held-out set of 803 images, achieving 98.8% essential agreement. Growth-detection performance was also reported on validation subsets used for model selection.",
+    "quote": "Test Set: This comprehensive test set, consisting of 803 images (10,454 MIC readings), was used for evaluating TMAS’s performance in predicting MICs.",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is Mycobacterium tuberculosis growth in microdilution plates.",
+    "quote": "automatically detect M. tuberculosis growth on 96-well plates, is developed and evaluated.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real plate images are supplied to the network after preprocessing and resizing. Visible bacterial growth regions are localized with bounding boxes, rather than inferred solely from diffuse turbidity or extracted numerical features.",
+    "quote": "The images are then resized to 512 × 512 pixels and padded to fit the detection model’s input.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the images; YOLOv8 was selected and integrated into the evaluated TMAS framework.",
+    "quote": "YOLOv8 was selected as the optimal model for growth detection and subsequently integrated into TMAS",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The study evaluates bacterial growth detection and AST through MIC determination, comparing predicted MICs with CRyPTIC consensus values and laboratory-scientist readings.",
+    "quote": "For each drug in a test image, TMAS’s predicted MIC was compared to the ground truth MIC for the same drug.",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "TMAS achieved an essential agreement of 98.8% (10,096 out of 10,215 cases) with the ground truth.",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "Growth-detection metrics are means across five reshuffled training/validation runs; MIC results use a separate held-out test set. The curated edge-case set also comes from the remaining CRyPTIC images, not an independently collected external dataset. The reported Table 2 agreement numerator (9,881) does not match its component counts (8,738 + 670 + 838); this discrepancy does not affect eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02930\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 26 May 2025, within the eligible publication period.\",\n      \"quote\": \"Available online 26 May 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To develop and evaluate the TMAS framework, the publicly available dataset provided by the CRyPTIC Consortium was utilised\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Computational and Structural Biotechnology Journal.\",\n      \"quote\": \"Computational and Structural Biotechnology Journal 27 (2025) 2208–2218\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated four deep learning models and developed the TMAS growth-detection and MIC-determination framework.\",\n      \"quote\": \"Four advanced Deep Learning models (Faster R-CNN, Mask R-CNN, Inception-ResNet, and YOLOv8) were trained and evaluated\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"MIC prediction was quantitatively evaluated on a held-out set of 803 images, achieving 98.8% essential agreement. Growth-detection performance was also reported on validation subsets used for model selection.\",\n      \"quote\": \"Test Set: This comprehensive test set, consisting of 803 images (10,454 MIC readings), was used for evaluating TMAS’s performance in predicting MICs.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is Mycobacterium tuberculosis growth in microdilution plates.\",\n      \"quote\": \"automatically detect M. tuberculosis growth on 96-well plates, is developed and evaluated.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real plate images are supplied to the network after preprocessing and resizing. Visible bacterial growth regions are localized with bounding boxes, rather than inferred solely from diffuse turbidity or extracted numerical features.\",\n      \"quote\": \"The images are then resized to 512 × 512 pixels and padded to fit the detection model’s input.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named neural networks process the images; YOLOv8 was selected and integrated into the evaluated TMAS framework.\",\n      \"quote\": \"YOLOv8 was selected as the optimal model for growth detection and subsequently integrated into TMAS\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study evaluates bacterial growth detection and AST through MIC determination, comparing predicted MICs with CRyPTIC consensus values and laboratory-scientist readings.\",\n      \"quote\": \"For each drug in a test image, TMAS’s predicted MIC was compared to the ground truth MIC for the same drug.\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"TMAS achieved an essential agreement of 98.8% (10,096 out of 10,215 cases) with the ground truth.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"Growth-detection metrics are means across five reshuffled training/validation runs; MIC results use a separate held-out test set. The curated edge-case set also comes from the remaining CRyPTIC images, not an independently collected external dataset. The reported Table 2 agreement numerator (9,881) does not match its component counts (8,738 + 670 + 838); this discrepancy does not affect eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02930\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 26 May 2025, within the eligible publication period.\",\n      \"quote\": \"Available online 26 May 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"To develop and evaluate the TMAS framework, the publicly available dataset provided by the CRyPTIC Consortium was utilised\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Computational and Structural Biotechnology Journal.\",\n      \"quote\": \"Computational and Structural Biotechnology Journal 27 (2025) 2208–2218\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated four deep learning models and developed the TMAS growth-detection and MIC-determination framework.\",\n      \"quote\": \"Four advanced Deep Learning models (Faster R-CNN, Mask R-CNN, Inception-ResNet, and YOLOv8) were trained and evaluated\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"MIC prediction was quantitatively evaluated on a held-out set of 803 images, achieving 98.8% essential agreement. Growth-detection performance was also reported on validation subsets used for model selection.\",\n      \"quote\": \"Test Set: This comprehensive test set, consisting of 803 images (10,454 MIC readings), was used for evaluating TMAS’s performance in predicting MICs.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is Mycobacterium tuberculosis growth in microdilution plates.\",\n      \"quote\": \"automatically detect M. tuberculosis growth on 96-well plates, is developed and evaluated.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real plate images are supplied to the network after preprocessing and resizing. Visible bacterial growth regions are localized with bounding boxes, rather than inferred solely from diffuse turbidity or extracted numerical features.\",\n      \"quote\": \"The images are then resized to 512 × 512 pixels and padded to fit the detection model’s input.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named neural networks process the images; YOLOv8 was selected and integrated into the evaluated TMAS framework.\",\n      \"quote\": \"YOLOv8 was selected as the optimal model for growth detection and subsequently integrated into TMAS\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study evaluates bacterial growth detection and AST through MIC determination, comparing predicted MICs with CRyPTIC consensus values and laboratory-scientist readings.\",\n      \"quote\": \"For each drug in a test image, TMAS’s predicted MIC was compared to the ground truth MIC for the same drug.\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"TMAS achieved an essential agreement of 98.8% (10,096 out of 10,215 cases) with the ground truth.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"Growth-detection metrics are means across five reshuffled training/validation runs; MIC results use a separate held-out test set. The curated edge-case set also comes from the remaining CRyPTIC images, not an independently collected external dataset. The reported Table 2 agreement numerator (9,881) does not match its component counts (8,738 + 670 + 838); this discrepancy does not affect eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 19537,
+   "output_tokens": 994,
+   "stop_reason": "end_turn",
+   "latency_s": 9.614,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:34.990+00:00",
+   "finished_at": "2026-12-09T23:07:44.604+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a3931955eab7e666",
+   "request_file": "requests/B/R02930.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:44+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

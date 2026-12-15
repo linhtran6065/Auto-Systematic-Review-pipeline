@@ -1,0 +1,58 @@
+{
+ "paper_id": "R04959",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "9c9d0c4667bc776c",
+ "answer": {
+  "records": [
+   {
+    "from": "p8",
+    "quote": "in the object detection of Euglena category, the predictive sample has only two, and the AP value is 100% in the FASTER RCNN",
+    "repeats": "",
+    "evaluation": "EMDS-7 test set",
+    "model": "Faster RCNN",
+    "metric": "AP (IoU 0.3)",
+    "scope": "per_class",
+    "subgroup": "Euglena",
+    "value": 100,
+    "value_scale": "percent",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": "no",
+    "value_kind": "non_bacterial_class",
+    "unclear": [],
+    "notes": "Euglena is a protist, not a bacterium. The paper does not map the figure's class codes (G001-G041) to class names, so it cannot be checked whether Figure 3 shows this value. The text says Euglena has only two test samples, but Table 2 gives Euglena 16 ground-truth objects."
+   },
+   {
+    "from": "p8",
+    "quote": "the AP value is 100% in the FASTER RCNN, but in the RetinaNet is 0%",
+    "repeats": "",
+    "evaluation": "EMDS-7 test set",
+    "model": "RetinaNet",
+    "metric": "AP (IoU 0.3)",
+    "scope": "per_class",
+    "subgroup": "Euglena",
+    "value": 0,
+    "value_scale": "percent",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": "no",
+    "value_kind": "non_bacterial_class",
+    "unclear": [],
+    "notes": "Euglena is a protist, not a bacterium. The class-code mapping of Figure 3 is not given."
+   }
+  ],
+  "missing": "The other AP results in the running text are not listed because they repeat Figure 3. The mAP values on p6 repeat its panel titles: Faster RCNN 76.05% (F3 v173), YOLOv3 58.61% (F3 v1), YOLOv4 40.30% (F3 v44) and SSD 57.83% (F3 v87); p9 repeats 76.05% again. Conflict: the text gives RetinaNet an mAP of 57.96%, but the remaining Figure 3 panel (bottom-left, presumably RetinaNet) prints mAP = 55.77% (F3 v130). Under rule 5 the figure value is kept and the text value is not listed. In any case the whole-set mAP averages over 42 classes, most of them algae, protists or rotifers rather than bacteria, so it is non_bacterial_class. The per-class AP values of the cyanobacterial classes cannot be tied to class names, because the G-codes of Figure 3 are not mapped to the class names in the paper."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 26206,
+   "output_tokens": 1882,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 17.1
+}

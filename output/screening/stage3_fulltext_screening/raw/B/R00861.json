@@ -1,0 +1,113 @@
+{
+ "paper_id": "R00861",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "705cc155da74f20e",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00861",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The journal article is dated 2026, within the eligible publication period.",
+    "quote": "Journal of Biophotonics, 2026; 19:e70318",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text, including methods and results, is in English.",
+    "quote": "HSI acquisition was performed in a dark room.",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Journal of Biophotonics, with a journal citation and DOI.",
+    "quote": "Journal of Biophotonics RESEARCH ARTICLE",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors construct a bacterial image dataset and develop and evaluate their own SSIS-Net classification model.",
+    "quote": "In this study, a spatial-spectral interactive selection network (SSIS-Net) is developed for hyperspectral bacterial classification.",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The dataset has a separate random test partition. Test classification performance is reported over five runs, including overall accuracy of 97.40% ± 0.11%.",
+    "quote": "The dataset was then partitioned randomly, with 20% allocated for training, 10% for validation, and 70% for testing.",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated classes cover seven bacterial species cultured from supplied strains, including E. coli and S. aureus.",
+    "quote": "classifying seven bacterial species (SE, EC, SS, KP, SA, PA, and PV), nine sets of confusion matrices were constructed.",
+    "page": 12
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real, visibly dense bacterial colonies are imaged on agar plates. The model receives spatial hyperspectral image patches, not ROI mean spectra; PCA reduces spectral channels while retaining spatial input.",
+    "quote": "After dense and uniformly visible bacterial colonies had formed on the culture plates, HSI acquisition under halogen illumination was initiated.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "SSIS-Net is a trained dual-branch neural network processing image patches, with convolutional layers and spectral feature-learning modules explicitly described.",
+    "quote": "The branch primarily consists of a channel- to- space interaction module, two layers of depth- wise separable convolution, and cross- level feature fusion modules.",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial classification is evaluated against dataset labels derived from the cultured strains. Results include joint species/concentration classes and species-level correct classifications and errors.",
+    "quote": "The correct classification numbers for SE (3257), SS (2214), KP (2111), PA (1956), and PV (1911)",
+    "page": 12
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The proposed SSIS- Net achieves the best overall performance, with OA of 97.40% ± 0.11%, AA of 97.37% ± 0.13%, and Kappa of 97.31% ± 0.11%.",
+  "quote_page": 10,
+  "confidence": "high",
+  "notes": "Evaluation uses an internal random patch split, not external validation; independence between source plates across partitions is not established. Concentration labels describe inoculum dilutions before subsequent colony growth, so the reported classification accuracy should not be interpreted as independently validated quantification of bacterial burden at imaging. Eligibility is established by the evaluated bacterial identification task."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00861\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal article is dated 2026, within the eligible publication period.\",\n      \"quote\": \"Journal of Biophotonics, 2026; 19:e70318\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"HSI acquisition was performed in a dark room.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Journal of Biophotonics, with a journal citation and DOI.\",\n      \"quote\": \"Journal of Biophotonics RESEARCH ARTICLE\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors construct a bacterial image dataset and develop and evaluate their own SSIS-Net classification model.\",\n      \"quote\": \"In this study, a spatial-spectral interactive selection network (SSIS-Net) is developed for hyperspectral bacterial classification.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The dataset has a separate random test partition. Test classification performance is reported over five runs, including overall accuracy of 97.40% ± 0.11%.\",\n      \"quote\": \"The dataset was then partitioned randomly, with 20% allocated for training, 10% for validation, and 70% for testing.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated classes cover seven bacterial species cultured from supplied strains, including E. coli and S. aureus.\",\n      \"quote\": \"classifying seven bacterial species (SE, EC, SS, KP, SA, PA, and PV), nine sets of confusion matrices were constructed.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real, visibly dense bacterial colonies are imaged on agar plates. The model receives spatial hyperspectral image patches, not ROI mean spectra; PCA reduces spectral channels while retaining spatial input.\",\n      \"quote\": \"After dense and uniformly visible bacterial colonies had formed on the culture plates, HSI acquisition under halogen illumination was initiated.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"SSIS-Net is a trained dual-branch neural network processing image patches, with convolutional layers and spectral feature-learning modules explicitly described.\",\n      \"quote\": \"The branch primarily consists of a channel- to- space interaction module, two layers of depth- wise separable convolution, and cross- level feature fusion modules.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial classification is evaluated against dataset labels derived from the cultured strains. Results include joint species/concentration classes and species-level correct classifications and errors.\",\n      \"quote\": \"The correct classification numbers for SE (3257), SS (2214), KP (2111), PA (1956), and PV (1911)\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The proposed SSIS- Net achieves the best overall performance, with OA of 97.40% ± 0.11%, AA of 97.37% ± 0.13%, and Kappa of 97.31% ± 0.11%.\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation uses an internal random patch split, not external validation; independence between source plates across partitions is not established. Concentration labels describe inoculum dilutions before subsequent colony growth, so the reported classification accuracy should not be interpreted as independently validated quantification of bacterial burden at imaging. Eligibility is established by the evaluated bacterial identification task.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00861\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The journal article is dated 2026, within the eligible publication period.\",\n      \"quote\": \"Journal of Biophotonics, 2026; 19:e70318\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text, including methods and results, is in English.\",\n      \"quote\": \"HSI acquisition was performed in a dark room.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Journal of Biophotonics, with a journal citation and DOI.\",\n      \"quote\": \"Journal of Biophotonics RESEARCH ARTICLE\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors construct a bacterial image dataset and develop and evaluate their own SSIS-Net classification model.\",\n      \"quote\": \"In this study, a spatial-spectral interactive selection network (SSIS-Net) is developed for hyperspectral bacterial classification.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The dataset has a separate random test partition. Test classification performance is reported over five runs, including overall accuracy of 97.40% ± 0.11%.\",\n      \"quote\": \"The dataset was then partitioned randomly, with 20% allocated for training, 10% for validation, and 70% for testing.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated classes cover seven bacterial species cultured from supplied strains, including E. coli and S. aureus.\",\n      \"quote\": \"classifying seven bacterial species (SE, EC, SS, KP, SA, PA, and PV), nine sets of confusion matrices were constructed.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real, visibly dense bacterial colonies are imaged on agar plates. The model receives spatial hyperspectral image patches, not ROI mean spectra; PCA reduces spectral channels while retaining spatial input.\",\n      \"quote\": \"After dense and uniformly visible bacterial colonies had formed on the culture plates, HSI acquisition under halogen illumination was initiated.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"SSIS-Net is a trained dual-branch neural network processing image patches, with convolutional layers and spectral feature-learning modules explicitly described.\",\n      \"quote\": \"The branch primarily consists of a channel- to- space interaction module, two layers of depth- wise separable convolution, and cross- level feature fusion modules.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial classification is evaluated against dataset labels derived from the cultured strains. Results include joint species/concentration classes and species-level correct classifications and errors.\",\n      \"quote\": \"The correct classification numbers for SE (3257), SS (2214), KP (2111), PA (1956), and PV (1911)\",\n      \"page\": 12\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The proposed SSIS- Net achieves the best overall performance, with OA of 97.40% ± 0.11%, AA of 97.37% ± 0.13%, and Kappa of 97.31% ± 0.11%.\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"Evaluation uses an internal random patch split, not external validation; independence between source plates across partitions is not established. Concentration labels describe inoculum dilutions before subsequent colony growth, so the reported classification accuracy should not be interpreted as independently validated quantification of bacterial burden at imaging. Eligibility is established by the evaluated bacterial identification task.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 19761,
+   "output_tokens": 1131,
+   "stop_reason": "end_turn",
+   "latency_s": 13.71,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:41.457+00:00",
+   "finished_at": "2026-12-09T23:05:55.167+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "705cc155da74f20e",
+   "request_file": "requests/B/R00861.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:55+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

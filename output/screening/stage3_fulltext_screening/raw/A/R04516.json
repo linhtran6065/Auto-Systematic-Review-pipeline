@@ -1,0 +1,113 @@
+{
+ "paper_id": "R04516",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "ec52eefd962e6b36",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04516",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 17 August 2023, which is within the 2015 to search-date window.",
+    "quote": "Available online 17 August 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Automated bacteria genera classification using histogram-oriented optimized capsule network",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a full-length research article in Engineering Science and Technology, an International Journal (Elsevier).",
+    "quote": "Engineering Science and Technology, an International Journal 46 (2023) 101500",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own histogram-based capsule network on the DIBaS dataset.",
+    "quote": "This paper presents an efficient capsule network that encodes information from orientation as an alternative to these machine learning models.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance was measured on a random 30% held-out test split, reporting accuracy, precision, recall and F-measure.",
+    "quote": "The performance of the trained system is evaluated using 30% test data in terms of accuracy, precision, recall and f- measure.",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are 33 bacterial species from the DIBaS dataset.",
+    "quote": "33 categories of bacteria species are classified using the proposed method.",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The network is fed 784 colour-histogram values computed by classical image processing from nine image patches, reshaped into a 28x28 array, not the image pixels themselves. The comparator CNN also uses these histogram features. Numbers measured from the image do not count as image input.",
+    "quote": "Nine patches are obtained, and their 196 bins are concatenated to create the feature vector. Finally, this feature vector is resized to an image, and a 2D capsule network is used.",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A capsule network (a convolutional neural network with capsule layers, architecture given in Table 3) processes the input.",
+    "quote": "The structure of the capsule network used for the proposed experiment is presented in Table 3.",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classification of bacterial species, evaluated against the dataset labels.",
+    "quote": "capsule network-based bacteria classification using histogram-based features is employed to classify bacteria species into 33 classes",
+    "page": 9
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Nine patches are obtained, and their 196 bins are concatenated to create the feature vector. Finally, this feature vector is resized to an image, and a 2D capsule network is used.",
+  "quote_page": 6,
+  "confidence": "medium",
+  "notes": "Borderline E6 case. The DIBaS images show bacteria, but the model input is a vector of colour-histogram features (classical feature extraction) reshaped to 28x28 (Table 3 input shape 28,28,1), not the image pixels. All comparator classifiers, including the 'Deep Learning CNN', also use the histogram features. Table 6 compares the model with image-based CNNs from the literature, but those are not the authors' own evaluated analyses. A PR curve is described as being for 'validation datasets', but the tabulated results are stated as on the 30% test split."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04516\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 17 August 2023, which is within the 2015 to search-date window.\",\"quote\":\"Available online 17 August 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Automated bacteria genera classification using histogram-oriented optimized capsule network\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a full-length research article in Engineering Science and Technology, an International Journal (Elsevier).\",\"quote\":\"Engineering Science and Technology, an International Journal 46 (2023) 101500\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own histogram-based capsule network on the DIBaS dataset.\",\"quote\":\"This paper presents an efficient capsule network that encodes information from orientation as an alternative to these machine learning models.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance was measured on a random 30% held-out test split, reporting accuracy, precision, recall and F-measure.\",\"quote\":\"The performance of the trained system is evaluated using 30% test data in terms of accuracy, precision, recall and f- measure.\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are 33 bacterial species from the DIBaS dataset.\",\"quote\":\"33 categories of bacteria species are classified using the proposed method.\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The network is fed 784 colour-histogram values computed by classical image processing from nine image patches, reshaped into a 28x28 array, not the image pixels themselves. The comparator CNN also uses these histogram features. Numbers measured from the image do not count as image input.\",\"quote\":\"Nine patches are obtained, and their 196 bins are concatenated to create the feature vector. Finally, this feature vector is resized to an image, and a 2D capsule network is used.\",\"page\":6},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A capsule network (a convolutional neural network with capsule layers, architecture given in Table 3) processes the input.\",\"quote\":\"The structure of the capsule network used for the proposed experiment is presented in Table 3.\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classification of bacterial species, evaluated against the dataset labels.\",\"quote\":\"capsule network-based bacteria classification using histogram-based features is employed to classify bacteria species into 33 classes\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Nine patches are obtained, and their 196 bins are concatenated to create the feature vector. Finally, this feature vector is resized to an image, and a 2D capsule network is used.\",\"quote_page\":6,\"confidence\":\"medium\",\"notes\":\"Borderline E6 case. The DIBaS images show bacteria, but the model input is a vector of colour-histogram features (classical feature extraction) reshaped to 28x28 (Table 3 input shape 28,28,1), not the image pixels. All comparator classifiers, including the 'Deep Learning CNN', also use the histogram features. Table 6 compares the model with image-based CNNs from the literature, but those are not the authors' own evaluated analyses. A PR curve is described as being for 'validation datasets', but the tabulated results are stated as on the 30% test split.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04516\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 17 August 2023, which is within the 2015 to search-date window.\",\"quote\":\"Available online 17 August 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Automated bacteria genera classification using histogram-oriented optimized capsule network\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a full-length research article in Engineering Science and Technology, an International Journal (Elsevier).\",\"quote\":\"Engineering Science and Technology, an International Journal 46 (2023) 101500\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own histogram-based capsule network on the DIBaS dataset.\",\"quote\":\"This paper presents an efficient capsule network that encodes information from orientation as an alternative to these machine learning models.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance was measured on a random 30% held-out test split, reporting accuracy, precision, recall and F-measure.\",\"quote\":\"The performance of the trained system is evaluated using 30% test data in terms of accuracy, precision, recall and f- measure.\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are 33 bacterial species from the DIBaS dataset.\",\"quote\":\"33 categories of bacteria species are classified using the proposed method.\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The network is fed 784 colour-histogram values computed by classical image processing from nine image patches, reshaped into a 28x28 array, not the image pixels themselves. The comparator CNN also uses these histogram features. Numbers measured from the image do not count as image input.\",\"quote\":\"Nine patches are obtained, and their 196 bins are concatenated to create the feature vector. Finally, this feature vector is resized to an image, and a 2D capsule network is used.\",\"page\":6},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A capsule network (a convolutional neural network with capsule layers, architecture given in Table 3) processes the input.\",\"quote\":\"The structure of the capsule network used for the proposed experiment is presented in Table 3.\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classification of bacterial species, evaluated against the dataset labels.\",\"quote\":\"capsule network-based bacteria classification using histogram-based features is employed to classify bacteria species into 33 classes\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Nine patches are obtained, and their 196 bins are concatenated to create the feature vector. Finally, this feature vector is resized to an image, and a 2D capsule network is used.\",\"quote_page\":6,\"confidence\":\"medium\",\"notes\":\"Borderline E6 case. The DIBaS images show bacteria, but the model input is a vector of colour-histogram features (classical feature extraction) reshaped to 28x28 (Table 3 input shape 28,28,1), not the image pixels. All comparator classifiers, including the 'Deep Learning CNN', also use the histogram features. Table 6 compares the model with image-based CNNs from the literature, but those are not the authors' own evaluated analyses. A PR curve is described as being for 'validation datasets', but the tabulated results are stated as on the 30% test split.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 30823,
+   "output_tokens": 1519,
+   "stop_reason": "end_turn",
+   "latency_s": 14.094,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:57.256+00:00",
+   "finished_at": "2026-12-09T23:10:11.350+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "ec52eefd962e6b36",
+   "request_file": "requests/A/R04516.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:11+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

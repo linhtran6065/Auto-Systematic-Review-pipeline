@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01157",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "3d865805c93371a4",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01157",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is June 2, 2026, within the eligible period.",
+    "quote": "Published: June 2, 2026",
+    "page": 14
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "An important quantity to characterize the motion of a particle is the MSD.",
+    "page": 13
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a published research article in Cell Reports Physical Science.",
+    "quote": "Grant et al., 2026, Cell Reports Physical Science 7, 103338",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and apply a neural-network tracking pipeline to their own bacterial experiments and previously collected videos.",
+    "quote": "Here, we use deep learning of neural networks to develop a tracking method that can track individual bacteria",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "no",
+    "reason": "The reported quantitative analyses describe trajectories, fit physical models, and compare algorithm outputs, rather than score predictions against ground truth on non-training data. The approximately 0.1 μm difference from Trackpy measures agreement between two trackers, neither established as a reference standard.",
+    "quote": "Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.",
+    "page": 10
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The analysed targets include E. coli and B. subtilis bacteria, with quantitative trajectory results reported.",
+    "quote": "the E. coli strain examined here exhibited a wide range of average speeds between 0.78 and 30.56 μm s^{−1}",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The pipeline processes real microscopy video frames containing visible bacteria, rather than extracted non-image measurements alone.",
+    "quote": "After training LodeSTAR, we applied the network to detect and compute the positions of multiple bacteria in every frame of our videos.",
+    "page": 13
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "LodeSTAR processes bacterial images through convolutional layers; its detections are subsequently linked with the MAGIK graph neural network.",
+    "quote": "Each training image is processed through several convolutional layers to extract predicted positions of the particle.",
+    "page": 13
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "Bacterial detection and tracking are performed, but their accuracy is not quantitatively evaluated against a reference. Detection-density trends, trajectory lengths, physical-model fits and agreement with another tracker do not establish reference-scored bacterial analysis performance.",
+    "quote": "To compare the quality of the trajectories between the two techniques, the number of trajectories and average trajectory length were determined",
+    "page": 10
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E4b",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.",
+  "quote_page": 10,
+  "confidence": "medium",
+  "notes": "The principal borderline result is the approximately 0.1 μm positional difference between overlapping MAGIK and Trackpy trajectories (page 11); this is algorithm agreement, not error against established ground truth. Likewise, comparison with previously published PIV dynamics is not a matched reference evaluation: page 7 states that the particular video analysed was not included in the original paper's analysis. Reported R² values concern physical-model fits or detection-density relationships, not tracking accuracy."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01157\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is June 2, 2026, within the eligible period.\",\n      \"quote\": \"Published: June 2, 2026\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"An important quantity to characterize the motion of a particle is the MSD.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is a published research article in Cell Reports Physical Science.\",\n      \"quote\": \"Grant et al., 2026, Cell Reports Physical Science 7, 103338\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and apply a neural-network tracking pipeline to their own bacterial experiments and previously collected videos.\",\n      \"quote\": \"Here, we use deep learning of neural networks to develop a tracking method that can track individual bacteria\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The reported quantitative analyses describe trajectories, fit physical models, and compare algorithm outputs, rather than score predictions against ground truth on non-training data. The approximately 0.1 μm difference from Trackpy measures agreement between two trackers, neither established as a reference standard.\",\n      \"quote\": \"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The analysed targets include E. coli and B. subtilis bacteria, with quantitative trajectory results reported.\",\n      \"quote\": \"the E. coli strain examined here exhibited a wide range of average speeds between 0.78 and 30.56 μm s^{−1}\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The pipeline processes real microscopy video frames containing visible bacteria, rather than extracted non-image measurements alone.\",\n      \"quote\": \"After training LodeSTAR, we applied the network to detect and compute the positions of multiple bacteria in every frame of our videos.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"LodeSTAR processes bacterial images through convolutional layers; its detections are subsequently linked with the MAGIK graph neural network.\",\n      \"quote\": \"Each training image is processed through several convolutional layers to extract predicted positions of the particle.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"Bacterial detection and tracking are performed, but their accuracy is not quantitatively evaluated against a reference. Detection-density trends, trajectory lengths, physical-model fits and agreement with another tracker do not establish reference-scored bacterial analysis performance.\",\n      \"quote\": \"To compare the quality of the trajectories between the two techniques, the number of trajectories and average trajectory length were determined\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4b\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\n  \"quote_page\": 10,\n  \"confidence\": \"medium\",\n  \"notes\": \"The principal borderline result is the approximately 0.1 μm positional difference between overlapping MAGIK and Trackpy trajectories (page 11); this is algorithm agreement, not error against established ground truth. Likewise, comparison with previously published PIV dynamics is not a matched reference evaluation: page 7 states that the particular video analysed was not included in the original paper's analysis. Reported R² values concern physical-model fits or detection-density relationships, not tracking accuracy.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01157\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is June 2, 2026, within the eligible period.\",\n      \"quote\": \"Published: June 2, 2026\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"An important quantity to characterize the motion of a particle is the MSD.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is a published research article in Cell Reports Physical Science.\",\n      \"quote\": \"Grant et al., 2026, Cell Reports Physical Science 7, 103338\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors develop and apply a neural-network tracking pipeline to their own bacterial experiments and previously collected videos.\",\n      \"quote\": \"Here, we use deep learning of neural networks to develop a tracking method that can track individual bacteria\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The reported quantitative analyses describe trajectories, fit physical models, and compare algorithm outputs, rather than score predictions against ground truth on non-training data. The approximately 0.1 μm difference from Trackpy measures agreement between two trackers, neither established as a reference standard.\",\n      \"quote\": \"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The analysed targets include E. coli and B. subtilis bacteria, with quantitative trajectory results reported.\",\n      \"quote\": \"the E. coli strain examined here exhibited a wide range of average speeds between 0.78 and 30.56 μm s^{−1}\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The pipeline processes real microscopy video frames containing visible bacteria, rather than extracted non-image measurements alone.\",\n      \"quote\": \"After training LodeSTAR, we applied the network to detect and compute the positions of multiple bacteria in every frame of our videos.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"LodeSTAR processes bacterial images through convolutional layers; its detections are subsequently linked with the MAGIK graph neural network.\",\n      \"quote\": \"Each training image is processed through several convolutional layers to extract predicted positions of the particle.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"Bacterial detection and tracking are performed, but their accuracy is not quantitatively evaluated against a reference. Detection-density trends, trajectory lengths, physical-model fits and agreement with another tracker do not establish reference-scored bacterial analysis performance.\",\n      \"quote\": \"To compare the quality of the trajectories between the two techniques, the number of trajectories and average trajectory length were determined\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4b\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Isolating only the true positives from these detections and maintaining the direct correlation between the number of bacteria and the density are challenging without the ground truth.\",\n  \"quote_page\": 10,\n  \"confidence\": \"medium\",\n  \"notes\": \"The principal borderline result is the approximately 0.1 μm positional difference between overlapping MAGIK and Trackpy trajectories (page 11); this is algorithm agreement, not error against established ground truth. Likewise, comparison with previously published PIV dynamics is not a matched reference evaluation: page 7 states that the particular video analysed was not included in the original paper's analysis. Reported R² values concern physical-model fits or detection-density relationships, not tracking accuracy.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 20499,
+   "output_tokens": 1192,
+   "stop_reason": "end_turn",
+   "latency_s": 13.362,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:59.563+00:00",
+   "finished_at": "2026-12-09T23:06:12.925+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "3d865805c93371a4",
+   "request_file": "requests/B/R01157.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:12+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,662 @@
+{
+ "paper_id": "R01071",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "67ce84718c9fd225",
+ "answer": {
+  "paper_id": "R01071",
+  "study": {
+   "first_author": {
+    "value": "Berillo",
+    "status": "reported",
+    "quote": "Dmitriy Berillo, Kainizhamal Iklassova, Rustem Tashibayev *, Gulnar Kim *",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2026,
+    "status": "reported",
+    "quote": "Published: 20 August 2026",
+    "location": "page 1, article information"
+   },
+   "title": {
+    "value": "Development and Evaluation of YOLO26-Refined: A P2-FPN and CBAM-Enhanced Architecture for Detection of Gram-Stained Bacterial Cells in Microscopic Images",
+    "status": "reported",
+    "quote": "Development and Evaluation of YOLO26-Refined: A P2-FPN and CBAM-Enhanced Architecture for Detection of Gram-Stained Bacterial Cells in Microscopic Images",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To detect Gram-stained bacterial cells in 1000x bright-field micrographs and classify them into four Gram type and shape classes with a modified lightweight YOLO26 detector.",
+    "status": "reported",
+    "quote": "This study evaluates seven YOLO-based architectures for four-class detection of Gram-stained bacterial cells (Gram-positive cocci, Gram-negative cocci, Gram-positive rods, Gram-negative rods) in microscopic images at 1000× magnification.",
+    "location": "page 1, Abstract"
+   },
+   "organisms": {
+    "value": "Gram-positive cocci; Gram-negative cocci; Gram-positive rods; Gram-negative rods",
+    "status": "reported",
+    "quote": "The dataset covers four object classes: Gram-positive cocci, Gram-negative cocci, Gram-positive rods, and Gram-negative rods.",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "gram_type",
+     "other"
+    ],
+    "status": "reported",
+    "quote": "four-class detection with simultaneous separation by cell shape (cocci/rods) and staining result (Gram-positive/Gram-negative)",
+    "location": "page 2, Introduction"
+   },
+   "n_bacterial_classes": {
+    "value": 4,
+    "status": "reported",
+    "quote": "The dataset covers four object classes: Gram-positive cocci, Gram-negative cocci, Gram-positive rods, and Gram-negative rods.",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "sample_type": {
+    "value": "clinical bacterial smears (Zenodo); Gram-stained smears of pure cultures grown on nutrient agar",
+    "status": "reported",
+    "quote": "annotated bright-field micrographs of clinical bacterial smears ... From a pure culture grown on nutrient agar for 18–24 h, a thin smear was prepared on a glass slide",
+    "location": "page 6, 3.1 and 3.2"
+   },
+   "specimen_source": {
+    "value": "multiple",
+    "status": "unclear",
+    "quote": "The basis was composed of images from the open Zenodo repository [41], which contains annotated bright-field micrographs of clinical bacterial smears.",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "setting": {
+    "value": "environmental",
+    "status": "unclear",
+    "quote": "The developed detector is intended for the automated microbiological monitoring of water quality in the North Kazakhstan Region",
+    "location": "page 24, Conclusions (6)"
+   },
+   "image_family": {
+    "value": "stained_smear_microscopy",
+    "status": "reported",
+    "quote": "Imaging was performed at 1000× magnification in immersion oil in bright-field mode",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "bright-field light microscopy with oil immersion",
+    "status": "reported",
+    "quote": "Imaging was performed at 1000× magnification in immersion oil in bright-field mode",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "magnification_resolution": {
+    "value": "1000x oil immersion; images resized to 640 x 640 pixels",
+    "status": "reported",
+    "quote": "Imaging was performed at 1000× magnification in immersion oil in bright-field mode; the images were resized to 640 × 640 pixels",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "stain_or_medium": {
+    "value": "Gram stain (crystal violet, Lugol's solution, 95% ethanol, safranin)",
+    "status": "reported",
+    "quote": "The smear was flooded with crystal violet solution for 60 s, rinsed with distilled water, and treated with Lugol's solution for 60 s.",
+    "location": "page 6, 3.2"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "Final detection quality was evaluated on the held-out test set (594 images)",
+    "location": "page 14, 3.5"
+   },
+   "imaging_time_point": {
+    "value": "smears from pure cultures grown 18–24 h on nutrient agar (own laboratory samples)",
+    "status": "reported",
+    "quote": "From a pure culture grown on nutrient agar for 18–24 h, a thin smear was prepared on a glass slide",
+    "location": "page 6, 3.2"
+   },
+   "primary_task": {
+    "value": "detection",
+    "status": "reported",
+    "quote": "four-class detection of Gram-stained bacterial cells",
+    "location": "page 1, Abstract"
+   },
+   "model_family": {
+    "value": "object_detector",
+    "status": "reported",
+    "quote": "YOLO26-Refined achieved the best overall performance, with mAP50 = 0.934, mAP50-95 = 0.616",
+    "location": "page 1, Abstract"
+   },
+   "proposed_model_architecture": {
+    "value": "YOLO26-Refined: YOLO26n backbone with standard SPPF, four-level P2–P5 PAN-FPN, CBAM after P3, shortcut=False in neck C3k2 blocks, end-to-end detection with reg_max=16",
+    "status": "reported",
+    "quote": "extends the feature pyramid to the P2/4 level, applies a CBAM attention module after the P3 stage, disables shortcut connections in neck blocks, and uses reg_max = 16",
+    "location": "page 1, Abstract"
+   },
+   "pretraining": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "datasets": {
+    "value": "Zenodo repository [41]; own data",
+    "status": "reported",
+    "quote": "The basis was composed of images from the open Zenodo repository [41] ... additional microscopic images were obtained from three independent laboratories",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "n_images_total": {
+    "value": 5994,
+    "status": "reported",
+    "quote": "training (69%, 4129 images), validation (21%, 1271 images), and test (10%, 594 images) subsets, for a total of 5994 images",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": "slide",
+    "status": "unclear",
+    "quote": "a thin smear was prepared on a glass slide",
+    "location": "page 6, 3.2"
+   },
+   "data_split_method": {
+    "value": "stratified 69/21/10 split into training (4129), validation (1271) and test (594) images; split level not stated",
+    "status": "reported",
+    "quote": "The dataset was split into training (69%, 4129 images), validation (21%, 1271 images), and test (10%, 594 images) subsets",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "missing_or_excluded_data": {
+    "value": "images with ambiguous or low-quality staining excluded",
+    "status": "reported",
+    "quote": "images with ambiguous or low-quality staining were excluded from the dataset",
+    "location": "page 6, 3.1 Dataset"
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "the rotation range was extended to degrees = 45.0",
+    "location": "page 14, 3.5"
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "YAML configuration files for the proposed and enhanced YOLO model architectures used in this study. https://github.com/Evdimid18901994/Applied-Sciences-Article-YOLO26.git",
+    "location": "page 24, Supplementary Materials"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The data supporting the findings of this study are publicly available through the GitHub repository associated with this work.",
+    "location": "page 24, Data Availability Statement"
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "Gram dataset test set (594 images)",
+    "dataset": "Zenodo repository [41]; own data",
+    "evaluation_set": "held-out test set (10%, 594 images)",
+    "evaluation_design": "held_out_test",
+    "split_level": null,
+    "n_evaluation_units": 594,
+    "evaluation_unit": "image",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "public_benchmark_or_synthetic",
+    "prospective_workflow": "no",
+    "unclear": [
+     "sample_realism"
+    ],
+    "quote": "Final detection quality was evaluated on the held-out test set (594 images), which was not used for model selection or hyperparameter tuning",
+    "location": "page 14, 3.5",
+    "notes": "Stratified split; level (image vs slide/source) not stated. Test set mixes images from the public Zenodo set and own laboratory images (pure cultures and possibly SES samples), so sample_realism is ambiguous. Boxes and classes annotated in Roboflow and reviewed by two microbiology annotators. Table 3 gives slightly different mAP values for the same models (e.g. YOLO26n 0.924 vs 0.923 in Table 2) without naming its evaluation set; treated as the same test set."
+   }
+  ],
+  "models": [
+   {
+    "name": "YOLOv10n",
+    "model": "YOLOv10n",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "Four baseline nano-scale models (YOLOv10n, YOLO11n, YOLO12n, YOLO26n) were trained and compared",
+    "location": "page 1, Abstract",
+    "notes": ""
+   },
+   {
+    "name": "YOLO11n",
+    "model": "YOLO11n",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "Four baseline nano-scale models (YOLOv10n, YOLO11n, YOLO12n, YOLO26n) were trained and compared",
+    "location": "page 1, Abstract",
+    "notes": ""
+   },
+   {
+    "name": "YOLO12n",
+    "model": "YOLO12n",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "Four baseline nano-scale models (YOLOv10n, YOLO11n, YOLO12n, YOLO26n) were trained and compared",
+    "location": "page 1, Abstract",
+    "notes": ""
+   },
+   {
+    "name": "YOLO26n",
+    "model": "YOLO26n",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "YOLO26 (see Figure 6) is the original authors' baseline architecture from which all models developed in this work are derived.",
+    "location": "page 9, 3.3.4",
+    "notes": "Baseline of the ablation (Table 3)."
+   },
+   {
+    "name": "YOLO26-Bacteria",
+    "model": "YOLO26-Bacteria",
+    "model_role": "variant",
+    "setting": "four-level P2–P5 FPN with P2 in Detect, reg_max=1",
+    "unclear": [],
+    "quote": "The YOLO26-Bacteria model (see Figure 7) extends the standard three-level FPN of YOLO26n to a four-level P2–P5 pyramid",
+    "location": "page 11, 3.4.1",
+    "notes": ""
+   },
+   {
+    "name": "YOLO26-Hybrid",
+    "model": "YOLO26-Hybrid",
+    "model_role": "variant",
+    "setting": "P2-FPN used for refinement only (P2 excluded from Detect), shortcut=True top-down blocks, reg_max=1",
+    "unclear": [],
+    "quote": "The Detect detector receives features [P3 refined, P4, P5], excluding P2 from the final detection while retaining P2 refinement in the feature flow.",
+    "location": "page 12, 3.4.2",
+    "notes": "Figures 11–14 and the Conclusions call the second developed model 'YOLO26-P2-CBAM'; its Fig. 13 mAP (0.932) matches YOLO26-Hybrid in Table 2, so treated as the same model, although Table 3 lists no CBAM for Hybrid."
+   },
+   {
+    "name": "YOLO26-Refined",
+    "model": "YOLO26-Refined",
+    "model_role": "proposed",
+    "setting": null,
+    "unclear": [],
+    "quote": "YOLO26-Refined (see Figure 9) is the final and most effective architecture developed in this study.",
+    "location": "page 12, 3.4.3",
+    "notes": "Trained with stronger regularization than other models (weight_decay 0.001, dropout 0.1, rotation 45, scale 0.3)."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "mAP50",
+    "task": "detection",
+    "target": "bounding boxes of bacterial cells (4 classes)",
+    "metric": "average_precision_map",
+    "metric_as_reported": "mAP50 (COCO, IoU 0.5); per-class AP at IoU 0.5 from PR curves",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "using the standard COCO metrics: mAP50, mAP50-95, as well as Precision and Recall for each class",
+    "location": "page 14, 3.5",
+    "notes": ""
+   },
+   {
+    "name": "mAP50-95",
+    "task": "detection",
+    "target": "bounding boxes of bacterial cells (4 classes)",
+    "metric": "average_precision_map",
+    "metric_as_reported": "mAP50-95 (COCO, IoU 0.5:0.95)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "using the standard COCO metrics: mAP50, mAP50-95, as well as Precision and Recall for each class",
+    "location": "page 14, 3.5",
+    "notes": ""
+   },
+   {
+    "name": "precision",
+    "task": "detection",
+    "target": "bounding boxes of bacterial cells (4 classes)",
+    "metric": "precision_ppv",
+    "metric_as_reported": "Precision",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "using the standard COCO metrics: mAP50, mAP50-95, as well as Precision and Recall for each class",
+    "location": "page 14, 3.5",
+    "notes": ""
+   },
+   {
+    "name": "recall",
+    "task": "detection",
+    "target": "bounding boxes of bacterial cells (4 classes)",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Recall",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "using the standard COCO metrics: mAP50, mAP50-95, as well as Precision and Recall for each class",
+    "location": "page 14, 3.5",
+    "notes": ""
+   },
+   {
+    "name": "F1",
+    "task": "detection",
+    "target": "bounding boxes of bacterial cells (4 classes)",
+    "metric": "f1",
+    "metric_as_reported": "F1, harmonic mean of Precision and Recall",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "The F1 score, computed as the harmonic mean of Precision and Recall, further confirms the balanced performance",
+    "location": "page 20, 5.1",
+    "notes": ""
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "P2 feature pyramid level",
+    "component_tags": null,
+    "description": "YOLO26n compared with YOLO26-Bacteria, which adds a P2/4 pyramid level with a P2 detection head.",
+    "differences": "P2-FPN with P2 detection head",
+    "baseline_model": "YOLO26n",
+    "baseline_evaluation": "Gram dataset test set (594 images)",
+    "baseline_subgroup": null,
+    "comparison_model": "YOLO26-Bacteria",
+    "comparison_evaluation": "Gram dataset test set (594 images)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "the transition from YOLO26n (mAP50 = 0.923) to YOLO26-Bacteria (mAP50 = 0.924)",
+    "location": "page 20, 5.2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "P2 feature pyramid level",
+    "component_tags": null,
+    "description": "YOLO26n compared with YOLO26-Hybrid, which adds a P2 branch used for feature refinement only.",
+    "differences": "P2-FPN refinement branch (P2 not in Detect); neck block settings changed",
+    "baseline_model": "YOLO26n",
+    "baseline_evaluation": "Gram dataset test set (594 images)",
+    "baseline_subgroup": null,
+    "comparison_model": "YOLO26-Hybrid",
+    "comparison_evaluation": "Gram dataset test set (594 images)",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The addition of this branch in the transition from YOLO26n to YOLO26-Hybrid yields +0.009 in mAP50.",
+    "location": "page 24, Conclusions (4)",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "P2 detection head",
+    "component_tags": null,
+    "description": "YOLO26-Hybrid (P2 excluded from Detect) compared with YOLO26-Bacteria (P2 in Detect), to isolate indirect P2 enrichment vs direct P2 detection.",
+    "differences": "P2 in detection head; shortcut setting of top-down C3k2 blocks; repeats of P2 and P3-refined blocks",
+    "baseline_model": "YOLO26-Hybrid",
+    "baseline_evaluation": "Gram dataset test set (594 images)",
+    "baseline_subgroup": null,
+    "comparison_model": "YOLO26-Bacteria",
+    "comparison_evaluation": "Gram dataset test set (594 images)",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "By comparing YOLO26-Bacteria (P2 in Detect) with YOLO26-Hybrid (P2 excluded from Detect), it is possible to isolate the contribution of indirect P2 enrichment vs. direct P2 detection",
+    "location": "page 12, 3.4.2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "multiple modules",
+    "component_tags": null,
+    "description": "YOLO26-Hybrid compared with the final YOLO26-Refined.",
+    "differences": "CBAM after P3; shortcut=False in neck; P2 in Detect with e=0.25; reg_max 16; standard SPPF; stronger regularization and augmentation",
+    "baseline_model": "YOLO26-Hybrid",
+    "baseline_evaluation": "Gram dataset test set (594 images)",
+    "baseline_subgroup": null,
+    "comparison_model": "YOLO26-Refined",
+    "comparison_evaluation": "Gram dataset test set (594 images)",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "provide an additional gain of +0.002 in mAP50 and +0.001 in mAP50-95 relative to the results for YOLO26-Hybrid",
+    "location": "page 24, Conclusions (4)",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "multiple modules",
+    "component_tags": null,
+    "description": "Headline comparison: YOLO26n baseline against the full YOLO26-Refined.",
+    "differences": "P2-FPN with P2 in Detect; CBAM after P3; shortcut=False in neck; reg_max 16; P2 e=0.25; stronger regularization and augmentation",
+    "baseline_model": "YOLO26n",
+    "baseline_evaluation": "Gram dataset test set (594 images)",
+    "baseline_subgroup": null,
+    "comparison_model": "YOLO26-Refined",
+    "comparison_evaluation": "Gram dataset test set (594 images)",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The cumulative effect of all four components in the YOLO26-Refined configuration amounts to +0.011 in mAP50 and +0.007 in mAP50-95 relative to the results for YOLO26n.",
+    "location": "page 21, 5.2",
+    "notes": ""
+   }
+  ],
+  "sources": [
+   {
+    "source": "Table 1",
+    "reports_results": "no",
+    "why_not": "results of other papers",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 1",
+    "reports_results": "no",
+    "why_not": "dataset object-size distribution",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 2",
+    "reports_results": "no",
+    "why_not": "photo of laboratory work",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 3",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 4",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 5",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 6",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 7",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 8",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 9",
+    "reports_results": "no",
+    "why_not": "architecture diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Gram dataset test set (594 images)"
+    ],
+    "models": [
+     "YOLOv10n",
+     "YOLO11n",
+     "YOLO12n",
+     "YOLO26n",
+     "YOLO26-Bacteria",
+     "YOLO26-Hybrid",
+     "YOLO26-Refined"
+    ],
+    "metrics": [
+     "mAP50",
+     "mAP50-95",
+     "precision",
+     "recall",
+     "F1"
+    ]
+   },
+   {
+    "source": "Figure 10",
+    "reports_results": "no",
+    "why_not": "training curves on validation set, no printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 11",
+    "reports_results": "no",
+    "why_not": "training curves on validation set, no printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 12",
+    "reports_results": "no",
+    "why_not": "confusion-matrix cells",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 13",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Gram dataset test set (594 images)"
+    ],
+    "models": [
+     "YOLO26-Bacteria",
+     "YOLO26-Hybrid",
+     "YOLO26-Refined"
+    ],
+    "metrics": [
+     "mAP50"
+    ]
+   },
+   {
+    "source": "Figure 14",
+    "reports_results": "no",
+    "why_not": "qualitative detection examples",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Gram dataset test set (594 images)"
+    ],
+    "models": [
+     "YOLO26n",
+     "YOLO26-Bacteria",
+     "YOLO26-Hybrid",
+     "YOLO26-Refined"
+    ],
+    "metrics": [
+     "mAP50",
+     "mAP50-95"
+    ]
+   }
+  ],
+  "notes": "The second developed model is named YOLO26-Hybrid in Table 2, Table 3 and Section 3.4.2 but YOLO26-P2-CBAM in Figures 11–14 and Conclusions; values match Hybrid. Table 3 mAP values differ slightly from Table 2 for the same models (e.g. Refined 0.933 vs 0.934, mAP50-95 0.615 vs 0.616); conflicting values to be marked unclear in call 2. Figure 13 gives per-class AP@0.5 (class 0 GN cocci, 1 GP cocci, 2 GN rods, 3 GP rods). Setting: abstract and conclusions state water-quality monitoring, while introduction frames clinical microbiology. Specimen sources: clinical smears (Zenodo) and laboratory pure cultures; SES samples not described. Pre-training not stated. Inference latency/params not extracted."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 57153,
+   "output_tokens": 10919,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 81.0
+}

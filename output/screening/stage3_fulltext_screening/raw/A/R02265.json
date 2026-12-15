@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02265",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "a07a18e559fbb6b1",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02265",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published in PLOS One on 8 September 2025, which falls between 2015 and the search date.",
+    "quote": "Published: September 8, 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Rapid label-free identification of seven bacterial species using microfluidics",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a peer-reviewed research article in the journal PLOS One.",
+    "quote": "RESEARCH ARTICLE",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is an original study that trains and evaluates CNN and ViT classifiers on a seven-species dataset.",
+    "quote": "both image and video classification methods were trained and evaluated from the two main families, Vision Transformer (ViT) [37] and Convolutional Neural Network (CNN)",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance (precision, recall, AUC) was measured on a separate held-out experiment that was not used for training.",
+    "quote": "tested on a separate test experiment containing 1399 traps that were not seen during training",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are seven bacterial species, e.g. P. aeruginosa, E. coli and S. aureus.",
+    "quote": "One unseen experiment was used for testing data, from which 447 A. baumannii, 287 K pneumoniae, 175 S. aureus, 154 P. mirabilis, 116 E. coli, 139 E. faecalis, and 81 P. aeruginosa traps",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is real phase-contrast images or time-lapse videos of single bacterial cells growing in microfluidic traps.",
+    "quote": "Input to the neural network is phase-contrast only, a single frame or time-lapse video.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks (Video ResNet R(2+1)D, R3D, ResNet 18, EfficientNet, RegNetY, FastViT) process the images.",
+    "quote": "two similarly sized CNN-based video classification networks were tested: R(2+1)D with 31.5M parameters and R3D Video ResNet",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is species identification, scored against FISH fluorescence labels with precision, recall and AUC.",
+    "quote": "The best models attained an average precision of 93.5% and a recall of 94.7% (0.997 AUC) on a trap basis",
+    "page": 1
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Using this data, we trained deep learning video or image classification models to classify the species growing inside each trap using only the phase-contrast data as input.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The test set is a separate experiment from the same lab and setup, so it is an internal held-out evaluation, not external validation. Test labels came from FISH. Some test labels were corrected after inspecting traps the network consistently misclassified, which is a possible source of optimistic bias. The segmentation model (U-Net/Segformer) is used only for preprocessing and is not quantitatively evaluated. Many results are shown only in figures, but the headline metrics and the AUC values in section 4.8 are reported in the text."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02265\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in PLOS One on 8 September 2025, which falls between 2015 and the search date.\",\"quote\":\"Published: September 8, 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid label-free identification of seven bacterial species using microfluidics\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed research article in the journal PLOS One.\",\"quote\":\"RESEARCH ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is an original study that trains and evaluates CNN and ViT classifiers on a seven-species dataset.\",\"quote\":\"both image and video classification methods were trained and evaluated from the two main families, Vision Transformer (ViT) [37] and Convolutional Neural Network (CNN)\",\"page\":5},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (precision, recall, AUC) was measured on a separate held-out experiment that was not used for training.\",\"quote\":\"tested on a separate test experiment containing 1399 traps that were not seen during training\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are seven bacterial species, e.g. P. aeruginosa, E. coli and S. aureus.\",\"quote\":\"One unseen experiment was used for testing data, from which 447 A. baumannii, 287 K pneumoniae, 175 S. aureus, 154 P. mirabilis, 116 E. coli, 139 E. faecalis, and 81 P. aeruginosa traps\",\"page\":6},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is real phase-contrast images or time-lapse videos of single bacterial cells growing in microfluidic traps.\",\"quote\":\"Input to the neural network is phase-contrast only, a single frame or time-lapse video.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks (Video ResNet R(2+1)D, R3D, ResNet 18, EfficientNet, RegNetY, FastViT) process the images.\",\"quote\":\"two similarly sized CNN-based video classification networks were tested: R(2+1)D with 31.5M parameters and R3D Video ResNet\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is species identification, scored against FISH fluorescence labels with precision, recall and AUC.\",\"quote\":\"The best models attained an average precision of 93.5% and a recall of 94.7% (0.997 AUC) on a trap basis\",\"page\":1}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Using this data, we trained deep learning video or image classification models to classify the species growing inside each trap using only the phase-contrast data as input.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The test set is a separate experiment from the same lab and setup, so it is an internal held-out evaluation, not external validation. Test labels came from FISH. Some test labels were corrected after inspecting traps the network consistently misclassified, which is a possible source of optimistic bias. The segmentation model (U-Net/Segformer) is used only for preprocessing and is not quantitatively evaluated. Many results are shown only in figures, but the headline metrics and the AUC values in section 4.8 are reported in the text.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02265\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in PLOS One on 8 September 2025, which falls between 2015 and the search date.\",\"quote\":\"Published: September 8, 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid label-free identification of seven bacterial species using microfluidics\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed research article in the journal PLOS One.\",\"quote\":\"RESEARCH ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is an original study that trains and evaluates CNN and ViT classifiers on a seven-species dataset.\",\"quote\":\"both image and video classification methods were trained and evaluated from the two main families, Vision Transformer (ViT) [37] and Convolutional Neural Network (CNN)\",\"page\":5},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (precision, recall, AUC) was measured on a separate held-out experiment that was not used for training.\",\"quote\":\"tested on a separate test experiment containing 1399 traps that were not seen during training\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are seven bacterial species, e.g. P. aeruginosa, E. coli and S. aureus.\",\"quote\":\"One unseen experiment was used for testing data, from which 447 A. baumannii, 287 K pneumoniae, 175 S. aureus, 154 P. mirabilis, 116 E. coli, 139 E. faecalis, and 81 P. aeruginosa traps\",\"page\":6},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is real phase-contrast images or time-lapse videos of single bacterial cells growing in microfluidic traps.\",\"quote\":\"Input to the neural network is phase-contrast only, a single frame or time-lapse video.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks (Video ResNet R(2+1)D, R3D, ResNet 18, EfficientNet, RegNetY, FastViT) process the images.\",\"quote\":\"two similarly sized CNN-based video classification networks were tested: R(2+1)D with 31.5M parameters and R3D Video ResNet\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is species identification, scored against FISH fluorescence labels with precision, recall and AUC.\",\"quote\":\"The best models attained an average precision of 93.5% and a recall of 94.7% (0.997 AUC) on a trap basis\",\"page\":1}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Using this data, we trained deep learning video or image classification models to classify the species growing inside each trap using only the phase-contrast data as input.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The test set is a separate experiment from the same lab and setup, so it is an internal held-out evaluation, not external validation. Test labels came from FISH. Some test labels were corrected after inspecting traps the network consistently misclassified, which is a possible source of optimistic bias. The segmentation model (U-Net/Segformer) is used only for preprocessing and is not quantitatively evaluated. Many results are shown only in figures, but the headline metrics and the AUC values in section 4.8 are reported in the text.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 34961,
+   "output_tokens": 1692,
+   "stop_reason": "end_turn",
+   "latency_s": 15.293,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:44.411+00:00",
+   "finished_at": "2026-12-09T23:07:59.704+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a07a18e559fbb6b1",
+   "request_file": "requests/A/R02265.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:59+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

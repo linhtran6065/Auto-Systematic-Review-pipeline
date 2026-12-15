@@ -1,0 +1,113 @@
+{
+ "paper_id": "R05157",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "532ea445b0922f1d",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05157",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 25 August 2022, within the eligible period.",
+    "quote": "PUBLISHED 25 August 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The main text is in English.",
+    "quote": "The urine specimens were collected into sterile containers/tubes without any preservatives.",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Frontiers in Cellular and Infection Microbiology, with journal publication and peer-review information.",
+    "quote": "TYPE Original Research",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study evaluates threshold-based prediction models against urine culture using original patient data. These are models, although not neural networks.",
+    "quote": "We evaluated two models for predicted positive culture (10^{5} CFU/ml) and ruled out negative samples.",
+    "page": 6
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The study evaluates previously specified flow-cytometry thresholds against culture in 106 samples and reports sensitivity and specificity. At least the 25 WBC/µl and 300 bacteria/µl thresholds came from literature and manufacturer data rather than fitting this cohort.",
+    "quote": "for FFC it was literature and manufacturer data for adults (cut-off value for BACT: 300 cells/µl and WBC: 25 cells/µl).",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The culture-referenced analysis evaluates prediction of significant bacteriuria, including identified bacterial species.",
+    "quote": "In descending order of prevalence, these were Escherichia coli (n = 14), Enterococcus faecalis (n = 4), Pseudomonas aeruginosa (n = 4)",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The quantitatively scored culture-prediction models use bacterial and leukocyte counts from fluorescent flow cytometry, not bacterial images. The instrument measures optical signals from particles.",
+    "quote": "The final classification is grounded on the various types of light intensity emitted by each particle.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "The evaluated culture-prediction models apply logical combinations of count thresholds; no neural network processes images in this analysis.",
+    "quote": "The second algorithm was adjusted to check if both combined parameters were above the cut-offs.",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The models classify samples by significant bacterial growth, evaluated against positive or negative urine culture, which is a bacterial growth classification task.",
+    "quote": "A comparison of performance SE and SP of these two models shows that the first algorithm was higher SE (100%)",
+    "page": 6
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The final classification is grounded on the various types of light intensity emitted by each particle.",
+  "quote_page": 3,
+  "confidence": "medium",
+  "notes": "E5–E8 refer to the flow-cytometric culture-prediction analysis. The paper also uses digital microscopy, but its reported comparisons describe distributions of flow-cytometric counts across microscopy categories and positive-test frequencies, rather than scoring an image model against ground truth. The culture-referenced sensitivity and specificity results concern flow cytometry, not the digital imaging instrument."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05157\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 25 August 2022, within the eligible period.\",\n      \"quote\": \"PUBLISHED 25 August 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The main text is in English.\",\n      \"quote\": \"The urine specimens were collected into sterile containers/tubes without any preservatives.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Cellular and Infection Microbiology, with journal publication and peer-review information.\",\n      \"quote\": \"TYPE Original Research\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study evaluates threshold-based prediction models against urine culture using original patient data. These are models, although not neural networks.\",\n      \"quote\": \"We evaluated two models for predicted positive culture (10^{5} CFU/ml) and ruled out negative samples.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study evaluates previously specified flow-cytometry thresholds against culture in 106 samples and reports sensitivity and specificity. At least the 25 WBC/µl and 300 bacteria/µl thresholds came from literature and manufacturer data rather than fitting this cohort.\",\n      \"quote\": \"for FFC it was literature and manufacturer data for adults (cut-off value for BACT: 300 cells/µl and WBC: 25 cells/µl).\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The culture-referenced analysis evaluates prediction of significant bacteriuria, including identified bacterial species.\",\n      \"quote\": \"In descending order of prevalence, these were Escherichia coli (n = 14), Enterococcus faecalis (n = 4), Pseudomonas aeruginosa (n = 4)\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively scored culture-prediction models use bacterial and leukocyte counts from fluorescent flow cytometry, not bacterial images. The instrument measures optical signals from particles.\",\n      \"quote\": \"The final classification is grounded on the various types of light intensity emitted by each particle.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated culture-prediction models apply logical combinations of count thresholds; no neural network processes images in this analysis.\",\n      \"quote\": \"The second algorithm was adjusted to check if both combined parameters were above the cut-offs.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The models classify samples by significant bacterial growth, evaluated against positive or negative urine culture, which is a bacterial growth classification task.\",\n      \"quote\": \"A comparison of performance SE and SP of these two models shows that the first algorithm was higher SE (100%)\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The final classification is grounded on the various types of light intensity emitted by each particle.\",\n  \"quote_page\": 3,\n  \"confidence\": \"medium\",\n  \"notes\": \"E5–E8 refer to the flow-cytometric culture-prediction analysis. The paper also uses digital microscopy, but its reported comparisons describe distributions of flow-cytometric counts across microscopy categories and positive-test frequencies, rather than scoring an image model against ground truth. The culture-referenced sensitivity and specificity results concern flow cytometry, not the digital imaging instrument.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05157\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 25 August 2022, within the eligible period.\",\n      \"quote\": \"PUBLISHED 25 August 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The main text is in English.\",\n      \"quote\": \"The urine specimens were collected into sterile containers/tubes without any preservatives.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Cellular and Infection Microbiology, with journal publication and peer-review information.\",\n      \"quote\": \"TYPE Original Research\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study evaluates threshold-based prediction models against urine culture using original patient data. These are models, although not neural networks.\",\n      \"quote\": \"We evaluated two models for predicted positive culture (10^{5} CFU/ml) and ruled out negative samples.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study evaluates previously specified flow-cytometry thresholds against culture in 106 samples and reports sensitivity and specificity. At least the 25 WBC/µl and 300 bacteria/µl thresholds came from literature and manufacturer data rather than fitting this cohort.\",\n      \"quote\": \"for FFC it was literature and manufacturer data for adults (cut-off value for BACT: 300 cells/µl and WBC: 25 cells/µl).\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The culture-referenced analysis evaluates prediction of significant bacteriuria, including identified bacterial species.\",\n      \"quote\": \"In descending order of prevalence, these were Escherichia coli (n = 14), Enterococcus faecalis (n = 4), Pseudomonas aeruginosa (n = 4)\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively scored culture-prediction models use bacterial and leukocyte counts from fluorescent flow cytometry, not bacterial images. The instrument measures optical signals from particles.\",\n      \"quote\": \"The final classification is grounded on the various types of light intensity emitted by each particle.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated culture-prediction models apply logical combinations of count thresholds; no neural network processes images in this analysis.\",\n      \"quote\": \"The second algorithm was adjusted to check if both combined parameters were above the cut-offs.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The models classify samples by significant bacterial growth, evaluated against positive or negative urine culture, which is a bacterial growth classification task.\",\n      \"quote\": \"A comparison of performance SE and SP of these two models shows that the first algorithm was higher SE (100%)\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The final classification is grounded on the various types of light intensity emitted by each particle.\",\n  \"quote_page\": 3,\n  \"confidence\": \"medium\",\n  \"notes\": \"E5–E8 refer to the flow-cytometric culture-prediction analysis. The paper also uses digital microscopy, but its reported comparisons describe distributions of flow-cytometric counts across microscopy categories and positive-test frequencies, rather than scoring an image model against ground truth. The culture-referenced sensitivity and specificity results concern flow cytometry, not the digital imaging instrument.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 16397,
+   "output_tokens": 1102,
+   "stop_reason": "end_turn",
+   "latency_s": 15.127,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:12.689+00:00",
+   "finished_at": "2026-12-09T23:09:27.816+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "532ea445b0922f1d",
+   "request_file": "requests/B/R05157.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:27+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

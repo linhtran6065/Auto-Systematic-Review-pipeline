@@ -1,0 +1,115 @@
+{
+ "paper_id": "R05523",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "5559950fd953ada6",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05523",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 18 February 2022, which falls within 2015 to the search date.",
+    "quote": "Published: 18 February 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The manual observation of sputum smears by fluorescence microscopy for the diagnosis and treatment monitoring of patients with tuberculosis (TB) is a laborious and subjective task.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the MDPI journal Information.",
+    "quote": "Information 2022, 13, 96. https://doi.org/10.3390/info13020096",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates a multi-stage deep learning pipeline on its own data.",
+    "quote": "we introduce an automatic pipeline which employs a novel deep learning-based approach to rapidly detect Mycobacterium tuberculosis (Mtb) organisms in sputum samples",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Segmentation (IoU/Dice), patch classification (sensitivity/specificity) and the bacterial count are evaluated on test or unseen data. Validation-set accuracy used for model selection is also reported in Table 2.",
+    "quote": "Table 3. Performance statistics on unseen test data (second column), and training statistics (columns 3–5).",
+    "page": 12
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are Mycobacterium tuberculosis bacilli; mycobacteria count as bacteria.",
+    "quote": "rapidly detect Mycobacterium tuberculosis (Mtb) organisms in sputum samples and thus quantify the burden of the disease",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is real fluorescence microscopy images of Auramine-stained sputum smears in which the bacilli are visible, and these images are fed to the networks.",
+    "quote": "Fluorescence microscopy images are used as input in a series of networks, which ultimately produces a final count of present bacteria",
+    "page": 1
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The pipeline uses named neural networks: a cycle-GAN for segmentation, a ResNet50 CNN for patch classification and a ResNet18 for count regression.",
+    "quote": "formulated as a classification problem, which was solved using a convolutional neural network. To this end, we applied and compared a number of state-of-the-art models, namely the ResNet family",
+    "page": 8
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The tasks are segmenting and detecting bacteria-containing regions, classifying patches as bacterial or not, and counting bacteria. They are scored against annotations by an independent microscopist.",
+    "quote": "On our test set, we found these to be 94% and 89%, respectively, suggesting highly effective performance.",
+    "page": 9
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "We show that with no human intervention, the pipeline can provide the bacterial count for a sample of images with an error of less than 5%.",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "Table 2 classifier results are validation accuracy used to select the model; test-set sensitivity/specificity (97%/99%) and test count (394 vs 377 ground truth) are also reported. Table 3 MSE/MAE/R² are training (apparent) statistics. The split sizes and how test images were separated for segmentation are only loosely described (500 images; ~5000 training and ~700 test patches). The reported Dice (89%) is lower than IoU (94%), which is mathematically inconsistent and may be worth checking at extraction."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R05523\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 18 February 2022, which falls within 2015 to the search date.\",\"quote\":\"Published: 18 February 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"The manual observation of sputum smears by fluorescence microscopy for the diagnosis and treatment monitoring of patients with tuberculosis (TB) is a laborious and subjective task.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the MDPI journal Information.\",\"quote\":\"Information 2022, 13, 96. https://doi.org/10.3390/info13020096\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates a multi-stage deep learning pipeline on its own data.\",\"quote\":\"we introduce an automatic pipeline which employs a novel deep learning-based approach to rapidly detect Mycobacterium tuberculosis (Mtb) organisms in sputum samples\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation (IoU/Dice), patch classification (sensitivity/specificity) and the bacterial count are evaluated on test or unseen data. Validation-set accuracy used for model selection is also reported in Table 2.\",\"quote\":\"Table 3. Performance statistics on unseen test data (second column), and training statistics (columns 3–5).\",\"page\":12},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium tuberculosis bacilli; mycobacteria count as bacteria.\",\"quote\":\"rapidly detect Mycobacterium tuberculosis (Mtb) organisms in sputum samples and thus quantify the burden of the disease\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real fluorescence microscopy images of Auramine-stained sputum smears in which the bacilli are visible, and these images are fed to the networks.\",\"quote\":\"Fluorescence microscopy images are used as input in a series of networks, which ultimately produces a final count of present bacteria\",\"page\":1},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The pipeline uses named neural networks: a cycle-GAN for segmentation, a ResNet50 CNN for patch classification and a ResNet18 for count regression.\",\"quote\":\"formulated as a classification problem, which was solved using a convolutional neural network. To this end, we applied and compared a number of state-of-the-art models, namely the ResNet family\",\"page\":8},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The tasks are segmenting and detecting bacteria-containing regions, classifying patches as bacterial or not, and counting bacteria. They are scored against annotations by an independent microscopist.\",\"quote\":\"On our test set, we found these to be 94% and 89%, respectively, suggesting highly effective performance.\",\"page\":9}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We show that with no human intervention, the pipeline can provide the bacterial count for a sample of images with an error of less than 5%.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"Table 2 classifier results are validation accuracy used to select the model; test-set sensitivity/specificity (97%/99%) and test count (394 vs 377 ground truth) are also reported. Table 3 MSE/MAE/R² are training (apparent) statistics. The split sizes and how test images were separated for segmentation are only loosely described (500 images; ~5000 training and ~700 test patches). The reported Dice (89%) is lower than IoU (94%), which is mathematically inconsistent and may be worth checking at extraction.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R05523\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 18 February 2022, which falls within 2015 to the search date.\",\"quote\":\"Published: 18 February 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"The manual observation of sputum smears by fluorescence microscopy for the diagnosis and treatment monitoring of patients with tuberculosis (TB) is a laborious and subjective task.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the MDPI journal Information.\",\"quote\":\"Information 2022, 13, 96. https://doi.org/10.3390/info13020096\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates a multi-stage deep learning pipeline on its own data.\",\"quote\":\"we introduce an automatic pipeline which employs a novel deep learning-based approach to rapidly detect Mycobacterium tuberculosis (Mtb) organisms in sputum samples\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Segmentation (IoU/Dice), patch classification (sensitivity/specificity) and the bacterial count are evaluated on test or unseen data. Validation-set accuracy used for model selection is also reported in Table 2.\",\"quote\":\"Table 3. Performance statistics on unseen test data (second column), and training statistics (columns 3–5).\",\"page\":12},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are Mycobacterium tuberculosis bacilli; mycobacteria count as bacteria.\",\"quote\":\"rapidly detect Mycobacterium tuberculosis (Mtb) organisms in sputum samples and thus quantify the burden of the disease\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real fluorescence microscopy images of Auramine-stained sputum smears in which the bacilli are visible, and these images are fed to the networks.\",\"quote\":\"Fluorescence microscopy images are used as input in a series of networks, which ultimately produces a final count of present bacteria\",\"page\":1},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The pipeline uses named neural networks: a cycle-GAN for segmentation, a ResNet50 CNN for patch classification and a ResNet18 for count regression.\",\"quote\":\"formulated as a classification problem, which was solved using a convolutional neural network. To this end, we applied and compared a number of state-of-the-art models, namely the ResNet family\",\"page\":8},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The tasks are segmenting and detecting bacteria-containing regions, classifying patches as bacterial or not, and counting bacteria. They are scored against annotations by an independent microscopist.\",\"quote\":\"On our test set, we found these to be 94% and 89%, respectively, suggesting highly effective performance.\",\"page\":9}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We show that with no human intervention, the pipeline can provide the bacterial count for a sample of images with an error of less than 5%.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"Table 2 classifier results are validation accuracy used to select the model; test-set sensitivity/specificity (97%/99%) and test count (394 vs 377 ground truth) are also reported. Table 3 MSE/MAE/R² are training (apparent) statistics. The split sizes and how test images were separated for segmentation are only loosely described (500 images; ~5000 training and ~700 test patches). The reported Dice (89%) is lower than IoU (94%), which is mathematically inconsistent and may be worth checking at extraction.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 22095,
+   "output_tokens": 1770,
+   "stop_reason": "end_turn",
+   "latency_s": 16.01,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:10.187+00:00",
+   "finished_at": "2026-12-09T23:11:26.196+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "5559950fd953ada6",
+   "request_file": "requests/A/R05523.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:26+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

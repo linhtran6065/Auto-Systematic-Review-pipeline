@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01213",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "0dd2b49024323cc8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01213",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article shows a 2026 publication date, which is after 2015 and before the search date.",
+    "quote": "Published February 25, 2026.",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Protein synthesis is executed by the ribosome, whose assembly and activity are tightly regulated",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a peer-reviewed research article in PNAS.",
+    "quote": "RESEARCH ARTICLE",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "This is a primary study with original data. It presents a cryoEM workflow in which the authors trained neural-network models (cryoDRGN) on their own particle images.",
+    "quote": "CryoDRGN models were trained using the following hyperparameters: encoder and decoder network architectures:256×3 nodes",
+    "page": 8
+   },
+   {
+    "code": "E4b",
+    "answer": "no",
+    "reason": "No model output is scored against ground truth with any performance metric on held-out data. The networks serve only as tools for structural reconstruction and occupancy analysis, and the GS-FSC map resolution is not a model-versus-reference metric.",
+    "quote": "Thresholds to distinguish particles with low- occupancy vs. high- occupancy for a structural feature were defined based on manual inspection of representative volumes",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "no",
+    "reason": "The analysed targets are E. coli ribosomes and other macromolecules in cell lysates, not bacterial cells or colonies. No evaluated result covers a bacterial class, object or count.",
+    "quote": "high-resolution analyses of ribosomal structures directly from cell lysates",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The input is cryoEM micrographs of clarified cell lysates showing ribosomal particles. The bacteria themselves are not imaged.",
+    "quote": "Representative micrograph from E. coli cells grown at 37 °C and prepared following (A). Exemplar 70S, 50S, and 30S particles",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Neural networks process the particle images: cryoDRGN has a described encoder/decoder architecture, and SIREn's CNN predicts binarization thresholds.",
+    "quote": "Queried maps were binarized using SIREn’s CNN- predicted binarization thresholds using the default model",
+    "page": 8
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The task is structural reconstruction and classification of ribosomal states, not identifying, detecting, segmenting, counting or tracking bacteria, or AST.",
+    "quote": "we resolved more than 20 distinct ribosomal states spanning assembly, translation initiation, elongation, trans-translation, and quiescence",
+    "page": 1
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E4b",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Thresholds to distinguish particles with low- occupancy vs. high- occupancy for a structural feature were defined based on manual inspection of representative volumes",
+  "quote_page": 8,
+  "confidence": "high",
+  "notes": "Structural biology (cryoEM) study of E. coli ribosomes in lysates. Neural-network tools (cryoDRGN, SIREn) are used, but there is no model performance evaluation and bacteria are not imaged. E4a could arguably be judged 'no' instead (the study does not set out to develop or evaluate a model); the outcome is exclusion either way."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01213\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a 2026 publication date, which is after 2015 and before the search date.\",\"quote\":\"Published February 25, 2026.\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Protein synthesis is executed by the ribosome, whose assembly and activity are tightly regulated\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a peer-reviewed research article in PNAS.\",\"quote\":\"RESEARCH ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"This is a primary study with original data. It presents a cryoEM workflow in which the authors trained neural-network models (cryoDRGN) on their own particle images.\",\"quote\":\"CryoDRGN models were trained using the following hyperparameters: encoder and decoder network architectures:256×3 nodes\",\"page\":8},{\"code\":\"E4b\",\"answer\":\"no\",\"reason\":\"No model output is scored against ground truth with any performance metric on held-out data. The networks serve only as tools for structural reconstruction and occupancy analysis, and the GS-FSC map resolution is not a model-versus-reference metric.\",\"quote\":\"Thresholds to distinguish particles with low- occupancy vs. high- occupancy for a structural feature were defined based on manual inspection of representative volumes\",\"page\":8},{\"code\":\"E5\",\"answer\":\"no\",\"reason\":\"The analysed targets are E. coli ribosomes and other macromolecules in cell lysates, not bacterial cells or colonies. No evaluated result covers a bacterial class, object or count.\",\"quote\":\"high-resolution analyses of ribosomal structures directly from cell lysates\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is cryoEM micrographs of clarified cell lysates showing ribosomal particles. The bacteria themselves are not imaged.\",\"quote\":\"Representative micrograph from E. coli cells grown at 37 °C and prepared following (A). Exemplar 70S, 50S, and 30S particles\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Neural networks process the particle images: cryoDRGN has a described encoder/decoder architecture, and SIREn's CNN predicts binarization thresholds.\",\"quote\":\"Queried maps were binarized using SIREn’s CNN- predicted binarization thresholds using the default model\",\"page\":8},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The task is structural reconstruction and classification of ribosomal states, not identifying, detecting, segmenting, counting or tracking bacteria, or AST.\",\"quote\":\"we resolved more than 20 distinct ribosomal states spanning assembly, translation initiation, elongation, trans-translation, and quiescence\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E4b\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Thresholds to distinguish particles with low- occupancy vs. high- occupancy for a structural feature were defined based on manual inspection of representative volumes\",\"quote_page\":8,\"confidence\":\"high\",\"notes\":\"Structural biology (cryoEM) study of E. coli ribosomes in lysates. Neural-network tools (cryoDRGN, SIREn) are used, but there is no model performance evaluation and bacteria are not imaged. E4a could arguably be judged 'no' instead (the study does not set out to develop or evaluate a model); the outcome is exclusion either way.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01213\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article shows a 2026 publication date, which is after 2015 and before the search date.\",\"quote\":\"Published February 25, 2026.\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Protein synthesis is executed by the ribosome, whose assembly and activity are tightly regulated\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a peer-reviewed research article in PNAS.\",\"quote\":\"RESEARCH ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"This is a primary study with original data. It presents a cryoEM workflow in which the authors trained neural-network models (cryoDRGN) on their own particle images.\",\"quote\":\"CryoDRGN models were trained using the following hyperparameters: encoder and decoder network architectures:256×3 nodes\",\"page\":8},{\"code\":\"E4b\",\"answer\":\"no\",\"reason\":\"No model output is scored against ground truth with any performance metric on held-out data. The networks serve only as tools for structural reconstruction and occupancy analysis, and the GS-FSC map resolution is not a model-versus-reference metric.\",\"quote\":\"Thresholds to distinguish particles with low- occupancy vs. high- occupancy for a structural feature were defined based on manual inspection of representative volumes\",\"page\":8},{\"code\":\"E5\",\"answer\":\"no\",\"reason\":\"The analysed targets are E. coli ribosomes and other macromolecules in cell lysates, not bacterial cells or colonies. No evaluated result covers a bacterial class, object or count.\",\"quote\":\"high-resolution analyses of ribosomal structures directly from cell lysates\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is cryoEM micrographs of clarified cell lysates showing ribosomal particles. The bacteria themselves are not imaged.\",\"quote\":\"Representative micrograph from E. coli cells grown at 37 °C and prepared following (A). Exemplar 70S, 50S, and 30S particles\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Neural networks process the particle images: cryoDRGN has a described encoder/decoder architecture, and SIREn's CNN predicts binarization thresholds.\",\"quote\":\"Queried maps were binarized using SIREn’s CNN- predicted binarization thresholds using the default model\",\"page\":8},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The task is structural reconstruction and classification of ribosomal states, not identifying, detecting, segmenting, counting or tracking bacteria, or AST.\",\"quote\":\"we resolved more than 20 distinct ribosomal states spanning assembly, translation initiation, elongation, trans-translation, and quiescence\",\"page\":1}],\"decision\":\"exclude\",\"exclusion_reason\":\"E4b\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Thresholds to distinguish particles with low- occupancy vs. high- occupancy for a structural feature were defined based on manual inspection of representative volumes\",\"quote_page\":8,\"confidence\":\"high\",\"notes\":\"Structural biology (cryoEM) study of E. coli ribosomes in lysates. Neural-network tools (cryoDRGN, SIREn) are used, but there is no model performance evaluation and bacteria are not imaged. E4a could arguably be judged 'no' instead (the study does not set out to develop or evaluate a model); the outcome is exclusion either way.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 45047,
+   "output_tokens": 1861,
+   "stop_reason": "end_turn",
+   "latency_s": 17.239,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:29.325+00:00",
+   "finished_at": "2026-12-09T23:06:46.564+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "0dd2b49024323cc8",
+   "request_file": "requests/A/R01213.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:46+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

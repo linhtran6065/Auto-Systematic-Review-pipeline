@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01743",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "62e428020f700427",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01743",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "unclear",
+    "reason": "The text shows no publication date or year for the article itself. The only dates come from the references (e.g. a web source accessed December 2024), which suggests 2025 or later but is not a publication date. The rule requires 'unclear' when no publication date is shown.",
+    "quote": "Available at: https://www.who.int/news-room/fact-sheets/detail/sepsis. Accessed December 27, 2024.",
+    "page": 22
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this paper, we propose a deep learning model to identify 14 species of bacteria and 3 species of fungi",
+    "page": 21
+   },
+   {
+    "code": "E3",
+    "answer": "unclear",
+    "reason": "The text reads like a preprint or author manuscript: no journal name, no DOI and no publication details, with the supplementary appendices appended. Nothing shows journal publication, so a person must check whether a journal version exists.",
+    "quote": "",
+    "page": null
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study that develops and evaluates a deep learning pipeline on its own clinical image dataset.",
+    "quote": "deep learning algorithms were developed to identify 14 bacteria species and 3 yeast-like fungi from microscopic images of Gram-stained smears",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance was evaluated by patient-level stratified 3-fold cross-validation, reporting accuracy and ROC AUC.",
+    "quote": "we performed a stratified 3-fold cross validation (class-balanced), splitting the dataset according to the patient identifier into training and testing parts in 2:1 proportion",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated classes include 14 bacterial species plus an 'other bacteria' class.",
+    "quote": "Our model achieved an accuracy of 77.15% for bacteria and 71.39% for fungi, with ROC AUC of 0.97 and 0.88, respectively.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Input is microscope images (100x oil immersion) of Gram-stained blood smears in which the bacterial cells are visible. Cell-centred patches of these images are fed to the network.",
+    "quote": "For each segmented bacteria, we calculated its center and cropped out 96x96 px image fragment (patch) around it, representing a single bacteria and its surroundings.",
+    "page": 9
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the images: a Cellpose 3 CNN for segmentation and a ResNet-50 encoder with attention-based MIL pooling for classification.",
+    "quote": "The patch representations were computed with a ResNet-50 [12] based encoder, pre-trained on the ImageNet dataset [13].",
+    "page": 11
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is species identification of bacteria, scored against culture plus MALDI-TOF identification.",
+    "quote": "After incubation, the bacterial and fungal colonies were subjected to species identification using MALDI-TOF (Bruker, Rheinstetten, Germany).",
+    "page": 5
+   }
+  ],
+  "decision": "unsure",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The yeast-like fungi classification analyses (Candida albicans, C. parapsilosis, N. glabratus, other fungi; DINO ViT-based model) do not meet E5 and will not be extracted.",
+  "supporting_quote": "Available at: https://www.who.int/news-room/fact-sheets/detail/sepsis. Accessed December 27, 2024.",
+  "quote_page": 22,
+  "confidence": "medium",
+  "notes": "Scope criteria E4a-E8 are clearly met for the bacterial classification analysis. The decision is unsure only because of two report-level points: the manuscript shows no publication date (E1), and it looks like a preprint or author manuscript with no journal details (E3). The patent mention does not affect eligibility. Per-species results are mostly shown in confusion-matrix figures, but overall accuracy and AUC are given in the text."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01743\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"unclear\",\"reason\":\"The text shows no publication date or year for the article itself. The only dates come from the references (e.g. a web source accessed December 2024), which suggests 2025 or later but is not a publication date. The rule requires 'unclear' when no publication date is shown.\",\"quote\":\"Available at: https://www.who.int/news-room/fact-sheets/detail/sepsis. Accessed December 27, 2024.\",\"page\":22},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this paper, we propose a deep learning model to identify 14 species of bacteria and 3 species of fungi\",\"page\":21},{\"code\":\"E3\",\"answer\":\"unclear\",\"reason\":\"The text reads like a preprint or author manuscript: no journal name, no DOI and no publication details, with the supplementary appendices appended. Nothing shows journal publication, so a person must check whether a journal version exists.\",\"quote\":\"\",\"page\":null},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops and evaluates a deep learning pipeline on its own clinical image dataset.\",\"quote\":\"deep learning algorithms were developed to identify 14 bacteria species and 3 yeast-like fungi from microscopic images of Gram-stained smears\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance was evaluated by patient-level stratified 3-fold cross-validation, reporting accuracy and ROC AUC.\",\"quote\":\"we performed a stratified 3-fold cross validation (class-balanced), splitting the dataset according to the patient identifier into training and testing parts in 2:1 proportion\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Evaluated classes include 14 bacterial species plus an 'other bacteria' class.\",\"quote\":\"Our model achieved an accuracy of 77.15% for bacteria and 71.39% for fungi, with ROC AUC of 0.97 and 0.88, respectively.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Input is microscope images (100x oil immersion) of Gram-stained blood smears in which the bacterial cells are visible. Cell-centred patches of these images are fed to the network.\",\"quote\":\"For each segmented bacteria, we calculated its center and cropped out 96x96 px image fragment (patch) around it, representing a single bacteria and its surroundings.\",\"page\":9},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: a Cellpose 3 CNN for segmentation and a ResNet-50 encoder with attention-based MIL pooling for classification.\",\"quote\":\"The patch representations were computed with a ResNet-50 [12] based encoder, pre-trained on the ImageNet dataset [13].\",\"page\":11},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is species identification of bacteria, scored against culture plus MALDI-TOF identification.\",\"quote\":\"After incubation, the bacterial and fungal colonies were subjected to species identification using MALDI-TOF (Bruker, Rheinstetten, Germany).\",\"page\":5}],\"decision\":\"unsure\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The yeast-like fungi classification analyses (Candida albicans, C. parapsilosis, N. glabratus, other fungi; DINO ViT-based model) do not meet E5 and will not be extracted.\",\"supporting_quote\":\"Available at: https://www.who.int/news-room/fact-sheets/detail/sepsis. Accessed December 27, 2024.\",\"quote_page\":22,\"confidence\":\"medium\",\"notes\":\"Scope criteria E4a-E8 are clearly met for the bacterial classification analysis. The decision is unsure only because of two report-level points: the manuscript shows no publication date (E1), and it looks like a preprint or author manuscript with no journal details (E3). The patent mention does not affect eligibility. Per-species results are mostly shown in confusion-matrix figures, but overall accuracy and AUC are given in the text.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01743\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"unclear\",\"reason\":\"The text shows no publication date or year for the article itself. The only dates come from the references (e.g. a web source accessed December 2024), which suggests 2025 or later but is not a publication date. The rule requires 'unclear' when no publication date is shown.\",\"quote\":\"Available at: https://www.who.int/news-room/fact-sheets/detail/sepsis. Accessed December 27, 2024.\",\"page\":22},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this paper, we propose a deep learning model to identify 14 species of bacteria and 3 species of fungi\",\"page\":21},{\"code\":\"E3\",\"answer\":\"unclear\",\"reason\":\"The text reads like a preprint or author manuscript: no journal name, no DOI and no publication details, with the supplementary appendices appended. Nothing shows journal publication, so a person must check whether a journal version exists.\",\"quote\":\"\",\"page\":null},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops and evaluates a deep learning pipeline on its own clinical image dataset.\",\"quote\":\"deep learning algorithms were developed to identify 14 bacteria species and 3 yeast-like fungi from microscopic images of Gram-stained smears\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance was evaluated by patient-level stratified 3-fold cross-validation, reporting accuracy and ROC AUC.\",\"quote\":\"we performed a stratified 3-fold cross validation (class-balanced), splitting the dataset according to the patient identifier into training and testing parts in 2:1 proportion\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Evaluated classes include 14 bacterial species plus an 'other bacteria' class.\",\"quote\":\"Our model achieved an accuracy of 77.15% for bacteria and 71.39% for fungi, with ROC AUC of 0.97 and 0.88, respectively.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Input is microscope images (100x oil immersion) of Gram-stained blood smears in which the bacterial cells are visible. Cell-centred patches of these images are fed to the network.\",\"quote\":\"For each segmented bacteria, we calculated its center and cropped out 96x96 px image fragment (patch) around it, representing a single bacteria and its surroundings.\",\"page\":9},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: a Cellpose 3 CNN for segmentation and a ResNet-50 encoder with attention-based MIL pooling for classification.\",\"quote\":\"The patch representations were computed with a ResNet-50 [12] based encoder, pre-trained on the ImageNet dataset [13].\",\"page\":11},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is species identification of bacteria, scored against culture plus MALDI-TOF identification.\",\"quote\":\"After incubation, the bacterial and fungal colonies were subjected to species identification using MALDI-TOF (Bruker, Rheinstetten, Germany).\",\"page\":5}],\"decision\":\"unsure\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The yeast-like fungi classification analyses (Candida albicans, C. parapsilosis, N. glabratus, other fungi; DINO ViT-based model) do not meet E5 and will not be extracted.\",\"supporting_quote\":\"Available at: https://www.who.int/news-room/fact-sheets/detail/sepsis. Accessed December 27, 2024.\",\"quote_page\":22,\"confidence\":\"medium\",\"notes\":\"Scope criteria E4a-E8 are clearly met for the bacterial classification analysis. The decision is unsure only because of two report-level points: the manuscript shows no publication date (E1), and it looks like a preprint or author manuscript with no journal details (E3). The patent mention does not affect eligibility. Per-species results are mostly shown in confusion-matrix figures, but overall accuracy and AUC are given in the text.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 28224,
+   "output_tokens": 1910,
+   "stop_reason": "end_turn",
+   "latency_s": 17.171,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:08.602+00:00",
+   "finished_at": "2026-12-09T23:07:25.773+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "62e428020f700427",
+   "request_file": "requests/A/R01743.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:25+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

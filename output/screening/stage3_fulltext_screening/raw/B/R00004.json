@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00004",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "7c2ac1b8e5d35872",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00004",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 19 September 2020, within the eligible publication period.",
+    "quote": "Available online 19 September 2020",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "For manual microscopy, auramine-stained slides were visually screened at a 400x magnification",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article published in Tuberculosis.",
+    "quote": "Tuberculosis 125 (2020) 101993",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed a neural-network classifier using manually labelled images and evaluated it on held-out images and clinical slides.",
+    "quote": "We trained this classifier via supervised learning using a total of 15204 manually labeled tiles",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The classifier achieved 97.4% accuracy on a non-overlapping held-out test set. Validation-set performance was also reported, so the validation tuning flag applies.",
+    "quote": "When predicting the test set, this DNN classifier achieved an accuracy of 97.4%",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated positive class comprises acid-fast bacteria, including mycobacteria.",
+    "quote": "97.1% of all validation tiles were correctly identified as positive (containing acid-fast bacteria) or negative (not containing acid-fast bacteria).",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real auramine-stained slides were scanned and divided into image tiles that directly served as network inputs; the tiles depict acid-fast bacteria.",
+    "quote": "These image tiles were then used as input for the deep neural network classifier.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The authors explicitly trained a custom convolutional neural network using Keras with TensorFlow.",
+    "quote": "Keras (version 2.2.4) [14] with TensorFlow (version 1.12.0) [15] as backend was used to train a custom convolutional neural net",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The network classifies image tiles by bacterial presence against manual labels, with quantitative held-out accuracy. Automated slide-level bacterial presence classifications were also evaluated against culture.",
+    "quote": "The resulting 144 pixel * 144 pixel image tiles were manually labeled as either “positive” or “negative”, depending on whether they contained acid-fast bacteria or not.",
+    "page": 2
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "The development split was random at image-tile level, not explicitly at slide level; it is internal held-out testing. The separate 531-slide clinical evaluation used culture as ground truth. Page 3 reports machine-assisted specificity as 71%, whereas Table 4 reports 93.3%, consistent with 443 negatives among 475 culture-negative specimens; this discrepancy does not affect eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00004\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 19 September 2020, within the eligible publication period.\",\n      \"quote\": \"Available online 19 September 2020\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"For manual microscopy, auramine-stained slides were visually screened at a 400x magnification\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article published in Tuberculosis.\",\n      \"quote\": \"Tuberculosis 125 (2020) 101993\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed a neural-network classifier using manually labelled images and evaluated it on held-out images and clinical slides.\",\n      \"quote\": \"We trained this classifier via supervised learning using a total of 15204 manually labeled tiles\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classifier achieved 97.4% accuracy on a non-overlapping held-out test set. Validation-set performance was also reported, so the validation tuning flag applies.\",\n      \"quote\": \"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated positive class comprises acid-fast bacteria, including mycobacteria.\",\n      \"quote\": \"97.1% of all validation tiles were correctly identified as positive (containing acid-fast bacteria) or negative (not containing acid-fast bacteria).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real auramine-stained slides were scanned and divided into image tiles that directly served as network inputs; the tiles depict acid-fast bacteria.\",\n      \"quote\": \"These image tiles were then used as input for the deep neural network classifier.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors explicitly trained a custom convolutional neural network using Keras with TensorFlow.\",\n      \"quote\": \"Keras (version 2.2.4) [14] with TensorFlow (version 1.12.0) [15] as backend was used to train a custom convolutional neural net\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network classifies image tiles by bacterial presence against manual labels, with quantitative held-out accuracy. Automated slide-level bacterial presence classifications were also evaluated against culture.\",\n      \"quote\": \"The resulting 144 pixel * 144 pixel image tiles were manually labeled as either “positive” or “negative”, depending on whether they contained acid-fast bacteria or not.\",\n      \"page\": 2\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.\",\n  \"quote_page\": 3,\n  \"confidence\": \"high\",\n  \"notes\": \"The development split was random at image-tile level, not explicitly at slide level; it is internal held-out testing. The separate 531-slide clinical evaluation used culture as ground truth. Page 3 reports machine-assisted specificity as 71%, whereas Table 4 reports 93.3%, consistent with 443 negatives among 475 culture-negative specimens; this discrepancy does not affect eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00004\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 19 September 2020, within the eligible publication period.\",\n      \"quote\": \"Available online 19 September 2020\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"For manual microscopy, auramine-stained slides were visually screened at a 400x magnification\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article published in Tuberculosis.\",\n      \"quote\": \"Tuberculosis 125 (2020) 101993\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed a neural-network classifier using manually labelled images and evaluated it on held-out images and clinical slides.\",\n      \"quote\": \"We trained this classifier via supervised learning using a total of 15204 manually labeled tiles\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The classifier achieved 97.4% accuracy on a non-overlapping held-out test set. Validation-set performance was also reported, so the validation tuning flag applies.\",\n      \"quote\": \"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated positive class comprises acid-fast bacteria, including mycobacteria.\",\n      \"quote\": \"97.1% of all validation tiles were correctly identified as positive (containing acid-fast bacteria) or negative (not containing acid-fast bacteria).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real auramine-stained slides were scanned and divided into image tiles that directly served as network inputs; the tiles depict acid-fast bacteria.\",\n      \"quote\": \"These image tiles were then used as input for the deep neural network classifier.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors explicitly trained a custom convolutional neural network using Keras with TensorFlow.\",\n      \"quote\": \"Keras (version 2.2.4) [14] with TensorFlow (version 1.12.0) [15] as backend was used to train a custom convolutional neural net\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network classifies image tiles by bacterial presence against manual labels, with quantitative held-out accuracy. Automated slide-level bacterial presence classifications were also evaluated against culture.\",\n      \"quote\": \"The resulting 144 pixel * 144 pixel image tiles were manually labeled as either “positive” or “negative”, depending on whether they contained acid-fast bacteria or not.\",\n      \"page\": 2\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"When predicting the test set, this DNN classifier achieved an accuracy of 97.4%, indicating a good ability to generalize to new data.\",\n  \"quote_page\": 3,\n  \"confidence\": \"high\",\n  \"notes\": \"The development split was random at image-tile level, not explicitly at slide level; it is internal held-out testing. The separate 531-slide clinical evaluation used culture as ground truth. Page 3 reports machine-assisted specificity as 71%, whereas Table 4 reports 93.3%, consistent with 443 negatives among 475 culture-negative specimens; this discrepancy does not affect eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 13652,
+   "output_tokens": 905,
+   "stop_reason": "end_turn",
+   "latency_s": 7.974,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.146+00:00",
+   "finished_at": "2026-12-09T23:05:20.120+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7c2ac1b8e5d35872",
+   "request_file": "requests/B/R00004.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:20+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

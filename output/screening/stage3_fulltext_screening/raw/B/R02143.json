@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02143",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "0c6f6fe784cee7cc",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02143",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 19 July 2025, within the eligible publication period.",
+    "quote": "Available online 19 July 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This research highlights the need for automating the swab preparation process to ensure reproducibility.",
+    "page": 8
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Engineering Applications of Artificial Intelligence, with journal publication details and a DOI.",
+    "quote": "Engineering Applications of Artiϧcial Intelligence 159 (2025) 111369",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors trained and evaluated classification models on newly acquired bacterial images, including original experiments across imaging conditions and separately prepared samples.",
+    "quote": "The experiment used ResNet, with the model trained on images derived from one sample under these same conditions and tested on another set of images",
+    "page": 7
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "ResNet152v2 classification accuracy was evaluated on separate test images, with numerical results in Tables 2–5. The authors explicitly distinguish training, validation and testing sets.",
+    "quote": "images in testing and training sets are not the same images ... The obtained accuracy results here are between 0.95 and 1.",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classification targets are four bacterial genera, with labels determined by the genus placed on each slide.",
+    "quote": "The bacteria genera were: B1 - Pseudomonas, B2 - Pantoea, B3 - Enterobacter and B4 - Rhizobium.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "ResNet152v2 takes real microscope images of bacterial growth as input, either downscaled whole images or patches. Background-only images and patches were removed.",
+    "quote": "The input data to ResNet152v2 are images, not the vectors of features as in previous methods.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The evaluated image-processing model is ResNet152v2, a convolutional neural network fine-tuned from ImageNet pretrained parameters.",
+    "quote": "a Convolutional Neural Network - Residual Neural Network - ResNet152v2",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model classifies bacterial genus against sample-derived dataset labels, with accuracy reported for whole-image, patch and majority-voting predictions.",
+    "quote": "The subsets were divided into 4 classes representing bacteria genera:",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The evaluated ELM-RBF variants and multilayer perceptron use handcrafted colour and texture feature vectors rather than images, failing E6; these feature-only neural-network analyses will not be extracted. The eligible analyses are the ResNet152v2 image and patch classification experiments, including majority voting.",
+  "supporting_quote": "The classification results (measured with ACC) on whole images applying ResNet152v2 on all combinations of training and testing subsets of images.",
+  "quote_page": 6,
+  "confidence": "high",
+  "notes": "The main 7:1:2 splits are internal image-level splits, not external validation. Separate-swab experiments provide additional evaluation on newly prepared samples. The G2G3 training-set example on page 5 unexpectedly lists G1 rather than G2 subsets; this apparent reporting error does not affect eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02143\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 19 July 2025, within the eligible publication period.\",\n      \"quote\": \"Available online 19 July 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This research highlights the need for automating the swab preparation process to ensure reproducibility.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Engineering Applications of Artificial Intelligence, with journal publication details and a DOI.\",\n      \"quote\": \"Engineering Applications of Artiϧcial Intelligence 159 (2025) 111369\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated classification models on newly acquired bacterial images, including original experiments across imaging conditions and separately prepared samples.\",\n      \"quote\": \"The experiment used ResNet, with the model trained on images derived from one sample under these same conditions and tested on another set of images\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"ResNet152v2 classification accuracy was evaluated on separate test images, with numerical results in Tables 2–5. The authors explicitly distinguish training, validation and testing sets.\",\n      \"quote\": \"images in testing and training sets are not the same images ... The obtained accuracy results here are between 0.95 and 1.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification targets are four bacterial genera, with labels determined by the genus placed on each slide.\",\n      \"quote\": \"The bacteria genera were: B1 - Pseudomonas, B2 - Pantoea, B3 - Enterobacter and B4 - Rhizobium.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"ResNet152v2 takes real microscope images of bacterial growth as input, either downscaled whole images or patches. Background-only images and patches were removed.\",\n      \"quote\": \"The input data to ResNet152v2 are images, not the vectors of features as in previous methods.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated image-processing model is ResNet152v2, a convolutional neural network fine-tuned from ImageNet pretrained parameters.\",\n      \"quote\": \"a Convolutional Neural Network - Residual Neural Network - ResNet152v2\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model classifies bacterial genus against sample-derived dataset labels, with accuracy reported for whole-image, patch and majority-voting predictions.\",\n      \"quote\": \"The subsets were divided into 4 classes representing bacteria genera:\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The evaluated ELM-RBF variants and multilayer perceptron use handcrafted colour and texture feature vectors rather than images, failing E6; these feature-only neural-network analyses will not be extracted. The eligible analyses are the ResNet152v2 image and patch classification experiments, including majority voting.\",\n  \"supporting_quote\": \"The classification results (measured with ACC) on whole images applying ResNet152v2 on all combinations of training and testing subsets of images.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"The main 7:1:2 splits are internal image-level splits, not external validation. Separate-swab experiments provide additional evaluation on newly prepared samples. The G2G3 training-set example on page 5 unexpectedly lists G1 rather than G2 subsets; this apparent reporting error does not affect eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02143\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 19 July 2025, within the eligible publication period.\",\n      \"quote\": \"Available online 19 July 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This research highlights the need for automating the swab preparation process to ensure reproducibility.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Engineering Applications of Artificial Intelligence, with journal publication details and a DOI.\",\n      \"quote\": \"Engineering Applications of Artiϧcial Intelligence 159 (2025) 111369\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated classification models on newly acquired bacterial images, including original experiments across imaging conditions and separately prepared samples.\",\n      \"quote\": \"The experiment used ResNet, with the model trained on images derived from one sample under these same conditions and tested on another set of images\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"ResNet152v2 classification accuracy was evaluated on separate test images, with numerical results in Tables 2–5. The authors explicitly distinguish training, validation and testing sets.\",\n      \"quote\": \"images in testing and training sets are not the same images ... The obtained accuracy results here are between 0.95 and 1.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification targets are four bacterial genera, with labels determined by the genus placed on each slide.\",\n      \"quote\": \"The bacteria genera were: B1 - Pseudomonas, B2 - Pantoea, B3 - Enterobacter and B4 - Rhizobium.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"ResNet152v2 takes real microscope images of bacterial growth as input, either downscaled whole images or patches. Background-only images and patches were removed.\",\n      \"quote\": \"The input data to ResNet152v2 are images, not the vectors of features as in previous methods.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated image-processing model is ResNet152v2, a convolutional neural network fine-tuned from ImageNet pretrained parameters.\",\n      \"quote\": \"a Convolutional Neural Network - Residual Neural Network - ResNet152v2\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model classifies bacterial genus against sample-derived dataset labels, with accuracy reported for whole-image, patch and majority-voting predictions.\",\n      \"quote\": \"The subsets were divided into 4 classes representing bacteria genera:\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The evaluated ELM-RBF variants and multilayer perceptron use handcrafted colour and texture feature vectors rather than images, failing E6; these feature-only neural-network analyses will not be extracted. The eligible analyses are the ResNet152v2 image and patch classification experiments, including majority voting.\",\n  \"supporting_quote\": \"The classification results (measured with ACC) on whole images applying ResNet152v2 on all combinations of training and testing subsets of images.\",\n  \"quote_page\": 6,\n  \"confidence\": \"high\",\n  \"notes\": \"The main 7:1:2 splits are internal image-level splits, not external validation. Separate-swab experiments provide additional evaluation on newly prepared samples. The G2G3 training-set example on page 5 unexpectedly lists G1 rather than G2 subsets; this apparent reporting error does not affect eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 20191,
+   "output_tokens": 1109,
+   "stop_reason": "end_turn",
+   "latency_s": 14.051,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:58.028+00:00",
+   "finished_at": "2026-12-09T23:07:12.079+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "0c6f6fe784cee7cc",
+   "request_file": "requests/B/R02143.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:12+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

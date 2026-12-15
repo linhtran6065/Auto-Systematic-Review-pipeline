@@ -1,0 +1,113 @@
+{
+ "paper_id": "R06595",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "082dbf68c6b3d5b9",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R06595",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article header shows publication in Light: Science & Applications in 2020, after 1 January 2015.",
+    "quote": "Wang et al. Light: Science & Applications (2020) 9:118",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Early detection and classification of live bacteria using time-lapse coherent imaging and deep learning",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in a peer-reviewed journal (Light: Science & Applications, official journal of the CIOMP).",
+    "quote": "Official journal of the CIOMP 2047-7538",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and train their own detection and classification DNNs on their own experimental data.",
+    "quote": "Our detection and classification neural network models were built, trained and validated with ~16,000 individual colonies resulting from 71 independent experiments",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The models were blind-tested on 965 colonies from 15 plates not used in training or validation. Sensitivity, precision and classification accuracies are reported.",
+    "quote": "were blindly tested with 965 individual colonies collected from 15 independent experiments that were never used in the training phase",
+    "page": 2
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are bacterial species (E. coli, K. aerogenes, K. pneumoniae), each with a per-class accuracy.",
+    "quote": "The trained network achieved classification accuracies of ~97.2%, ~84.0%, and ~98.5% for E. coli, K. aerogenes, and K. pneumoniae, respectively.",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is time-lapse holographic amplitude/phase image crops of growing bacterial colonies on agar, at <4 µm resolution. These are real images.",
+    "quote": "we cropped out candidate regions of 160 × 160 pixels (~267 µm × 267 µm) across the four back-propagated consecutive frames",
+    "page": 14
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Both models are custom pseudo-3D DenseNet convolutional neural networks implemented in PyTorch.",
+    "quote": "We designed our DNN by following the block diagram of DenseNet^{28} and replaced the 2D convolutional layers with P3D convolutional lay-ers^{47}",
+    "page": 14
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The study detects and counts growing colonies against manual plate counts at 24 h, and classifies colony species against known strains.",
+    "quote": "P refers to the total number of colonies resulting from manual plate counting after 24 h (i.e., the ground truth)",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "In our blind testing, the trained models demonstrated an 80% detection sensitivity within 6–9 h, a 90% detection sensitivity within 7–10 h, and a >95% detection sensitivity within 12 h",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "The blind test plates are independent experiments from the same lab, so this is internal validation, not external. Validation-set accuracies are also reported, but the main results are on the blind test set. The detection sensitivity curves appear mainly in figures, but key values are stated in the text and the classification confusion matrix values are present."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R06595\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article header shows publication in Light: Science & Applications in 2020, after 1 January 2015.\",\"quote\":\"Wang et al. Light: Science & Applications (2020) 9:118\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Early detection and classification of live bacteria using time-lapse coherent imaging and deep learning\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in a peer-reviewed journal (Light: Science & Applications, official journal of the CIOMP).\",\"quote\":\"Official journal of the CIOMP 2047-7538\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and train their own detection and classification DNNs on their own experimental data.\",\"quote\":\"Our detection and classification neural network models were built, trained and validated with ~16,000 individual colonies resulting from 71 independent experiments\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The models were blind-tested on 965 colonies from 15 plates not used in training or validation. Sensitivity, precision and classification accuracies are reported.\",\"quote\":\"were blindly tested with 965 individual colonies collected from 15 independent experiments that were never used in the training phase\",\"page\":2},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are bacterial species (E. coli, K. aerogenes, K. pneumoniae), each with a per-class accuracy.\",\"quote\":\"The trained network achieved classification accuracies of ~97.2%, ~84.0%, and ~98.5% for E. coli, K. aerogenes, and K. pneumoniae, respectively.\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is time-lapse holographic amplitude/phase image crops of growing bacterial colonies on agar, at <4 µm resolution. These are real images.\",\"quote\":\"we cropped out candidate regions of 160 × 160 pixels (~267 µm × 267 µm) across the four back-propagated consecutive frames\",\"page\":14},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Both models are custom pseudo-3D DenseNet convolutional neural networks implemented in PyTorch.\",\"quote\":\"We designed our DNN by following the block diagram of DenseNet^{28} and replaced the 2D convolutional layers with P3D convolutional lay-ers^{47}\",\"page\":14},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The study detects and counts growing colonies against manual plate counts at 24 h, and classifies colony species against known strains.\",\"quote\":\"P refers to the total number of colonies resulting from manual plate counting after 24 h (i.e., the ground truth)\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"In our blind testing, the trained models demonstrated an 80% detection sensitivity within 6–9 h, a 90% detection sensitivity within 7–10 h, and a >95% detection sensitivity within 12 h\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The blind test plates are independent experiments from the same lab, so this is internal validation, not external. Validation-set accuracies are also reported, but the main results are on the blind test set. The detection sensitivity curves appear mainly in figures, but key values are stated in the text and the classification confusion matrix values are present.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R06595\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article header shows publication in Light: Science & Applications in 2020, after 1 January 2015.\",\"quote\":\"Wang et al. Light: Science & Applications (2020) 9:118\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Early detection and classification of live bacteria using time-lapse coherent imaging and deep learning\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in a peer-reviewed journal (Light: Science & Applications, official journal of the CIOMP).\",\"quote\":\"Official journal of the CIOMP 2047-7538\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and train their own detection and classification DNNs on their own experimental data.\",\"quote\":\"Our detection and classification neural network models were built, trained and validated with ~16,000 individual colonies resulting from 71 independent experiments\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The models were blind-tested on 965 colonies from 15 plates not used in training or validation. Sensitivity, precision and classification accuracies are reported.\",\"quote\":\"were blindly tested with 965 individual colonies collected from 15 independent experiments that were never used in the training phase\",\"page\":2},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are bacterial species (E. coli, K. aerogenes, K. pneumoniae), each with a per-class accuracy.\",\"quote\":\"The trained network achieved classification accuracies of ~97.2%, ~84.0%, and ~98.5% for E. coli, K. aerogenes, and K. pneumoniae, respectively.\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is time-lapse holographic amplitude/phase image crops of growing bacterial colonies on agar, at <4 µm resolution. These are real images.\",\"quote\":\"we cropped out candidate regions of 160 × 160 pixels (~267 µm × 267 µm) across the four back-propagated consecutive frames\",\"page\":14},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Both models are custom pseudo-3D DenseNet convolutional neural networks implemented in PyTorch.\",\"quote\":\"We designed our DNN by following the block diagram of DenseNet^{28} and replaced the 2D convolutional layers with P3D convolutional lay-ers^{47}\",\"page\":14},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The study detects and counts growing colonies against manual plate counts at 24 h, and classifies colony species against known strains.\",\"quote\":\"P refers to the total number of colonies resulting from manual plate counting after 24 h (i.e., the ground truth)\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"In our blind testing, the trained models demonstrated an 80% detection sensitivity within 6–9 h, a 90% detection sensitivity within 7–10 h, and a >95% detection sensitivity within 12 h\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The blind test plates are independent experiments from the same lab, so this is internal validation, not external. Validation-set accuracies are also reported, but the main results are on the blind test set. The detection sensitivity curves appear mainly in figures, but key values are stated in the text and the classification confusion matrix values are present.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 33740,
+   "output_tokens": 1859,
+   "stop_reason": "end_turn",
+   "latency_s": 16.134,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:41.637+00:00",
+   "finished_at": "2026-12-09T23:11:57.770+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "082dbf68c6b3d5b9",
+   "request_file": "requests/A/R06595.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:57+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

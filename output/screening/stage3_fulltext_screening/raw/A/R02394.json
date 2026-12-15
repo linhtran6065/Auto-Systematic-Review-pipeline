@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02394",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "9c9fc2bb57663194",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02394",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article history gives online availability on 22 July 2025, which falls between 2015 and the search date.",
+    "quote": "accepted 24 June 2025, available online 22 July 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Classification and Counting of Mycobacterium Tuberculosis using YOLOv5",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in a journal, with volume, issue, pages and DOI.",
+    "quote": "Journal of Information Systems Engineering and Business Intelligence, 2025, 11 (2), 267-278",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that trains and evaluates a YOLOv5 model on its own hospital dataset.",
+    "quote": "A total of 1,265 samples were collected to support the training phase of YOLO-based detection model.",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance (accuracy, precision, recall, F1, mAP, MAPE) was measured on held-out test data excluded from training, under four split scenarios; the numbers are reported in the text and in Table 6.",
+    "quote": "the system measured how well the trained model performed when applied to previously unobserved data excluded from the training process",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is Mycobacterium tuberculosis (acid-fast bacilli), and mycobacteria count as bacteria.",
+    "quote": "This study used a dataset comprising images of Mycobacterium tuberculosis provided by the Clinical Pathology Department of Dr. Soetomo Hospital",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is a set of microscopic images of Ziehl-Neelsen-stained sputum in which the bacilli are visible and annotated with bounding boxes.",
+    "quote": "These images were obtained through Ziehl-Neelsen staining, a standard method for visualizing acid-fast bacilli in TB diagnosis.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A named neural network detector (YOLOv5 with a CSPDarknet53 backbone) processes the input images.",
+    "quote": "backbone Network (CSPDarknet53) as the foundational feature extractor processed input images to generate informative feature maps",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model detects and counts bacilli, scored with mAP against expert bounding-box annotations and with MAPE against manual counts by a laboratory assistant.",
+    "quote": "Corresponding F1-scores were 80.73%, 85.95%, 86.80%, and 85%, while mAP scores obtained were 76.41%, 84.98%, 87.98%, as well as 80.85%.",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Corresponding F1-scores were 80.73%, 85.95%, 86.80%, and 85%, while mAP scores obtained were 76.41%, 84.98%, 87.98%, as well as 80.85%.",
+  "quote_page": 8,
+  "confidence": "high",
+  "notes": "The paper contains many internal inconsistencies that extractors should know about. Split sizes differ between Fig. 4 and the methods: for example, Scenario 2 is given 1,096 training images, and Scenario 4 lists 0.5% validation as 127 images. The confusion-matrix values in the text differ from Table 3. The patient-level IUATLD grades in the text differ from Table 5. MAPE is described once as 84.98%, and the best scenario is attributed inconsistently. The split appears to be at image level across 13 patients, so the test set is not patient-independent and is not external, despite the authors' claim of 'adapting well to external datasets'. It is not clear whether the reported metrics come from the test or the validation subset; the text calls them testing scenarios, so no validation flag was added."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02394\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article history gives online availability on 22 July 2025, which falls between 2015 and the search date.\",\"quote\":\"accepted 24 June 2025, available online 22 July 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Classification and Counting of Mycobacterium Tuberculosis using YOLOv5\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article published in a journal, with volume, issue, pages and DOI.\",\"quote\":\"Journal of Information Systems Engineering and Business Intelligence, 2025, 11 (2), 267-278\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that trains and evaluates a YOLOv5 model on its own hospital dataset.\",\"quote\":\"A total of 1,265 samples were collected to support the training phase of YOLO-based detection model.\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (accuracy, precision, recall, F1, mAP, MAPE) was measured on held-out test data excluded from training, under four split scenarios; the numbers are reported in the text and in Table 6.\",\"quote\":\"the system measured how well the trained model performed when applied to previously unobserved data excluded from the training process\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Mycobacterium tuberculosis (acid-fast bacilli), and mycobacteria count as bacteria.\",\"quote\":\"This study used a dataset comprising images of Mycobacterium tuberculosis provided by the Clinical Pathology Department of Dr. Soetomo Hospital\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is a set of microscopic images of Ziehl-Neelsen-stained sputum in which the bacilli are visible and annotated with bounding boxes.\",\"quote\":\"These images were obtained through Ziehl-Neelsen staining, a standard method for visualizing acid-fast bacilli in TB diagnosis.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network detector (YOLOv5 with a CSPDarknet53 backbone) processes the input images.\",\"quote\":\"backbone Network (CSPDarknet53) as the foundational feature extractor processed input images to generate informative feature maps\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model detects and counts bacilli, scored with mAP against expert bounding-box annotations and with MAPE against manual counts by a laboratory assistant.\",\"quote\":\"Corresponding F1-scores were 80.73%, 85.95%, 86.80%, and 85%, while mAP scores obtained were 76.41%, 84.98%, 87.98%, as well as 80.85%.\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Corresponding F1-scores were 80.73%, 85.95%, 86.80%, and 85%, while mAP scores obtained were 76.41%, 84.98%, 87.98%, as well as 80.85%.\",\"quote_page\":8,\"confidence\":\"high\",\"notes\":\"The paper contains many internal inconsistencies that extractors should know about. Split sizes differ between Fig. 4 and the methods: for example, Scenario 2 is given 1,096 training images, and Scenario 4 lists 0.5% validation as 127 images. The confusion-matrix values in the text differ from Table 3. The patient-level IUATLD grades in the text differ from Table 5. MAPE is described once as 84.98%, and the best scenario is attributed inconsistently. The split appears to be at image level across 13 patients, so the test set is not patient-independent and is not external, despite the authors' claim of 'adapting well to external datasets'. It is not clear whether the reported metrics come from the test or the validation subset; the text calls them testing scenarios, so no validation flag was added.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02394\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article history gives online availability on 22 July 2025, which falls between 2015 and the search date.\",\"quote\":\"accepted 24 June 2025, available online 22 July 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Classification and Counting of Mycobacterium Tuberculosis using YOLOv5\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article published in a journal, with volume, issue, pages and DOI.\",\"quote\":\"Journal of Information Systems Engineering and Business Intelligence, 2025, 11 (2), 267-278\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that trains and evaluates a YOLOv5 model on its own hospital dataset.\",\"quote\":\"A total of 1,265 samples were collected to support the training phase of YOLO-based detection model.\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (accuracy, precision, recall, F1, mAP, MAPE) was measured on held-out test data excluded from training, under four split scenarios; the numbers are reported in the text and in Table 6.\",\"quote\":\"the system measured how well the trained model performed when applied to previously unobserved data excluded from the training process\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Mycobacterium tuberculosis (acid-fast bacilli), and mycobacteria count as bacteria.\",\"quote\":\"This study used a dataset comprising images of Mycobacterium tuberculosis provided by the Clinical Pathology Department of Dr. Soetomo Hospital\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is a set of microscopic images of Ziehl-Neelsen-stained sputum in which the bacilli are visible and annotated with bounding boxes.\",\"quote\":\"These images were obtained through Ziehl-Neelsen staining, a standard method for visualizing acid-fast bacilli in TB diagnosis.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network detector (YOLOv5 with a CSPDarknet53 backbone) processes the input images.\",\"quote\":\"backbone Network (CSPDarknet53) as the foundational feature extractor processed input images to generate informative feature maps\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model detects and counts bacilli, scored with mAP against expert bounding-box annotations and with MAPE against manual counts by a laboratory assistant.\",\"quote\":\"Corresponding F1-scores were 80.73%, 85.95%, 86.80%, and 85%, while mAP scores obtained were 76.41%, 84.98%, 87.98%, as well as 80.85%.\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Corresponding F1-scores were 80.73%, 85.95%, 86.80%, and 85%, while mAP scores obtained were 76.41%, 84.98%, 87.98%, as well as 80.85%.\",\"quote_page\":8,\"confidence\":\"high\",\"notes\":\"The paper contains many internal inconsistencies that extractors should know about. Split sizes differ between Fig. 4 and the methods: for example, Scenario 2 is given 1,096 training images, and Scenario 4 lists 0.5% validation as 127 images. The confusion-matrix values in the text differ from Table 3. The patient-level IUATLD grades in the text differ from Table 5. MAPE is described once as 84.98%, and the best scenario is attributed inconsistently. The split appears to be at image level across 13 patients, so the test set is not patient-independent and is not external, despite the authors' claim of 'adapting well to external datasets'. It is not clear whether the reported metrics come from the test or the validation subset; the text calls them testing scenarios, so no validation flag was added.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 22804,
+   "output_tokens": 1893,
+   "stop_reason": "end_turn",
+   "latency_s": 16.557,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:49.576+00:00",
+   "finished_at": "2026-12-09T23:08:06.133+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "9c9fc2bb57663194",
+   "request_file": "requests/A/R02394.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:06+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

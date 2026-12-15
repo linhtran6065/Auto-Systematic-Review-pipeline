@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01881",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "7fe91ddeafc3c14b",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01881",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 10 February 2026, which is within 2015 to 13 October 2026.",
+    "quote": "PUBLISHED 10 February 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "EMDS-7-FSCIL: a benchmark for Few-Shot Class-Incremental Learning in environmental microorganism recognition",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is labelled Original Research and published in the journal Frontiers in Microbiology.",
+    "quote": "TYPE Original Research",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors reproduce and evaluate 10 FSCIL deep learning methods on EMDS-7 themselves and report their own results. This is original model evaluation.",
+    "quote": "We reproduce and compare 10 representative FSCIL methods spanning major design routes",
+    "page": 6
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Top-1 accuracy is reported on a cumulative test set after each session, using a fixed train/test split. Results are averaged over five runs.",
+    "quote": "After each session, the model is evaluated on a cumulative test set containing all seen classes.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The 41-class EMDS-7 class list includes cyanobacteria (Oscillatoria, Microcystis, Spirulina), and the overall accuracy covers all classes. Under the multi-organism rule, a bacterial class in the evaluated class list suffices.",
+    "quote": "Oscillatoria, Ankistrodesmus, Chlorella, Gomphonema, Pinnularia, Actinastrum, Cocconeis, Tribonema, Microcystis, Tetraedron, Brachionus, Chaneae, Golenkinia, Spirulina",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Whole real microscopic images, resized to 224×224, are the model input, and the organisms are directly visible in them.",
+    "quote": "each original image is treated as one classification sample, without performing bounding-box cropping or object-level filtering",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "All methods use an ImageNet-pretrained ResNet-18 backbone, which is a named neural network.",
+    "quote": "all baselines use an ImageNet-pretrained ResNet-18 backbone",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is image-level classification of microorganism identity, including cyanobacterial genera, scored by top-1 accuracy against dataset labels.",
+    "quote": "The Session-ID accuracy is defined as the top-1 classification accuracy on this cumulative set.",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The Session-ID accuracy is defined as the top-1 classification accuracy on this cumulative set.",
+  "quote_page": 6,
+  "confidence": "medium",
+  "notes": "Most EMDS-7 classes are eukaryotic algae and protists; the bacterial (cyanobacterial) classes are only part of the 41-class list. Results are overall accuracy only, with no per-class results for the cyanobacteria. The inclusion relies on the multi-organism rule for E5. The bacterial genera are taken from the Figure 3 caption of example classes, and all 41 categories are used in the benchmark."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01881\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 10 February 2026, which is within 2015 to 13 October 2026.\",\"quote\":\"PUBLISHED 10 February 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"EMDS-7-FSCIL: a benchmark for Few-Shot Class-Incremental Learning in environmental microorganism recognition\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is labelled Original Research and published in the journal Frontiers in Microbiology.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors reproduce and evaluate 10 FSCIL deep learning methods on EMDS-7 themselves and report their own results. This is original model evaluation.\",\"quote\":\"We reproduce and compare 10 representative FSCIL methods spanning major design routes\",\"page\":6},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Top-1 accuracy is reported on a cumulative test set after each session, using a fixed train/test split. Results are averaged over five runs.\",\"quote\":\"After each session, the model is evaluated on a cumulative test set containing all seen classes.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The 41-class EMDS-7 class list includes cyanobacteria (Oscillatoria, Microcystis, Spirulina), and the overall accuracy covers all classes. Under the multi-organism rule, a bacterial class in the evaluated class list suffices.\",\"quote\":\"Oscillatoria, Ankistrodesmus, Chlorella, Gomphonema, Pinnularia, Actinastrum, Cocconeis, Tribonema, Microcystis, Tetraedron, Brachionus, Chaneae, Golenkinia, Spirulina\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Whole real microscopic images, resized to 224×224, are the model input, and the organisms are directly visible in them.\",\"quote\":\"each original image is treated as one classification sample, without performing bounding-box cropping or object-level filtering\",\"page\":5},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"All methods use an ImageNet-pretrained ResNet-18 backbone, which is a named neural network.\",\"quote\":\"all baselines use an ImageNet-pretrained ResNet-18 backbone\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is image-level classification of microorganism identity, including cyanobacterial genera, scored by top-1 accuracy against dataset labels.\",\"quote\":\"The Session-ID accuracy is defined as the top-1 classification accuracy on this cumulative set.\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The Session-ID accuracy is defined as the top-1 classification accuracy on this cumulative set.\",\"quote_page\":6,\"confidence\":\"medium\",\"notes\":\"Most EMDS-7 classes are eukaryotic algae and protists; the bacterial (cyanobacterial) classes are only part of the 41-class list. Results are overall accuracy only, with no per-class results for the cyanobacteria. The inclusion relies on the multi-organism rule for E5. The bacterial genera are taken from the Figure 3 caption of example classes, and all 41 categories are used in the benchmark.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01881\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 10 February 2026, which is within 2015 to 13 October 2026.\",\"quote\":\"PUBLISHED 10 February 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"EMDS-7-FSCIL: a benchmark for Few-Shot Class-Incremental Learning in environmental microorganism recognition\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is labelled Original Research and published in the journal Frontiers in Microbiology.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors reproduce and evaluate 10 FSCIL deep learning methods on EMDS-7 themselves and report their own results. This is original model evaluation.\",\"quote\":\"We reproduce and compare 10 representative FSCIL methods spanning major design routes\",\"page\":6},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Top-1 accuracy is reported on a cumulative test set after each session, using a fixed train/test split. Results are averaged over five runs.\",\"quote\":\"After each session, the model is evaluated on a cumulative test set containing all seen classes.\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The 41-class EMDS-7 class list includes cyanobacteria (Oscillatoria, Microcystis, Spirulina), and the overall accuracy covers all classes. Under the multi-organism rule, a bacterial class in the evaluated class list suffices.\",\"quote\":\"Oscillatoria, Ankistrodesmus, Chlorella, Gomphonema, Pinnularia, Actinastrum, Cocconeis, Tribonema, Microcystis, Tetraedron, Brachionus, Chaneae, Golenkinia, Spirulina\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"Whole real microscopic images, resized to 224×224, are the model input, and the organisms are directly visible in them.\",\"quote\":\"each original image is treated as one classification sample, without performing bounding-box cropping or object-level filtering\",\"page\":5},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"All methods use an ImageNet-pretrained ResNet-18 backbone, which is a named neural network.\",\"quote\":\"all baselines use an ImageNet-pretrained ResNet-18 backbone\",\"page\":6},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is image-level classification of microorganism identity, including cyanobacterial genera, scored by top-1 accuracy against dataset labels.\",\"quote\":\"The Session-ID accuracy is defined as the top-1 classification accuracy on this cumulative set.\",\"page\":6}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The Session-ID accuracy is defined as the top-1 classification accuracy on this cumulative set.\",\"quote_page\":6,\"confidence\":\"medium\",\"notes\":\"Most EMDS-7 classes are eukaryotic algae and protists; the bacterial (cyanobacterial) classes are only part of the 41-class list. Results are overall accuracy only, with no per-class results for the cyanobacteria. The inclusion relies on the multi-organism rule for E5. The bacterial genera are taken from the Figure 3 caption of example classes, and all 41 categories are used in the benchmark.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 24348,
+   "output_tokens": 1557,
+   "stop_reason": "end_turn",
+   "latency_s": 13.555,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:16.828+00:00",
+   "finished_at": "2026-12-09T23:07:30.383+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7fe91ddeafc3c14b",
+   "request_file": "requests/A/R01881.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:30+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

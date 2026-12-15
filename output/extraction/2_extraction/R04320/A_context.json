@@ -1,0 +1,785 @@
+{
+ "paper_id": "R04320",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "306a9220254987ee",
+ "answer": {
+  "paper_id": "R04320",
+  "study": {
+   "first_author": {
+    "value": "Rattray",
+    "status": "reported",
+    "quote": "Jennifer B. Rattray^{1,2}, Ryan J. Lowhorn^{1,2}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2023,
+    "status": "reported",
+    "quote": "Published: December 13, 2023",
+    "location": "page 1, article information"
+   },
+   "title": {
+    "value": "Machine learning identification of Pseudomonas aeruginosa strains from colony image data",
+    "status": "reported",
+    "quote": "Machine learning identification of Pseudomonas aeruginosa strains from colony image data",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To classify 69 Pseudomonas aeruginosa strains from microscope images of their colonies on Congo Red agar with transfer-learning convolutional neural networks.",
+    "status": "reported",
+    "quote": "We then use a D-CNN approach and a combination of data augmentation [48,49] and transfer learning [50] to classify strains of P. aeruginosa",
+    "location": "page 4, Introduction"
+   },
+   "organisms": {
+    "value": "Pseudomonas aeruginosa (69 clinical and environmental strains)",
+    "status": "reported",
+    "quote": "This study uses a collection of 69 clinical and environmental P. aeruginosa isolates [45–47], each grown and imaged in quadruplicate.",
+    "location": "page 12, Methods, Strain culturing"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "strain"
+    ],
+    "status": "reported",
+    "quote": "our results achieve an average validation accuracy of 92.9% and an average test accuracy of 90.7% for the classification of individual strains",
+    "location": "page 1, Abstract"
+   },
+   "n_bacterial_classes": {
+    "value": 69,
+    "status": "reported",
+    "quote": "This transforms the output into a probability distribution across 69 neurons, each corresponding to a unique strain identification within our dataset.",
+    "location": "page 14, Methods, Transfer learning models"
+   },
+   "sample_type": {
+    "value": "pure overnight cultures of clinical and environmental P. aeruginosa isolates spotted onto sectioned LB agar plates with Congo Red and grown as colonies",
+    "status": "reported",
+    "quote": "5μl of the overnight culture was then spotted onto pre-prepared, sectioned LB agar Congo Red plates.",
+    "location": "page 12, Methods, Strain culturing"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "Strains were inoculated into LB broth and incubated shaking overnight at 37C.",
+    "location": "page 12, Methods, Strain culturing"
+   },
+   "setting": {
+    "value": "research_laboratory",
+    "status": "unclear",
+    "quote": "Our work illustrates the potential of image-based classification of bacterial pathogens and highlights the potential to use similar approaches to predict medically relevant strain characteristics",
+    "location": "page 1, Abstract"
+   },
+   "image_family": {
+    "value": "culture_plate",
+    "status": "reported",
+    "quote": "After 72 hours, strains were imaged on a Nikon Eclipse Ti inverted microscope at 4X using the DS-Fi2 colored camera.",
+    "location": "page 12, Methods, Colony imaging"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "inverted light microscope (Nikon Eclipse Ti) with DS-Fi2 colour camera, stitched whole-colony images",
+    "status": "reported",
+    "quote": "strains were imaged on a Nikon Eclipse Ti inverted microscope at 4X using the DS-Fi2 colored camera",
+    "location": "page 12, Methods, Colony imaging"
+   },
+   "magnification_resolution": {
+    "value": "4x; 2.07 µm per pixel; stitched images of 12,644,652 to 183,329,280 pixels; downsampled to 224 x 224 pixels for the models",
+    "status": "reported",
+    "quote": "This results in a pixel-to-size ratio is 2.07uM per pixel.",
+    "location": "page 12, Methods, Colony imaging"
+   },
+   "stain_or_medium": {
+    "value": "LB agar (1.5%) supplemented with 0.08% Congo Red",
+    "status": "reported",
+    "quote": "We used Luria-Bertani (LB) agar (1.5%) plates supplemented with 0.08% Congo Red",
+    "location": "page 12, Methods, Strain culturing"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "Large, stitched images were required to scan an entire colony",
+    "location": "page 12, Methods, Colony imaging"
+   },
+   "imaging_time_point": {
+    "value": "after 72 h at 37 °C",
+    "status": "reported",
+    "quote": "All strains were incubated at 37C for 72 hours",
+    "location": "page 12, Methods, Strain culturing"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "Classifying strain identity from image data",
+    "location": "page 5, Results"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "we take the best-performing model from Fig 5 (Resnet-50)",
+    "location": "page 7, Results"
+   },
+   "proposed_model_architecture": {
+    "value": "ResNet-50 (ImageNet weights, frozen) with new flatten layer, two dense (ReLU) + dropout pairs and a 69-way softmax output",
+    "status": "reported",
+    "quote": "the topmost layer of each pre-trained model was removed, and replaced by a new flatten layer. This was followed by two pairs of dense and dropout layers",
+    "location": "page 14, Methods, Transfer learning models"
+   },
+   "pretraining": {
+    "value": "natural_images",
+    "status": "reported",
+    "quote": "Each model used was pre-trained on the ImageNet dataset and further fine-tuned to our specific task.",
+    "location": "page 14, Methods, Transfer learning models"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "From these 69 isolates we generate a library of 266 P. aeruginosa colony images in a training / validation dataset, plus a separately generated 69-image test dataset.",
+    "location": "page 4, Introduction"
+   },
+   "n_images_total": {
+    "value": 335,
+    "status": "reported",
+    "quote": "a library of 266 P. aeruginosa colony images in a training / validation dataset, plus a separately generated 69-image test dataset",
+    "location": "page 4, Introduction"
+   },
+   "n_independent_units": {
+    "value": 69,
+    "status": "unclear",
+    "quote": "This study uses a collection of 69 clinical and environmental P. aeruginosa isolates",
+    "location": "page 12, Methods, Strain culturing"
+   },
+   "independent_unit_type": {
+    "value": "isolate",
+    "status": "unclear",
+    "quote": "This study uses a collection of 69 clinical and environmental P. aeruginosa isolates",
+    "location": "page 12, Methods, Strain culturing"
+   },
+   "data_split_method": {
+    "value": "images of the 4-replicate experiment split after augmentation into 90% training / 10% validation; separate 69-image test set (1 per strain) from new cultures imaged by another experimenter on another day",
+    "status": "reported",
+    "quote": "Images from the initial 4 replicate imaging experiment were divided (following augmentation) into a 90–10 train/validation split. The imaging protocol was repeated by a separate experimenter to generate an independent test sample.",
+    "location": "page 14, Methods, Train/validation/test split"
+   },
+   "missing_or_excluded_data": {
+    "value": "10 colonies removed due to debris or writing obscuring the image; strains 13, 47, 78, 86, 122, 124, 132, 210 have 3 replicates and strain 329 has 2",
+    "status": "reported",
+    "quote": "10 colonies were removed due to debris or writing obscuring part of the image",
+    "location": "page 4, Results"
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "using our standard data preprocessing and augmentation choices (normalized pixel intensities; shear / zoom / flip / rotation / brightness / scaling data augmentation",
+    "location": "page 6, Results"
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The code can be accessed at https://github.com/GaTechBrownLab/Rattray-2023-PLOSCompBio/.",
+    "location": "page 14, Methods"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The downsized images used in the manuscript can be found at https://github.com/GaTechBrownLab/Rattray-2023-PLOSCompBio/.",
+    "location": "page 12, Methods, Colony imaging"
+   },
+   "results_in_supplement": {
+    "value": "summary statistics (mean ± SD validation/test accuracy and loss) of the four transfer learning models ResNet-50, VGG-19, MobileNetV2, Xception (S1 Table A), shown only as unlabelled points in Fig 5",
+    "status": "reported",
+    "quote": "Table A. Summary statistics. Across replicates we report average (+/- standard deviation) accuracy",
+    "location": "page 16, Supporting information"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "validation set (10% of augmented train/validation images)",
+    "dataset": "own data",
+    "evaluation_set": "10% validation split of the augmented images from the 4-replicate experiment (266 colony images)",
+    "evaluation_design": "validation",
+    "split_level": "image_level",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "Images from the initial 4 replicate imaging experiment were divided (following augmentation) into a 90–10 train/validation split.",
+    "location": "page 14, Methods, Train/validation/test split",
+    "notes": "Split made after augmentation, so augmented copies of the same image may be in training and validation; validation images from the same plate, day and culture."
+   },
+   {
+    "name": "independent test set (69 images, other experimenter and day)",
+    "dataset": "own data",
+    "evaluation_set": "separately generated test set, 69 images (1 per strain), distinct overnight cultures, different experimenter and day",
+    "evaluation_design": "external",
+    "split_level": "independent_unit",
+    "n_evaluation_units": 69,
+    "evaluation_unit": "image",
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design",
+     "validation_possibly_used_for_tuning"
+    ],
+    "quote": "we generated a separate 69-image test dataset (1 image per strain) using distinct overnight cultures and produced by a different experimenter on a different day (following the same protocol)",
+    "location": "page 6, Results",
+    "notes": "Same laboratory and protocol and the same strains, but collected separately at another time by another investigator: coded external (unclear). ResNet-50 was chosen as baseline from Fig 5 results, which include the test set, so test results may have informed model selection."
+   }
+  ],
+  "models": [
+   {
+    "name": "ResNet-50 (transfer learning, full pipeline)",
+    "model": "ResNet-50",
+    "model_role": "proposed",
+    "setting": null,
+    "unclear": [],
+    "quote": "In terms of best individual model run performance, both the top accuracy and top loss was achieved by the ResNet model (Fig 5), so we use this as our baseline",
+    "location": "page 6, Results",
+    "notes": "The paper compares four standard transfer learning models and takes ResNet-50 as its main model (called baseline in Table 1); treated as proposed. Five training runs, mean ± SD."
+   },
+   {
+    "name": "ResNet-50 without rotation augmentation",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "rotation augmentation removed",
+    "unclear": [],
+    "quote": "Remove rotation augmentation",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50 without brightness augmentation",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "brightness augmentation removed",
+    "unclear": [],
+    "quote": "Remove brightness augmentation",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50 without shift augmentation",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "shift augmentation removed",
+    "unclear": [],
+    "quote": "Remove shift augmentation",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50 without shear augmentation",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "shear augmentation removed",
+    "unclear": [],
+    "quote": "Remove shear augmentation",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50 without horizontal flip augmentation",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "horizontal flip augmentation removed",
+    "unclear": [],
+    "quote": "Remove horizontal flip augmentation",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50 without zoom augmentation",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "zoom augmentation removed",
+    "unclear": [],
+    "quote": "Remove zoom augmentation",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50 without any augmentation",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "all augmentation removed",
+    "unclear": [],
+    "quote": "Remove all augmentation",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-50 without pre-trained weights",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "no pre-trained weights",
+    "unclear": [],
+    "quote": "No pre-trained weights",
+    "location": "page 9, Table 1",
+    "notes": "Whether all layers were then trained is not stated."
+   },
+   {
+    "name": "ResNet-50 without image normalization",
+    "model": "ResNet-50",
+    "model_role": "variant",
+    "setting": "image normalization removed",
+    "unclear": [],
+    "quote": "Remove image normalization",
+    "location": "page 9, Table 1",
+    "notes": ""
+   },
+   {
+    "name": "RBF SVM on colony metric data",
+    "model": "Colony metric data, RBF SVM",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "a Radial Basis Function (RBF) Support Vector Machine (SVM) was employed for strain classification using colony metric data (Fig 3)",
+    "location": "page 15, Methods, Benchmark models",
+    "notes": "Feature-based classical comparator scored on the same task and test images as the eligible CNN."
+   },
+   {
+    "name": "ResNet-50 features + RBF SVM",
+    "model": "ResNet 50 feature extraction and RBF SVM",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "we extracted feature vectors from our top-performing deep learning model, ResNet-50, which were then used as input for a RBF SVM",
+    "location": "page 15, Methods, Benchmark models",
+    "notes": "Features from ImageNet ResNet-50 with include_top=False."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "accuracy",
+    "task": "classification",
+    "target": "strain (69 classes)",
+    "metric": "accuracy",
+    "metric_as_reported": "accuracy (number of correct predictions divided by total number of predictions x100), mean ± SD over five training runs",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "accuracy (the number of correct predictions divided by the total number of predictions x100)",
+    "location": "page 6, Results",
+    "notes": "Per-strain test accuracies (strains 2 and 84) use this record."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other experimenter and day",
+    "component_tags": "acquisition; manifestation",
+    "description": "The same ResNet-50 model evaluated on the validation split and on a test set from new cultures imaged by another experimenter on another day.",
+    "differences": "test images from separate cultures imaged by another experimenter on another day",
+    "baseline_model": "ResNet-50 (transfer learning, full pipeline)",
+    "baseline_evaluation": "validation set (10% of augmented train/validation images)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "component_tags"
+    ],
+    "quote": "These shared features raise the risk that a CNN is detecting technical batch effects of the experimental environment",
+    "location": "page 5-6, Results",
+    "notes": "Validation was used during development; differences beyond batch (cultures, experimenter, day) not detailed."
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other experimenter and day",
+    "component_tags": "acquisition; manifestation",
+    "description": "The RBF SVM on colony metrics evaluated on validation and on the independent test set.",
+    "differences": "test images from separate cultures imaged by another experimenter on another day",
+    "baseline_model": "RBF SVM on colony metric data",
+    "baseline_evaluation": "validation set (10% of augmented train/validation images)",
+    "baseline_subgroup": null,
+    "comparison_model": "RBF SVM on colony metric data",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "component_tags"
+    ],
+    "quote": "Colony metric data, RBF SVM",
+    "location": "page 10, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "other experimenter and day",
+    "component_tags": "acquisition; manifestation",
+    "description": "The ResNet-50 features + RBF SVM evaluated on validation and on the independent test set.",
+    "differences": "test images from separate cultures imaged by another experimenter on another day",
+    "baseline_model": "ResNet-50 features + RBF SVM",
+    "baseline_evaluation": "validation set (10% of augmented train/validation images)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 features + RBF SVM",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "component_tags"
+    ],
+    "quote": "ResNet 50 feature extraction and RBF SVM",
+    "location": "page 10, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "ResNet-50 trained without vs with rotation augmentation.",
+    "differences": "rotation augmentation",
+    "baseline_model": "ResNet-50 without rotation augmentation",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "removing each component of data augmentation leads to a significant drop in model accuracy",
+    "location": "page 7, Results; page 9, Table 1",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "ResNet-50 trained without vs with brightness augmentation.",
+    "differences": "brightness augmentation",
+    "baseline_model": "ResNet-50 without brightness augmentation",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Remove brightness augmentation",
+    "location": "page 9, Table 1",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "ResNet-50 trained without vs with shift augmentation.",
+    "differences": "shift augmentation",
+    "baseline_model": "ResNet-50 without shift augmentation",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Remove shift augmentation",
+    "location": "page 9, Table 1",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "ResNet-50 trained without vs with shear augmentation.",
+    "differences": "shear augmentation",
+    "baseline_model": "ResNet-50 without shear augmentation",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Remove shear augmentation",
+    "location": "page 9, Table 1",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "ResNet-50 trained without vs with horizontal flip augmentation.",
+    "differences": "horizontal flip augmentation",
+    "baseline_model": "ResNet-50 without horizontal flip augmentation",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Remove horizontal flip augmentation",
+    "location": "page 9, Table 1",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "ResNet-50 trained without vs with zoom augmentation.",
+    "differences": "zoom augmentation",
+    "baseline_model": "ResNet-50 without zoom augmentation",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Remove zoom augmentation",
+    "location": "page 9, Table 1",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "augmentation",
+    "component_tags": null,
+    "description": "ResNet-50 trained without any augmentation vs with the full augmentation set.",
+    "differences": "data augmentation (all types)",
+    "baseline_model": "ResNet-50 without any augmentation",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "the loss of all augmentation leads to a substantial drop in performance (38.4 +/- 7.4% validation accuracy, 34.7 +/- 7.4% test accuracy)",
+    "location": "page 7, Results",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "pre-training",
+    "component_tags": null,
+    "description": "ResNet-50 without vs with ImageNet pre-trained weights.",
+    "differences": "ImageNet pre-training",
+    "baseline_model": "ResNet-50 without pre-trained weights",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "The removal of pre-trained weights results in a similar drop in performance.",
+    "location": "page 7, Results",
+    "notes": "Also reported on the validation set."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "preprocessing",
+    "component_tags": null,
+    "description": "ResNet-50 without vs with image normalization (background correction and pixel rescaling).",
+    "differences": "image normalization",
+    "baseline_model": "ResNet-50 without image normalization",
+    "baseline_evaluation": "independent test set (69 images, other experimenter and day)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-50 (transfer learning, full pipeline)",
+    "comparison_evaluation": "independent test set (69 images, other experimenter and day)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Remove image normalization",
+    "location": "page 9, Table 1",
+    "notes": "Also reported on the validation set."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig 1",
+    "reports_results": "no",
+    "why_not": "illustrative colony photographs",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig 2",
+    "reports_results": "no",
+    "why_not": "sample images of the dataset",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig 3",
+    "reports_results": "no",
+    "why_not": "histograms of morphological metrics; only Sobel kernel values printed",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig 4",
+    "reports_results": "no",
+    "why_not": "coefficients of variation of morphological metrics, not model performance; no values printed",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig 5",
+    "reports_results": "no",
+    "why_not": "accuracy and loss of four transfer learning models plotted without printed values (values in S1 Table)",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "validation set (10% of augmented train/validation images)",
+     "independent test set (69 images, other experimenter and day)"
+    ],
+    "models": [
+     "ResNet-50 without rotation augmentation",
+     "ResNet-50 without brightness augmentation",
+     "ResNet-50 without shift augmentation",
+     "ResNet-50 without shear augmentation",
+     "ResNet-50 without horizontal flip augmentation",
+     "ResNet-50 without zoom augmentation",
+     "ResNet-50 without any augmentation",
+     "ResNet-50 without pre-trained weights",
+     "ResNet-50 without image normalization"
+    ],
+    "metrics": [
+     "accuracy"
+    ]
+   },
+   {
+    "source": "Fig 6",
+    "reports_results": "no",
+    "why_not": "confusion matrix counts only (per-strain accuracies are stated in the text)",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "validation set (10% of augmented train/validation images)",
+     "independent test set (69 images, other experimenter and day)"
+    ],
+    "models": [
+     "ResNet-50 (transfer learning, full pipeline)",
+     "RBF SVM on colony metric data",
+     "ResNet-50 features + RBF SVM"
+    ],
+    "metrics": [
+     "accuracy"
+    ]
+   },
+   {
+    "source": "Fig 7",
+    "reports_results": "no",
+    "why_not": "illustrative colony image with insets",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "independent test set (69 images, other experimenter and day)"
+    ],
+    "models": [
+     "ResNet-50 (transfer learning, full pipeline)"
+    ],
+    "metrics": [
+     "accuracy"
+    ]
+   }
+  ],
+  "notes": "No single novel model: the paper compares four standard ImageNet transfer learning CNNs and uses ResNet-50 (best) as its main model, coded proposed. Loss values in Tables 1 and the S1 Table are not results. Text gives per-strain test accuracies for strains 2 (40%) and 84 (20%) over 5 runs (page 7); abstract values 92.9/90.7 match Table 2. rq3 validation-vs-test comparisons are listed for the proposed model and the two SVM comparators; the Table 1 variants also report both sets. Xception, VGG-19 and MobileNetV2 have no printed results in the paper (only in S1 Table), so they are not listed as models. The colony-metric SVM uses handcrafted measurements, included only as a comparator on the same task and test images."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 42404,
+   "output_tokens": 13469,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 98.0
+}

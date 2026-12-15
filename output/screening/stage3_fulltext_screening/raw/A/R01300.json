@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01300",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "7fe5d48bc3fc6d78",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01300",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 22 April 2026. This is after 1 January 2015 and before the search date of 13 October 2026.",
+    "quote": "PUBLISHED 22 April 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Rapid pathogen identification is essential for guiding timely and appropriate antimicrobial therapy in severe pulmonary infections.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a peer-reviewed original research article in Frontiers in Cellular and Infection Microbiology, with editors and reviewers listed.",
+    "quote": "TYPE Original Research",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates its own YOLOv6-based model on its own clinical images.",
+    "quote": "A deep learning model based on the YOLOv6 architecture was developed using transfer learning and few-shot learning.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Detection metrics (recall, precision, F1, mAP) are reported on a validation set that was also used to choose the confidence threshold and the best epoch. Image-level species accuracy is reported on a separate held-out test set of 131 images.",
+    "quote": "On the independent test set, the model achieved 93.89% accuracy.",
+    "page": 1
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are the bacteria Acinetobacter baumannii, Klebsiella pneumoniae and Pseudomonas aeruginosa.",
+    "quote": "The bacterial species present in all smears were confirmed by microbial mass spectrometry.",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is scanned Gram-stained sputum smear images in which individual bacteria (about 10x10 pixels) are visible and annotated.",
+    "quote": "Stained sputum M-ROSE smears were scanned using the Bionovation 800MP digital scanner at 100× magnification",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A named neural network, YOLOv6s pretrained on COCO, processes the images.",
+    "quote": "A YOLOv6 object detection model pretrained on the COCO dataset",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model detects and classifies bacteria, and assigns a species per image. These outputs are scored against expert annotation and against mass-spectrometry identification.",
+    "quote": "an image was classified as infection by a given bacterial species when that species accounted for more than 50% of all detected bacteria in the image",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "The remaining 131 images were used as an independent testing set. Model performance was evaluated using recall, precision, F1 score, mean average precision (mAP), accuracy, and diagnostic time.",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The detection metrics (Table 1) come from a 6-image validation split (20% of 30 images), which was also used to select the confidence threshold. The 'independent' Test Set M is an internal held-out set from the same collection, not external validation. Test-set results are image-level species accuracy only."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01300\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 22 April 2026. This is after 1 January 2015 and before the search date of 13 October 2026.\",\"quote\":\"PUBLISHED 22 April 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid pathogen identification is essential for guiding timely and appropriate antimicrobial therapy in severe pulmonary infections.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed original research article in Frontiers in Cellular and Infection Microbiology, with editors and reviewers listed.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own YOLOv6-based model on its own clinical images.\",\"quote\":\"A deep learning model based on the YOLOv6 architecture was developed using transfer learning and few-shot learning.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Detection metrics (recall, precision, F1, mAP) are reported on a validation set that was also used to choose the confidence threshold and the best epoch. Image-level species accuracy is reported on a separate held-out test set of 131 images.\",\"quote\":\"On the independent test set, the model achieved 93.89% accuracy.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are the bacteria Acinetobacter baumannii, Klebsiella pneumoniae and Pseudomonas aeruginosa.\",\"quote\":\"The bacterial species present in all smears were confirmed by microbial mass spectrometry.\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is scanned Gram-stained sputum smear images in which individual bacteria (about 10x10 pixels) are visible and annotated.\",\"quote\":\"Stained sputum M-ROSE smears were scanned using the Bionovation 800MP digital scanner at 100× magnification\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network, YOLOv6s pretrained on COCO, processes the images.\",\"quote\":\"A YOLOv6 object detection model pretrained on the COCO dataset\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model detects and classifies bacteria, and assigns a species per image. These outputs are scored against expert annotation and against mass-spectrometry identification.\",\"quote\":\"an image was classified as infection by a given bacterial species when that species accounted for more than 50% of all detected bacteria in the image\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The remaining 131 images were used as an independent testing set. Model performance was evaluated using recall, precision, F1 score, mean average precision (mAP), accuracy, and diagnostic time.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The detection metrics (Table 1) come from a 6-image validation split (20% of 30 images), which was also used to select the confidence threshold. The 'independent' Test Set M is an internal held-out set from the same collection, not external validation. Test-set results are image-level species accuracy only.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01300\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 22 April 2026. This is after 1 January 2015 and before the search date of 13 October 2026.\",\"quote\":\"PUBLISHED 22 April 2026\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid pathogen identification is essential for guiding timely and appropriate antimicrobial therapy in severe pulmonary infections.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed original research article in Frontiers in Cellular and Infection Microbiology, with editors and reviewers listed.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates its own YOLOv6-based model on its own clinical images.\",\"quote\":\"A deep learning model based on the YOLOv6 architecture was developed using transfer learning and few-shot learning.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Detection metrics (recall, precision, F1, mAP) are reported on a validation set that was also used to choose the confidence threshold and the best epoch. Image-level species accuracy is reported on a separate held-out test set of 131 images.\",\"quote\":\"On the independent test set, the model achieved 93.89% accuracy.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are the bacteria Acinetobacter baumannii, Klebsiella pneumoniae and Pseudomonas aeruginosa.\",\"quote\":\"The bacterial species present in all smears were confirmed by microbial mass spectrometry.\",\"page\":3},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is scanned Gram-stained sputum smear images in which individual bacteria (about 10x10 pixels) are visible and annotated.\",\"quote\":\"Stained sputum M-ROSE smears were scanned using the Bionovation 800MP digital scanner at 100× magnification\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network, YOLOv6s pretrained on COCO, processes the images.\",\"quote\":\"A YOLOv6 object detection model pretrained on the COCO dataset\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model detects and classifies bacteria, and assigns a species per image. These outputs are scored against expert annotation and against mass-spectrometry identification.\",\"quote\":\"an image was classified as infection by a given bacterial species when that species accounted for more than 50% of all detected bacteria in the image\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"The remaining 131 images were used as an independent testing set. Model performance was evaluated using recall, precision, F1 score, mean average precision (mAP), accuracy, and diagnostic time.\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The detection metrics (Table 1) come from a 6-image validation split (20% of 30 images), which was also used to select the confidence threshold. The 'independent' Test Set M is an internal held-out set from the same collection, not external validation. Test-set results are image-level species accuracy only.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 19451,
+   "output_tokens": 1724,
+   "stop_reason": "end_turn",
+   "latency_s": 13.866,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:40.049+00:00",
+   "finished_at": "2026-12-09T23:06:53.916+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7fe5d48bc3fc6d78",
+   "request_file": "requests/A/R01300.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:53+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

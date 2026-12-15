@@ -1,0 +1,113 @@
+{
+ "paper_id": "R03809",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "ccc3dd5c9ccb04e5",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03809",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is 24 March 2024, within the eligible period.",
+    "quote": "Available online 24 March 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Ecological Informatics, with publication and acceptance details.",
+    "quote": "Ecological Informatics 81 (2024) 102562",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors trained and evaluated a bacterial image recognition model on their own experimental images.",
+    "quote": "In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition on the images from our experimental data",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The model was evaluated on 20 images from each dataset excluded from training and validation. Table 1 reports precision of 89–91% and recall of 94–96% at IoU 0.5 against image annotations.",
+    "quote": "Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The reported evaluation explicitly covers single bacteria, dividing bacteria and bacterial clusters from soil communities.",
+    "quote": "The result metrics are for the target objects ‘bacteria’, ‘dividing bacteria’ and ‘bacteria clusters’.",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The network takes cropped optical microscopy images of bacteria in soil chips as input and is tested on real experimental images.",
+    "quote": "Images were cropped to 512X512 px as a balance between GPU computing power and batch size. Those images were then annotated",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The image-processing model is Mask-RCNN, trained with ResNet backbones, confirming a neural-network image analysis.",
+    "quote": "We adapted an instance segmentation algorithm based on Mask- RCNN.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial instance detection/segmentation is quantitatively evaluated using precision and recall against human annotations, rather than only demonstrating downstream ecological trends.",
+    "quote": "For the purpose of evaluating the performance of the model, two standard metrics are used to evaluate the accuracy of the detection: mean average precision (mAP) and recall.",
+    "page": 3
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "Although the authors sometimes call the geographic datasets a validation set, the benchmark evaluation explicitly uses held-out images from each dataset, not external validation. Bacterial labels are morphology-based; the authors acknowledge possible confusion with archaea and small yeasts. Fungal hyphae and microfluidic structures are training classes, but the reported benchmark metrics explicitly cover only bacterial classes."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03809\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 24 March 2024, within the eligible period.\",\n      \"quote\": \"Available online 24 March 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Ecological Informatics, with publication and acceptance details.\",\n      \"quote\": \"Ecological Informatics 81 (2024) 102562\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated a bacterial image recognition model on their own experimental images.\",\n      \"quote\": \"In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition on the images from our experimental data\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model was evaluated on 20 images from each dataset excluded from training and validation. Table 1 reports precision of 89–91% and recall of 94–96% at IoU 0.5 against image annotations.\",\n      \"quote\": \"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The reported evaluation explicitly covers single bacteria, dividing bacteria and bacterial clusters from soil communities.\",\n      \"quote\": \"The result metrics are for the target objects ‘bacteria’, ‘dividing bacteria’ and ‘bacteria clusters’.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network takes cropped optical microscopy images of bacteria in soil chips as input and is tested on real experimental images.\",\n      \"quote\": \"Images were cropped to 512X512 px as a balance between GPU computing power and batch size. Those images were then annotated\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-processing model is Mask-RCNN, trained with ResNet backbones, confirming a neural-network image analysis.\",\n      \"quote\": \"We adapted an instance segmentation algorithm based on Mask- RCNN.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial instance detection/segmentation is quantitatively evaluated using precision and recall against human annotations, rather than only demonstrating downstream ecological trends.\",\n      \"quote\": \"For the purpose of evaluating the performance of the model, two standard metrics are used to evaluate the accuracy of the detection: mean average precision (mAP) and recall.\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Although the authors sometimes call the geographic datasets a validation set, the benchmark evaluation explicitly uses held-out images from each dataset, not external validation. Bacterial labels are morphology-based; the authors acknowledge possible confusion with archaea and small yeasts. Fungal hyphae and microfluidic structures are training classes, but the reported benchmark metrics explicitly cover only bacterial classes.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03809\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 24 March 2024, within the eligible period.\",\n      \"quote\": \"Available online 24 March 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Ecological Informatics, with publication and acceptance details.\",\n      \"quote\": \"Ecological Informatics 81 (2024) 102562\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors trained and evaluated a bacterial image recognition model on their own experimental images.\",\n      \"quote\": \"In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition on the images from our experimental data\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model was evaluated on 20 images from each dataset excluded from training and validation. Table 1 reports precision of 89–91% and recall of 94–96% at IoU 0.5 against image annotations.\",\n      \"quote\": \"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The reported evaluation explicitly covers single bacteria, dividing bacteria and bacterial clusters from soil communities.\",\n      \"quote\": \"The result metrics are for the target objects ‘bacteria’, ‘dividing bacteria’ and ‘bacteria clusters’.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network takes cropped optical microscopy images of bacteria in soil chips as input and is tested on real experimental images.\",\n      \"quote\": \"Images were cropped to 512X512 px as a balance between GPU computing power and batch size. Those images were then annotated\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-processing model is Mask-RCNN, trained with ResNet backbones, confirming a neural-network image analysis.\",\n      \"quote\": \"We adapted an instance segmentation algorithm based on Mask- RCNN.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial instance detection/segmentation is quantitatively evaluated using precision and recall against human annotations, rather than only demonstrating downstream ecological trends.\",\n      \"quote\": \"For the purpose of evaluating the performance of the model, two standard metrics are used to evaluate the accuracy of the detection: mean average precision (mAP) and recall.\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\n  \"quote_page\": 4,\n  \"confidence\": \"high\",\n  \"notes\": \"Although the authors sometimes call the geographic datasets a validation set, the benchmark evaluation explicitly uses held-out images from each dataset, not external validation. Bacterial labels are morphology-based; the authors acknowledge possible confusion with archaea and small yeasts. Fungal hyphae and microfluidic structures are training classes, but the reported benchmark metrics explicitly cover only bacterial classes.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 14457,
+   "output_tokens": 916,
+   "stop_reason": "end_turn",
+   "latency_s": 7.324,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:09.782+00:00",
+   "finished_at": "2026-12-09T23:08:17.106+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "ccc3dd5c9ccb04e5",
+   "request_file": "requests/B/R03809.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:17+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

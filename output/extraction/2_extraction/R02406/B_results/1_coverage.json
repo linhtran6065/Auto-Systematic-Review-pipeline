@@ -1,0 +1,63 @@
+{
+ "paper_id": "R02406",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "8f17580e80d3b379",
+ "answer": {
+  "sources": [
+   "text: results stated in the running text, in NO table or figure. List ONLY such values (from \"p<page>\" with the quote). A value the text repeats, rounds or summarises from a table or figure is not listed. If the text gives a different number for a value of a table or figure, do not list it; name the conflict in notes of the table's record if it is in this call, else in missing."
+  ],
+  "records": [
+   {
+    "from": "p15",
+    "quote": "SIoU Loss reduces angular misalignment by 32% compared to CIoU (p < 0.01, paired t-test), which is particularly beneficial for elongated Mycobacterium tuberculosis morphology.",
+    "repeats": "",
+    "evaluation": "own data test",
+    "model": "YOLOv9c-PES",
+    "metric": "angular misalignment reduction",
+    "scope": "full_set",
+    "subgroup": null,
+    "value": 32,
+    "value_scale": "percent",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": null,
+    "value_kind": "not_a_result",
+    "unclear": [
+     "evaluation"
+    ],
+    "notes": "A relative reduction comparing SIoU with CIoU, not a standalone model performance value. Differences between settings are classified as not_a_result. The text does not specify which data were used for this comparison."
+   },
+   {
+    "from": "p15",
+    "quote": "SIoU Loss reduces angular misalignment by 32% compared to CIoU (p < 0.01, paired t-test), which is particularly beneficial for elongated Mycobacterium tuberculosis morphology.",
+    "repeats": "",
+    "evaluation": null,
+    "model": null,
+    "metric": null,
+    "scope": null,
+    "subgroup": null,
+    "value": 0.01,
+    "value_scale": "absolute",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": null,
+    "value_kind": "statistic",
+    "unclear": [],
+    "notes": "Upper bound reported as p < 0.01 for a paired t-test; not an exact p-value."
+   }
+  ],
+  "missing": "No text-only mAP50 performance value remains: the running-text values repeat, round or summarize table results. Page 12 reports YOLOv9c-PES mAP0.5 as 0.897, conflicting with 0.892 in T3 r9 c6, T4 r6 c6 and T5 r4 c5; retain the table values and flag this conflict rather than create a text result. Angular misalignment reduction is reported only in the text, but its 32% value is a difference between settings and therefore not_a_result under the extraction rules."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 16707,
+   "output_tokens": 815,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 7.5
+}

@@ -1,0 +1,113 @@
+{
+ "paper_id": "R04477",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "32d1807ce2981b6b",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04477",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 30 June 2023, which is within 2015 to the search date.",
+    "quote": "Published: 30 June 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A Study of Mycobacterium tuberculosis Detection Using Different Neural Networks in Autopsy Specimens",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article published in the MDPI journal Diagnostics.",
+    "quote": "Diagnostics 2023, 13, 2230. https://doi.org/10.3390/diagnostics13132230",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors train and evaluate nine neural networks on their own autopsy slide data.",
+    "quote": "In this study, we employed seven CNN architectures and two vision transformer models, as detailed in Table 1",
+    "page": 7
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy, precision, recall and F1 are reported from 5-fold cross-validation test folds, plus slide-level accuracy on 10 slides.",
+    "quote": "we implemented K-fold cross-validation (K = 5)",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is Mycobacterium tuberculosis (acid-fast bacilli), and mycobacteria count as bacteria.",
+    "quote": "classifying slide images into two categories: detection and non-detection of Mycobacterium tuberculosis",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is 224×224 RGB patches of Ziehl–Neelsen-stained tissue scanned at 400×, in which the rod-shaped bacilli are visible and were annotated.",
+    "quote": "(c) annotated short, rod-shaped bacilli.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the image patches: NASNet-A Large, DenseNet169, ResNet50, ViT and others.",
+    "quote": "Notably, NASNet-A Large achieved the highest accuracy of 99.777%.",
+    "page": 8
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying patches by whether they contain M. tuberculosis, scored against pathologist labels. Slides were also confirmed by TB-PCR.",
+    "quote": "The results of evaluating the performance of nine models using pathologist-labeled patches from 30 slides are summarized in Table 2.",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Nine of 14 positive slide samples were labeled as simple true/false by the pathologist, identifying which of the patches contained M. tuberculosis.",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "Patch-level cross-validation is a random split at patch level, so patches from the same slide may appear in both training and test folds. There is no external validation. Slide counts are inconsistent: the abstract says 30 training and 10 evaluation slides, while the methods say 9 of 14 positive slides were patch-labeled. Slide-level per-patch counts are shown only in Figure 7, but slide-level accuracies (90% and 100%) are given in the text."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04477\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 30 June 2023, which is within 2015 to the search date.\",\"quote\":\"Published: 30 June 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A Study of Mycobacterium tuberculosis Detection Using Different Neural Networks in Autopsy Specimens\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the MDPI journal Diagnostics.\",\"quote\":\"Diagnostics 2023, 13, 2230. https://doi.org/10.3390/diagnostics13132230\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors train and evaluate nine neural networks on their own autopsy slide data.\",\"quote\":\"In this study, we employed seven CNN architectures and two vision transformer models, as detailed in Table 1\",\"page\":7},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, precision, recall and F1 are reported from 5-fold cross-validation test folds, plus slide-level accuracy on 10 slides.\",\"quote\":\"we implemented K-fold cross-validation (K = 5)\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Mycobacterium tuberculosis (acid-fast bacilli), and mycobacteria count as bacteria.\",\"quote\":\"classifying slide images into two categories: detection and non-detection of Mycobacterium tuberculosis\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is 224×224 RGB patches of Ziehl–Neelsen-stained tissue scanned at 400×, in which the rod-shaped bacilli are visible and were annotated.\",\"quote\":\"(c) annotated short, rod-shaped bacilli.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the image patches: NASNet-A Large, DenseNet169, ResNet50, ViT and others.\",\"quote\":\"Notably, NASNet-A Large achieved the highest accuracy of 99.777%.\",\"page\":8},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying patches by whether they contain M. tuberculosis, scored against pathologist labels. Slides were also confirmed by TB-PCR.\",\"quote\":\"The results of evaluating the performance of nine models using pathologist-labeled patches from 30 slides are summarized in Table 2.\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Nine of 14 positive slide samples were labeled as simple true/false by the pathologist, identifying which of the patches contained M. tuberculosis.\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Patch-level cross-validation is a random split at patch level, so patches from the same slide may appear in both training and test folds. There is no external validation. Slide counts are inconsistent: the abstract says 30 training and 10 evaluation slides, while the methods say 9 of 14 positive slides were patch-labeled. Slide-level per-patch counts are shown only in Figure 7, but slide-level accuracies (90% and 100%) are given in the text.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04477\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 30 June 2023, which is within 2015 to the search date.\",\"quote\":\"Published: 30 June 2023\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A Study of Mycobacterium tuberculosis Detection Using Different Neural Networks in Autopsy Specimens\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the MDPI journal Diagnostics.\",\"quote\":\"Diagnostics 2023, 13, 2230. https://doi.org/10.3390/diagnostics13132230\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors train and evaluate nine neural networks on their own autopsy slide data.\",\"quote\":\"In this study, we employed seven CNN architectures and two vision transformer models, as detailed in Table 1\",\"page\":7},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy, precision, recall and F1 are reported from 5-fold cross-validation test folds, plus slide-level accuracy on 10 slides.\",\"quote\":\"we implemented K-fold cross-validation (K = 5)\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Mycobacterium tuberculosis (acid-fast bacilli), and mycobacteria count as bacteria.\",\"quote\":\"classifying slide images into two categories: detection and non-detection of Mycobacterium tuberculosis\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is 224×224 RGB patches of Ziehl–Neelsen-stained tissue scanned at 400×, in which the rod-shaped bacilli are visible and were annotated.\",\"quote\":\"(c) annotated short, rod-shaped bacilli.\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the image patches: NASNet-A Large, DenseNet169, ResNet50, ViT and others.\",\"quote\":\"Notably, NASNet-A Large achieved the highest accuracy of 99.777%.\",\"page\":8},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying patches by whether they contain M. tuberculosis, scored against pathologist labels. Slides were also confirmed by TB-PCR.\",\"quote\":\"The results of evaluating the performance of nine models using pathologist-labeled patches from 30 slides are summarized in Table 2.\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Nine of 14 positive slide samples were labeled as simple true/false by the pathologist, identifying which of the patches contained M. tuberculosis.\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"Patch-level cross-validation is a random split at patch level, so patches from the same slide may appear in both training and test folds. There is no external validation. Slide counts are inconsistent: the abstract says 30 training and 10 evaluation slides, while the methods say 9 of 14 positive slides were patch-labeled. Slide-level per-patch counts are shown only in Figure 7, but slide-level accuracies (90% and 100%) are given in the text.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 20055,
+   "output_tokens": 1383,
+   "stop_reason": "end_turn",
+   "latency_s": 12.228,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:50.910+00:00",
+   "finished_at": "2026-12-09T23:10:03.138+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "32d1807ce2981b6b",
+   "request_file": "requests/A/R04477.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:03+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

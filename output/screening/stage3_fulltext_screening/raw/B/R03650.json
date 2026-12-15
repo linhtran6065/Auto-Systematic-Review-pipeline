@@ -1,0 +1,113 @@
+{
+ "paper_id": "R03650",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "cf6a6bddcee634f8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03650",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was first available online on 29 February 2024, within the eligible period.",
+    "quote": "Available online 29 February 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The methodology used in this work for TB diagnosis, shown in the block diagram of Fig. 5, comprises 4 steps",
+    "page": 7
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Computers in Biology and Medicine.",
+    "quote": "Computers in Biology and Medicine 172 (2024) 108167",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops and evaluates new encoder configurations and false-positive filtering pipelines, rather than only reproducing earlier results.",
+    "quote": "In this work, we evaluate 2 other encoder blocks for the network shown in Fig. 7",
+    "page": 8
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative detection results are reported for models evaluated with held-out data, and diagnostic grading is evaluated on the separate DDS4 slide set against expert annotations. Both descriptions of the DDS3 split explicitly reserve testing data.",
+    "quote": "We ensured that patient slides used for training were not used for testing.",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is acid-fast tuberculosis bacilli; the study reports sensitivity and specificity for their detection.",
+    "quote": "In this work, a sensitivity of 99.55% and a specificity of 99.72% were obtained.",
+    "page": 12
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The networks process pixels from real bright-field sputum microscopy images containing visible bacilli. Evaluation includes full digital-field images, not solely constructed mosaic images.",
+    "quote": "One 400 × 400-pixel image is used as input to the CNN that implements the semantic segmentation step.",
+    "page": 8
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Explicitly described convolutional neural networks perform bacillus segmentation and color-based filtering; classical shape filtering is an additional pipeline component.",
+    "quote": "the bacilli are segmented using a convolutional neural network (CNN1).",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacillus segmentation/detection and count-based smear grading are quantitatively evaluated against expert-annotated images. Table 3 reports detection metrics and Table 5 reports grading precision, recall and F1.",
+    "quote": "Therefore, our gold standard is the dataset of digital field images that have been annotated by experts.",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Compared with the literature, the results obtained for AFB detection in this work (semantic segmentation step) were higher than the other results previously in the same database.",
+  "quote_page": 12,
+  "confidence": "high",
+  "notes": "DDS3 split proportions conflict: Table 2 specifies 50% training, 25% validation and 25% testing, whereas page 6 specifies 80% training and 20% testing. This does not alter eligibility because both reserve testing data. Filters were trained using objects from the segmentation test set, with a further 80/20 filter split; DDS4 uses different slides (S16–S25), although ten negative DDS4 sets were used to compare filtering models before final grading evaluation. The reference standard is expert microscopy annotation, not culture-confirmed clinical diagnosis."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03650\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was first available online on 29 February 2024, within the eligible period.\",\n      \"quote\": \"Available online 29 February 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The methodology used in this work for TB diagnosis, shown in the block diagram of Fig. 5, comprises 4 steps\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Computers in Biology and Medicine.\",\n      \"quote\": \"Computers in Biology and Medicine 172 (2024) 108167\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates new encoder configurations and false-positive filtering pipelines, rather than only reproducing earlier results.\",\n      \"quote\": \"In this work, we evaluate 2 other encoder blocks for the network shown in Fig. 7\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative detection results are reported for models evaluated with held-out data, and diagnostic grading is evaluated on the separate DDS4 slide set against expert annotations. Both descriptions of the DDS3 split explicitly reserve testing data.\",\n      \"quote\": \"We ensured that patient slides used for training were not used for testing.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is acid-fast tuberculosis bacilli; the study reports sensitivity and specificity for their detection.\",\n      \"quote\": \"In this work, a sensitivity of 99.55% and a specificity of 99.72% were obtained.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The networks process pixels from real bright-field sputum microscopy images containing visible bacilli. Evaluation includes full digital-field images, not solely constructed mosaic images.\",\n      \"quote\": \"One 400 × 400-pixel image is used as input to the CNN that implements the semantic segmentation step.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Explicitly described convolutional neural networks perform bacillus segmentation and color-based filtering; classical shape filtering is an additional pipeline component.\",\n      \"quote\": \"the bacilli are segmented using a convolutional neural network (CNN1).\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacillus segmentation/detection and count-based smear grading are quantitatively evaluated against expert-annotated images. Table 3 reports detection metrics and Table 5 reports grading precision, recall and F1.\",\n      \"quote\": \"Therefore, our gold standard is the dataset of digital field images that have been annotated by experts.\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Compared with the literature, the results obtained for AFB detection in this work (semantic segmentation step) were higher than the other results previously in the same database.\",\n  \"quote_page\": 12,\n  \"confidence\": \"high\",\n  \"notes\": \"DDS3 split proportions conflict: Table 2 specifies 50% training, 25% validation and 25% testing, whereas page 6 specifies 80% training and 20% testing. This does not alter eligibility because both reserve testing data. Filters were trained using objects from the segmentation test set, with a further 80/20 filter split; DDS4 uses different slides (S16–S25), although ten negative DDS4 sets were used to compare filtering models before final grading evaluation. The reference standard is expert microscopy annotation, not culture-confirmed clinical diagnosis.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03650\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was first available online on 29 February 2024, within the eligible period.\",\n      \"quote\": \"Available online 29 February 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The methodology used in this work for TB diagnosis, shown in the block diagram of Fig. 5, comprises 4 steps\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Computers in Biology and Medicine.\",\n      \"quote\": \"Computers in Biology and Medicine 172 (2024) 108167\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates new encoder configurations and false-positive filtering pipelines, rather than only reproducing earlier results.\",\n      \"quote\": \"In this work, we evaluate 2 other encoder blocks for the network shown in Fig. 7\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative detection results are reported for models evaluated with held-out data, and diagnostic grading is evaluated on the separate DDS4 slide set against expert annotations. Both descriptions of the DDS3 split explicitly reserve testing data.\",\n      \"quote\": \"We ensured that patient slides used for training were not used for testing.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is acid-fast tuberculosis bacilli; the study reports sensitivity and specificity for their detection.\",\n      \"quote\": \"In this work, a sensitivity of 99.55% and a specificity of 99.72% were obtained.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The networks process pixels from real bright-field sputum microscopy images containing visible bacilli. Evaluation includes full digital-field images, not solely constructed mosaic images.\",\n      \"quote\": \"One 400 × 400-pixel image is used as input to the CNN that implements the semantic segmentation step.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Explicitly described convolutional neural networks perform bacillus segmentation and color-based filtering; classical shape filtering is an additional pipeline component.\",\n      \"quote\": \"the bacilli are segmented using a convolutional neural network (CNN1).\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacillus segmentation/detection and count-based smear grading are quantitatively evaluated against expert-annotated images. Table 3 reports detection metrics and Table 5 reports grading precision, recall and F1.\",\n      \"quote\": \"Therefore, our gold standard is the dataset of digital field images that have been annotated by experts.\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Compared with the literature, the results obtained for AFB detection in this work (semantic segmentation step) were higher than the other results previously in the same database.\",\n  \"quote_page\": 12,\n  \"confidence\": \"high\",\n  \"notes\": \"DDS3 split proportions conflict: Table 2 specifies 50% training, 25% validation and 25% testing, whereas page 6 specifies 80% training and 20% testing. This does not alter eligibility because both reserve testing data. Filters were trained using objects from the segmentation test set, with a further 80/20 filter split; DDS4 uses different slides (S16–S25), although ten negative DDS4 sets were used to compare filtering models before final grading evaluation. The reference standard is expert microscopy annotation, not culture-confirmed clinical diagnosis.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 23871,
+   "output_tokens": 967,
+   "stop_reason": "end_turn",
+   "latency_s": 9.459,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:01.481+00:00",
+   "finished_at": "2026-12-09T23:08:10.941+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "cf6a6bddcee634f8",
+   "request_file": "requests/B/R03650.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:10+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

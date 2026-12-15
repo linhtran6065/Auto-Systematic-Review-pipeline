@@ -1,0 +1,901 @@
+# Fields for data extraction (stage 4; the version is below): the linked tables of the review plan (§10.1), with
+# evaluations, models and metrics as tables of their own (since v4.0).
+#
+# Source: the review design record (not in this repository) (§4 framework, §5 analysis definitions, §7.5 terms, §10 data items:
+# image families §10.2, factor taxonomies §10.3, selection and unit rules §10.4, §11.2 evaluation tiers and setting
+# flags, §12 synthesis), and the record's fixed lists (model families, reference-standard methods, the comparison
+# items).
+#
+#   study        kind single   : one record per paper (RQ1); evidence per field (value, status, quote, location)
+#   evaluations  kind repeated : one record per evaluation set (E1, E2, ...): data, design, split, reference standard
+#   models       kind repeated : one record per model configuration (M1, ...): name, role, what makes it a variant
+#   metrics      kind repeated : one record per metric as the paper defines it (K1, ...): task, target, definition
+#   results      kind repeated : one record per reported value (R1, ...): evaluation x model x metric x scope (RQ2)
+#   comparisons  kind repeated : one record per within-study comparison (C1, ...; RQ3, RQ4): two conditions
+#                                (model + evaluation [+ subgroup]); the code pairs their results, one final row per
+#                                shared metric and class, and fills in the values
+#
+# Editing:
+# - The prompts (input/prompts/context.md, results.md) are topic-neutral: everything specific to this review is in this file.
+# - [[table]]: name, label, kind (single | repeated), description (what one record is and which records to list),
+#   key (repeated tables: the fields used to pair extractor A's and B's records; [] for single tables), prefix
+#   (optional: the letter of the record ids; else the name's first letter), refs_identify (optional: true = records
+#   whose reference key fields differ are never paired: they are about other records).
+# - [[field]]: table, name (snake_case; unique within its table), label, type (text | number | integer | category |
+#   categories | yes_no | ref | refs), allowed (category / categories ONLY), unit (number / integer: the unit; ""
+#   otherwise), description, applies_when (optional, repeated tables only: "<field> = <value>", "<field> != <value>"
+#   or "<field> in [a, b]"; otherwise the value must be null),
+#   compare (optional, text fields only: "exact" (default) or "loose": the two extractors' texts agree when they hold
+#   the same numbers and mostly the same words ([extraction] loose_text_min_word_overlap in config.toml); used for
+#   descriptive texts, never for names (model, dataset, organisms), where one letter can matter (Swin-B vs Swin-T)).
+# - ref / refs fields (repeated tables): ref_table = a repeated table listed earlier; the value is one record id (ref)
+#   or a list of ids (refs) of the same answer; ref_where (optional) = a condition the records referred to must meet.
+#   The code checks the ids, writes them in the merged sheet's record numbers, and the final rows of a table with
+#   single refs show the referenced records' fields (results show their evaluation's, model's and metric's fields).
+# - Never add "not reported" / "unknown" / "unclear" as an allowed value: study fields have a status, and in repeated
+#   tables a missing value is null and an uncertain one is listed in the record's "unclear" list.
+# - comparisons: factor_type must belong to rq: rq3_difference -> acquisition, population, manifestation, prevalence,
+#   annotation, new_class, composite_unspecified; rq4_design_choice -> data, model, training, inference (checked by code).
+# - Derived by code, not extracted: the study's tasks, comparators and external_evaluation_reported; evaluation tier
+#   (§11.2), dataset key (§10.4), value in percent, the summary row per study and group (§10.4); for comparisons: the
+#   pairs of results (same metric; the whole set and each class both sides report), their values, conditions,
+#   test-set size, the change, its direction, H1/H3 counting and the summary comparison; stable record ids.
+# - [appraisal] (at the end): what the PROBAST+AI template (probast_ai_assessment.xlsx, made by finalize, filled by
+#   people) shows: the fields copied into it, and the review's interpretation table (§11.1). Not sent to the AI.
+# - After any change, raise [extraction_fields] version.
+# - History: v2.1-v2.2 (26 Nov 2026) limited results to main metrics. v3.0 (26 Nov 2026, the user): results list
+#   everything the paper reports; comparisons refer to results; evaluations as their own table; results only in the
+#   supplement are noted. v4.0 (26 Nov 2026, the user): models and metrics as tables of their own, so a result is a
+#   few references and a value; comparisons name two conditions and the code pairs every shared metric and class
+#   (per-class values are compared too); the study's tasks, comparators and external evaluation are derived.
+#   v4.1 (8 Dec 2026, extract_exp copy): records are referred to by NAME in the extraction (each evaluation, model and
+#   metric listed once under a unique name); the code gives the ids when it builds the sheets (step 3). And (the user's
+#   decision of 28 Nov 2026): every value gets its kind (value_kind);
+#   only performance values are results, and the code applies the rule, so a later change of it needs no new
+#   extraction. Not results: confusion-matrix cells and counts, percentages that only restate counts, values read off
+#   training or validation curves, approximations and bounds, values for classes that are not bacteria. Validation-set
+#   values count when the paper reports them as results.
+#   Also in v4.1 (8 Dec 2026, the user): comparisons.differences lists every way the two sides differ; the code flags
+#   comparisons with more than one (one_factor "no"). In a factorial design, the extraction gives each model its factor
+#   levels and one comparison per varied factor; the code makes every one-factor pair (see input/prompts/context.md).
+#   v4.2 (9 Dec 2026, the user, after the hold-out validation): metrics.direction for a metric coded "other" (the code
+#   knows the direction of the coded metrics); taxonomic_levels: one named species as the only target is "species".
+#   v4.4 (10 Dec 2026, the user, after the test set's second run): for a choice that gives the model more or less
+#   information, the baseline of an rq4 comparison is the side with less (H3 reads the direction from it); other
+#   choices as before. Comparisons across datasets are listed when the paper draws them. (v4.3, the same rule for every
+#   choice, made the two AIs take opposite sides for pruning and quantization: replaced.)
+
+[extraction_fields]
+version       = "4.4"
+title         = "Deep learning for the analysis of bacteria in images: a systematic review"   # the review's title: fills {{review_title}} in the prompt
+general_rules = """
+1. Linked tables, all about this one paper: study (one record), then lists of records: evaluations, models, metrics, results and comparisons. Each table's description says what one record is and which records to list; each field's description says what to put in it. Each evaluation, model and metric is listed once, under a name you choose (unique within its list); a result refers to its evaluation, model and metric by these names, and a comparison to the models and evaluations it compares. Use each name exactly as you wrote it in its list. Describe each evaluation, model and metric once, in its own table, and refer to it.
+2. Eligible analyses only. Extract only from the study's eligible analyses: a deep learning model (a neural network) that takes real images of bacteria as its input, for an analysis task about the bacteria (classification or identification, detection, segmentation, counting, tracking, or antimicrobial susceptibility testing judged from growth or inhibition), evaluated quantitatively on data not used for training. Leave out other analyses (e.g. results for fungi only, models fed with spectra, image-quality scores) and mention them briefly in notes. Classical models evaluated as comparators within an eligible analysis are included.
+3. The proposed model is the model the authors present as their own method or main contribution (if they propose several variants, the final, full one). If the paper singles out no model (e.g. it compares standard models), no model is proposed: no record has model_role "proposed", and the study fields about the proposed model describe the model the authors present as their main result (say so in notes).
+4. Consistent names: use the same model name and the same dataset name for the same thing in every record and in the study fields.
+5. Conflicting numbers: if the paper gives different values for the same thing (e.g. abstract and table), use the value in the results (table or text), mark the value as unclear, and give both values in notes.
+6. Only this paper: do not take values from cited papers, from what a public dataset is known to contain, or from what is usual for a method.
+7. Everything the paper reports: list every eligible result the paper gives (text, tables, figures with printed values, page images), for every model, every evaluation set and every metric, for the whole evaluation set and per class or subgroup, and every evaluation, model and metric those results use. The supplementary material is not in the text you get: when the paper says that results are given only in its supplement, say which in the study field results_in_supplement (never guess them).
+"""
+
+# =====================================================================================================================
+# Tables
+# =====================================================================================================================
+[[table]]
+name        = "study"
+label       = "Study"
+kind        = "single"
+description = """One record for this paper: the characteristics of the study (RQ1), each field with its own evidence."""
+key         = []
+
+[[table]]
+name        = "evaluations"
+label       = "Evaluations"
+kind        = "repeated"
+description = """One record per evaluation: one set of data on which the study evaluates models of an eligible analysis, with one design and one reference standard (an internal test set, a cross-validation, a validation set, an external set, images from another device, ...). It holds what every result on that set shares; each result refers to it by its name. Which records to list:
+- Every evaluation set that at least one listed result uses, each once.
+- The same images scored against two different reference standards (e.g. boxes drawn by experts for detection and MALDI-TOF identity for classification) are two evaluations.
+- Never training-set (apparent) evaluations. Validation sets count (see validation_possibly_used_for_tuning).
+- An empty list if the paper has no eligible result."""
+key         = ["dataset", "evaluation_set", "evaluation_design"]
+
+[[table]]
+name        = "models"
+label       = "Models"
+kind        = "repeated"
+prefix      = "M"
+description = """One record per model configuration that at least one listed result is for: the proposed model (general rule 3), every comparator (another deep learning or classical model evaluated in an eligible analysis), and every variant built to test a design choice (ablation rows; another backbone, module, model size, training-set size, augmentation, pre-training, inference setting or level). The same architecture trained or run differently is two configurations (two records); the same trained model tested on two evaluation sets is one. Each result refers to its model by its name."""
+key         = ["model", "setting"]
+
+[[table]]
+name        = "metrics"
+label       = "Metrics"
+kind        = "repeated"
+prefix      = "K"
+description = """One record per metric as the paper defines it: the task, what is predicted, the metric and its exact definition, and what one counted item is. A definition used for several models or evaluation sets is one record; two definitions (e.g. mAP@0.5 and mAP@[0.5:0.95]) are two records. Values for a class or a part of the evaluation set (per species, small objects, ...) use the same metric record: their scope and subgroup are given in results (e.g. AP for small objects = the AP metric, scope subgroup "small objects"). Each result refers to its metric by its name."""
+key         = ["task", "metric", "metric_as_reported"]
+
+[[table]]
+name        = "results"
+label       = "Results"
+kind        = "repeated"
+description = """One record per reported performance value: one model on one evaluation with one metric, for the whole evaluation set or for one class or subgroup of it (RQ2). List everything (general rule 7):
+- Every value of every model configuration, on every evaluation set, with every metric, for the whole set (scope full_set) and per class or subgroup (scope per_class or subgroup, named in subgroup), whenever the paper gives it.
+- Never training-set (apparent) values. Repeated runs or folds: the mean as reported; the best run only if that is all the paper gives (then best_of_many "yes"). Not results: model size, speed or cost (parameters, FLOPs, inference time).
+- No duplicates: a value repeated in the abstract, the text and a table is one record (quote the table or the main results text).
+- An empty list if there are none."""
+key         = ["evaluation_id", "model_id", "metric_id", "scope", "subgroup"]
+
+[[table]]
+name        = "comparisons"
+label       = "Comparisons"
+kind        = "repeated"
+refs_identify = true
+description = """One record per within-study comparison of two conditions that differ in one factor (RQ3, RQ4). Each side is a condition: a model configuration on an evaluation, and, only when the two sides differ in the class or subgroup itself, the subgroup of each side. The code finds every metric both sides report (the whole-set values, and each class or subgroup that both sides report) and makes one final row per metric with the values: list each comparison once, not once per metric. Which records to list:
+- rq3_difference: the same model, tested on an internal test (data from the same source as the training data) and on a test on data that differ from the training data. A random or held-out split of the same dataset is not data that differ. A test set from the same laboratory that differs only in the imaging device (another microscope, camera, scanner or phone) is data that differ: an rq3_difference of type acquisition (its evaluation is internal, not external: see evaluation_design). Classes or subgroups of one test set that differ (e.g. trained vs unseen species): the same model and evaluation on both sides, with the subgroup of each side.
+- rq4_design_choice: the same study with vs without one design choice, everything else held fixed (e.g. with vs without augmentation, pre-trained vs trained from scratch, two backbones in the same model, tiled vs whole-image inference): two model configurations on the same evaluation. In an ablation table, compare each row with the row it differs from in exactly one choice. A choice varied over several levels (e.g. training-set sizes, resolutions, incubation times): each level against the baseline level.
+- Across datasets: the same kind of model trained and tested on two datasets (e.g. a large vs a small dataset, cultures on two growth media, two labellings of the cells), each side on its own evaluation: list it when the paper itself sets the two against each other (in its text, a table or a figure), as an rq4_design_choice of factor_type data, with the differing test data among its differences (so it is not one-factor). Not every two datasets of a benchmark table.
+- Baseline and comparison: rq3_difference: baseline = the internal test (or the trained classes), comparison = the differing data. rq4_design_choice: for a choice that gives the model more or less information (the amount or variety of training data, augmentation, synthetic data, pre-training, image resolution or quality, a later imaging time, more frames, tiled inference, test-time augmentation, ensembling), baseline = the side with less information, also when the paper's default is the other side; comparison = the side with more. For every other choice (e.g. pruning, quantization, a model size, an added module, a backbone): baseline = without the choice (or the lowest level, or the reference setting), comparison = with it (or the other level).
+- Different whole models compared side by side (e.g. the proposed model against other published architectures) are not comparisons: they are in results already. Model-stage comparisons are listed only when one element of the same model is varied (backbone, an added module, model size, input fusion).
+- List every such comparison, for the proposed model and for other models (the analysis later keeps one per study and sub-category).
+- An empty list if the study reports none."""
+key         = ["rq", "factor_type", "sub_category", "baseline_model_id", "baseline_evaluation_id", "comparison_model_id", "comparison_evaluation_id", "baseline_subgroup", "comparison_subgroup"]
+
+# =====================================================================================================================
+# Study table: one record per paper (tasks, comparators and external_evaluation_reported are made by the code from the other tables)
+# =====================================================================================================================
+[[field]]
+table       = "study"
+name        = "first_author"
+label       = "First author"
+type        = "text"
+unit        = ""
+description = """Family name of the first author as printed on the article, without initials or given names (e.g. "Yang" for "Fan Yang"). Keep accents and hyphens as printed."""
+
+[[field]]
+table       = "study"
+name        = "publication_year"
+label       = "Publication year"
+type        = "integer"
+unit        = ""
+description = """Year of the earliest publication date shown on the article (online first, otherwise the issue date), as for screening criterion E1. Received, revised and accepted dates do not count."""
+
+[[field]]
+table       = "study"
+name        = "title"
+label       = "Title"
+type        = "text"
+unit        = ""
+description = """The article's title as printed, with glued words separated."""
+
+[[field]]
+table       = "study"
+name        = "study_aim"
+label       = "Study aim"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """The study's aim in one sentence of at most 30 words, in your own words: what the model does, on which images, for which bacteria (e.g. "To detect and classify colonies of four bacterial species and one yeast in photographs of agar plates with a transformer-based detector."). Quote the sentence in which the authors state their aim."""
+
+[[field]]
+table       = "study"
+name        = "organisms"
+label       = "Bacteria studied"
+type        = "text"
+unit        = ""
+description = """The bacteria that are targets of the eligible evaluated analyses, as reported: genera, species or strains, named at the most specific level the paper gives, separated by "; ", in the order the paper lists them, with the genus written in full where the paper gives it (e.g. "Escherichia coli; Staphylococcus aureus"). If the classes are groups rather than taxa (e.g. Gram-positive / Gram-negative, or "bacteria" in general), give those. If there are more than 10, give the first 10 followed by "; and N more". Cyanobacteria and mycobacteria are bacteria. Do not list non-bacterial classes (fungi, eukaryotic algae, host cells, debris): name them in notes."""
+
+[[field]]
+table       = "study"
+name        = "taxonomic_levels"
+label       = "Taxonomic levels of the classes"
+type        = "categories"
+allowed     = ["gram_type", "genus", "species", "strain", "other"]
+unit        = ""
+description = """The level(s) at which the bacterial classes or targets of the eligible analyses are defined: gram_type (Gram-positive / Gram-negative or similar staining groups); genus; species; strain (strains, isolates or serotypes of a species); other (e.g. "bacteria" as one class, morphotypes such as cocci and rods, growth / no growth; say which in notes). One named species as the only target (e.g. M. tuberculosis bacilli) is species. List every level used (e.g. a class list with species and one genus-level class: species and genus)."""
+
+[[field]]
+table       = "study"
+name        = "n_bacterial_classes"
+label       = "Number of bacterial classes"
+type        = "integer"
+unit        = "classes"
+description = """The number of bacterial classes the proposed model distinguishes in the study's main evaluation: its output classes that are bacterial taxa or bacterial types (species, strains, genera, Gram types, ...). Do not count background, non-bacterial classes (e.g. yeast, host cells) or outputs that are not taxa (growth / no growth, S/I/R). If the model does not tell bacterial classes apart (one class such as "bacterium" or "colony", or a count, segmentation or susceptibility output), give 1."""
+
+[[field]]
+table       = "study"
+name        = "sample_type"
+label       = "Sample type"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """What was imaged, as the paper describes it: the kind of sample or specimen and how it was prepared for imaging, e.g. "urine samples cultured on chromogenic agar", "sputum smears", "pure cultures of reference strains on LB agar", "river water samples filtered onto membranes". Several: separate them with "; "."""
+
+[[field]]
+table       = "study"
+name        = "specimen_source"
+label       = "Specimen source"
+type        = "category"
+allowed     = ["clinical", "food", "environmental", "laboratory_culture", "multiple", "other"]
+unit        = ""
+description = """Where the imaged bacteria come from. clinical: specimens from patients or animals (e.g. sputum, blood, urine, tissue, swabs), or cultures grown directly from such specimens. food: food, drink or food-production samples. environmental: water, soil, air, surfaces, wastewater, plants, or natural biofilms and mats. laboratory_culture: bacteria grown in the laboratory for the experiment from stock, reference, collection or earlier-isolated strains (including clinical isolates re-grown as cultures). multiple: images from more than one of these sources (name them in notes). other: any other source (say which in notes). If the paper does not say where the samples come from (e.g. a public dataset that is not described): not_reported."""
+
+[[field]]
+table       = "study"
+name        = "setting"
+label       = "Setting (intended use)"
+type        = "category"
+allowed     = ["clinical_laboratory", "food_laboratory", "environmental", "research_laboratory", "multiple", "other"]
+unit        = ""
+description = """The setting the model is meant for, as the authors state it (aim, introduction or conclusion). clinical_laboratory: clinical or veterinary diagnostic microbiology. food_laboratory: food safety or quality testing. environmental: environmental, water or wastewater monitoring, in the field or in a laboratory. research_laboratory: a tool for laboratory research (e.g. cell biology, antimicrobial research), or no applied use stated. multiple: more than one of these. other: another setting, e.g. pharmaceutical or industrial quality control (say which in notes). Whether the samples themselves are routine or controlled is recorded per result (sample_realism)."""
+
+[[field]]
+table       = "study"
+name        = "image_family"
+label       = "Primary image family"
+type        = "category"
+allowed     = ["culture_plate", "histology_whole_slide", "stained_smear_microscopy", "fluorescence_microscopy", "live_cell_time_lapse_microscopy", "electron_microscopy", "spectral_holographic_microscopy", "other_or_unspecified"]
+unit        = ""
+description = """One primary image family per study. Check the families in the order listed and assign the first one that fits the images the study's eligible evaluated analyses use as model input. 1 culture_plate: colonies on agar or membranes, photographed by any camera (smartphone, scanner, lens-free, holographic, hyperspectral). 2 histology_whole_slide: tissue sections, any stain, including whole-slide images. 3 stained_smear_microscopy: bright-field microscopy of stained smears (e.g. Gram, Ziehl-Neelsen). 4 fluorescence_microscopy: fluorescence, confocal or auramine microscopy. 5 live_cell_time_lapse_microscopy: unstained phase-contrast or bright-field, microfluidic, time-lapse microscopy. 6 electron_microscopy: SEM, TEM. 7 spectral_holographic_microscopy: cells (not plates) imaged spectrally or holographically. 8 other_or_unspecified: macroscopic biofilms or mats, OCT, unspecified "microscopic images". Other image types used go in other_image_types."""
+
+[[field]]
+table       = "study"
+name        = "other_image_types"
+label       = "Other image families used"
+type        = "categories"
+allowed     = ["culture_plate", "histology_whole_slide", "stained_smear_microscopy", "fluorescence_microscopy", "live_cell_time_lapse_microscopy", "electron_microscopy", "spectral_holographic_microscopy", "other_or_unspecified"]
+unit        = ""
+description = """The families (same list and meanings as image_family) of any other images that the study's eligible evaluated analyses use as model input, besides the family given in image_family. If there are none: value null, status "not_reported"."""
+
+[[field]]
+table       = "study"
+name        = "modality_and_device"
+label       = "Imaging modality and device"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """The type of imaging (e.g. bright-field microscopy, phase contrast, confocal fluorescence, SEM, smartphone photography, flatbed scanner, hyperspectral camera) and the make and model of the microscope, camera or scanner where given, e.g. "bright-field microscope (Olympus BX53)". Several set-ups: separate them with "; ". For a public dataset, give what this paper says about how its images were acquired; if it says nothing: not_reported."""
+
+[[field]]
+table       = "study"
+name        = "magnification_resolution"
+label       = "Magnification and resolution"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """Magnification or objective, and image resolution as reported (image size in pixels, pixel size, camera resolution), e.g. "100x oil objective; 2048 x 1536 pixels" or "plates photographed at 12 megapixels"."""
+
+[[field]]
+table       = "study"
+name        = "stain_or_medium"
+label       = "Stain or medium"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """The stain or label used for microscopy (e.g. Gram, Ziehl-Neelsen, auramine, DAPI, live/dead staining, GFP-expressing strains), or the culture medium for plates (e.g. blood agar, MacConkey agar, chromogenic agar), as reported; "unstained" if the paper says the cells were imaged unstained."""
+
+[[field]]
+table       = "study"
+name        = "video"
+label       = "Video or time-lapse"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if the eligible analyses use video or time-lapse image sequences (the model analyses frames of a sequence, or motion); "no" otherwise."""
+
+[[field]]
+table       = "study"
+name        = "imaging_time_point"
+label       = "Imaging time point"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """When the images were taken, where relevant: e.g. the incubation time before imaging ("after 24 h at 37 °C"), the time points of a time series ("every 10 min for 16 h"), or the growth stage. not_reported if the paper does not say."""
+
+[[field]]
+table       = "study"
+name        = "primary_task"
+label       = "Primary task"
+type        = "category"
+allowed     = ["classification", "detection", "segmentation", "counting", "tracking", "ast"]
+unit        = ""
+description = """The task of the study's main evaluation: the one its aim, abstract and main results are about (meanings as in the metrics field task)."""
+
+[[field]]
+table       = "study"
+name        = "model_family"
+label       = "Model family (proposed model)"
+type        = "category"
+allowed     = ["cnn_classifier", "object_detector", "segmentation_network", "transformer", "foundation_or_vision_language", "hybrid_dl_classical"]
+unit        = ""
+description = """The family of the proposed model (fixed list). Check in this order and assign the first that fits. 1 foundation_or_vision_language: a large general-purpose pre-trained model (e.g. SAM, CLIP, DINOv2) or a vision-language model, used as provided or fine-tuned. 2 hybrid_dl_classical: a neural network combined with a classical machine-learning model that makes the final prediction (e.g. CNN features + SVM or random forest). 3 object_detector: the main evaluation scores object locations (boxes or points), e.g. YOLO, Faster R-CNN, SSD, RetinaNet, DETR, or Mask R-CNN scored on boxes, whatever the backbone. 4 segmentation_network: the main evaluation scores pixel masks, e.g. U-Net, DeepLab, Mask R-CNN scored on masks, Cellpose, StarDist. 5 transformer: any other model whose backbone is a transformer (e.g. ViT, Swin Transformer classifiers or regressors). 6 cnn_classifier: any other convolutional network that outputs a class, a value or a count for an image or patch (e.g. ResNet, VGG, EfficientNet, custom CNNs), including CNNs with recurrent layers. If none fits (e.g. a network of fully connected layers only), give the closest, status "unclear", and say why in notes."""
+
+[[field]]
+table       = "study"
+name        = "proposed_model_architecture"
+label       = "Proposed model architecture"
+type        = "text"
+unit        = ""
+description = """The proposed model's architecture as named in the paper, with its backbone and key modules where given, e.g. "Cascade Mask R-CNN with Swin-B backbone", "YOLOv8x with CBAM attention", "ResNet-50 features + SVM"."""
+
+[[field]]
+table       = "study"
+name        = "pretraining"
+label       = "Pre-training"
+type        = "category"
+allowed     = ["none", "natural_images", "domain_images", "natural_and_domain_images", "pretrained_unspecified"]
+unit        = ""
+description = """How the proposed model's weights were initialised before training on the study's data. none: no pre-training (random initialisation), as stated. natural_images: pre-trained on general image datasets (e.g. ImageNet, COCO). domain_images: pre-trained on other microscopy, biomedical or microbiological images (including self-supervised pre-training on such images), not on natural images. natural_and_domain_images: both, one after the other. pretrained_unspecified: the paper says the model was pre-trained (transfer learning, "pre-trained weights") but not on which data. not_reported if the paper does not say."""
+
+[[field]]
+table       = "study"
+name        = "datasets"
+label       = "Datasets"
+type        = "text"
+unit        = ""
+description = """Every dataset used to train or evaluate the models of the eligible analyses, separated by "; ": a public dataset by its name as given in the paper (e.g. "AGAR", "DIBaS"); images collected or assembled for this study as "own data", followed by the authors' name for it in brackets if they give one (e.g. "own data (BacImg-1)"), also when the data are released with the paper. Include datasets used only for external testing. Datasets used only for pre-training (e.g. ImageNet) are not listed (see pretraining)."""
+
+[[field]]
+table       = "study"
+name        = "n_images_total"
+label       = "Number of images (total)"
+type        = "integer"
+unit        = "images"
+description = """The total number of original images used to develop and evaluate the models of the eligible analyses (all datasets: training + validation + test, plus any external test set), counted before augmentation and before cutting into patches or crops. If the paper gives only sub-totals (per class, per split or per dataset), add them up and say so in notes. If it gives only numbers of patches, crops, cells or objects, or the number of images is otherwise unclear: status "unclear", value null, and give what is reported in notes. Video data: count the videos or time-lapse sequences and say so in notes."""
+
+[[field]]
+table       = "study"
+name        = "n_independent_units"
+label       = "Number of independent units"
+type        = "integer"
+unit        = "units"
+description = """The number of independent units the images come from, of the type given in independent_unit_type (e.g. 120 specimens, 30 isolates, 500 plates, 45 patients), as reported. If the paper counts several levels (e.g. patients and specimens), give the level at which the data were split; if the split level is not stated, the highest level counted (e.g. patients rather than specimens). not_reported if the paper gives no such count."""
+
+[[field]]
+table       = "study"
+name        = "independent_unit_type"
+label       = "Type of independent unit"
+type        = "category"
+allowed     = ["specimen", "isolate", "plate", "slide", "patient", "experiment", "other"]
+unit        = ""
+description = """The unit counted in n_independent_units (or, if no count is given, the independent unit the paper describes). specimen: a clinical, food or environmental sample or specimen. isolate: a bacterial strain or isolate. plate: a culture plate, membrane or well. slide: a microscope slide or smear. patient: a patient or animal. experiment: a culture, run, batch or experiment. other: say which in notes."""
+
+[[field]]
+table       = "study"
+name        = "data_split_method"
+label       = "Data split method"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """How the data were divided for development and evaluation, as reported: the proportions or numbers, the level of the split (by image, patch, specimen, isolate, patient, plate, experiment, time, site or dataset) and whether it was random or stratified, e.g. "random 70/15/15 split of images", "5-fold cross-validation by isolate", "trained on hospital A, tested on hospital B"."""
+
+[[field]]
+table       = "study"
+name        = "missing_or_excluded_data"
+label       = "Missing or excluded data"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """Images, samples, objects or classes that were excluded from the data or the analysis, or are missing, and why, as reported (e.g. "blurred or overlapping images removed", "plates with contamination excluded", "classes with fewer than 10 images dropped", "failed predictions left out"). not_reported if the paper says nothing about exclusions or missing data."""
+
+[[field]]
+table       = "study"
+name        = "augmentation_used"
+label       = "Augmentation used"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if the training of the proposed model used data augmentation (e.g. flips, rotations, colour or brightness changes, cropping, synthetic images); "no" if the paper says none was used; not_reported if it does not say."""
+
+[[field]]
+table       = "study"
+name        = "code_available"
+label       = "Code available"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if the paper gives a link or repository for the code of the proposed model, or states that it is publicly available at a named place; "no" if it says the code is available only on request, or not available; not_reported if the paper says nothing about code."""
+
+[[field]]
+table       = "study"
+name        = "data_available"
+label       = "Data available"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if others can obtain the images of the eligible analyses: they come from a public dataset, or the paper gives a link, repository or accession for its data; "no" if the paper says the data are available only on request, or not available; not_reported if it says nothing about access to the data and uses no public dataset."""
+
+[[field]]
+table       = "study"
+name        = "results_in_supplement"
+label       = "Results only in the supplement"
+type        = "text"
+unit        = ""
+compare     = "loose"
+description = """The results the paper says are given only in its supplementary material (which is not in the text you get), briefly, e.g. "results on the 55-image set from a second microscope (supplementary SM2)"; not_reported if the paper points to no such results. Never guess their values."""
+
+
+# =====================================================================================================================
+# Evaluations table: one record per evaluation set (E1, E2, ...)
+# =====================================================================================================================
+[[field]]
+table       = "evaluations"
+name        = "dataset"
+label       = "Dataset"
+type        = "text"
+unit        = ""
+description = """The dataset the evaluation set comes from: a public dataset by its name as given, or "own data" (with the authors' name for it in brackets if they give one), written as in the study field datasets."""
+
+[[field]]
+table       = "evaluations"
+name        = "evaluation_set"
+label       = "Evaluation set"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """The evaluation set as the paper names or describes it, with its size and the unit counted if given, e.g. "test set (20%, 240 images)", "5-fold cross-validation on all 660 images", "external set from hospital B (78 plates)"."""
+
+[[field]]
+table       = "evaluations"
+name        = "evaluation_design"
+label       = "Evaluation design"
+type        = "category"
+allowed     = ["external", "held_out_test", "cross_validation", "validation"]
+unit        = ""
+description = """How the evaluation data relate to the development data (CHARMS; §11.2). external: data collected separately from the development data (another time period, site, setting or investigators, or an independent dataset). held_out_test: a test set split off from the same data as the training data and used only for the final test. cross_validation: k-fold or other repeated splits of the same data, results averaged or pooled over the folds. validation: a set used during development (possibly for tuning, model selection or early stopping), or a set called "validation" with no separate test set. Judge from how the data were obtained and split, not from the paper's label alone: a random split of the same dataset is never external; a set the paper calls "validation" counts as held_out_test only if the paper makes clear that it was not used during development. A set from the same laboratory that differs from the development data only in the imaging device (another microscope, camera, scanner or phone) is not external: code it held_out_test (validation if it was used during development), and list the change of device as an rq3_difference comparison (acquisition)."""
+
+[[field]]
+table       = "evaluations"
+name        = "split_level"
+label       = "Split level"
+type        = "category"
+allowed     = ["independent_unit", "image_level"]
+unit        = ""
+description = """How this evaluation set was separated from the training data (for cross-validation: how the folds were formed); it decides the evaluation tier (§11.2). independent_unit: the split was made by an independent unit (specimen, sample, patient, isolate, plate, slide, culture, experiment, or time, site or dataset), so that no such unit is in both training and evaluation data; also when the paper states that each image comes from a different unit; an external set counts as independent_unit. image_level: images, patches, crops, cells or frames were assigned at random or one by one, so material from the same specimen, plate, slide or experiment can be on both sides. null if the paper does not say how the split was made."""
+
+[[field]]
+table       = "evaluations"
+name        = "n_evaluation_units"
+label       = "Number of evaluation units"
+type        = "integer"
+unit        = "units"
+description = """The size of the evaluation set as reported, in the unit given in evaluation_unit (e.g. 240 images, 78 plates, 1,532 colonies). null if the paper does not give it."""
+
+[[field]]
+table       = "evaluations"
+name        = "evaluation_unit"
+label       = "Unit of the evaluation set size"
+type        = "category"
+allowed     = ["image", "patch", "object", "sample_specimen", "other"]
+unit        = ""
+description = """What n_evaluation_units counts (meanings as in the results field unit_of_analysis). null if n_evaluation_units is null."""
+
+[[field]]
+table       = "evaluations"
+name        = "reference_standard_method"
+label       = "Reference standard: method"
+type        = "category"
+allowed     = ["maldi_tof", "sequencing_pcr", "biochemical", "culture", "susceptibility_method", "expert_annotation", "known_strain", "dataset_label", "other"]
+unit        = ""
+description = """How the ground truth for this evaluation was obtained. maldi_tof: MALDI-TOF mass spectrometry. sequencing_pcr: 16S rRNA or whole-genome sequencing, PCR. biochemical: biochemical or automated identification panels (e.g. API strips, VITEK identification). culture: a culture result used as the reference (e.g. growth on selective media, plate counts). susceptibility_method: a reference AST method (e.g. broth microdilution, disc diffusion, Etest, automated AST). expert_annotation: labels, boxes, masks or counts made by people (e.g. microbiologists annotating images or counting colonies). known_strain: the class is known because each sample was prepared from a known strain or species. dataset_label: labels that come with a public dataset, their origin not described in this paper. other: say which in notes. If several methods are used, give the one that establishes this result's target (e.g. the box annotation for a detection result, the species identification for a classification result) and name the others in notes. null if the paper does not say."""
+
+[[field]]
+table       = "evaluations"
+name        = "reference_standard_establishes"
+label       = "Reference standard: what it establishes"
+type        = "category"
+allowed     = ["identity", "location_boundary", "count", "susceptibility", "presence_growth"]
+unit        = ""
+description = """What the reference standard of this evaluation establishes (§5): identity (the class: species, strain, Gram type), location_boundary (where the objects are: boxes, masks, outlines), count (how many or how much), susceptibility (S/I/R, MIC), presence_growth (whether bacteria or growth are present)."""
+
+[[field]]
+table       = "evaluations"
+name        = "validation_possibly_used_for_tuning"
+label       = "Validation possibly used for tuning"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if this evaluation was, or may have been, used during development (tuning, model selection, early stopping, choosing a threshold): always for evaluation_design "validation" unless the paper states that the set was not used for any development decision, and also for a test set the paper says was used for such decisions; "no" otherwise."""
+
+[[field]]
+table       = "evaluations"
+name        = "sample_realism"
+label       = "Sample realism"
+type        = "category"
+allowed     = ["routine_real_world", "controlled_lab_culture", "public_benchmark_or_synthetic"]
+unit        = ""
+description = """The setting flag of §11.2 for this evaluation. Check in this order: public_benchmark_or_synthetic: a public benchmark dataset or synthetic images, whatever their samples. routine_real_world: routine or real-world samples (clinical, food or environmental samples as they come). controlled_lab_culture: cultures or samples prepared under controlled laboratory conditions (reference strains, spiked or prepared samples)."""
+
+[[field]]
+table       = "evaluations"
+name        = "prospective_workflow"
+label       = "Prospective evaluation in the intended workflow"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if this evaluation was prospective in the intended workflow: the model was applied to new samples as they arrived in routine use (e.g. in a diagnostic laboratory), not to an already collected dataset; "no" otherwise."""
+
+
+# =====================================================================================================================
+# Models table: one record per model configuration (M1, M2, ...)
+# =====================================================================================================================
+[[field]]
+table       = "models"
+name        = "model"
+label       = "Model"
+type        = "text"
+unit        = ""
+description = """The model as named in the paper, e.g. "YOLOv8x", "Cascade Mask R-CNN (Swin-B)", "SVM (HOG features)"; for a variant, its name in the paper (e.g. with the backbone it uses). Use the same name for the same model everywhere (also in the study fields)."""
+
+[[field]]
+table       = "models"
+name        = "model_role"
+label       = "Model role"
+type        = "category"
+allowed     = ["proposed", "comparator", "variant"]
+unit        = ""
+description = """proposed: the authors' proposed model (general rule 3), in its final, full form. comparator: another model evaluated side by side (a published architecture, a baseline, a classical model). variant: a version of a model built to test a design choice (an ablation row; another backbone, module, training-set size, setting or level of the same model)."""
+
+[[field]]
+table       = "models"
+name        = "setting"
+label       = "Setting"
+type        = "text"
+unit        = ""
+compare     = "loose"
+description = """What distinguishes this model configuration from other configurations of the same model, as the paper says it: the design choice or level (e.g. "without augmentation", "25% of the training images", "tiled inference", "trained from scratch", "retrained on site B images"); null for the model's standard configuration."""
+
+
+# =====================================================================================================================
+# Metrics table: one record per metric as the paper defines it (K1, K2, ...)
+# =====================================================================================================================
+[[field]]
+table       = "metrics"
+name        = "task"
+label       = "Task"
+type        = "category"
+allowed     = ["classification", "detection", "segmentation", "counting", "tracking", "ast"]
+unit        = ""
+description = """The analysis task this metric evaluates. classification: assigning an image or object to a class (species, Gram type, growth / no growth, ...). detection: finding and locating objects, usually with boxes. segmentation: outlining the pixels of each object or class. counting: estimating how many objects there are or how much (coverage, biomass, CFU), evaluated against a reference. tracking: following the same cells or objects across video frames. ast: antimicrobial susceptibility (S/I/R, MIC, inhibition) judged from bacterial growth or inhibition. List a task only if it has its own evaluated result: a multi-class detector evaluated with mAP is "detection" (add "classification" only if classification is also evaluated with its own metric); counts derived from a detector are "counting" only if they are compared with reference counts. An AST study is "ast", plus the image task behind it if that task is evaluated with its own metric."""
+
+[[field]]
+table       = "metrics"
+name        = "target"
+label       = "Target"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """What the model predicts in this result, briefly: e.g. "species (5 classes)", "Gram type (2 classes)", "colony bounding boxes", "cell masks", "CFU count per plate", "S/R to ampicillin". The class or subgroup of a per-class value goes in subgroup, not here."""
+
+[[field]]
+table       = "metrics"
+name        = "metric"
+label       = "Metric"
+type        = "category"
+allowed     = ["accuracy", "balanced_accuracy", "sensitivity_recall", "specificity", "precision_ppv", "npv", "f1", "auc_roc", "average_precision_map", "iou_jaccard", "dice", "mae", "rmse", "mape", "r2", "correlation", "agreement_rate", "other"]
+unit        = ""
+description = """The metric, coded. accuracy: share of correct predictions (e.g. top-1 accuracy). balanced_accuracy: mean of the per-class recalls (or of sensitivity and specificity). sensitivity_recall: sensitivity, recall, true positive rate, detection rate. specificity: true negative rate. precision_ppv: precision, positive predictive value. npv: negative predictive value. f1: F1, F-score, F-measure. auc_roc: area under the ROC curve. average_precision_map: average precision, AP, mAP, area under the precision-recall curve. iou_jaccard: IoU, Jaccard index, mIoU. dice: Dice coefficient (also when called pixel-level F1 for masks). mae: mean absolute error. rmse: root mean square error. mape: mean absolute percentage error. r2: coefficient of determination (R²). correlation: a correlation coefficient (Pearson r, Spearman rho). agreement_rate: share of predictions that agree with the reference within a stated tolerance or category (e.g. essential or categorical agreement in AST, "accuracy within ±0.2 mm"). other: any other metric (e.g. kappa, MCC, error rate, average recall, MSE); name it in metric_as_reported."""
+
+[[field]]
+table       = "metrics"
+name        = "metric_as_reported"
+label       = "Metric as reported"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """The metric's name and exact definition as the paper gives it, with thresholds, averaging and tolerance, e.g. "mAP@0.5 (COCO)", "mAP@[0.5:0.95]", "macro-averaged F1", "top-1 accuracy", "accuracy within ±0.2 mm", "MAE (colonies per plate)"."""
+
+[[field]]
+table       = "metrics"
+name        = "direction"
+label       = "Direction (metric coded other)"
+type        = "category"
+allowed     = ["higher_is_better", "lower_is_better", "neither"]
+unit        = ""
+applies_when = "metric = other"
+description = """For a metric coded other only: higher_is_better (e.g. kappa, MCC, a success or detection rate), lower_is_better (an error, miss, discrepancy, no-call or false negative rate, MSE) or neither (e.g. a bias that is best at zero). Null for the coded metrics: the code knows their direction."""
+
+[[field]]
+table       = "metrics"
+name        = "unit_of_analysis"
+label       = "Unit of analysis"
+type        = "category"
+allowed     = ["image", "patch", "object", "sample_specimen", "other"]
+unit        = ""
+description = """What one counted item of the metric is (§5). image: a whole image or video frame. patch: a patch, crop or tile cut from images. object: a cell, colony or other detected or segmented object (e.g. mAP or counts over colonies). sample_specimen: a sample, specimen, plate, well, slide, isolate or patient (one prediction per sample). other: e.g. pixels, videos or tracks (say which in notes)."""
+
+
+# =====================================================================================================================
+# Results table: one record per reported value (R1, R2, ...)
+# =====================================================================================================================
+[[field]]
+table       = "results"
+name        = "evaluation_id"
+label       = "Evaluation"
+type        = "ref"
+unit        = ""
+ref_table   = "evaluations"
+description = """The evaluation (its name in the evaluations list) on which this value was measured."""
+
+[[field]]
+table       = "results"
+name        = "model_id"
+label       = "Model"
+type        = "ref"
+unit        = ""
+ref_table   = "models"
+description = """The model configuration (its name in the models list) this value is for."""
+
+[[field]]
+table       = "results"
+name        = "metric_id"
+label       = "Metric"
+type        = "ref"
+unit        = ""
+ref_table   = "metrics"
+description = """The metric (its name in the metrics list) this value is of."""
+
+[[field]]
+table       = "results"
+name        = "scope"
+label       = "Scope"
+type        = "category"
+allowed     = ["full_set", "per_class", "subgroup"]
+unit        = ""
+description = """full_set: one value for the whole evaluation set (averaged or pooled over classes as the paper reports it). per_class: the value for one class (named in subgroup). subgroup: the value for another part of the evaluation set (e.g. small objects, one site, one concentration; named in subgroup)."""
+
+[[field]]
+table       = "results"
+name        = "subgroup"
+label       = "Class or subgroup"
+type        = "text"
+unit        = ""
+applies_when = "scope != full_set"
+description = """For per_class and subgroup values: the class or subgroup, as the paper names it (e.g. "Staphylococcus aureus", "small objects (area < 32²)")."""
+
+[[field]]
+table       = "results"
+name        = "value"
+label       = "Value"
+type        = "number"
+unit        = ""
+description = """The value as reported, on the paper's own scale: do not convert (0.614 stays 0.614; 61.4% stays 61.4), and give the scale in value_scale. A mean ± SD: the mean."""
+
+[[field]]
+table       = "results"
+name        = "value_scale"
+label       = "Value scale"
+type        = "category"
+allowed     = ["percent", "fraction", "absolute"]
+unit        = ""
+description = """The scale of value, ci_lower and ci_upper. percent: given in percent (0-100, with or without a % sign; also MAPE). fraction: on a 0-1 scale (shares and overlap scores such as 0.95, AUC, and coefficients such as r, R² or kappa). absolute: in the metric's own units (e.g. colonies, CFU, mm, seconds, an error in counts)."""
+
+[[field]]
+table       = "results"
+name        = "ci_lower"
+label       = "CI lower limit"
+type        = "number"
+unit        = ""
+description = """The lower limit of the confidence interval of value, on the same scale, if reported (say the level in notes if it is not 95%). A ± SD, standard error or range is not a confidence interval: null."""
+
+[[field]]
+table       = "results"
+name        = "ci_upper"
+label       = "CI upper limit"
+type        = "number"
+unit        = ""
+description = """The upper limit of the confidence interval of value, on the same scale, if reported (as for ci_lower)."""
+
+[[field]]
+table       = "results"
+name        = "best_of_many"
+label       = "Best-of-many value"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if the value is the best of several models, runs, seeds, folds, epochs, thresholds or test sets, picked after seeing their results (e.g. the highest of several runs, the best fold, or a model chosen because it scored best on the test data); "no" if it is the result of one model specified in advance, or an average over runs or folds, and nothing suggests selection after seeing the results."""
+
+[[field]]
+table       = "results"
+name        = "value_kind"
+label       = "Kind of value"
+type        = "category"
+allowed     = ["performance", "confusion_matrix_cell", "count", "loss", "training_curve", "statistic", "cited", "bound_or_approximate", "non_bacterial_class", "not_a_result"]
+unit        = ""
+description = """What kind of number this is. Only "performance" values become results; the code leaves out the others, so list every number of a source that reports results, each with its kind.
+- performance: a performance value of a model on an evaluation (accuracy, F1, AP/mAP, Dice, error of a count, agreement with the reference, ...). A validation-set value is performance when the paper reports it as a result.
+- confusion_matrix_cell: a cell or count of a confusion matrix (true/false positives/negatives), or a percentage that only restates such counts.
+- count: a number of images, objects or samples that is not a performance value.
+- loss: a loss value.
+- training_curve: a value read off a training or validation curve, or reported per epoch of training.
+- statistic: a p-value, test statistic, standard deviation or confidence bound reported alone.
+- cited: a value the paper quotes from another paper.
+- bound_or_approximate: a bound or approximation ("> 90%", "about 85%") with no exact value.
+- non_bacterial_class: a value for a class or subgroup that is not bacteria (e.g. host or blood cells, crystals, casts, yeast, fungi, parasites, debris, artefacts, background), or for a task that is not about the bacteria. The "no bacteria" / negative class of a presence, detection or grading task is NOT this kind: its value is performance.
+- not_a_result: anything else that is not a model's performance (model size, speed, FLOPs, training-set values)."""
+
+
+# =====================================================================================================================
+# Comparisons table: one record per within-study comparison of two conditions (C1, C2, ...; RQ3, RQ4)
+# =====================================================================================================================
+[[field]]
+table       = "comparisons"
+name        = "rq"
+label       = "Research question"
+type        = "category"
+allowed     = ["rq3_difference", "rq4_design_choice"]
+unit        = ""
+description = """rq3_difference: a difference between training and test data (the same model on an internal test vs a test on data that differ). rq4_design_choice: a design choice (with vs without one choice, everything else held fixed)."""
+
+[[field]]
+table       = "comparisons"
+name        = "factor_type"
+label       = "Type of difference or design stage"
+type        = "category"
+allowed     = ["acquisition", "population", "manifestation", "prevalence", "annotation", "new_class", "composite_unspecified", "data", "model", "training", "inference"]
+unit        = ""
+description = """For rq3_difference, one of the 7 types of difference (§10.3). acquisition: how the image is produced from the specimen (microscope, camera or scanner, magnification, illumination, image quality or compression, staining and slide-preparation protocol, plate or slide material): anything in the imaging protocol, from preparing the specimen for imaging to capturing the image. population: where the samples come from, within the same classes (specimen type or matrix, source site or patient group, field vs laboratory samples): the source differs but the trained classes do not look different. manifestation: how the same class looks for biological or culture reasons (other strains or isolates of a trained species, growth medium, incubation time or growth stage, antibiotic exposure). prevalence: only the class proportions differ. annotation: only how the labels were produced differs (another annotator, labelling protocol or reference standard). new_class: classes absent from training appear in the test data (only for test classes never trained on). composite_unspecified: several types at once, or not described (e.g. a different site or facility, an external dataset with unreported differences); the components described go in component_tags. For rq4_design_choice, one of the 4 stages. data: what the model learns from and how it is prepared (training-set size, augmentation, synthetic data, input resolution or magnification, patch or crop size, preprocessing, imaging time used for the dataset, colour vs grayscale). model: the network itself (architecture family, backbone, added modules such as attention, input fusion, model size). training: how the parameters are learned (pre-training / transfer learning, optimiser, loss, schedule and epochs, class balancing, domain adaptation). inference: what happens when the trained model is applied (tiled inference, test-time augmentation, ensembling, decision thresholds, post-processing). Coding rules: incubation time is manifestation when training and test images are taken at different times, and data when the study varies the imaging time for both training and test data; tiling used in training is data, tiling used only at prediction is inference; synthetic training data is data; staining and slide preparation are acquisition."""
+
+[[field]]
+table       = "comparisons"
+name        = "sub_category"
+label       = "Sub-category"
+type        = "text"
+unit        = ""
+description = """A short label (1 to 4 words) for what differs, so that comparisons of the same kind can be grouped across studies; use the plainest common label, e.g. "microscope", "magnification", "staining protocol", "specimen type", "strain", "growth medium", "incubation time", "annotator", "unseen species", "other site"; "training-set size", "augmentation", "synthetic data", "input resolution", "backbone", "attention module", "pre-training", "loss function", "tiled inference", "test-time augmentation", "ensembling"."""
+
+[[field]]
+table       = "comparisons"
+name        = "component_tags"
+label       = "Component tags (composite)"
+type        = "text"
+unit        = ""
+applies_when = "factor_type = composite_unspecified"
+description = """For composite_unspecified only: the component types of difference the paper describes, separated by "; " (e.g. "acquisition; population"); null if none are described."""
+
+[[field]]
+table       = "comparisons"
+name        = "description"
+label       = "Description"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """One sentence saying what was compared, e.g. "The same YOLOv8 model tested on images from the training microscope and from a second microscope not used in training.""""
+
+[[field]]
+table       = "comparisons"
+name        = "differences"
+label       = "What differs between the two sides"
+type        = "text"
+compare     = "loose"
+unit        = ""
+description = """Every way the two sides differ, separated by "; " (e.g. "convolution type; batch normalization", or "test images from a second microscope"). A one-factor comparison has one item. A comparison in which more than one thing changes is listed with all of them: the code flags it (one_factor "no"), so it can be kept apart in the analysis."""
+
+[[field]]
+table       = "comparisons"
+name        = "baseline_model_id"
+label       = "Baseline model"
+type        = "ref"
+unit        = ""
+ref_table   = "models"
+description = """The model configuration (its name) of the baseline side (for rq3_difference the internal test, for rq4_design_choice the side with less information, or else the condition without the choice or at the baseline level)."""
+
+[[field]]
+table       = "comparisons"
+name        = "baseline_evaluation_id"
+label       = "Baseline evaluation"
+type        = "ref"
+unit        = ""
+ref_table   = "evaluations"
+description = """The evaluation (its name) of the baseline side (for rq3_difference the internal test, for rq4_design_choice the side with less information, or else the condition without the choice or at the baseline level)."""
+
+[[field]]
+table       = "comparisons"
+name        = "baseline_subgroup"
+label       = "Baseline subgroup"
+type        = "text"
+unit        = ""
+description = """Only when the two sides differ in the class or subgroup itself (e.g. trained vs unseen species, one specimen type vs another in the same test set): the class or subgroup of this side, named as in the results field subgroup; null otherwise (then the code compares the whole-set values and each class that both sides report)."""
+
+[[field]]
+table       = "comparisons"
+name        = "comparison_model_id"
+label       = "Comparison model"
+type        = "ref"
+unit        = ""
+ref_table   = "models"
+description = """The model configuration (its name) of the other side (the differing data, or the condition with more information, with the choice or at the other level)."""
+
+[[field]]
+table       = "comparisons"
+name        = "comparison_evaluation_id"
+label       = "Comparison evaluation"
+type        = "ref"
+unit        = ""
+ref_table   = "evaluations"
+description = """The evaluation (its name) of the other side (the differing data, or the condition with the choice or at the other level)."""
+
+[[field]]
+table       = "comparisons"
+name        = "comparison_subgroup"
+label       = "Comparison subgroup"
+type        = "text"
+unit        = ""
+description = """Only when the two sides differ in the class or subgroup itself (e.g. trained vs unseen species, one specimen type vs another in the same test set): the class or subgroup of this side, named as in the results field subgroup; null otherwise (then the code compares the whole-set values and each class that both sides report)."""
+
+[[field]]
+table       = "comparisons"
+name        = "same_model"
+label       = "Same model"
+type        = "yes_no"
+unit        = ""
+description = """"yes" if the two results come from the same model apart from the factor compared: for rq3_difference, the same trained model tested on both test sets; for rq4_design_choice, the same model with only the design choice changed. "no" otherwise (e.g. the model was retrained for the second test, or several things changed at once)."""
+
+[[field]]
+table       = "comparisons"
+name        = "novelty_flag"
+label       = "Varied choice is the authors' own method"
+type        = "yes_no"
+unit        = ""
+applies_when = "rq = rq4_design_choice"
+description = """For rq4_design_choice only: "yes" if the varied choice is part of the authors' own proposed method (e.g. their new module, loss or augmentation scheme), such comparisons almost always favour it; "no" otherwise."""
+
+[[field]]
+table       = "comparisons"
+name        = "reject_option"
+label       = "Reject or unknown option"
+type        = "yes_no"
+unit        = ""
+applies_when = "factor_type = new_class"
+description = """For new_class only: "yes" if the model could answer "unknown" or reject an input (open-set recognition); "no" if it could only output trained classes."""
+
+[[field]]
+table       = "comparisons"
+name        = "fallback_level"
+label       = "Fallback level"
+type        = "category"
+allowed     = ["none", "genus", "family", "other"]
+unit        = ""
+applies_when = "factor_type = new_class"
+description = """For new_class only: the level the model fell back to for unseen classes: none (no fallback), genus, family, or other (say which in notes)."""
+
+[[field]]
+table       = "comparisons"
+name        = "open_set_metric"
+label       = "Open-set metric"
+type        = "text"
+compare     = "loose"
+unit        = ""
+applies_when = "factor_type = new_class"
+description = """For new_class only: the open-set metric reported, if any (e.g. "AUROC for known vs unknown", "open-set accuracy"); null if none."""
+
+# =====================================================================================================================
+# The PROBAST+AI template (§11.1): not sent to the AI; used by finalize for probast_ai_assessment.xlsx
+# =====================================================================================================================
+[appraisal]
+title = "PROBAST+AI assessment template (review plan §11.1): the model-evaluation part, applied to the evaluation that supplies each extracted result. Not filled by AI."
+facts = ["tier", "split_level", "n_evaluation_units", "unit_of_analysis", "reference_standard_method",
+         "validation_possibly_used_for_tuning", "best_of_many", "sample_realism", "prospective_workflow",
+         "data_split_method", "missing_or_excluded_data", "n_independent_units"]
+about = """
+- Tool: PROBAST+AI (Moons et al., BMJ 2025). Its published signalling questions are used as written; the guidance below is the review's own interpretation for laboratory image-analysis models. Development quality is not rated.
+- Each domain is rated low / high / unclear, with a written reason. Applicability is judged for domains 1-3.
+- Overall judgement: follows PROBAST+AI's Step 4 rules. Any high domain normally makes the overall rating high; the tool allows documented exceptions. No summary score is calculated.
+- Piloting: two people apply the tailored tool independently to 5 studies and resolve differences before use.
+"""
+interpretation_header = ["PROBAST+AI domain", "What it looks at", "How it is interpreted here", "Signs of high risk of bias"]
+interpretation = [
+  ["1. Participants and data sources",
+   "Whether the evaluation data represent the intended use, and how they were selected",
+   "\"Participants\" are the independent units: specimens, isolates, plates, slides or experiments. Note whether they are routine samples, curated laboratory cultures or a public dataset.",
+   "Hand-picked \"clean\" images; difficult or ambiguous samples removed; one class from one source and another class from another source (case-control-like)"],
+  ["2. Predictors",
+   "Whether the inputs were defined and obtained the same way, and as they would be in practice",
+   "\"Predictors\" are the image input and its preprocessing. Was the acquisition protocol the same for development and evaluation, was preprocessing defined in advance, and was any information used that would not be available in use?",
+   "Manual cropping or selection done with knowledge of the label; preprocessing fitted on the test data"],
+  ["3. Outcome",
+   "Whether the target labels are valid and independent of the model",
+   "\"Outcome\" is the reference standard and its labels. Is the method appropriate for the target (identity vs location vs count), were the labels made without seeing model outputs, and are they consistent across sets?",
+   "Labels derived from model output; identity claimed from annotation alone; labelling protocol differs between sets"],
+  ["4. Analysis",
+   "Whether the performance estimate itself is trustworthy",
+   "Apply PROBAST+AI's analysis questions, including: apparent-only performance avoided (4.1); evaluation without class-imbalance correction (4.4); evidence that data leakage was avoided when splitting (4.5); all development steps repeated inside resampling (4.6); appropriate performance measures (4.7). Also check the number of independent evaluation units, and whether all units were analysed.",
+   "Images, patches or crops of the same specimen in both training and test sets; augmentation before splitting; test set used for tuning, early stopping or model selection; very few independent units; failures dropped"],
+  ["Applicability (domains 1-3)",
+   "Whether the study matches the review question",
+   "Judge against this review's scope: organisms, sample settings, image inputs and target definitions",
+   "Only one strain; artificial sample conditions; a target that differs from the review's definition"],
+]

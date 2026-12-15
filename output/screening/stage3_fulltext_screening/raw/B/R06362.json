@@ -1,0 +1,115 @@
+{
+ "paper_id": "R06362",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "e8c3836f10094256",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R06362",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is dated 2021, within the eligible publication period.",
+    "quote": "Vol. 12, No. 1, 2021",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This is quantitative applied research based on the deep learning concept.",
+    "page": 3
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in a journal with volume and issue information.",
+    "quote": "(IJACSA) International Journal of Advanced Computer Science and Applications, Vol. 12, No. 1, 2021",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study trains and compares four CNN models using its paddy-leaf dataset.",
+    "quote": "This study has worked with four CNN deep learning Keras pre-trained algorithms as mentioned in Table IV to classify and detect the leaf diseases.",
+    "page": 6
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The dataset has a separate 140-image test split, and test accuracy and classification metrics are reported. Validation accuracy is also reported and may have been used for tuning.",
+    "quote": "the highest achieved a test accuracy of 92.68% from the Inception-ResNet-V2 network architecture.",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated class list includes bacterial leaf blight, attributed to Xanthomonas oryzae, with per-class performance reported in Table V. This establishes a bacterial disease class, but not direct imaging of bacteria.",
+    "quote": "This blight disease is a result of being affected by Xanthomonas oryzae which is one kind of bacteria.",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The inputs are photographs of paddy leaves, and bacterial blight is judged from changes in host-leaf appearance. Bacteria or bacterial growth are not directly imaged; the host-tissue exclusion applies.",
+    "quote": "Infected leaves turn greyish green and followed by yellowing and then it turns straw-coloured and finally the leaf dies as shown in Fig. 6(c).",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named deep CNN architectures process the leaf images directly for feature extraction and classification.",
+    "quote": "This will apply four deep CNN models: VGG-19, ResNet-101, Inception-Res-NetV2 and Xception where main focused on feature extraction and classification.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The quantitatively evaluated task is host-leaf disease classification, not identification, detection, segmentation, counting, tracking or susceptibility testing of bacteria themselves.",
+    "quote": "This study has worked with four CNN deep learning Keras pre-trained algorithms as mentioned in Table IV to classify and detect the leaf diseases.",
+    "page": 6
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Infected leaves turn greyish green and followed by yellowing and then it turns straw-coloured and finally the leaf dies as shown in Fig. 6(c).",
+  "quote_page": 5,
+  "confidence": "high",
+  "notes": "Although the authors describe disease detection, the implemented task is whole-image classification of leaf appearance. The abstract and conclusion report 92.68% accuracy, whereas the results and Table IV give 0.9286; this discrepancy does not affect eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R06362\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is dated 2021, within the eligible publication period.\",\n      \"quote\": \"Vol. 12, No. 1, 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This is quantitative applied research based on the deep learning concept.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in a journal with volume and issue information.\",\n      \"quote\": \"(IJACSA) International Journal of Advanced Computer Science and Applications, Vol. 12, No. 1, 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study trains and compares four CNN models using its paddy-leaf dataset.\",\n      \"quote\": \"This study has worked with four CNN deep learning Keras pre-trained algorithms as mentioned in Table IV to classify and detect the leaf diseases.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The dataset has a separate 140-image test split, and test accuracy and classification metrics are reported. Validation accuracy is also reported and may have been used for tuning.\",\n      \"quote\": \"the highest achieved a test accuracy of 92.68% from the Inception-ResNet-V2 network architecture.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated class list includes bacterial leaf blight, attributed to Xanthomonas oryzae, with per-class performance reported in Table V. This establishes a bacterial disease class, but not direct imaging of bacteria.\",\n      \"quote\": \"This blight disease is a result of being affected by Xanthomonas oryzae which is one kind of bacteria.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are photographs of paddy leaves, and bacterial blight is judged from changes in host-leaf appearance. Bacteria or bacterial growth are not directly imaged; the host-tissue exclusion applies.\",\n      \"quote\": \"Infected leaves turn greyish green and followed by yellowing and then it turns straw-coloured and finally the leaf dies as shown in Fig. 6(c).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named deep CNN architectures process the leaf images directly for feature extraction and classification.\",\n      \"quote\": \"This will apply four deep CNN models: VGG-19, ResNet-101, Inception-Res-NetV2 and Xception where main focused on feature extraction and classification.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively evaluated task is host-leaf disease classification, not identification, detection, segmentation, counting, tracking or susceptibility testing of bacteria themselves.\",\n      \"quote\": \"This study has worked with four CNN deep learning Keras pre-trained algorithms as mentioned in Table IV to classify and detect the leaf diseases.\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Infected leaves turn greyish green and followed by yellowing and then it turns straw-coloured and finally the leaf dies as shown in Fig. 6(c).\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Although the authors describe disease detection, the implemented task is whole-image classification of leaf appearance. The abstract and conclusion report 92.68% accuracy, whereas the results and Table IV give 0.9286; this discrepancy does not affect eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R06362\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is dated 2021, within the eligible publication period.\",\n      \"quote\": \"Vol. 12, No. 1, 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This is quantitative applied research based on the deep learning concept.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in a journal with volume and issue information.\",\n      \"quote\": \"(IJACSA) International Journal of Advanced Computer Science and Applications, Vol. 12, No. 1, 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study trains and compares four CNN models using its paddy-leaf dataset.\",\n      \"quote\": \"This study has worked with four CNN deep learning Keras pre-trained algorithms as mentioned in Table IV to classify and detect the leaf diseases.\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The dataset has a separate 140-image test split, and test accuracy and classification metrics are reported. Validation accuracy is also reported and may have been used for tuning.\",\n      \"quote\": \"the highest achieved a test accuracy of 92.68% from the Inception-ResNet-V2 network architecture.\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated class list includes bacterial leaf blight, attributed to Xanthomonas oryzae, with per-class performance reported in Table V. This establishes a bacterial disease class, but not direct imaging of bacteria.\",\n      \"quote\": \"This blight disease is a result of being affected by Xanthomonas oryzae which is one kind of bacteria.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are photographs of paddy leaves, and bacterial blight is judged from changes in host-leaf appearance. Bacteria or bacterial growth are not directly imaged; the host-tissue exclusion applies.\",\n      \"quote\": \"Infected leaves turn greyish green and followed by yellowing and then it turns straw-coloured and finally the leaf dies as shown in Fig. 6(c).\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named deep CNN architectures process the leaf images directly for feature extraction and classification.\",\n      \"quote\": \"This will apply four deep CNN models: VGG-19, ResNet-101, Inception-Res-NetV2 and Xception where main focused on feature extraction and classification.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively evaluated task is host-leaf disease classification, not identification, detection, segmentation, counting, tracking or susceptibility testing of bacteria themselves.\",\n      \"quote\": \"This study has worked with four CNN deep learning Keras pre-trained algorithms as mentioned in Table IV to classify and detect the leaf diseases.\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Infected leaves turn greyish green and followed by yellowing and then it turns straw-coloured and finally the leaf dies as shown in Fig. 6(c).\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Although the authors describe disease detection, the implemented task is whole-image classification of leaf appearance. The abstract and conclusion report 92.68% accuracy, whereas the results and Table IV give 0.9286; this discrepancy does not affect eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 13589,
+   "output_tokens": 1072,
+   "stop_reason": "end_turn",
+   "latency_s": 11.751,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:44.076+00:00",
+   "finished_at": "2026-12-09T23:09:55.827+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "e8c3836f10094256",
+   "request_file": "requests/B/R06362.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:55+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

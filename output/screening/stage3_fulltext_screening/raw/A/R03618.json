@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03618",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "f90125a3f911078b",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03618",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published online on 24 May 2024, within the 2015 to search-date window.",
+    "quote": "Published online: 24 May 2024.",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Mycobacterium tuberculosis is a bacterium that causes disease known as Tuberculosis.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal Applied Artificial Intelligence.",
+    "quote": "APPLIED ARTIFICIAL INTELLIGENCE 2024, VOL. 38, NO. 1, e2358654 (28 pages)",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors train and test their own pretrained-CNN plus SVM/KNN models on two datasets. The related-work section is only background.",
+    "quote": "features were extracted from the last pooling layer of the models, then passed to 2 distinct classifiers SVM and KNN for the binary classification of (1) MS images and (2) CXR images.",
+    "page": 11
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance (accuracy, sensitivity, specificity, F1, AUC) is reported on a 20% held-out test set.",
+    "quote": "The images are trained using 80% and 20% of the dataset is reserved as testing set and also used to evaluate the model performance.",
+    "page": 16
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The microscopic slide (Ziehl-Neelsen smear) images are classified as TB positive or negative, i.e. presence of Mycobacterium tuberculosis bacilli. Mycobacteria count as bacteria.",
+    "quote": "The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy, 97.33% sensitivity, 97.69% specificity",
+    "page": 18
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "For the MS analysis, the inputs are microscopic slide images in which acid-fast bacilli are visible, and the images themselves are fed to the CNNs. The CXR analysis shows host tissue only and fails E6.",
+    "quote": "Figure 3. Microscopic slide image. Left: Positive. Right: Negative tuberculosis.",
+    "page": 13
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named CNNs (ResNet-50, ResNet-101, VGG16, VGG19, MobileNet) process the images as feature extractors for SVM/KNN classifiers, which the criterion allows.",
+    "quote": "implementing five pretrained models which include ResNet-50, ResNet-101, VGG16, VGG19 and MobileNet. However, instead of using SoftMax classifier, SVM and KNN are implemented",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying smear images as TB-positive or negative (presence of bacilli), scored against the dataset labels.",
+    "quote": "Testing and evaluation of ResNet50-SVM resulted in 99.4% accuracy, 99.5% sensitivity, 99.2% specificity",
+    "page": 18
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The chest X-ray (CXR) TB classification analyses (all CNN-SVM/KNN models, Table 4) fail E6: host-tissue images in which the bacteria are not visible.",
+  "supporting_quote": "The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy, 97.33% sensitivity, 97.69% specificity",
+  "quote_page": 18,
+  "confidence": "high",
+  "notes": "Only the Kaggle microscopic slide analysis is eligible. Several internal inconsistencies need checking at extraction. Table 1 gives an MS test set of 568 images, but the confusion matrix reports 524 images; the CXR test set is 2100 in Table 1 but 1400 in the confusion matrix. The text gives ResNet50-KNN 100% on all metrics, while Table 3 gives 99.43%. Table 5's 'This study' row lists values that match the CXR ResNet101-SVM results, not the MS results. The augmentation timing relative to the split is unclear (possible leakage)."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03618\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published online on 24 May 2024, within the 2015 to search-date window.\",\"quote\":\"Published online: 24 May 2024.\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Mycobacterium tuberculosis is a bacterium that causes disease known as Tuberculosis.\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Applied Artificial Intelligence.\",\"quote\":\"APPLIED ARTIFICIAL INTELLIGENCE 2024, VOL. 38, NO. 1, e2358654 (28 pages)\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors train and test their own pretrained-CNN plus SVM/KNN models on two datasets. The related-work section is only background.\",\"quote\":\"features were extracted from the last pooling layer of the models, then passed to 2 distinct classifiers SVM and KNN for the binary classification of (1) MS images and (2) CXR images.\",\"page\":11},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (accuracy, sensitivity, specificity, F1, AUC) is reported on a 20% held-out test set.\",\"quote\":\"The images are trained using 80% and 20% of the dataset is reserved as testing set and also used to evaluate the model performance.\",\"page\":16},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The microscopic slide (Ziehl-Neelsen smear) images are classified as TB positive or negative, i.e. presence of Mycobacterium tuberculosis bacilli. Mycobacteria count as bacteria.\",\"quote\":\"The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy, 97.33% sensitivity, 97.69% specificity\",\"page\":18},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"For the MS analysis, the inputs are microscopic slide images in which acid-fast bacilli are visible, and the images themselves are fed to the CNNs. The CXR analysis shows host tissue only and fails E6.\",\"quote\":\"Figure 3. Microscopic slide image. Left: Positive. Right: Negative tuberculosis.\",\"page\":13},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs (ResNet-50, ResNet-101, VGG16, VGG19, MobileNet) process the images as feature extractors for SVM/KNN classifiers, which the criterion allows.\",\"quote\":\"implementing five pretrained models which include ResNet-50, ResNet-101, VGG16, VGG19 and MobileNet. However, instead of using SoftMax classifier, SVM and KNN are implemented\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying smear images as TB-positive or negative (presence of bacilli), scored against the dataset labels.\",\"quote\":\"Testing and evaluation of ResNet50-SVM resulted in 99.4% accuracy, 99.5% sensitivity, 99.2% specificity\",\"page\":18}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The chest X-ray (CXR) TB classification analyses (all CNN-SVM/KNN models, Table 4) fail E6: host-tissue images in which the bacteria are not visible.\",\"supporting_quote\":\"The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy, 97.33% sensitivity, 97.69% specificity\",\"quote_page\":18,\"confidence\":\"high\",\"notes\":\"Only the Kaggle microscopic slide analysis is eligible. Several internal inconsistencies need checking at extraction. Table 1 gives an MS test set of 568 images, but the confusion matrix reports 524 images; the CXR test set is 2100 in Table 1 but 1400 in the confusion matrix. The text gives ResNet50-KNN 100% on all metrics, while Table 3 gives 99.43%. Table 5's 'This study' row lists values that match the CXR ResNet101-SVM results, not the MS results. The augmentation timing relative to the split is unclear (possible leakage).\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03618\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published online on 24 May 2024, within the 2015 to search-date window.\",\"quote\":\"Published online: 24 May 2024.\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Mycobacterium tuberculosis is a bacterium that causes disease known as Tuberculosis.\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal Applied Artificial Intelligence.\",\"quote\":\"APPLIED ARTIFICIAL INTELLIGENCE 2024, VOL. 38, NO. 1, e2358654 (28 pages)\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors train and test their own pretrained-CNN plus SVM/KNN models on two datasets. The related-work section is only background.\",\"quote\":\"features were extracted from the last pooling layer of the models, then passed to 2 distinct classifiers SVM and KNN for the binary classification of (1) MS images and (2) CXR images.\",\"page\":11},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (accuracy, sensitivity, specificity, F1, AUC) is reported on a 20% held-out test set.\",\"quote\":\"The images are trained using 80% and 20% of the dataset is reserved as testing set and also used to evaluate the model performance.\",\"page\":16},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The microscopic slide (Ziehl-Neelsen smear) images are classified as TB positive or negative, i.e. presence of Mycobacterium tuberculosis bacilli. Mycobacteria count as bacteria.\",\"quote\":\"The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy, 97.33% sensitivity, 97.69% specificity\",\"page\":18},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"For the MS analysis, the inputs are microscopic slide images in which acid-fast bacilli are visible, and the images themselves are fed to the CNNs. The CXR analysis shows host tissue only and fails E6.\",\"quote\":\"Figure 3. Microscopic slide image. Left: Positive. Right: Negative tuberculosis.\",\"page\":13},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs (ResNet-50, ResNet-101, VGG16, VGG19, MobileNet) process the images as feature extractors for SVM/KNN classifiers, which the criterion allows.\",\"quote\":\"implementing five pretrained models which include ResNet-50, ResNet-101, VGG16, VGG19 and MobileNet. However, instead of using SoftMax classifier, SVM and KNN are implemented\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying smear images as TB-positive or negative (presence of bacilli), scored against the dataset labels.\",\"quote\":\"Testing and evaluation of ResNet50-SVM resulted in 99.4% accuracy, 99.5% sensitivity, 99.2% specificity\",\"page\":18}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The chest X-ray (CXR) TB classification analyses (all CNN-SVM/KNN models, Table 4) fail E6: host-tissue images in which the bacteria are not visible.\",\"supporting_quote\":\"The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy, 97.33% sensitivity, 97.69% specificity\",\"quote_page\":18,\"confidence\":\"high\",\"notes\":\"Only the Kaggle microscopic slide analysis is eligible. Several internal inconsistencies need checking at extraction. Table 1 gives an MS test set of 568 images, but the confusion matrix reports 524 images; the CXR test set is 2100 in Table 1 but 1400 in the confusion matrix. The text gives ResNet50-KNN 100% on all metrics, while Table 3 gives 99.43%. Table 5's 'This study' row lists values that match the CXR ResNet101-SVM results, not the MS results. The augmentation timing relative to the split is unclear (possible leakage).\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 31433,
+   "output_tokens": 1936,
+   "stop_reason": "end_turn",
+   "latency_s": 17.365,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:55.961+00:00",
+   "finished_at": "2026-12-09T23:09:13.326+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "f90125a3f911078b",
+   "request_file": "requests/A/R03618.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:13+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

@@ -1,0 +1,115 @@
+{
+ "paper_id": "R04818",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "88cee660cbb91c69",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04818",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was first published online on 29 November 2022, which falls within 2015 to the search date.",
+    "quote": "Published online: 29 November 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Recent technological advances in high-throughput phenotyping have created new opportunities for the prediction of complex traits.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article published in the journal Crop Science.",
+    "quote": "Crop Science. 2023;63:88–100.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and evaluates classification and prediction models on its own data.",
+    "quote": "Six prediction models were explored to assess the predictive ability of hyperspectral and genomic data for inoculation status and plant growth-related traits.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy was evaluated on an independent 20% test set with repeated random subsampling. The classification results are shown only in a figure, with the text giving no more than 'higher than 0.8'.",
+    "quote": "The final model performance was evaluated in an indepen- dent test set that was not used in model training",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated class is PGPB inoculation status (with or without bacteria), a bacteria-related class, although the bacteria themselves are not imaged (see E6).",
+    "quote": "evaluate the utility of hyperspectral image data to classify PGPB inocu- lation status",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The model input is the mean reflectance spectrum of the masked maize leaf tissue, a 1D signal taken from images of host tissue. No bacteria are visible in it.",
+    "quote": "applying a mask to remove the background and calculating the mean value of the reflectance from each pixel that referred to plant tissue",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "Only classical models were used (logistic regression, PLS, LASSO, Bayesian regression, and an auto-sklearn ensemble of classical learners). No neural network is described.",
+    "quote": "AdaBoost, Bernoulli näive Bayes, decision tree, extremely randomized trees, Gaussian näive Bayes, gradient boosting, k-nearest neighbors algorithm, support vector machine",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The tasks predict plant inoculation treatment status and plant growth traits, which are treatment conditions and non-bacterial outcomes rather than an analysis of imaged bacteria.",
+    "quote": "The manually measured phenotypes were plant height (PH), stalk diameter (SD), and shoot dry mass (SDM).",
+    "page": 3
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "applying a mask to remove the background and calculating the mean value of the reflectance from each pixel that referred to plant tissue",
+  "quote_page": 3,
+  "confidence": "medium",
+  "notes": "E5 was answered yes by analogy with the host-tissue rule: the class is bacterial inoculation status, judged from leaf tissue. If inoculation status is instead treated as a plant treatment condition, the first 'no' would be E5. Either way the paper is excluded."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R04818\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was first published online on 29 November 2022, which falls within 2015 to the search date.\",\"quote\":\"Published online: 29 November 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Recent technological advances in high-throughput phenotyping have created new opportunities for the prediction of complex traits.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the journal Crop Science.\",\"quote\":\"Crop Science. 2023;63:88–100.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates classification and prediction models on its own data.\",\"quote\":\"Six prediction models were explored to assess the predictive ability of hyperspectral and genomic data for inoculation status and plant growth-related traits.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was evaluated on an independent 20% test set with repeated random subsampling. The classification results are shown only in a figure, with the text giving no more than 'higher than 0.8'.\",\"quote\":\"The final model performance was evaluated in an indepen- dent test set that was not used in model training\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class is PGPB inoculation status (with or without bacteria), a bacteria-related class, although the bacteria themselves are not imaged (see E6).\",\"quote\":\"evaluate the utility of hyperspectral image data to classify PGPB inocu- lation status\",\"page\":2},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is the mean reflectance spectrum of the masked maize leaf tissue, a 1D signal taken from images of host tissue. No bacteria are visible in it.\",\"quote\":\"applying a mask to remove the background and calculating the mean value of the reflectance from each pixel that referred to plant tissue\",\"page\":3},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical models were used (logistic regression, PLS, LASSO, Bayesian regression, and an auto-sklearn ensemble of classical learners). No neural network is described.\",\"quote\":\"AdaBoost, Bernoulli näive Bayes, decision tree, extremely randomized trees, Gaussian näive Bayes, gradient boosting, k-nearest neighbors algorithm, support vector machine\",\"page\":5},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The tasks predict plant inoculation treatment status and plant growth traits, which are treatment conditions and non-bacterial outcomes rather than an analysis of imaged bacteria.\",\"quote\":\"The manually measured phenotypes were plant height (PH), stalk diameter (SD), and shoot dry mass (SDM).\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"results_not_usable\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"applying a mask to remove the background and calculating the mean value of the reflectance from each pixel that referred to plant tissue\",\"quote_page\":3,\"confidence\":\"medium\",\"notes\":\"E5 was answered yes by analogy with the host-tissue rule: the class is bacterial inoculation status, judged from leaf tissue. If inoculation status is instead treated as a plant treatment condition, the first 'no' would be E5. Either way the paper is excluded.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R04818\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was first published online on 29 November 2022, which falls within 2015 to the search date.\",\"quote\":\"Published online: 29 November 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Recent technological advances in high-throughput phenotyping have created new opportunities for the prediction of complex traits.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the journal Crop Science.\",\"quote\":\"Crop Science. 2023;63:88–100.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and evaluates classification and prediction models on its own data.\",\"quote\":\"Six prediction models were explored to assess the predictive ability of hyperspectral and genomic data for inoculation status and plant growth-related traits.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy was evaluated on an independent 20% test set with repeated random subsampling. The classification results are shown only in a figure, with the text giving no more than 'higher than 0.8'.\",\"quote\":\"The final model performance was evaluated in an indepen- dent test set that was not used in model training\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class is PGPB inoculation status (with or without bacteria), a bacteria-related class, although the bacteria themselves are not imaged (see E6).\",\"quote\":\"evaluate the utility of hyperspectral image data to classify PGPB inocu- lation status\",\"page\":2},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is the mean reflectance spectrum of the masked maize leaf tissue, a 1D signal taken from images of host tissue. No bacteria are visible in it.\",\"quote\":\"applying a mask to remove the background and calculating the mean value of the reflectance from each pixel that referred to plant tissue\",\"page\":3},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical models were used (logistic regression, PLS, LASSO, Bayesian regression, and an auto-sklearn ensemble of classical learners). No neural network is described.\",\"quote\":\"AdaBoost, Bernoulli näive Bayes, decision tree, extremely randomized trees, Gaussian näive Bayes, gradient boosting, k-nearest neighbors algorithm, support vector machine\",\"page\":5},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The tasks predict plant inoculation treatment status and plant growth traits, which are treatment conditions and non-bacterial outcomes rather than an analysis of imaged bacteria.\",\"quote\":\"The manually measured phenotypes were plant height (PH), stalk diameter (SD), and shoot dry mass (SDM).\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"results_not_usable\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"applying a mask to remove the background and calculating the mean value of the reflectance from each pixel that referred to plant tissue\",\"quote_page\":3,\"confidence\":\"medium\",\"notes\":\"E5 was answered yes by analogy with the host-tissue rule: the class is bacterial inoculation status, judged from leaf tissue. If inoculation status is instead treated as a plant treatment condition, the first 'no' would be E5. Either way the paper is excluded.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 33637,
+   "output_tokens": 1820,
+   "stop_reason": "end_turn",
+   "latency_s": 17.191,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:11.368+00:00",
+   "finished_at": "2026-12-09T23:10:28.559+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "88cee660cbb91c69",
+   "request_file": "requests/A/R04818.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:28+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

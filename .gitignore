@@ -1,0 +1,43 @@
+# Files that are never committed from this folder (it works on its own: this file does not rely on a parent .gitignore).
+
+# Keys: the local .env holds the API keys. Only the empty template .env.example is committed.
+.env
+.env.*
+!.env.example
+
+# Python environment and caches (rebuilt with: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.tmp
+
+# PDFs are never pushed (any letter case of .pdf): the papers in input/pdfs/, and screening's copies of the included ones.
+*.pdf
+*.PDF
+*.[pP][dD][fF]
+
+# Mock runs (fake AI answers, for testing only), and a notebook trial run on other PDFs
+/output/mock_run/
+/output/*/mock_run/
+/output/notebook_test_run/
+
+# Lock files that Excel and LibreOffice create while a sheet is open
+~$*
+.~lock.*#
+
+# The papers' own text stays out (copyright): the texts taken from the PDFs, the AIs' page transcriptions, and the saved
+# requests that contain them
+/output/**/01_text/
+/output/**/0_conversion/
+/output/**/1_page_reading/
+/output/**/stage3_fulltext_screening/requests/
+
+# Logs of the AI calls, and step 3's copies of earlier merges
+/output/**/logs/
+/output/**/api_calls.jsonl
+/output/**/3_merge/previous_*/
+
+# macOS folder files
+.DS_Store

@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00411",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "7828892dedd06c0c",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00411",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 30 January 2024, which falls within 2015 to the search date.",
+    "quote": "date of publication 30 January 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Detecting acid-fast bacilli (AFB) in stained samples is critical for TB diagnosis.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the journal IEEE Access (volume 12, 2024).",
+    "quote": "Digital Object Identifier 10.1109/ACCESS.2024.3359989",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own models: a CNN for AFB/nucleus detection and a graph neural network (CG-JKNN) for node classification.",
+    "quote": "A two-layer CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1",
+    "page": 7
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The CNN was trained on 18 WSI and tested on 160 WSI. Its error rates were compared with ground-truth annotations.",
+    "quote": "The model was tested on 160 WSI. The error rate was used as a performance metric to evaluate the accuracy of the model's predictions.",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Acid-fast bacilli (M. tuberculosis) are an evaluated class, with a reported detection error rate.",
+    "quote": "the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations)",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The CNN takes Ziehl-Neelsen-stained whole slide images as input, and individual AFB and AFB clusters are visible and annotated in them.",
+    "quote": "The individual and cluster of AFBs were recognized by their dark red color, small size in longitudinal, oblique, or cross-sectional profiles",
+    "page": 7
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The tool is documented as a trained two-layer CNN (Aiforia) that processes the images, so it counts as deep learning under the borderline rule.",
+    "quote": "A two-layer CNN was developed to detect these two types of cells",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The CNN detects and segments individual AFB and AFB clusters, and is scored against expert annotations.",
+    "quote": "classify three different types of objects within the segmented tissue layer: individual AFB, clusters of AFBs, and nuclei of activated macrophages",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The main analyses do not take the image as input and fail E6. These are the CG-JKNN and other GNNs (GraphSAGE, GATv2, GATConv), plus the ML models (XGBoost, RF, LightGBM, Extra Trees), classifying nodes as AFB vs macrophage nucleus. All use handcrafted graph and morphology features computed by classical image processing.",
+  "supporting_quote": "The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations).",
+  "quote_page": 7,
+  "confidence": "medium",
+  "notes": "The eligible analysis is the Aiforia CNN detection stage. It is reported briefly, with error rates on 160 test WSI; whether these are independent of the 18 training WSI is implied rather than stated explicitly. A checker should confirm that the CNN evaluation is original to this paper and not taken from earlier work. The paper's headline results (F1/AUPRC) come from feature-based models that fail E6."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R00411\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 30 January 2024, which falls within 2015 to the search date.\",\"quote\":\"date of publication 30 January 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Detecting acid-fast bacilli (AFB) in stained samples is critical for TB diagnosis.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal IEEE Access (volume 12, 2024).\",\"quote\":\"Digital Object Identifier 10.1109/ACCESS.2024.3359989\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own models: a CNN for AFB/nucleus detection and a graph neural network (CG-JKNN) for node classification.\",\"quote\":\"A two-layer CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1\",\"page\":7},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The CNN was trained on 18 WSI and tested on 160 WSI. Its error rates were compared with ground-truth annotations.\",\"quote\":\"The model was tested on 160 WSI. The error rate was used as a performance metric to evaluate the accuracy of the model's predictions.\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Acid-fast bacilli (M. tuberculosis) are an evaluated class, with a reported detection error rate.\",\"quote\":\"the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations)\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The CNN takes Ziehl-Neelsen-stained whole slide images as input, and individual AFB and AFB clusters are visible and annotated in them.\",\"quote\":\"The individual and cluster of AFBs were recognized by their dark red color, small size in longitudinal, oblique, or cross-sectional profiles\",\"page\":7},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The tool is documented as a trained two-layer CNN (Aiforia) that processes the images, so it counts as deep learning under the borderline rule.\",\"quote\":\"A two-layer CNN was developed to detect these two types of cells\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The CNN detects and segments individual AFB and AFB clusters, and is scored against expert annotations.\",\"quote\":\"classify three different types of objects within the segmented tissue layer: individual AFB, clusters of AFBs, and nuclei of activated macrophages\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The main analyses do not take the image as input and fail E6. These are the CG-JKNN and other GNNs (GraphSAGE, GATv2, GATConv), plus the ML models (XGBoost, RF, LightGBM, Extra Trees), classifying nodes as AFB vs macrophage nucleus. All use handcrafted graph and morphology features computed by classical image processing.\",\"supporting_quote\":\"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations).\",\"quote_page\":7,\"confidence\":\"medium\",\"notes\":\"The eligible analysis is the Aiforia CNN detection stage. It is reported briefly, with error rates on 160 test WSI; whether these are independent of the 18 training WSI is implied rather than stated explicitly. A checker should confirm that the CNN evaluation is original to this paper and not taken from earlier work. The paper's headline results (F1/AUPRC) come from feature-based models that fail E6.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R00411\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 30 January 2024, which falls within 2015 to the search date.\",\"quote\":\"date of publication 30 January 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Detecting acid-fast bacilli (AFB) in stained samples is critical for TB diagnosis.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the journal IEEE Access (volume 12, 2024).\",\"quote\":\"Digital Object Identifier 10.1109/ACCESS.2024.3359989\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own models: a CNN for AFB/nucleus detection and a graph neural network (CG-JKNN) for node classification.\",\"quote\":\"A two-layer CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1\",\"page\":7},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The CNN was trained on 18 WSI and tested on 160 WSI. Its error rates were compared with ground-truth annotations.\",\"quote\":\"The model was tested on 160 WSI. The error rate was used as a performance metric to evaluate the accuracy of the model's predictions.\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Acid-fast bacilli (M. tuberculosis) are an evaluated class, with a reported detection error rate.\",\"quote\":\"the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations)\",\"page\":7},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The CNN takes Ziehl-Neelsen-stained whole slide images as input, and individual AFB and AFB clusters are visible and annotated in them.\",\"quote\":\"The individual and cluster of AFBs were recognized by their dark red color, small size in longitudinal, oblique, or cross-sectional profiles\",\"page\":7},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The tool is documented as a trained two-layer CNN (Aiforia) that processes the images, so it counts as deep learning under the borderline rule.\",\"quote\":\"A two-layer CNN was developed to detect these two types of cells\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The CNN detects and segments individual AFB and AFB clusters, and is scored against expert annotations.\",\"quote\":\"classify three different types of objects within the segmented tissue layer: individual AFB, clusters of AFBs, and nuclei of activated macrophages\",\"page\":7}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"The main analyses do not take the image as input and fail E6. These are the CG-JKNN and other GNNs (GraphSAGE, GATv2, GATConv), plus the ML models (XGBoost, RF, LightGBM, Extra Trees), classifying nodes as AFB vs macrophage nucleus. All use handcrafted graph and morphology features computed by classical image processing.\",\"supporting_quote\":\"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations).\",\"quote_page\":7,\"confidence\":\"medium\",\"notes\":\"The eligible analysis is the Aiforia CNN detection stage. It is reported briefly, with error rates on 160 test WSI; whether these are independent of the 18 training WSI is implied rather than stated explicitly. A checker should confirm that the CNN evaluation is original to this paper and not taken from earlier work. The paper's headline results (F1/AUPRC) come from feature-based models that fail E6.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 53870,
+   "output_tokens": 2000,
+   "stop_reason": "end_turn",
+   "latency_s": 19.129,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:42.841+00:00",
+   "finished_at": "2026-12-09T23:06:01.970+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7828892dedd06c0c",
+   "request_file": "requests/A/R00411.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:01+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

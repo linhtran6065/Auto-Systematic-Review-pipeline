@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02750",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "a620e3b4c604a0da",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02750",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was first available online on 9 December 2024, which falls between 2015 and the search date.",
+    "quote": "Available online 9 December 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study developed an AI‐enabled hyperspectral microscope imaging (HMI) framework for rapid VBNC detection under low‐level antimicrobials.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a research paper in the Journal of Food Protection, a peer-reviewed journal.",
+    "quote": "Journal of Food Protection 88 (2025) 100430",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own CNN classifier on their own hyperspectral microscopy data.",
+    "quote": "An EfficientNetV2‐based convolutional neural network architecture was trained on these pseudo‐RGB images",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy is reported on a held-out 20% test split, separate from training. Early stopping used validation loss, but the reported results are test-set results.",
+    "quote": "the model trained on pseudo‐RGB images achieved an accuracy of 97.1% on the held‐out set of 20 testing HMI datasets",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are normal and VBNC E. coli K-12 cells, which are bacterial.",
+    "quote": "automate the classification of normal and VBNC cells using deep learning image classification",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is pseudo-RGB (and RGB) images built from hyperspectral darkfield microscopy at 100×, in which single bacterial cells are imaged. The images themselves, not ROI mean spectra, are the input.",
+    "quote": "Three characteristic spectral wavelengths were then selected and mapped to the red, green, and blue channels to create pseudo‐RGB images.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A named neural network, a pretrained EfficientNetV2 CNN trained in PyTorch Lightning, processes the images.",
+    "quote": "training a CNN architecture based on an Effi- cientNetV2 variant (Tan & Le, 2021) with the PyTorch Lightning deep learning library",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task classifies the physiological state of the bacterial cells (normal vs VBNC). Accuracy is scored against labels from known culture conditions whose VBNC state was confirmed by live-dead staining and plating.",
+    "quote": "Model performance was evaluated on the held‐out testing dataset, using a confusion matrix to assess the accuracy of the classification.",
+    "page": 3
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "the model trained on pseudo‐RGB images achieved an accuracy of 97.1% on the held‐out set of 20 testing HMI datasets",
+  "quote_page": 4,
+  "confidence": "medium",
+  "notes": "E8 judgement: the classes (normal vs VBNC) come from the treatment condition (0.001% PAA for 3 days), with the VBNC state confirmed by live-dead staining and plating. The class was treated as a property of the bacteria (physiological state), not an external condition; a checker may wish to confirm this. The test set size is inconsistent: '20 testing HMI datasets' vs a 20% split of 200 datasets (which would be 40). It is unclear whether the split was by image or by biological replicate, so leakage cannot be ruled out. Confusion matrices are shown only in Figure 5, but the accuracies are given in the text."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02750\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was first available online on 9 December 2024, which falls between 2015 and the search date.\",\"quote\":\"Available online 9 December 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study developed an AI‐enabled hyperspectral microscope imaging (HMI) framework for rapid VBNC detection under low‐level antimicrobials.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research paper in the Journal of Food Protection, a peer-reviewed journal.\",\"quote\":\"Journal of Food Protection 88 (2025) 100430\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own CNN classifier on their own hyperspectral microscopy data.\",\"quote\":\"An EfficientNetV2‐based convolutional neural network architecture was trained on these pseudo‐RGB images\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a held-out 20% test split, separate from training. Early stopping used validation loss, but the reported results are test-set results.\",\"quote\":\"the model trained on pseudo‐RGB images achieved an accuracy of 97.1% on the held‐out set of 20 testing HMI datasets\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are normal and VBNC E. coli K-12 cells, which are bacterial.\",\"quote\":\"automate the classification of normal and VBNC cells using deep learning image classification\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is pseudo-RGB (and RGB) images built from hyperspectral darkfield microscopy at 100×, in which single bacterial cells are imaged. The images themselves, not ROI mean spectra, are the input.\",\"quote\":\"Three characteristic spectral wavelengths were then selected and mapped to the red, green, and blue channels to create pseudo‐RGB images.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network, a pretrained EfficientNetV2 CNN trained in PyTorch Lightning, processes the images.\",\"quote\":\"training a CNN architecture based on an Effi- cientNetV2 variant (Tan & Le, 2021) with the PyTorch Lightning deep learning library\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task classifies the physiological state of the bacterial cells (normal vs VBNC). Accuracy is scored against labels from known culture conditions whose VBNC state was confirmed by live-dead staining and plating.\",\"quote\":\"Model performance was evaluated on the held‐out testing dataset, using a confusion matrix to assess the accuracy of the classification.\",\"page\":3}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"the model trained on pseudo‐RGB images achieved an accuracy of 97.1% on the held‐out set of 20 testing HMI datasets\",\"quote_page\":4,\"confidence\":\"medium\",\"notes\":\"E8 judgement: the classes (normal vs VBNC) come from the treatment condition (0.001% PAA for 3 days), with the VBNC state confirmed by live-dead staining and plating. The class was treated as a property of the bacteria (physiological state), not an external condition; a checker may wish to confirm this. The test set size is inconsistent: '20 testing HMI datasets' vs a 20% split of 200 datasets (which would be 40). It is unclear whether the split was by image or by biological replicate, so leakage cannot be ruled out. Confusion matrices are shown only in Figure 5, but the accuracies are given in the text.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02750\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was first available online on 9 December 2024, which falls between 2015 and the search date.\",\"quote\":\"Available online 9 December 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This study developed an AI‐enabled hyperspectral microscope imaging (HMI) framework for rapid VBNC detection under low‐level antimicrobials.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research paper in the Journal of Food Protection, a peer-reviewed journal.\",\"quote\":\"Journal of Food Protection 88 (2025) 100430\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own CNN classifier on their own hyperspectral microscopy data.\",\"quote\":\"An EfficientNetV2‐based convolutional neural network architecture was trained on these pseudo‐RGB images\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a held-out 20% test split, separate from training. Early stopping used validation loss, but the reported results are test-set results.\",\"quote\":\"the model trained on pseudo‐RGB images achieved an accuracy of 97.1% on the held‐out set of 20 testing HMI datasets\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are normal and VBNC E. coli K-12 cells, which are bacterial.\",\"quote\":\"automate the classification of normal and VBNC cells using deep learning image classification\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is pseudo-RGB (and RGB) images built from hyperspectral darkfield microscopy at 100×, in which single bacterial cells are imaged. The images themselves, not ROI mean spectra, are the input.\",\"quote\":\"Three characteristic spectral wavelengths were then selected and mapped to the red, green, and blue channels to create pseudo‐RGB images.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A named neural network, a pretrained EfficientNetV2 CNN trained in PyTorch Lightning, processes the images.\",\"quote\":\"training a CNN architecture based on an Effi- cientNetV2 variant (Tan & Le, 2021) with the PyTorch Lightning deep learning library\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task classifies the physiological state of the bacterial cells (normal vs VBNC). Accuracy is scored against labels from known culture conditions whose VBNC state was confirmed by live-dead staining and plating.\",\"quote\":\"Model performance was evaluated on the held‐out testing dataset, using a confusion matrix to assess the accuracy of the classification.\",\"page\":3}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"the model trained on pseudo‐RGB images achieved an accuracy of 97.1% on the held‐out set of 20 testing HMI datasets\",\"quote_page\":4,\"confidence\":\"medium\",\"notes\":\"E8 judgement: the classes (normal vs VBNC) come from the treatment condition (0.001% PAA for 3 days), with the VBNC state confirmed by live-dead staining and plating. The class was treated as a property of the bacteria (physiological state), not an external condition; a checker may wish to confirm this. The test set size is inconsistent: '20 testing HMI datasets' vs a 20% split of 200 datasets (which would be 40). It is unclear whether the split was by image or by biological replicate, so leakage cannot be ruled out. Confusion matrices are shown only in Figure 5, but the accuracies are given in the text.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 21926,
+   "output_tokens": 1748,
+   "stop_reason": "end_turn",
+   "latency_s": 15.598,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:09.566+00:00",
+   "finished_at": "2026-12-09T23:08:25.164+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a620e3b4c604a0da",
+   "request_file": "requests/A/R02750.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:25+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

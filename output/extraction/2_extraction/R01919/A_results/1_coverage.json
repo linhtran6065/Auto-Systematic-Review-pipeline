@@ -1,0 +1,73 @@
+{
+ "paper_id": "R01919",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "f8754096da95c27c",
+ "answer": {
+  "sources": [
+   {
+    "name": "Fig. 6",
+    "type": "figure",
+    "page": 6,
+    "blocks": [
+     "T2",
+     "F6"
+    ]
+   },
+   {
+    "name": "text",
+    "type": "running text"
+   }
+  ],
+  "records": [
+   {
+    "from": "p5",
+    "quote": "validation mAP@0.5 plateaus smoothly at 0.96",
+    "repeats": "",
+    "evaluation": "Plate images held-out test",
+    "model": "YOLO11 colony detector",
+    "metric": "mAP@0.5",
+    "scope": null,
+    "subgroup": null,
+    "value": 0.96,
+    "value_scale": "fraction",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": null,
+    "value_kind": "training_curve",
+    "unclear": [],
+    "notes": "This is the plateau of the validation mAP@0.5 curve during training, so it is a training-curve value and not a result. It differs from the held-out test mAP@0.5 of 0.945 (F6 v2)."
+   },
+   {
+    "from": "p5",
+    "quote": "(mAP @0.5-0.95 = 0.63)",
+    "repeats": "",
+    "evaluation": "Plate images held-out test",
+    "model": "YOLO11 colony detector",
+    "metric": null,
+    "scope": null,
+    "subgroup": null,
+    "value": 0.63,
+    "value_scale": "fraction",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": null,
+    "value_kind": "training_curve",
+    "unclear": [],
+    "notes": "This is the validation mAP@0.5:0.95 at the training-curve plateau, so it is not a test result. No mAP@0.5:0.95 metric is in the lists."
+   }
+  ],
+  "missing": "The running text has no text-only results for mAP@0.5 or detection F1. Its mAP@0.5 of 0.945 repeats Fig. 6c (F6 v2), and its maximum F1 of 0.92 repeats Fig. 6d (F6 v3). The text gives that F1 maximum at confidence 0.29, while the figure says 0.287: this is a rounding of the threshold, not of the value. The only other mAP values in the text, 0.96 and mAP@0.5-0.95 = 0.63, are validation training-curve plateaus and are listed as training_curve."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 23038,
+   "output_tokens": 1137,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 10.1
+}

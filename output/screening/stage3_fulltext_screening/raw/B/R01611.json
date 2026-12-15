@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01611",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "c3584db84d0d8487",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01611",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article's journal citation gives 2026 as its publication year, within the eligible period.",
+    "quote": "The Journal of Supercomputing          (2026) 82:122",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The main text is in English.",
+    "quote": "The models in this study were developed on a GTX 3070Ti GPU with 8GB VRAM using the PyTorch framework",
+    "page": 23
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in The Journal of Supercomputing, with journal citation and DOI.",
+    "quote": "The Journal of Supercomputing          (2026) 82:122 https://doi.org/10.1007/s11227-026-08244-8",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops and trains a new object detection framework and reports original comparative and ablation experiments.",
+    "quote": "Building upon AFR-FPN, we develop a two-stage object detection framework with a swin-transformer backbone, termed Swin-AFR-FPN",
+    "page": 4
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Table 1 specifies separate training and test images for growth-stage detection; Tables 3 and 4 report quantitative detection performance against dataset ground truth. The large-image proposed model achieves mAP 0.728.",
+    "quote": "Large (512 × 512) 25/15 Microcolony (blue) 89/60",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated growth-stage classes comprise E. coli cells and microcolonies, with class-specific and overall performance reported.",
+    "quote": "Performance metrics of the trained models on the E. coli growth stage detection (large) task.",
+    "page": 24
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The eligible growth-stage analysis uses real bright-field microscopy images of cultured E. coli as image input, including full images and smaller patches.",
+    "quote": "Specific frames from the resulting bright-field time series were converted to PNG format to create the dataset.",
+    "page": 7
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The evaluated model uses a Swin-transformer image backbone within a Faster R-CNN framework, with neural feature refinement and detection heads.",
+    "quote": "First, the swin-transformer extracts features from input images, which are subsequently processed by AFR-FPN to generate feature maps at multiple scales",
+    "page": 19
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Detection and growth-stage classification of bacteria are scored against ground-truth bounding boxes and classes using recall, AP, F1 and mAP.",
+    "quote": "Swin + AFR-FPN Microcolony 0.617 0.604 0.610 0.728",
+    "page": 24
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Extract real-image bacterial detection and growth-stage classification results. The separate crowded-scene evaluation on synthetic stitched images is not a real-image evaluation and will not be extracted; vesicle-only results concern released membrane vesicles rather than bacterial cells and will also not be extracted.",
+  "supporting_quote": "Performance metrics of the trained models on the E. coli growth stage detection (large) task.",
+  "quote_page": 24,
+  "confidence": "high",
+  "notes": "The real-image growth-stage analysis independently meets all scope criteria. Antibiotic-treatment classes do not establish susceptibility against a reference AST method; the reported analysis includes bacterial localization and phenotype classification, not validated resistance testing. The statement on page 44 that no datasets were generated or analyzed conflicts with the detailed methods and original results; screening follows those methods and results. No external validation is established."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R01611\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article's journal citation gives 2026 as its publication year, within the eligible period.\",\n      \"quote\": \"The Journal of Supercomputing          (2026) 82:122\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The main text is in English.\",\n      \"quote\": \"The models in this study were developed on a GTX 3070Ti GPU with 8GB VRAM using the PyTorch framework\",\n      \"page\": 23\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in The Journal of Supercomputing, with journal citation and DOI.\",\n      \"quote\": \"The Journal of Supercomputing          (2026) 82:122 https://doi.org/10.1007/s11227-026-08244-8\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and trains a new object detection framework and reports original comparative and ablation experiments.\",\n      \"quote\": \"Building upon AFR-FPN, we develop a two-stage object detection framework with a swin-transformer backbone, termed Swin-AFR-FPN\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Table 1 specifies separate training and test images for growth-stage detection; Tables 3 and 4 report quantitative detection performance against dataset ground truth. The large-image proposed model achieves mAP 0.728.\",\n      \"quote\": \"Large (512 × 512) 25/15 Microcolony (blue) 89/60\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated growth-stage classes comprise E. coli cells and microcolonies, with class-specific and overall performance reported.\",\n      \"quote\": \"Performance metrics of the trained models on the E. coli growth stage detection (large) task.\",\n      \"page\": 24\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible growth-stage analysis uses real bright-field microscopy images of cultured E. coli as image input, including full images and smaller patches.\",\n      \"quote\": \"Specific frames from the resulting bright-field time series were converted to PNG format to create the dataset.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated model uses a Swin-transformer image backbone within a Faster R-CNN framework, with neural feature refinement and detection heads.\",\n      \"quote\": \"First, the swin-transformer extracts features from input images, which are subsequently processed by AFR-FPN to generate feature maps at multiple scales\",\n      \"page\": 19\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Detection and growth-stage classification of bacteria are scored against ground-truth bounding boxes and classes using recall, AP, F1 and mAP.\",\n      \"quote\": \"Swin + AFR-FPN Microcolony 0.617 0.604 0.610 0.728\",\n      \"page\": 24\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Extract real-image bacterial detection and growth-stage classification results. The separate crowded-scene evaluation on synthetic stitched images is not a real-image evaluation and will not be extracted; vesicle-only results concern released membrane vesicles rather than bacterial cells and will also not be extracted.\",\n  \"supporting_quote\": \"Performance metrics of the trained models on the E. coli growth stage detection (large) task.\",\n  \"quote_page\": 24,\n  \"confidence\": \"high\",\n  \"notes\": \"The real-image growth-stage analysis independently meets all scope criteria. Antibiotic-treatment classes do not establish susceptibility against a reference AST method; the reported analysis includes bacterial localization and phenotype classification, not validated resistance testing. The statement on page 44 that no datasets were generated or analyzed conflicts with the detailed methods and original results; screening follows those methods and results. No external validation is established.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R01611\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article's journal citation gives 2026 as its publication year, within the eligible period.\",\n      \"quote\": \"The Journal of Supercomputing          (2026) 82:122\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The main text is in English.\",\n      \"quote\": \"The models in this study were developed on a GTX 3070Ti GPU with 8GB VRAM using the PyTorch framework\",\n      \"page\": 23\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in The Journal of Supercomputing, with journal citation and DOI.\",\n      \"quote\": \"The Journal of Supercomputing          (2026) 82:122 https://doi.org/10.1007/s11227-026-08244-8\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and trains a new object detection framework and reports original comparative and ablation experiments.\",\n      \"quote\": \"Building upon AFR-FPN, we develop a two-stage object detection framework with a swin-transformer backbone, termed Swin-AFR-FPN\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Table 1 specifies separate training and test images for growth-stage detection; Tables 3 and 4 report quantitative detection performance against dataset ground truth. The large-image proposed model achieves mAP 0.728.\",\n      \"quote\": \"Large (512 × 512) 25/15 Microcolony (blue) 89/60\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated growth-stage classes comprise E. coli cells and microcolonies, with class-specific and overall performance reported.\",\n      \"quote\": \"Performance metrics of the trained models on the E. coli growth stage detection (large) task.\",\n      \"page\": 24\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible growth-stage analysis uses real bright-field microscopy images of cultured E. coli as image input, including full images and smaller patches.\",\n      \"quote\": \"Specific frames from the resulting bright-field time series were converted to PNG format to create the dataset.\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated model uses a Swin-transformer image backbone within a Faster R-CNN framework, with neural feature refinement and detection heads.\",\n      \"quote\": \"First, the swin-transformer extracts features from input images, which are subsequently processed by AFR-FPN to generate feature maps at multiple scales\",\n      \"page\": 19\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Detection and growth-stage classification of bacteria are scored against ground-truth bounding boxes and classes using recall, AP, F1 and mAP.\",\n      \"quote\": \"Swin + AFR-FPN Microcolony 0.617 0.604 0.610 0.728\",\n      \"page\": 24\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Extract real-image bacterial detection and growth-stage classification results. The separate crowded-scene evaluation on synthetic stitched images is not a real-image evaluation and will not be extracted; vesicle-only results concern released membrane vesicles rather than bacterial cells and will also not be extracted.\",\n  \"supporting_quote\": \"Performance metrics of the trained models on the E. coli growth stage detection (large) task.\",\n  \"quote_page\": 24,\n  \"confidence\": \"high\",\n  \"notes\": \"The real-image growth-stage analysis independently meets all scope criteria. Antibiotic-treatment classes do not establish susceptibility against a reference AST method; the reported analysis includes bacterial localization and phenotype classification, not validated resistance testing. The statement on page 44 that no datasets were generated or analyzed conflicts with the detailed methods and original results; screening follows those methods and results. No external validation is established.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 31658,
+   "output_tokens": 1225,
+   "stop_reason": "end_turn",
+   "latency_s": 13.993,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:21.154+00:00",
+   "finished_at": "2026-12-09T23:06:35.148+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "c3584db84d0d8487",
+   "request_file": "requests/B/R01611.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:35+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

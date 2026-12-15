@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02417",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "165d77ac223acbb5",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02417",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 24 June 2025, which falls within 2015 to the search date.",
+    "quote": "Available online 24 June 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Tuberculosis (TB) remains a major global health challenge, particularly in low- and middle-income countries.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the journal Computers in Biology and Medicine.",
+    "quote": "Computers in Biology and Medicine 195 (2025) 110554",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own UNI-embedding plus Transformer-encoder model on their own data splits.",
+    "quote": "we propose a weakly supervised approach for detecting Mycobacterium tuberculosis (MTB) in microscopy images, leveraging UNI",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance (ROC-AUC, PR-AUC, sensitivity and other metrics) is reported on an internal test set, a private holdout subset and an external test set, none used for training. The 10-fold cross-validation results in Table 1 come from folds also used to select the best model of each fold.",
+    "quote": "we applied the 10 best models from each fold to the Internal Test Set, Private Holdout Subset, and the External Test Set",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is the presence of Mycobacterium tuberculosis bacilli (positive/negative per image). Mycobacteria count as bacteria.",
+    "quote": "positive images contain MTB bacilli, as verified by medical technicians using Wellgen Medical’s proprietary AI algorithm",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is high-resolution acid-fast-stained sputum smear microscopy images (450x magnification) in which the bacilli are visible. The image patches themselves are fed to the network.",
+    "quote": "100,114 high-resolution (2448 × 2048 pixels) microscopy images of sputum smear samples digitized at 450× magnification",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A ViT-L foundation model (UNI) encodes the image patches, and a trained Transformer encoder classifies each image.",
+    "quote": "UNI [22] is a general-purpose, self-supervised vision encoder for pathology based on the vision transformer architecture (ViT-Large or ViT-L).",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is classifying images by presence or absence of MTB bacilli, scored against dataset labels, which is a classification task about the bacteria.",
+    "quote": "The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Our method encodes microscopy images as sequences of patch-level embeddings using UNI and applies a Transformer encoder to classify each image using only image-level labels",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The validation_possibly_used_for_tuning flag applies only to the 10-fold CV results in Table 1: the best model of each fold was selected on validation-fold PR-AUC, and hyperparameters were tuned by CV on the same set. The main results (Table 2) are on separate test sets. Reference standard: positive labels were verified by technicians using a proprietary AI algorithm, and negatives come from culture-negative patients. The 'External Test Set' comes from a different medical center but uses the same scanner and stain protocol."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02417\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 24 June 2025, which falls within 2015 to the search date.\",\"quote\":\"Available online 24 June 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Tuberculosis (TB) remains a major global health challenge, particularly in low- and middle-income countries.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article published in the journal Computers in Biology and Medicine.\",\"quote\":\"Computers in Biology and Medicine 195 (2025) 110554\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own UNI-embedding plus Transformer-encoder model on their own data splits.\",\"quote\":\"we propose a weakly supervised approach for detecting Mycobacterium tuberculosis (MTB) in microscopy images, leveraging UNI\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (ROC-AUC, PR-AUC, sensitivity and other metrics) is reported on an internal test set, a private holdout subset and an external test set, none used for training. The 10-fold cross-validation results in Table 1 come from folds also used to select the best model of each fold.\",\"quote\":\"we applied the 10 best models from each fold to the Internal Test Set, Private Holdout Subset, and the External Test Set\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is the presence of Mycobacterium tuberculosis bacilli (positive/negative per image). Mycobacteria count as bacteria.\",\"quote\":\"positive images contain MTB bacilli, as verified by medical technicians using Wellgen Medical’s proprietary AI algorithm\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is high-resolution acid-fast-stained sputum smear microscopy images (450x magnification) in which the bacilli are visible. The image patches themselves are fed to the network.\",\"quote\":\"100,114 high-resolution (2448 × 2048 pixels) microscopy images of sputum smear samples digitized at 450× magnification\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A ViT-L foundation model (UNI) encodes the image patches, and a trained Transformer encoder classifies each image.\",\"quote\":\"UNI [22] is a general-purpose, self-supervised vision encoder for pathology based on the vision transformer architecture (ViT-Large or ViT-L).\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying images by presence or absence of MTB bacilli, scored against dataset labels, which is a classification task about the bacteria.\",\"quote\":\"The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Our method encodes microscopy images as sequences of patch-level embeddings using UNI and applies a Transformer encoder to classify each image using only image-level labels\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The validation_possibly_used_for_tuning flag applies only to the 10-fold CV results in Table 1: the best model of each fold was selected on validation-fold PR-AUC, and hyperparameters were tuned by CV on the same set. The main results (Table 2) are on separate test sets. Reference standard: positive labels were verified by technicians using a proprietary AI algorithm, and negatives come from culture-negative patients. The 'External Test Set' comes from a different medical center but uses the same scanner and stain protocol.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02417\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 24 June 2025, which falls within 2015 to the search date.\",\"quote\":\"Available online 24 June 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Tuberculosis (TB) remains a major global health challenge, particularly in low- and middle-income countries.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article published in the journal Computers in Biology and Medicine.\",\"quote\":\"Computers in Biology and Medicine 195 (2025) 110554\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own UNI-embedding plus Transformer-encoder model on their own data splits.\",\"quote\":\"we propose a weakly supervised approach for detecting Mycobacterium tuberculosis (MTB) in microscopy images, leveraging UNI\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance (ROC-AUC, PR-AUC, sensitivity and other metrics) is reported on an internal test set, a private holdout subset and an external test set, none used for training. The 10-fold cross-validation results in Table 1 come from folds also used to select the best model of each fold.\",\"quote\":\"we applied the 10 best models from each fold to the Internal Test Set, Private Holdout Subset, and the External Test Set\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is the presence of Mycobacterium tuberculosis bacilli (positive/negative per image). Mycobacteria count as bacteria.\",\"quote\":\"positive images contain MTB bacilli, as verified by medical technicians using Wellgen Medical’s proprietary AI algorithm\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is high-resolution acid-fast-stained sputum smear microscopy images (450x magnification) in which the bacilli are visible. The image patches themselves are fed to the network.\",\"quote\":\"100,114 high-resolution (2448 × 2048 pixels) microscopy images of sputum smear samples digitized at 450× magnification\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A ViT-L foundation model (UNI) encodes the image patches, and a trained Transformer encoder classifies each image.\",\"quote\":\"UNI [22] is a general-purpose, self-supervised vision encoder for pathology based on the vision transformer architecture (ViT-Large or ViT-L).\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is classifying images by presence or absence of MTB bacilli, scored against dataset labels, which is a classification task about the bacteria.\",\"quote\":\"The evaluation of our model’s performance focused on accurately predicting the presence of MTB in microscopy images and classifying them as either positive or negative.\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Our method encodes microscopy images as sequences of patch-level embeddings using UNI and applies a Transformer encoder to classify each image using only image-level labels\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The validation_possibly_used_for_tuning flag applies only to the 10-fold CV results in Table 1: the best model of each fold was selected on validation-fold PR-AUC, and hyperparameters were tuned by CV on the same set. The main results (Table 2) are on separate test sets. Reference standard: positive labels were verified by technicians using a proprietary AI algorithm, and negatives come from culture-negative patients. The 'External Test Set' comes from a different medical center but uses the same scanner and stain protocol.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 27971,
+   "output_tokens": 1799,
+   "stop_reason": "end_turn",
+   "latency_s": 16.014,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:50.257+00:00",
+   "finished_at": "2026-12-09T23:08:06.271+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "165d77ac223acbb5",
+   "request_file": "requests/A/R02417.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:06+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

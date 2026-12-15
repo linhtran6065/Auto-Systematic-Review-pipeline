@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02939",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "570435eb44c5788c",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02939",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article appears in Gut Microbes, 2025, which is within 2015 to the search date.",
+    "quote": "2025, VOL. 17, NO. 1, 2505115",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Motility is a fundamental characteristic of bacteria.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a research paper published in the journal Gut Microbes (Taylor & Francis), with a DOI and a volume and issue.",
+    "quote": "© 2025 The Author(s). Published with license by Taylor & Francis Group, LLC.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and train their own DenseNet-based swarming classifier on their own data.",
+    "quote": "we developed a deep learning-based swarming classifier that rapidly and autonomously predicts swarming probability using a single blurry image",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Sensitivity, specificity and AUC are reported on blind test images from independent experiments that were not used in training, and on unseen strains.",
+    "quote": "underwent blind testing on a large dataset comprising 39 SM3 swarming (positive) well images from 5 independent experiments and 44 SM3 swimming/ planktonic (negative) well images",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are the motility states of bacteria (Enterobacter sp. SM3, Serratia marcescens DB10, Citrobacter koseri H6).",
+    "quote": "two new bacterial strains, DB10 (Serratia marcescens Lab strain) and H6 (Citrobacter koseri), which were not included in the training set",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is a phase-contrast microscopy image (an average of 10 video frames) of bacteria in wells, in which their movement trajectories are visible; the image itself is the input.",
+    "quote": "The single image per well, serving as the input of the deep learning-based swarming classifier, was obtained by averaging 10 consecutive frames from the raw video",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A DenseNet-based CNN with a convolutional attention module processes the image.",
+    "quote": "The DNN model was built based on the backbone of DenseNet.",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The model classifies the bacteria's motility type (swarming vs swimming), a property of the bacteria. It is scored against labels derived from the experimental protocols.",
+    "quote": "our DNN model achieved a sensitivity of 97.92% and a specificity of 96.77%",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "blind testing on a large dataset comprising 39 SM3 swarming (positive) well images from 5 independent experiments and 44 SM3 swimming/ planktonic (negative) well images from 7 independent experiments, achieving a sensitivity of 97.44% and a specificity of 100%",
+  "quote_page": 5,
+  "confidence": "high",
+  "notes": "Ground-truth labels come from the sample-preparation protocol (swarming-induced vs control), not from an independent assay; they still label a bacterial property (motility). The decision threshold was set on the validation set, but the reported results are on separate blind test sets. The 'external generalization' test uses new strains prepared by the same lab."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02939\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appears in Gut Microbes, 2025, which is within 2015 to the search date.\",\"quote\":\"2025, VOL. 17, NO. 1, 2505115\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Motility is a fundamental characteristic of bacteria.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a research paper published in the journal Gut Microbes (Taylor & Francis), with a DOI and a volume and issue.\",\"quote\":\"© 2025 The Author(s). Published with license by Taylor & Francis Group, LLC.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and train their own DenseNet-based swarming classifier on their own data.\",\"quote\":\"we developed a deep learning-based swarming classifier that rapidly and autonomously predicts swarming probability using a single blurry image\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity, specificity and AUC are reported on blind test images from independent experiments that were not used in training, and on unseen strains.\",\"quote\":\"underwent blind testing on a large dataset comprising 39 SM3 swarming (positive) well images from 5 independent experiments and 44 SM3 swimming/ planktonic (negative) well images\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are the motility states of bacteria (Enterobacter sp. SM3, Serratia marcescens DB10, Citrobacter koseri H6).\",\"quote\":\"two new bacterial strains, DB10 (Serratia marcescens Lab strain) and H6 (Citrobacter koseri), which were not included in the training set\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is a phase-contrast microscopy image (an average of 10 video frames) of bacteria in wells, in which their movement trajectories are visible; the image itself is the input.\",\"quote\":\"The single image per well, serving as the input of the deep learning-based swarming classifier, was obtained by averaging 10 consecutive frames from the raw video\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A DenseNet-based CNN with a convolutional attention module processes the image.\",\"quote\":\"The DNN model was built based on the backbone of DenseNet.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model classifies the bacteria's motility type (swarming vs swimming), a property of the bacteria. It is scored against labels derived from the experimental protocols.\",\"quote\":\"our DNN model achieved a sensitivity of 97.92% and a specificity of 96.77%\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"blind testing on a large dataset comprising 39 SM3 swarming (positive) well images from 5 independent experiments and 44 SM3 swimming/ planktonic (negative) well images from 7 independent experiments, achieving a sensitivity of 97.44% and a specificity of 100%\",\"quote_page\":5,\"confidence\":\"high\",\"notes\":\"Ground-truth labels come from the sample-preparation protocol (swarming-induced vs control), not from an independent assay; they still label a bacterial property (motility). The decision threshold was set on the validation set, but the reported results are on separate blind test sets. The 'external generalization' test uses new strains prepared by the same lab.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02939\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article appears in Gut Microbes, 2025, which is within 2015 to the search date.\",\"quote\":\"2025, VOL. 17, NO. 1, 2505115\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Motility is a fundamental characteristic of bacteria.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a research paper published in the journal Gut Microbes (Taylor & Francis), with a DOI and a volume and issue.\",\"quote\":\"© 2025 The Author(s). Published with license by Taylor & Francis Group, LLC.\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and train their own DenseNet-based swarming classifier on their own data.\",\"quote\":\"we developed a deep learning-based swarming classifier that rapidly and autonomously predicts swarming probability using a single blurry image\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity, specificity and AUC are reported on blind test images from independent experiments that were not used in training, and on unseen strains.\",\"quote\":\"underwent blind testing on a large dataset comprising 39 SM3 swarming (positive) well images from 5 independent experiments and 44 SM3 swimming/ planktonic (negative) well images\",\"page\":5},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are the motility states of bacteria (Enterobacter sp. SM3, Serratia marcescens DB10, Citrobacter koseri H6).\",\"quote\":\"two new bacterial strains, DB10 (Serratia marcescens Lab strain) and H6 (Citrobacter koseri), which were not included in the training set\",\"page\":5},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is a phase-contrast microscopy image (an average of 10 video frames) of bacteria in wells, in which their movement trajectories are visible; the image itself is the input.\",\"quote\":\"The single image per well, serving as the input of the deep learning-based swarming classifier, was obtained by averaging 10 consecutive frames from the raw video\",\"page\":4},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A DenseNet-based CNN with a convolutional attention module processes the image.\",\"quote\":\"The DNN model was built based on the backbone of DenseNet.\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The model classifies the bacteria's motility type (swarming vs swimming), a property of the bacteria. It is scored against labels derived from the experimental protocols.\",\"quote\":\"our DNN model achieved a sensitivity of 97.92% and a specificity of 96.77%\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"blind testing on a large dataset comprising 39 SM3 swarming (positive) well images from 5 independent experiments and 44 SM3 swimming/ planktonic (negative) well images from 7 independent experiments, achieving a sensitivity of 97.44% and a specificity of 100%\",\"quote_page\":5,\"confidence\":\"high\",\"notes\":\"Ground-truth labels come from the sample-preparation protocol (swarming-induced vs control), not from an independent assay; they still label a bacterial property (motility). The decision threshold was set on the validation set, but the reported results are on separate blind test sets. The 'external generalization' test uses new strains prepared by the same lab.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 28075,
+   "output_tokens": 1602,
+   "stop_reason": "end_turn",
+   "latency_s": 13.805,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:28.697+00:00",
+   "finished_at": "2026-12-09T23:08:42.502+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "570435eb44c5788c",
+   "request_file": "requests/A/R02939.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:42+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

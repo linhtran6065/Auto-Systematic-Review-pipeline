@@ -1,0 +1,17 @@
+# Paper sets: `main.py <stage or step> --set <name>` runs the whole pipeline on the papers of one set (their PDFs in
+# input/pdfs/), with every output under output/<name>/ (screening/, extraction/, eda/), apart from the full run (no
+# --set: every PDF, output/screening/, output/extraction/). The extraction takes the papers the set's screening included.
+# Each set: about (what it is for) and papers (the paper ids).
+
+[test]
+about = """The 20 papers the extraction was built and checked on (28 Nov - 9 Dec 2026).
+10 hard papers, chosen for the hard cases found so far:
+  R00065 values printed inside heat-map figures; R01611 51 pages, image "tables", an "AP" column that is precision,
+  per-class results; R01892 large tables, weighted vs unweighted averages, non-bacterial classes; R02317 a comparison
+  table over pages 15-18, the text contradicts the tables; R02743 18 tables, the text restates tables with the order
+  swapped; R02915 a wrapped sentence taken as the caption of Table 3, per-species detection; R03000 sideways tables,
+  many results figures; R04424 side-by-side tables, 144 models, models that differ by frame count; R04567 values as
+  bar labels in figures, 192 model configurations; R05223 figure values, Fig. 4 and Fig. 5 give different values.
+10 random papers, drawn from the other 192 included papers: random.Random(20261128).sample(sorted(pool), 10)."""
+papers = ["R00065", "R00081", "R01015", "R01124", "R01611", "R01892", "R02317", "R02743", "R02858", "R02915",
+          "R02985", "R02996", "R03000", "R03729", "R04373", "R04424", "R04567", "R05102", "R05223", "R07472"]

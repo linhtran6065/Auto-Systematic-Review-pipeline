@@ -1,0 +1,113 @@
+{
+ "paper_id": "R03809",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "ccc3dd5c9ccb04e5",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03809",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 24 March 2024, which falls within 2015 to the search date.",
+    "quote": "Available online 24 March 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Bacterial community characterization by deep learning aided image analysis in soil chips",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a research article published in the journal Ecological Informatics (Elsevier).",
+    "quote": "Contents lists available at ScienceDirect Ecological Informatics journal homepage: www.elsevier.com/locate/ecolinf",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study: the authors trained and evaluated their own Mask R-CNN model on their own soil-chip images.",
+    "quote": "In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition on the images from our experimental data",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Precision and recall were reported on 20 held-out test images per dataset that were not used for training or validation.",
+    "quote": "Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated metrics cover the bacterial classes (single bacteria, dividing bacteria, bacterial clusters).",
+    "quote": "The result metrics are for the target objects ‘bacteria’, ‘dividing bacteria’ and ‘bacteria clusters’.",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model takes real brightfield microscopy images (cropped to 512x512 px) in which bacterial cells are visible.",
+    "quote": "All the image acquisition was carried out via optical microscopy either in lab or in situ without staining and labeling",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The model is Mask R-CNN with a ResNet-50/101 backbone, a named neural network that processes the images.",
+    "quote": "We adapted an instance segmentation algorithm based on Mask- RCNN.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is detection and instance segmentation of bacteria, evaluated by average precision and recall at IoU 0.5 against human labeling.",
+    "quote": "Iou threshold = 0.5 Greenland Sweden Kenya Average precision 90% 91% 89%",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The authors call the three-location data a 'validation set'. The reported metrics (Table 1) are, however, on held-out random test images, so no validation flag was applied. The 'bacteria' class is morphology-based (it may include archaea or small yeasts). The Greenland training data were pre-annotated by the model and then human-corrected. The test reference is human labeling, which is not explicitly described for the test images. The fungal hyphae and structure classes were not evaluated."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03809\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 24 March 2024, which falls within 2015 to the search date.\",\"quote\":\"Available online 24 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Bacterial community characterization by deep learning aided image analysis in soil chips\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article published in the journal Ecological Informatics (Elsevier).\",\"quote\":\"Contents lists available at ScienceDirect Ecological Informatics journal homepage: www.elsevier.com/locate/ecolinf\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study: the authors trained and evaluated their own Mask R-CNN model on their own soil-chip images.\",\"quote\":\"In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition on the images from our experimental data\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Precision and recall were reported on 20 held-out test images per dataset that were not used for training or validation.\",\"quote\":\"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated metrics cover the bacterial classes (single bacteria, dividing bacteria, bacterial clusters).\",\"quote\":\"The result metrics are for the target objects ‘bacteria’, ‘dividing bacteria’ and ‘bacteria clusters’.\",\"page\":4},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model takes real brightfield microscopy images (cropped to 512x512 px) in which bacterial cells are visible.\",\"quote\":\"All the image acquisition was carried out via optical microscopy either in lab or in situ without staining and labeling\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The model is Mask R-CNN with a ResNet-50/101 backbone, a named neural network that processes the images.\",\"quote\":\"We adapted an instance segmentation algorithm based on Mask- RCNN.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and instance segmentation of bacteria, evaluated by average precision and recall at IoU 0.5 against human labeling.\",\"quote\":\"Iou threshold = 0.5 Greenland Sweden Kenya Average precision 90% 91% 89%\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The authors call the three-location data a 'validation set'. The reported metrics (Table 1) are, however, on held-out random test images, so no validation flag was applied. The 'bacteria' class is morphology-based (it may include archaea or small yeasts). The Greenland training data were pre-annotated by the model and then human-corrected. The test reference is human labeling, which is not explicitly described for the test images. The fungal hyphae and structure classes were not evaluated.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03809\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 24 March 2024, which falls within 2015 to the search date.\",\"quote\":\"Available online 24 March 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Bacterial community characterization by deep learning aided image analysis in soil chips\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article published in the journal Ecological Informatics (Elsevier).\",\"quote\":\"Contents lists available at ScienceDirect Ecological Informatics journal homepage: www.elsevier.com/locate/ecolinf\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study: the authors trained and evaluated their own Mask R-CNN model on their own soil-chip images.\",\"quote\":\"In this study, we trained a model using the Matterport implementation of Mask RCNN for bacterial recognition on the images from our experimental data\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Precision and recall were reported on 20 held-out test images per dataset that were not used for training or validation.\",\"quote\":\"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\"page\":4},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated metrics cover the bacterial classes (single bacteria, dividing bacteria, bacterial clusters).\",\"quote\":\"The result metrics are for the target objects ‘bacteria’, ‘dividing bacteria’ and ‘bacteria clusters’.\",\"page\":4},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model takes real brightfield microscopy images (cropped to 512x512 px) in which bacterial cells are visible.\",\"quote\":\"All the image acquisition was carried out via optical microscopy either in lab or in situ without staining and labeling\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The model is Mask R-CNN with a ResNet-50/101 backbone, a named neural network that processes the images.\",\"quote\":\"We adapted an instance segmentation algorithm based on Mask- RCNN.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and instance segmentation of bacteria, evaluated by average precision and recall at IoU 0.5 against human labeling.\",\"quote\":\"Iou threshold = 0.5 Greenland Sweden Kenya Average precision 90% 91% 89%\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Twenty images not previously used for training or validation were randomly selected from each dataset to evaluate the performance of the model.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The authors call the three-location data a 'validation set'. The reported metrics (Table 1) are, however, on held-out random test images, so no validation flag was applied. The 'bacteria' class is morphology-based (it may include archaea or small yeasts). The Greenland training data were pre-annotated by the model and then human-corrected. The test reference is human labeling, which is not explicitly described for the test images. The fungal hyphae and structure classes were not evaluated.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 22678,
+   "output_tokens": 1723,
+   "stop_reason": "end_turn",
+   "latency_s": 14.929,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:13.347+00:00",
+   "finished_at": "2026-12-09T23:09:28.276+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "ccc3dd5c9ccb04e5",
+   "request_file": "requests/A/R03809.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:28+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

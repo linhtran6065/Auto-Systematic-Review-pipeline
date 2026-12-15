@@ -1,0 +1,115 @@
+{
+ "paper_id": "R00411",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "7828892dedd06c0c",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00411",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 30 January 2024, within the eligible period.",
+    "quote": "date of publication 30 January 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The workflow of the proposed study is presented in figure 1.",
+    "page": 5
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original journal research article with an ACCESS DOI, volume pagination, and an identified handling associate editor.",
+    "quote": "The associate editor coordinating the review of this manuscript and approving it for publication was Cihun-Siyong (Alex) Gong",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors report original model development and evaluation, including an Aiforia CNN for detecting AFB and macrophage nuclei.",
+    "quote": "CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1",
+    "page": 6
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The CNN was trained on 18 whole-slide images and tested on 160 whole-slide images. Its AFB error rate was 9.05% against ground-truth annotations.",
+    "quote": "The model was tested on 160 WSI. ... error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations).",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated CNN detects acid-fast bacilli, with a separately reported AFB error rate.",
+    "quote": "The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The eligible CNN processes real whole-slide lung histology images containing directly visible individual and clustered AFB, rather than predicting disease solely from host-tissue appearance.",
+    "quote": "The individual and cluster of AFBs were recognized by their dark red color, small size in longitudinal, oblique, or cross-sectional profiles",
+    "page": 7
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The image-processing model is explicitly documented as a trained CNN developed using Aiforia, not merely an unconfirmed commercial AI label.",
+    "quote": "CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "AFB detection is quantitatively evaluated against ground-truth annotations, satisfying the bacterial analysis task criterion.",
+    "quote": "The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Extract the CNN's AFB detection evaluation only. Exclude its lung-tissue and activated-macrophage-nucleus results, which are non-bacterial targets. The downstream CG-JKNN and other graph-model analyses use graph structure and handcrafted morphological/graph features rather than image pixels and fail E6; these results will not be extracted.",
+  "supporting_quote": "The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%",
+  "quote_page": 7,
+  "confidence": "high",
+  "notes": "Eligibility rests on the separately evaluated CNN in Section III.B, not the headline graph-classification results. The paper explicitly reports CNN training on 18 WSI and testing on 160 WSI. The downstream graph models use handcrafted features (page 11); their high F1 scores should not be mistaken for eligible image-input neural-network results."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00411\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 30 January 2024, within the eligible period.\",\n      \"quote\": \"date of publication 30 January 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The workflow of the proposed study is presented in figure 1.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original journal research article with an ACCESS DOI, volume pagination, and an identified handling associate editor.\",\n      \"quote\": \"The associate editor coordinating the review of this manuscript and approving it for publication was Cihun-Siyong (Alex) Gong\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original model development and evaluation, including an Aiforia CNN for detecting AFB and macrophage nuclei.\",\n      \"quote\": \"CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The CNN was trained on 18 whole-slide images and tested on 160 whole-slide images. Its AFB error rate was 9.05% against ground-truth annotations.\",\n      \"quote\": \"The model was tested on 160 WSI. ... error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations).\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated CNN detects acid-fast bacilli, with a separately reported AFB error rate.\",\n      \"quote\": \"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible CNN processes real whole-slide lung histology images containing directly visible individual and clustered AFB, rather than predicting disease solely from host-tissue appearance.\",\n      \"quote\": \"The individual and cluster of AFBs were recognized by their dark red color, small size in longitudinal, oblique, or cross-sectional profiles\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-processing model is explicitly documented as a trained CNN developed using Aiforia, not merely an unconfirmed commercial AI label.\",\n      \"quote\": \"CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"AFB detection is quantitatively evaluated against ground-truth annotations, satisfying the bacterial analysis task criterion.\",\n      \"quote\": \"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Extract the CNN's AFB detection evaluation only. Exclude its lung-tissue and activated-macrophage-nucleus results, which are non-bacterial targets. The downstream CG-JKNN and other graph-model analyses use graph structure and handcrafted morphological/graph features rather than image pixels and fail E6; these results will not be extracted.\",\n  \"supporting_quote\": \"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%\",\n  \"quote_page\": 7,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on the separately evaluated CNN in Section III.B, not the headline graph-classification results. The paper explicitly reports CNN training on 18 WSI and testing on 160 WSI. The downstream graph models use handcrafted features (page 11); their high F1 scores should not be mistaken for eligible image-input neural-network results.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00411\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 30 January 2024, within the eligible period.\",\n      \"quote\": \"date of publication 30 January 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The workflow of the proposed study is presented in figure 1.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original journal research article with an ACCESS DOI, volume pagination, and an identified handling associate editor.\",\n      \"quote\": \"The associate editor coordinating the review of this manuscript and approving it for publication was Cihun-Siyong (Alex) Gong\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original model development and evaluation, including an Aiforia CNN for detecting AFB and macrophage nuclei.\",\n      \"quote\": \"CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The CNN was trained on 18 whole-slide images and tested on 160 whole-slide images. Its AFB error rate was 9.05% against ground-truth annotations.\",\n      \"quote\": \"The model was tested on 160 WSI. ... error rates of 3.09%, 2.27 %, and 9.05% (when compared with ground truth annotations).\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated CNN detects acid-fast bacilli, with a separately reported AFB error rate.\",\n      \"quote\": \"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible CNN processes real whole-slide lung histology images containing directly visible individual and clustered AFB, rather than predicting disease solely from host-tissue appearance.\",\n      \"quote\": \"The individual and cluster of AFBs were recognized by their dark red color, small size in longitudinal, oblique, or cross-sectional profiles\",\n      \"page\": 7\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-processing model is explicitly documented as a trained CNN developed using Aiforia, not merely an unconfirmed commercial AI label.\",\n      \"quote\": \"CNN was developed to detect these two types of cells using Aiforia Cloud version 5.1.1\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"AFB detection is quantitatively evaluated against ground-truth annotations, satisfying the bacterial analysis task criterion.\",\n      \"quote\": \"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Extract the CNN's AFB detection evaluation only. Exclude its lung-tissue and activated-macrophage-nucleus results, which are non-bacterial targets. The downstream CG-JKNN and other graph-model analyses use graph structure and handcrafted morphological/graph features rather than image pixels and fail E6; these results will not be extracted.\",\n  \"supporting_quote\": \"The algorithm successfully detected lung tissue, the nucleus of activated macrophage, and AFBs with error rates of 3.09%, 2.27 %, and 9.05%\",\n  \"quote_page\": 7,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on the separately evaluated CNN in Section III.B, not the headline graph-classification results. The paper explicitly reports CNN training on 18 WSI and testing on 160 WSI. The downstream graph models use handcrafted features (page 11); their high F1 scores should not be mistaken for eligible image-input neural-network results.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 34669,
+   "output_tokens": 1124,
+   "stop_reason": "end_turn",
+   "latency_s": 11.534,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:31.575+00:00",
+   "finished_at": "2026-12-09T23:05:43.109+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "7828892dedd06c0c",
+   "request_file": "requests/B/R00411.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:43+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

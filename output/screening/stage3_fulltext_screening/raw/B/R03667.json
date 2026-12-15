@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03667",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "2d847319fb9e255f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03667",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 16 March 2024, within the eligible publication window.",
+    "quote": "Available online 16 March 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study aims to assess the severity of bacterial infectivity using fluorescent scrub typhus images obtained from advanced molecular screening techniques.",
+    "page": 10
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article published in Intelligent Systems with Applications.",
+    "quote": "Intelligent Systems with Applications 22 (2024) 200356",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors train and evaluate sixteen neural-network configurations on their annotated microscopy dataset.",
+    "quote": "Sixteen distinct model variations emerge from four different model architectures, each incorporating two backbone types and two floating-point precision levels.",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The study separates 888 training images from 312 testing images and reports quantitative detection performance, including infected-cell precision, recall and F1 scores in Table 1.",
+    "quote": "with 888 designated for training and 312 for testing",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated infected-cell class is defined by the presence of Orientia tsutsugamushi bacteria inside host cells. This qualifies under the host-cell bacterial-class rule; only that class is eligible.",
+    "quote": "infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real fluorescence microscopy images directly show OT bacteria in a separate channel. The networks receive resized images, rather than extracted numerical features.",
+    "quote": "The imaging process delineated HeLa cell boundaries in red, nuclei in blue, and OT bacteria in green, utilizing three separate fluorescent channels.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks, including Faster R-CNN with ResNet/FPN backbones, process the images and are quantitatively evaluated.",
+    "quote": "The backbone of the network, often a ResNet combined with a FPN, is responsible for extracting features from the image at various scales",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Detection and classification of bacteria-containing host cells are evaluated against expert-validated annotations. Table 1 supplies class-specific quantitative results, including Faster_R101 infected-cell F1 of 0.8963.",
+    "quote": "Infected cells 0.9184 0.8752 0.8963 3397",
+    "page": 7
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Only the bacteria-containing infected-host-cell class is eligible. Evaluated uninfected and irrelevant host-cell classes, and downstream significant-gene identification/ranking analyses, will not be extracted.",
+  "supporting_quote": "Fig. 2B demonstrates that for infected cell detection, Cascade Mask R-CNN with an Resnet-50 backbone outperforms the R101, scoring mAPs of 0.779 and 0.762, respectively",
+  "quote_page": 5,
+  "confidence": "high",
+  "notes": "Eligibility rests on detecting bacteria-containing host cells, not individual bacterial cells. The testing images are an internal split from the same selected plates, not external validation. Some narrative F1 values on page 5 conflict with Table 1: for example, Cascade infected-cell F1 is described as 0.9639–0.9652, whereas the table reports 0.9291–0.9327. Check these discrepancies during extraction."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03667\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 16 March 2024, within the eligible publication window.\",\n      \"quote\": \"Available online 16 March 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study aims to assess the severity of bacterial infectivity using fluorescent scrub typhus images obtained from advanced molecular screening techniques.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article published in Intelligent Systems with Applications.\",\n      \"quote\": \"Intelligent Systems with Applications 22 (2024) 200356\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors train and evaluate sixteen neural-network configurations on their annotated microscopy dataset.\",\n      \"quote\": \"Sixteen distinct model variations emerge from four different model architectures, each incorporating two backbone types and two floating-point precision levels.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study separates 888 training images from 312 testing images and reports quantitative detection performance, including infected-cell precision, recall and F1 scores in Table 1.\",\n      \"quote\": \"with 888 designated for training and 312 for testing\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated infected-cell class is defined by the presence of Orientia tsutsugamushi bacteria inside host cells. This qualifies under the host-cell bacterial-class rule; only that class is eligible.\",\n      \"quote\": \"infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show OT bacteria in a separate channel. The networks receive resized images, rather than extracted numerical features.\",\n      \"quote\": \"The imaging process delineated HeLa cell boundaries in red, nuclei in blue, and OT bacteria in green, utilizing three separate fluorescent channels.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named neural networks, including Faster R-CNN with ResNet/FPN backbones, process the images and are quantitatively evaluated.\",\n      \"quote\": \"The backbone of the network, often a ResNet combined with a FPN, is responsible for extracting features from the image at various scales\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Detection and classification of bacteria-containing host cells are evaluated against expert-validated annotations. Table 1 supplies class-specific quantitative results, including Faster_R101 infected-cell F1 of 0.8963.\",\n      \"quote\": \"Infected cells 0.9184 0.8752 0.8963 3397\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Only the bacteria-containing infected-host-cell class is eligible. Evaluated uninfected and irrelevant host-cell classes, and downstream significant-gene identification/ranking analyses, will not be extracted.\",\n  \"supporting_quote\": \"Fig. 2B demonstrates that for infected cell detection, Cascade Mask R-CNN with an Resnet-50 backbone outperforms the R101, scoring mAPs of 0.779 and 0.762, respectively\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on detecting bacteria-containing host cells, not individual bacterial cells. The testing images are an internal split from the same selected plates, not external validation. Some narrative F1 values on page 5 conflict with Table 1: for example, Cascade infected-cell F1 is described as 0.9639–0.9652, whereas the table reports 0.9291–0.9327. Check these discrepancies during extraction.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03667\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was available online on 16 March 2024, within the eligible publication window.\",\n      \"quote\": \"Available online 16 March 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study aims to assess the severity of bacterial infectivity using fluorescent scrub typhus images obtained from advanced molecular screening techniques.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article published in Intelligent Systems with Applications.\",\n      \"quote\": \"Intelligent Systems with Applications 22 (2024) 200356\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors train and evaluate sixteen neural-network configurations on their annotated microscopy dataset.\",\n      \"quote\": \"Sixteen distinct model variations emerge from four different model architectures, each incorporating two backbone types and two floating-point precision levels.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study separates 888 training images from 312 testing images and reports quantitative detection performance, including infected-cell precision, recall and F1 scores in Table 1.\",\n      \"quote\": \"with 888 designated for training and 312 for testing\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated infected-cell class is defined by the presence of Orientia tsutsugamushi bacteria inside host cells. This qualifies under the host-cell bacterial-class rule; only that class is eligible.\",\n      \"quote\": \"infected cells (complete cells with bacteria), uninfected cells (complete cells without bacteria), and irrelevant cells (cells with incomplete borders)\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show OT bacteria in a separate channel. The networks receive resized images, rather than extracted numerical features.\",\n      \"quote\": \"The imaging process delineated HeLa cell boundaries in red, nuclei in blue, and OT bacteria in green, utilizing three separate fluorescent channels.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named neural networks, including Faster R-CNN with ResNet/FPN backbones, process the images and are quantitatively evaluated.\",\n      \"quote\": \"The backbone of the network, often a ResNet combined with a FPN, is responsible for extracting features from the image at various scales\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Detection and classification of bacteria-containing host cells are evaluated against expert-validated annotations. Table 1 supplies class-specific quantitative results, including Faster_R101 infected-cell F1 of 0.8963.\",\n      \"quote\": \"Infected cells 0.9184 0.8752 0.8963 3397\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Only the bacteria-containing infected-host-cell class is eligible. Evaluated uninfected and irrelevant host-cell classes, and downstream significant-gene identification/ranking analyses, will not be extracted.\",\n  \"supporting_quote\": \"Fig. 2B demonstrates that for infected cell detection, Cascade Mask R-CNN with an Resnet-50 backbone outperforms the R101, scoring mAPs of 0.779 and 0.762, respectively\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"Eligibility rests on detecting bacteria-containing host cells, not individual bacterial cells. The testing images are an internal split from the same selected plates, not external validation. Some narrative F1 values on page 5 conflict with Table 1: for example, Cascade infected-cell F1 is described as 0.9639–0.9652, whereas the table reports 0.9291–0.9327. Check these discrepancies during extraction.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 18269,
+   "output_tokens": 1047,
+   "stop_reason": "end_turn",
+   "latency_s": 11.051,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:03.182+00:00",
+   "finished_at": "2026-12-09T23:08:14.233+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "2d847319fb9e255f",
+   "request_file": "requests/B/R03667.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:14+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

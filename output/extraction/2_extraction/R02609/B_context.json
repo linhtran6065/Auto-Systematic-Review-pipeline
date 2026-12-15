@@ -1,0 +1,1022 @@
+{
+ "paper_id": "R02609",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "01a2084030e50d34",
+ "answer": {
+  "paper_id": "R02609",
+  "study": {
+   "first_author": {
+    "value": "Bhattacharya",
+    "status": "reported",
+    "quote": "Siddhartha Bhattacharya",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "PUBLISHED 12 August 2025",
+    "location": "page 1, publication information"
+   },
+   "title": {
+    "value": "Enhancing AI microscopy for foodborne bacterial classification using adversarial domain adaptation to address optical and biological variability",
+    "status": "reported",
+    "quote": "Enhancing AI microscopy for foodborne bacterial classification using adversarial domain adaptation to address optical and biological variability",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To classify six foodborne bacterial taxa in microcolony images across microscopy modalities, magnifications and incubation times using few-shot adversarial domain adaptation.",
+    "status": "reported",
+    "quote": "This study aims to enhance the generalizability of AI microscopy using domain adaptation techniques.",
+    "location": "page 1, abstract"
+   },
+   "organisms": {
+    "value": "Bacillus coagulans; Bacillus subtilis; Listeria innocua; Escherichia coli; Salmonella enterica serovar Enteritidis; Salmonella enterica serovar Typhimurium",
+    "status": "reported",
+    "quote": "three Gram-positive (Bacillus coagulans, Bacillus subtilis, Listeria innocua) and three Gram-negative strains (Escherichia coli, Salmonella enterica serovar Enteritidis, Salmonella enterica serovar Typhimurium)",
+    "location": "page 3, section 2.2.1"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species",
+     "strain"
+    ],
+    "status": "reported",
+    "quote": "two Bacillus species and two Salmonella serovars included to capture within-genus variability at the species and serovar levels",
+    "location": "page 3, section 2.2.1"
+   },
+   "n_bacterial_classes": {
+    "value": 6,
+    "status": "reported",
+    "quote": "the class labels for any x ∼ (S∪T) are defined as {0, . . . , 5}",
+    "location": "page 4, section 2.4.3"
+   },
+   "sample_type": {
+    "value": "Stock bacterial cultures regrown in tryptic soy broth, diluted in PBS and deposited on soft tryptic soy agar plates to form microcolonies.",
+    "status": "reported",
+    "quote": "1 mL of bacterial suspension was deposited onto soft TSA plates (0.7% w/v agarose)",
+    "location": "page 3, section 2.2.2"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "Prior to experimentation, a bacterial glycerol stock was streaked onto a tryptic soy agar",
+    "location": "page 3, section 2.2.1"
+   },
+   "setting": {
+    "value": "food_laboratory",
+    "status": "reported",
+    "quote": "This makes it particularly suitable for decentralized and resource-limited environments such as onsite food safety testing.",
+    "location": "page 11, section 4.2"
+   },
+   "image_family": {
+    "value": "culture_plate",
+    "status": "reported",
+    "quote": "1 mL of bacterial suspension was deposited onto soft TSA plates (0.7% w/v agarose)",
+    "location": "page 3, section 2.2.2"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "Phase-contrast and brightfield microscopy; Olympus IX71 inverted microscope; Hamamatsu C4742-80-12AG CCD camera.",
+    "status": "reported",
+    "quote": "Microscopic images were acquired using an Olympus IX71 inverted microscope ... Raw images were captured using a CCD camera (Model C4742-80-12AG, Hamamatsu, Tokyo, Japan)",
+    "location": "page 3, section 2.2.2"
+   },
+   "magnification_resolution": {
+    "value": "20× and 60× objectives; 672 × 512 pixels; reported pixel size 107.5 nm.",
+    "status": "reported",
+    "quote": "equipped with 20× and 60× objective lenses ... Each image had a resolution of 672 × 512 pixels with a pixel size of 107.5 nm.",
+    "location": "page 3, section 2.2.2"
+   },
+   "stain_or_medium": {
+    "value": "Soft tryptic soy agar, 0.7% w/v agarose; unstained microcolonies.",
+    "status": "reported",
+    "quote": "soft TSA plates (0.7% w/v agarose)",
+    "location": "page 3, section 2.2.2"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "All images were acquired as TIF files and subsequently converted into JPG format",
+    "location": "page 3, section 2.2.2"
+   },
+   "imaging_time_point": {
+    "value": "After 3 h at 37°C for PC, BF and 20×; after 5 h for 20x-5h.",
+    "status": "reported",
+    "quote": "phase contrast microscopy at a 20× magnification with an extended incubation time of 5 h",
+    "location": "pages 2–3, section 2.1; page 3, Table 1"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "The performance of bacterial image classification was evaluated using classification accuracy, precision, recall, and F1-score.",
+    "location": "page 5, section 2.5"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "the EfficientNetV2 backbone served as the shared feature extractor for both classification and domain adaptation tasks",
+    "location": "page 4, section 2.4.1"
+   },
+   "proposed_model_architecture": {
+    "value": "5-shot MDANN (EfficientNetV2, BF + 20×): shared EfficientNetV2 feature extractor, bacterial classification head, multi-domain discriminator and gradient reversal.",
+    "status": "reported",
+    "quote": "a multi-domain discriminator network was trained concurrently to predict the domain labels of input images based on their feature representations",
+    "location": "page 4, section 2.4.2"
+   },
+   "pretraining": {
+    "value": "pretrained_unspecified",
+    "status": "reported",
+    "quote": "By integrating a pretrained EfficientNetV2 backbone with domain-adversarial training",
+    "location": "page 9, section 4.1"
+   },
+   "datasets": {
+    "value": "own data (PC); own data (BF); own data (20×); own data (20x-5h)",
+    "status": "reported",
+    "quote": "The source domain (“PC\") dataset, primarily derived from our previous work",
+    "location": "page 2, section 2.1; page 3, Table 1"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "This resulted in 377 training images, 162 validation images, and 90 test images.",
+    "location": "page 3, section 2.3"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": "plate",
+    "status": "reported",
+    "quote": "the thickness of the soft TSA plates was maintained at 1 mm",
+    "location": "page 3, section 2.2.2"
+   },
+   "data_split_method": {
+    "value": "PC: 15% of images per class held out for testing; remaining images randomly split 70/30 for training/validation, reported as 377/162/90. Target domains: 1, 3 or 5 labeled training images per class; tests of 60 BF, 90 20× and 60 20x-5h images.",
+    "status": "reported",
+    "quote": "15% of the images for each of the 6 bacterial species were held out as a test dataset",
+    "location": "page 3, section 2.3; page 4, section 2.3 continuation"
+   },
+   "missing_or_excluded_data": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "augmentation techniques such as flips, random rotations, and random brightness contrast adjustments were applied using the albumentations library",
+    "location": "page 3, section 2.3"
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The code is available at https://github.com/food-ai-engineering-lab/microcolony-domain-adaptation-frai.",
+    "location": "page 13, Data availability statement"
+   },
+   "data_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "results_in_supplement": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   }
+  },
+  "evaluations": [
+   {
+    "name": "PC test",
+    "dataset": "own data (PC)",
+    "evaluation_set": "Source-domain held-out test set: 90 images, phase contrast, 60×, 3 h.",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": 90,
+    "evaluation_unit": "image",
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "15% of the images for each of the 6 bacterial species were held out as a test dataset",
+    "location": "page 3, section 2.3",
+    "notes": "The BF source, 20× source and 20x-5h source rows of Table 2 refer to this same PC evaluation, not different source datasets. Checkpoints were selected by validation loss."
+   },
+   {
+    "name": "BF test",
+    "dataset": "own data (BF)",
+    "evaluation_set": "Target-domain test set: 60 images, brightfield, 60×, 3 h.",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": 60,
+    "evaluation_unit": "image",
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "The test sets for the target domains consisted of 90 images for 20×, and 60 images each for BF and 20x-5h domains.",
+    "location": "page 4, section 2.3 continuation",
+    "notes": "Same laboratory and acquisition system, with a changed imaging modality. Target-domain images also supply the few-shot training examples; no independent-unit split is stated."
+   },
+   {
+    "name": "20× test",
+    "dataset": "own data (20×)",
+    "evaluation_set": "Target-domain test set: 90 images, phase contrast, 20×, 3 h.",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": 90,
+    "evaluation_unit": "image",
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "The test sets for the target domains consisted of 90 images for 20×, and 60 images each for BF and 20x-5h domains.",
+    "location": "page 4, section 2.3 continuation",
+    "notes": "Same laboratory and acquisition system, with a changed objective magnification. Target-domain images also supply the few-shot training examples."
+   },
+   {
+    "name": "20x-5h test",
+    "dataset": "own data (20x-5h)",
+    "evaluation_set": "Target-domain test set: 60 images, phase contrast, 20×, 5 h.",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": 60,
+    "evaluation_unit": "image",
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design"
+    ],
+    "quote": "The test sets for the target domains consisted of 90 images for 20×, and 60 images each for BF and 20x-5h domains.",
+    "location": "page 4, section 2.3 continuation",
+    "notes": "Target data were additionally collected, but target-domain training and test images are drawn from this domain without a stated independent collection boundary. Coded held-out rather than external; collection timing and independence are not sufficiently described."
+   }
+  ],
+  "models": [
+   {
+    "name": "EfficientNetV2 source-only",
+    "model": "EfficientNetV2 source-only",
+    "model_role": "comparator",
+    "setting": "Trained only on PC images, without adversarial target-domain adaptation.",
+    "factors": {
+     "adaptation_domains": "none",
+     "shots": "0"
+    },
+    "unclear": [],
+    "quote": "source-only training, which relied solely on data from the source domain",
+    "location": "page 6, section 3.2",
+    "notes": "One common source-only baseline is reported repeatedly in Table 2."
+   },
+   {
+    "name": "1-shot DANN (EfficientNetV2, BF)",
+    "model": "1-shot DANN (EfficientNetV2, BF)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to BF; one labeled BF image per class.",
+    "factors": {
+     "adaptation_domains": "BF",
+     "shots": "1"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "3-shot DANN (EfficientNetV2, BF)",
+    "model": "3-shot DANN (EfficientNetV2, BF)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to BF; three labeled BF images per class.",
+    "factors": {
+     "adaptation_domains": "BF",
+     "shots": "3"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "5-shot DANN (EfficientNetV2, BF)",
+    "model": "5-shot DANN (EfficientNetV2, BF)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to BF; five labeled BF images per class.",
+    "factors": {
+     "adaptation_domains": "BF",
+     "shots": "5"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "1-shot DANN (EfficientNetV2, 20×)",
+    "model": "1-shot DANN (EfficientNetV2, 20×)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to 20×; one labeled 20× image per class.",
+    "factors": {
+     "adaptation_domains": "20×",
+     "shots": "1"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "3-shot DANN (EfficientNetV2, 20×)",
+    "model": "3-shot DANN (EfficientNetV2, 20×)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to 20×; three labeled 20× images per class.",
+    "factors": {
+     "adaptation_domains": "20×",
+     "shots": "3"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "5-shot DANN (EfficientNetV2, 20×)",
+    "model": "5-shot DANN (EfficientNetV2, 20×)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to 20×; five labeled 20× images per class.",
+    "factors": {
+     "adaptation_domains": "20×",
+     "shots": "5"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "1-shot DANN (EfficientNetV2, 20x-5h)",
+    "model": "1-shot DANN (EfficientNetV2, 20x-5h)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to 20x-5h; one labeled 20x-5h image per class.",
+    "factors": {
+     "adaptation_domains": "20x-5h",
+     "shots": "1"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "3-shot DANN (EfficientNetV2, 20x-5h)",
+    "model": "3-shot DANN (EfficientNetV2, 20x-5h)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to 20x-5h; three labeled 20x-5h images per class.",
+    "factors": {
+     "adaptation_domains": "20x-5h",
+     "shots": "3"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "5-shot DANN (EfficientNetV2, 20x-5h)",
+    "model": "5-shot DANN (EfficientNetV2, 20x-5h)",
+    "model_role": "variant",
+    "setting": "Single-target adaptation from PC to 20x-5h; five labeled 20x-5h images per class.",
+    "factors": {
+     "adaptation_domains": "20x-5h",
+     "shots": "5"
+    },
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "name": "1-shot MDANN (EfficientNetV2, BF + 20×)",
+    "model": "1-shot MDANN (EfficientNetV2, BF + 20×)",
+    "model_role": "variant",
+    "setting": "Joint adaptation from PC to BF and 20×; one labeled image per class in each target domain.",
+    "factors": {
+     "adaptation_domains": "BF + 20×",
+     "shots": "1"
+    },
+    "unclear": [],
+    "quote": "The source domain was PC and the target domains were BF and 20×.",
+    "location": "page 9, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "3-shot MDANN (EfficientNetV2, BF + 20×)",
+    "model": "3-shot MDANN (EfficientNetV2, BF + 20×)",
+    "model_role": "variant",
+    "setting": "Joint adaptation from PC to BF and 20×; three labeled images per class in each target domain.",
+    "factors": {
+     "adaptation_domains": "BF + 20×",
+     "shots": "3"
+    },
+    "unclear": [],
+    "quote": "The source domain was PC and the target domains were BF and 20×.",
+    "location": "page 9, Table 3",
+    "notes": ""
+   },
+   {
+    "name": "5-shot MDANN (EfficientNetV2, BF + 20×)",
+    "model": "5-shot MDANN (EfficientNetV2, BF + 20×)",
+    "model_role": "proposed",
+    "setting": "Joint adaptation from PC to BF and 20×; five labeled images per class in each target domain.",
+    "factors": {
+     "adaptation_domains": "BF + 20×",
+     "shots": "5"
+    },
+    "unclear": [],
+    "quote": "The source domain was PC and the target domains were BF and 20×.",
+    "location": "page 9, Table 3",
+    "notes": "The full multi-domain, largest-shot configuration is designated proposed. Single-domain and lower-shot configurations are retained as variants."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "Classification accuracy",
+    "task": "classification",
+    "target": "Bacterial taxon identity, six classes.",
+    "metric": "accuracy",
+    "metric_as_reported": "Accuracy (%); classification accuracy, with final metrics described as averages across classes.",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "The performance of bacterial image classification was evaluated using classification accuracy, precision, recall, and F1-score.",
+    "location": "page 5, section 2.5",
+    "notes": "No explicit accuracy formula is supplied. Also used for the named per-class accuracy statement in running text; confusion-matrix cells themselves are excluded."
+   },
+   {
+    "name": "Macro precision",
+    "task": "classification",
+    "target": "Bacterial taxon identity, six classes.",
+    "metric": "precision_ppv",
+    "metric_as_reported": "Precision (%), averaged across bacterial classes.",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "These metrics were calculated for each bacterial species, and the final reported values reflect the average across all classes",
+    "location": "page 5, section 2.5",
+    "notes": ""
+   },
+   {
+    "name": "Reported recall",
+    "task": "classification",
+    "target": "Bacterial taxon identity, six classes.",
+    "metric": "accuracy",
+    "metric_as_reported": "Recall (%), described as averaged across bacterial classes; numerically identical to Accuracy in every reported table row.",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [
+     "metric"
+    ],
+    "quote": "These metrics were calculated for each bacterial species, and the final reported values reflect the average across all classes",
+    "location": "page 5, section 2.5; pages 8–9, Tables 2–3",
+    "notes": "Coded accuracy under the extraction rule for multiclass recall equal to accuracy in every row. The paper describes class averaging, and balanced class sizes could also explain the equality; weighted averaging is not explicitly reported."
+   },
+   {
+    "name": "Macro F1",
+    "task": "classification",
+    "target": "Bacterial taxon identity, six classes.",
+    "metric": "f1",
+    "metric_as_reported": "F1-score (%), averaged across bacterial classes.",
+    "direction": null,
+    "unit_of_analysis": "image",
+    "unclear": [],
+    "quote": "These metrics were calculated for each bacterial species, and the final reported values reflect the average across all classes",
+    "location": "page 5, section 2.5",
+    "notes": ""
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq3_difference",
+    "factor_type": "acquisition",
+    "sub_category": "microscopy modality",
+    "component_tags": null,
+    "description": "The source-only model is tested on PC source images and on BF images with brightfield rather than phase-contrast illumination.",
+    "differences": "test images from the BF imaging domain",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "PC test",
+    "baseline_subgroup": null,
+    "comparison_model": "EfficientNetV2 source-only",
+    "comparison_evaluation": "BF test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "brightfield microscopy at 60× magnification (“BF” domain), representing lower-contrast imaging often used in resource-limited setups",
+    "location": "page 2, section 2.1; page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "acquisition",
+    "sub_category": "magnification",
+    "component_tags": null,
+    "description": "The source-only model is tested on PC source images at 60× and target phase-contrast images at 20×.",
+    "differences": "test images from the 20× imaging domain",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "PC test",
+    "baseline_subgroup": null,
+    "comparison_model": "EfficientNetV2 source-only",
+    "comparison_evaluation": "20× test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "phase contrast microscopy at a lower magnification of 20×",
+    "location": "page 2, section 2.1; page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq3_difference",
+    "factor_type": "composite_unspecified",
+    "sub_category": "magnification and incubation",
+    "component_tags": "acquisition; manifestation",
+    "description": "The source-only model is tested on PC images at 60× after 3 h and target images at 20× after 5 h.",
+    "differences": "test images from the 20x-5h domain",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "PC test",
+    "baseline_subgroup": null,
+    "comparison_model": "EfficientNetV2 source-only",
+    "comparison_evaluation": "20x-5h test",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": null,
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "incubation time of 5 h (i.e., “20x-5h” domain), capturing the additional biological variability introduced by longer growth periods",
+    "location": "page 3, section 2.1 continuation; page 8, Table 2",
+    "notes": "The changed target data constitute one comparison difference, with acquisition and biological components."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "data",
+    "sub_category": "training-set size",
+    "component_tags": null,
+    "description": "Within each single-target or multi-domain configuration, compare one labeled target image per class with three or five per class.",
+    "differences": "number of labeled target training images per class",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "shots",
+     "baseline": "1",
+     "levels": [
+      "3",
+      "5"
+     ]
+    },
+    "unclear": [],
+    "quote": "Both approaches leveraged limited labeled samples (1-shot, 3-shot, or 5-shot) from the target domains",
+    "location": "page 6, section 3.2; pages 8–9, Tables 2–3",
+    "notes": "Apply within the same adaptation_domains factor level and on each evaluation shared by the two configurations."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "multi-domain adaptation",
+    "component_tags": null,
+    "description": "Compare BF-only DANN adaptation with joint BF and 20× MDANN adaptation at the same shots per target class.",
+    "differences": "additional labeled 20× training images; multi-domain discriminator instead of a single-target discriminator",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "adaptation_domains",
+     "baseline": "BF",
+     "levels": [
+      "BF + 20×"
+     ]
+    },
+    "unclear": [],
+    "quote": "compare the performance of classical single-target domain adaptation with multi-domain adaptation for simultaneous generalization across multiple domains",
+    "location": "page 2, study objectives; pages 8–9, Tables 2–3",
+    "notes": "Generate matched-shot comparisons on PC test and BF test. This is not a one-factor isolation of adversarial architecture because training data also change."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "multi-domain adaptation",
+    "component_tags": null,
+    "description": "Compare 20×-only DANN adaptation with joint BF and 20× MDANN adaptation at the same shots per target class.",
+    "differences": "additional labeled BF training images; multi-domain discriminator instead of a single-target discriminator",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "vary": {
+     "factor": "adaptation_domains",
+     "baseline": "20×",
+     "levels": [
+      "BF + 20×"
+     ]
+    },
+    "unclear": [],
+    "quote": "compare the performance of classical single-target domain adaptation with multi-domain adaptation for simultaneous generalization across multiple domains",
+    "location": "page 2, study objectives; pages 8–9, Tables 2–3",
+    "notes": "Generate matched-shot comparisons on PC test and 20× test. Both target training data and discriminator outputs change."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with full five-shot BF adaptation on the source test.",
+    "differences": "adversarial domain training; labeled BF training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "PC test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot DANN (EfficientNetV2, BF)",
+    "comparison_evaluation": "PC test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": "Headline baseline-versus-adapted comparison; target data availability also changes."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with full five-shot BF adaptation on the BF test.",
+    "differences": "adversarial domain training; labeled BF training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "BF test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot DANN (EfficientNetV2, BF)",
+    "comparison_evaluation": "BF test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": "Headline baseline-versus-adapted comparison; target data availability also changes."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with full five-shot 20× adaptation on the source test.",
+    "differences": "adversarial domain training; labeled 20× training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "PC test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot DANN (EfficientNetV2, 20×)",
+    "comparison_evaluation": "PC test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with full five-shot 20× adaptation on the 20× test.",
+    "differences": "adversarial domain training; labeled 20× training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "20× test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot DANN (EfficientNetV2, 20×)",
+    "comparison_evaluation": "20× test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with full five-shot 20x-5h adaptation on the source test.",
+    "differences": "adversarial domain training; labeled 20x-5h training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "PC test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot DANN (EfficientNetV2, 20x-5h)",
+    "comparison_evaluation": "PC test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with full five-shot 20x-5h adaptation on the 20x-5h test.",
+    "differences": "adversarial domain training; labeled 20x-5h training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "20x-5h test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot DANN (EfficientNetV2, 20x-5h)",
+    "comparison_evaluation": "20x-5h test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Results are presented for source-only training and domain-adversarial training with 1-shot, 3-shot, and 5-shot labeled samples.",
+    "location": "page 8, Table 2",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with the full five-shot MDANN on the source test.",
+    "differences": "multi-domain adversarial training; labeled BF and 20× training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "PC test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot MDANN (EfficientNetV2, BF + 20×)",
+    "comparison_evaluation": "PC test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Multi-domain adaptation using MDANNs further showed strong generalization across multiple target domains, as shown in Table 3.",
+    "location": "page 8, section 3.2; pages 8–9, Tables 2–3",
+    "notes": "Explicit source-only versus full proposed framework comparison."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with the full five-shot MDANN on the BF test.",
+    "differences": "multi-domain adversarial training; labeled BF and 20× training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "BF test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot MDANN (EfficientNetV2, BF + 20×)",
+    "comparison_evaluation": "BF test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Multi-domain adaptation using MDANNs further showed strong generalization across multiple target domains, as shown in Table 3.",
+    "location": "page 8, section 3.2; pages 8–9, Tables 2–3",
+    "notes": "Explicit source-only versus full proposed framework comparison."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "training",
+    "sub_category": "domain adaptation",
+    "component_tags": null,
+    "description": "Compare source-only training with the full five-shot MDANN on the 20× test.",
+    "differences": "multi-domain adversarial training; labeled BF and 20× training images",
+    "baseline_model": "EfficientNetV2 source-only",
+    "baseline_evaluation": "20× test",
+    "baseline_subgroup": null,
+    "comparison_model": "5-shot MDANN (EfficientNetV2, BF + 20×)",
+    "comparison_evaluation": "20× test",
+    "comparison_subgroup": null,
+    "same_model": "no",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "Multi-domain adaptation using MDANNs further showed strong generalization across multiple target domains, as shown in Table 3.",
+    "location": "page 8, section 3.2; pages 8–9, Tables 2–3",
+    "notes": "Explicit source-only versus full proposed framework comparison."
+   }
+  ],
+  "sources": [
+   {
+    "source": "TABLE 1",
+    "reports_results": "no",
+    "why_not": "Laboratory conditions and domain definitions only.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 1",
+    "reports_results": "no",
+    "why_not": "Model-training schematic; printed numbers are class or domain labels, not performance metrics.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 2",
+    "reports_results": "no",
+    "why_not": "Example microcolony images without quantitative performance results.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 3",
+    "reports_results": "no",
+    "why_not": "Only confusion-matrix cells are printed; these are explicitly excluded from result extraction. No separate eligible performance metric is printed.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "PC test",
+     "BF test",
+     "20× test",
+     "20x-5h test"
+    ],
+    "models": [
+     "EfficientNetV2 source-only",
+     "1-shot DANN (EfficientNetV2, BF)",
+     "3-shot DANN (EfficientNetV2, BF)",
+     "5-shot DANN (EfficientNetV2, BF)",
+     "1-shot DANN (EfficientNetV2, 20×)",
+     "3-shot DANN (EfficientNetV2, 20×)",
+     "5-shot DANN (EfficientNetV2, 20×)",
+     "1-shot DANN (EfficientNetV2, 20x-5h)",
+     "3-shot DANN (EfficientNetV2, 20x-5h)",
+     "5-shot DANN (EfficientNetV2, 20x-5h)"
+    ],
+    "metrics": [
+     "Classification accuracy",
+     "Macro precision",
+     "Reported recall",
+     "Macro F1"
+    ]
+   },
+   {
+    "source": "TABLE 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "PC test",
+     "BF test",
+     "20× test"
+    ],
+    "models": [
+     "1-shot MDANN (EfficientNetV2, BF + 20×)",
+     "3-shot MDANN (EfficientNetV2, BF + 20×)",
+     "5-shot MDANN (EfficientNetV2, BF + 20×)"
+    ],
+    "metrics": [
+     "Classification accuracy",
+     "Macro precision",
+     "Reported recall",
+     "Macro F1"
+    ]
+   },
+   {
+    "source": "FIGURE 4",
+    "reports_results": "no",
+    "why_not": "Qualitative Grad-CAM visualizations; the printed number is an imaging magnification, not a performance result.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 5",
+    "reports_results": "no",
+    "why_not": "Qualitative t-SNE visualization without printed quantitative performance metrics.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "BF test",
+     "20× test",
+     "20x-5h test"
+    ],
+    "models": [
+     "EfficientNetV2 source-only",
+     "5-shot DANN (EfficientNetV2, BF)",
+     "5-shot DANN (EfficientNetV2, 20×)",
+     "5-shot DANN (EfficientNetV2, 20x-5h)",
+     "1-shot MDANN (EfficientNetV2, BF + 20×)",
+     "3-shot MDANN (EfficientNetV2, BF + 20×)",
+     "5-shot MDANN (EfficientNetV2, BF + 20×)"
+    ],
+    "metrics": [
+     "Classification accuracy",
+     "Macro precision",
+     "Reported recall",
+     "Macro F1"
+    ]
+   }
+  ],
+  "notes": "All eligible quantitative analyses classify whole images of microcolonies on agar; the culture_plate family therefore takes precedence over microscopy families. The six outputs include four species and two Salmonella serovars, not separate Gram-type outputs. Pseudomonas fluorescens is mentioned in culture preparation but is not among the six evaluated classes and is excluded. The preliminary YOLOv4 discussion supplies no eligible quantitative result; cited studies, Grad-CAM and t-SNE are not quantitative evaluations here. The source image total is inconsistent: the abstract reports 630, whereas the reported train/validation/test counts sum to 629. Adding the maximum 30 training images and the stated test size for each target domain would give 929 with the methods source subtotal or 930 with the abstract source total; exact total original images is therefore left unclear. The article also alternates between fewer than five and five labeled images per target class. No plate, culture-run or isolate count is provided, and splitting is described in images rather than independent biological units. Table 2 has conflicts with abstract/running-text source-only accuracies, particularly BF and 20×, and some narrative statements about improvements or source-domain preservation do not agree with all table entries. Prefer table results and mark affected values unclear in call 2, documenting the conflicting text there. Do not derive performance values from Figure 3. The text source includes the explicit named per-class source-only accuracy statement for Salmonella enterica serovar Enteritidis on 20x-5h, as well as narrative/table conflicts; vague near-zero or unspecified class-group statements are not separate results. Tables 2 and 3 describe means across classes; class-level metrics are otherwise confined to excluded confusion-matrix cells. MDANN with five shots is treated as the full proposed configuration, with DANN and lower-shot MDANN configurations as variants. RQ3 comparisons use the source-only model because the adapted configurations were trained on labeled examples from their target domains; source-versus-target results after adaptation are not treated as tests of wholly untrained acquisition conditions. Source-only-versus-adapted comparisons conflate adversarial training with adding target-labeled data. Data availability is not established by the code-only repository statement."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 31590,
+   "output_tokens": 12608,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 87.1
+}

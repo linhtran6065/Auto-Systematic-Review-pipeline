@@ -1,0 +1,116 @@
+{
+ "paper_id": "R05778",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "41b58a0bd059173e",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05778",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 05 January 2022, which is within 2015 to the search date.",
+    "quote": "Published: 05 January 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this paper, we propose a novel method for realizing stochastic binary neural networks for performing classification on RGB images.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an Original Research article in the journal Frontiers in Neuroscience.",
+    "quote": "ORIGINAL RESEARCH published: 05 January 2022 doi: 10.3389/fnins.2021.781786",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study that develops and evaluates a stochastic binarized CNN on CIFAR-10 and on microscopy datasets.",
+    "quote": "we propose a fully binarized hardware-friendly computation engine based on stochastic computing as a proof of concept for vision applications involving multi-channel inputs",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Separate test samples are listed for each microscopy dataset, and accuracy, ROC AUC and mAP are reported. The microscopy results appear only in figures (Figs 7, 9, 10), with no numeric values in the text.",
+    "quote": "Tuberculosis 78,285 80,863 20×20 5",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The tuberculosis dataset contains annotated Mycobacterium tuberculosis bacilli, and mycobacteria count as bacteria. Bacilli presence is an evaluated classification target.",
+    "quote": "The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification, with annotated tuberculosis bacilli",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is image patches from ZN-stained sputum micrographs taken at 1,000×, in which the bacilli are visible.",
+    "quote": "Positive samples (i.e., those containing plasmodium, bacilli, or parasite eggs, respectively) were produced by taking the centered bounding boxes in the annotation of the dataset.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The model is an AlexNet-based convolutional neural network, binarized and stochastic.",
+    "quote": "The network architecture used throughout our study is based on the AlexNet architecture (Krizhevsky et al., 2012)",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is binary classification of image patches for the presence of bacilli, which is also used for sliding-window detection, scored against the dataset annotations.",
+    "quote": "we produced positive and negative sample images for training a binary classification model that can detect the presence of pathogen",
+    "page": 2
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "CIFAR-10 classification, malaria (Plasmodium) and intestinal parasite egg analyses are not bacterial (fail E5); only the tuberculosis bacilli analysis is eligible.",
+  "supporting_quote": "The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification, with annotated tuberculosis bacilli",
+  "quote_page": 2,
+  "confidence": "medium",
+  "notes": "The paper's focus is hardware, and bacteria form a small case study. Performance on the TB dataset is reported only in figures (accuracy, ROC/PR curves, mAP vs Npre); the only numeric table with accuracy (Table 2) is for CIFAR-10. The detection results in Fig 8 are qualitative."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R05778\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 05 January 2022, which is within 2015 to the search date.\",\"quote\":\"Published: 05 January 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this paper, we propose a novel method for realizing stochastic binary neural networks for performing classification on RGB images.\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an Original Research article in the journal Frontiers in Neuroscience.\",\"quote\":\"ORIGINAL RESEARCH published: 05 January 2022 doi: 10.3389/fnins.2021.781786\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops and evaluates a stochastic binarized CNN on CIFAR-10 and on microscopy datasets.\",\"quote\":\"we propose a fully binarized hardware-friendly computation engine based on stochastic computing as a proof of concept for vision applications involving multi-channel inputs\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Separate test samples are listed for each microscopy dataset, and accuracy, ROC AUC and mAP are reported. The microscopy results appear only in figures (Figs 7, 9, 10), with no numeric values in the text.\",\"quote\":\"Tuberculosis 78,285 80,863 20×20 5\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The tuberculosis dataset contains annotated Mycobacterium tuberculosis bacilli, and mycobacteria count as bacteria. Bacilli presence is an evaluated classification target.\",\"quote\":\"The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification, with annotated tuberculosis bacilli\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is image patches from ZN-stained sputum micrographs taken at 1,000×, in which the bacilli are visible.\",\"quote\":\"Positive samples (i.e., those containing plasmodium, bacilli, or parasite eggs, respectively) were produced by taking the centered bounding boxes in the annotation of the dataset.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The model is an AlexNet-based convolutional neural network, binarized and stochastic.\",\"quote\":\"The network architecture used throughout our study is based on the AlexNet architecture (Krizhevsky et al., 2012)\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is binary classification of image patches for the presence of bacilli, which is also used for sliding-window detection, scored against the dataset annotations.\",\"quote\":\"we produced positive and negative sample images for training a binary classification model that can detect the presence of pathogen\",\"page\":2}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\",\"results_not_usable\"],\"partly_eligible_note\":\"CIFAR-10 classification, malaria (Plasmodium) and intestinal parasite egg analyses are not bacterial (fail E5); only the tuberculosis bacilli analysis is eligible.\",\"supporting_quote\":\"The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification, with annotated tuberculosis bacilli\",\"quote_page\":2,\"confidence\":\"medium\",\"notes\":\"The paper's focus is hardware, and bacteria form a small case study. Performance on the TB dataset is reported only in figures (accuracy, ROC/PR curves, mAP vs Npre); the only numeric table with accuracy (Table 2) is for CIFAR-10. The detection results in Fig 8 are qualitative.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R05778\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 05 January 2022, which is within 2015 to the search date.\",\"quote\":\"Published: 05 January 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this paper, we propose a novel method for realizing stochastic binary neural networks for performing classification on RGB images.\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an Original Research article in the journal Frontiers in Neuroscience.\",\"quote\":\"ORIGINAL RESEARCH published: 05 January 2022 doi: 10.3389/fnins.2021.781786\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study that develops and evaluates a stochastic binarized CNN on CIFAR-10 and on microscopy datasets.\",\"quote\":\"we propose a fully binarized hardware-friendly computation engine based on stochastic computing as a proof of concept for vision applications involving multi-channel inputs\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Separate test samples are listed for each microscopy dataset, and accuracy, ROC AUC and mAP are reported. The microscopy results appear only in figures (Figs 7, 9, 10), with no numeric values in the text.\",\"quote\":\"Tuberculosis 78,285 80,863 20×20 5\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The tuberculosis dataset contains annotated Mycobacterium tuberculosis bacilli, and mycobacteria count as bacteria. Bacilli presence is an evaluated classification target.\",\"quote\":\"The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification, with annotated tuberculosis bacilli\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is image patches from ZN-stained sputum micrographs taken at 1,000×, in which the bacilli are visible.\",\"quote\":\"Positive samples (i.e., those containing plasmodium, bacilli, or parasite eggs, respectively) were produced by taking the centered bounding boxes in the annotation of the dataset.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The model is an AlexNet-based convolutional neural network, binarized and stochastic.\",\"quote\":\"The network architecture used throughout our study is based on the AlexNet architecture (Krizhevsky et al., 2012)\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is binary classification of image patches for the presence of bacilli, which is also used for sliding-window detection, scored against the dataset annotations.\",\"quote\":\"we produced positive and negative sample images for training a binary classification model that can detect the presence of pathogen\",\"page\":2}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\",\"results_not_usable\"],\"partly_eligible_note\":\"CIFAR-10 classification, malaria (Plasmodium) and intestinal parasite egg analyses are not bacterial (fail E5); only the tuberculosis bacilli analysis is eligible.\",\"supporting_quote\":\"The tuberculosis dataset contains images taken from fresh sputum and stained using ZN (Ziehl Neelsen) stain, at 1,000× magnification, with annotated tuberculosis bacilli\",\"quote_page\":2,\"confidence\":\"medium\",\"notes\":\"The paper's focus is hardware, and bacteria form a small case study. Performance on the TB dataset is reported only in figures (accuracy, ROC/PR curves, mAP vs Npre); the only numeric table with accuracy (Table 2) is for CIFAR-10. The detection results in Fig 8 are qualitative.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 25517,
+   "output_tokens": 1745,
+   "stop_reason": "end_turn",
+   "latency_s": 14.988,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:20.110+00:00",
+   "finished_at": "2026-12-09T23:11:35.099+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "41b58a0bd059173e",
+   "request_file": "requests/A/R05778.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:35+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

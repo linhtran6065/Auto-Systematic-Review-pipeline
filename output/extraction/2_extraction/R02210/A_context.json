@@ -1,0 +1,731 @@
+{
+ "paper_id": "R02210",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "20be57259a7ef085",
+ "answer": {
+  "paper_id": "R02210",
+  "study": {
+   "first_author": {
+    "value": "Kittichai",
+    "status": "reported",
+    "quote": "Veerayuth Kittichai^{1}, Morakot Kaewthamasorn^{2}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2025,
+    "status": "reported",
+    "quote": "Published online: 04 January 2025",
+    "location": "page 23, end matter"
+   },
+   "title": {
+    "value": "A deep contrastive learning-based image retrieval system for automatic detection of infectious cattle diseases",
+    "status": "reported",
+    "quote": "A deep contrastive learning-based image retrieval system for automatic detection of infectious cattle diseases",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To identify Anaplasma marginale-infected cattle red blood cells, versus normal cells and artifacts, in Giemsa-stained blood film images with a deep contrastive learning image-retrieval system.",
+    "status": "reported",
+    "quote": "this research study aims to develop the deep neural network based on the deep contrastive learning algorithms for automatic identification of A. marginale obtained from microscopy using an image-retrieval system",
+    "location": "page 3, Introduction"
+   },
+   "organisms": {
+    "value": "Anaplasma marginale",
+    "status": "reported",
+    "quote": "Anaplasma marginale, a gram-negative intracellular obligate bacterium, can cause disease in cattle and other ruminants.",
+    "location": "page 1, Abstract"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "species"
+    ],
+    "status": "reported",
+    "quote": "(1) the normal RBC as N_{RBC} = 5,300 images, (2) the infected-RBC as N_{Infected} = 5,166 images, and (3) artifact-containing RBC",
+    "location": "page 5, Dataset preparation"
+   },
+   "n_bacterial_classes": {
+    "value": 1,
+    "status": "reported",
+    "quote": "The labeled group was (i) 'normal RBC', (ii) 'A. marginale' for infected one, and (iii) 'artifact' for non-infected cell",
+    "location": "page 6, Dataset preparation"
+   },
+   "sample_type": {
+    "value": "Giemsa-stained thin blood films prepared from blood of A. marginale-infected cattle; single red blood cells cropped from the microscopic images",
+    "status": "reported",
+    "quote": "This study used archived Giemsa-stained thin-blood films on which A. marginale bacterial infections were confirmed by 3 independent microscopists",
+    "location": "page 4, Ethical statements"
+   },
+   "specimen_source": {
+    "value": "clinical",
+    "status": "reported",
+    "quote": "blood-films were immediately prepared after collecting animal blood from the infected cattle",
+    "location": "page 5, Dataset collection"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "The findings may aid in the early diagnosis of anaplasmosis infections in remote areas without access to veterinary care or costly molecular diagnostic tools.",
+    "location": "page 1, Abstract"
+   },
+   "image_family": {
+    "value": "stained_smear_microscopy",
+    "status": "reported",
+    "quote": "116 microscopic images of the cattle red blood cells at various characteristics of the bacterial-infected cells were obtained at 1000×under an oil immersion magnification",
+    "location": "page 5, Dataset collection"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "bright-field light microscopy (Olympus CX31) with Olympus DP21-SAL digital camera",
+    "status": "reported",
+    "quote": "mounted to a light microscope (Olympus CX31, Tokyo, Japan). The animal blood cells were captured by using Olympus DP21-SAL digital camera",
+    "location": "page 5, Dataset collection"
+   },
+   "magnification_resolution": {
+    "value": "1000x oil immersion; cropped cell images fed at 448 x 448 pixels (full images resized to 608 x 608 pixels for YOLOv4 tiny)",
+    "status": "reported",
+    "quote": "cropped images of 448 × 448 pixels are fed into pre-trained ResNet or ResNeXt algorithms serving as DNN backbones",
+    "location": "page 7, Methods"
+   },
+   "stain_or_medium": {
+    "value": "Giemsa",
+    "status": "reported",
+    "quote": "archived Giemsa-stained thin-blood films",
+    "location": "page 4, Ethical statements"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "116 microscopic images of the cattle red blood cells",
+    "location": "page 5, Dataset collection"
+   },
+   "imaging_time_point": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "The classification-based deep contrastive learning model was used to classify the given single RBCs.",
+    "location": "page 6, Methods"
+   },
+   "model_family": {
+    "value": "hybrid_dl_classical",
+    "status": "unclear",
+    "quote": "We retrieve the most similar image set using a k-nearest neighbor (kNN) approach, with k = 12 in this study.",
+    "location": "page 8, Methods"
+   },
+   "proposed_model_architecture": {
+    "value": "YOLOv4 tiny RBC detection followed by deep metric learning ResNeXt-50 (32x4d) embedder trained with Triplet-Margin loss and Multi-Similarity miner, with kNN (k=12) content-based image retrieval for classification",
+    "status": "reported",
+    "quote": "The Resnext-50 model, which serves as the embedding space's backbone and is optimized by Triplet-Margin loss, outperforms",
+    "location": "page 1, Abstract"
+   },
+   "pretraining": {
+    "value": "natural_images",
+    "status": "reported",
+    "quote": "The pre-trained models on ImageNet, as backbone neural networks of the Resnet and ResNeXt models, were used as feature extractors",
+    "location": "page 10, Model training"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "This collection was done by our own research staff",
+    "location": "page 4, Fig. 1 caption"
+   },
+   "n_images_total": {
+    "value": 116,
+    "status": "reported",
+    "quote": "In total, 116 microscopic images of the cattle red blood cells",
+    "location": "page 5, Dataset collection"
+   },
+   "n_independent_units": {
+    "value": 7,
+    "status": "reported",
+    "quote": "Seven-infected blood films were randomly chosen for further process.",
+    "location": "page 5, Dataset collection"
+   },
+   "independent_unit_type": {
+    "value": "slide",
+    "status": "reported",
+    "quote": "Seven-infected blood films were randomly chosen for further process.",
+    "location": "page 5, Dataset collection"
+   },
+   "data_split_method": {
+    "value": "11,585 cropped single-RBC images split 80% training / 10% validation / 10% testing (level not clearly stated); additionally five-fold cross-validation of the ResNeXt-50 model",
+    "status": "unclear",
+    "quote": "The dataset was split into 80% training, 10% validation and 10% testing, respectively.",
+    "location": "page 10, Model training"
+   },
+   "missing_or_excluded_data": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "unclear",
+    "quote": "addressed by performing data balance by class and augmentation to control the similarities between visual and semantic gap",
+    "location": "page 22, Discussion"
+   },
+   "code_available": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "data_available": {
+    "value": "no",
+    "status": "reported",
+    "quote": "The data supporting the research results are available from the corresponding author upon request.",
+    "location": "page 23, Availability of data and materials"
+   },
+   "results_in_supplement": {
+    "value": "confusion matrices and evaluation of kNN values (Tables S1-S5); retrieval examples at k=20 (Fig. S1)",
+    "status": "reported",
+    "quote": "based on the best-selected backbone model as shown in Table 2 and ... Table S1—S5.",
+    "location": "pages 16-17, Results"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "internal test set",
+    "dataset": "own data",
+    "evaluation_set": "test set (about 10% of 11,585 single-RBC crops)",
+    "evaluation_design": "held_out_test",
+    "split_level": null,
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level",
+     "n_evaluation_units",
+     "sample_realism"
+    ],
+    "quote": "The dataset was split into 80% training, 10% validation and 10% testing, respectively.",
+    "location": "page 10, Model training",
+    "notes": "Backbone and k=12 were chosen from results on test data, hence tuning yes. Split level not clearly stated ('can prevent a bias of sample selection from the same animal's blood films'); crops from only 7 films, likely image/crop-level. A 1,150-image set 'equally selected from three classes' is mentioned for the kNN analysis; unclear whether Table 2 uses it or the 10% test set (Table 2 k=12 values equal Fig. 4a k12 values). Infection in films confirmed by 3 microscopists and PCR/sequencing; crop labels assigned by class characteristics. Samples are archived blood films of infected cattle."
+   },
+   {
+    "name": "five-fold CV",
+    "dataset": "own data",
+    "evaluation_set": "five-fold cross-validation (results per fold)",
+    "evaluation_design": "cross_validation",
+    "split_level": null,
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "routine_real_world",
+    "prospective_workflow": "no",
+    "unclear": [
+     "split_level"
+    ],
+    "quote": "consistent general accuracy and non-predictive bias of our selected model was performed based on five-fold cross validation",
+    "location": "page 11, Proposed evaluation method",
+    "notes": "Paper gives per-fold values only (Table 3, Fig. 8), no mean over folds."
+   }
+  ],
+  "models": [
+   {
+    "name": "ResNet-18 DML (k=20)",
+    "model": "ResNet-18 DML",
+    "model_role": "variant",
+    "setting": "ResNet-18 backbone, k=20 retrieval",
+    "unclear": [],
+    "quote": "including ResNet-18, ResNet-34, ResNet-50, ResNet-101, and ResNeXt-50 respectively",
+    "location": "page 12, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNet-18",
+     "k": "20"
+    }
+   },
+   {
+    "name": "ResNet-34 DML (k=20)",
+    "model": "ResNet-34 DML",
+    "model_role": "variant",
+    "setting": "ResNet-34 backbone, k=20 retrieval",
+    "unclear": [],
+    "quote": "including ResNet-18, ResNet-34, ResNet-50, ResNet-101, and ResNeXt-50 respectively",
+    "location": "page 12, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNet-34",
+     "k": "20"
+    }
+   },
+   {
+    "name": "ResNet-50 DML (k=20)",
+    "model": "ResNet-50 DML",
+    "model_role": "variant",
+    "setting": "ResNet-50 backbone, k=20 retrieval",
+    "unclear": [],
+    "quote": "including ResNet-18, ResNet-34, ResNet-50, ResNet-101, and ResNeXt-50 respectively",
+    "location": "page 12, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNet-50",
+     "k": "20"
+    }
+   },
+   {
+    "name": "ResNet-101 DML (k=20)",
+    "model": "ResNet-101 DML",
+    "model_role": "variant",
+    "setting": "ResNet-101 backbone, k=20 retrieval",
+    "unclear": [],
+    "quote": "including ResNet-18, ResNet-34, ResNet-50, ResNet-101, and ResNeXt-50 respectively",
+    "location": "page 12, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNet-101",
+     "k": "20"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=20)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "variant",
+    "setting": "k=20 retrieval",
+    "unclear": [],
+    "quote": "the ResNeXt50 surpassed others with averaged accuracy and averaged specificity at 91.30 per cent and 92.83 per cent",
+    "location": "page 12, Results",
+    "notes": "Fig. 4b-g bars labelled 'Resnext-50' without k assumed to be k=20.",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "20"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=1)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "variant",
+    "setting": "k=1 retrieval",
+    "unclear": [],
+    "quote": "evaluate the values of the k nearest neighbors (ranked k = 1, 3, 5, 8, 10, 12 and 15)",
+    "location": "page 16, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "1"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=3)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "variant",
+    "setting": "k=3 retrieval",
+    "unclear": [],
+    "quote": "evaluate the values of the k nearest neighbors (ranked k = 1, 3, 5, 8, 10, 12 and 15)",
+    "location": "page 16, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "3"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=5)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "variant",
+    "setting": "k=5 retrieval",
+    "unclear": [],
+    "quote": "evaluate the values of the k nearest neighbors (ranked k = 1, 3, 5, 8, 10, 12 and 15)",
+    "location": "page 16, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "5"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=8)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "variant",
+    "setting": "k=8 retrieval",
+    "unclear": [],
+    "quote": "evaluate the values of the k nearest neighbors (ranked k = 1, 3, 5, 8, 10, 12 and 15)",
+    "location": "page 16, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "8"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=10)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "variant",
+    "setting": "k=10 retrieval",
+    "unclear": [],
+    "quote": "evaluate the values of the k nearest neighbors (ranked k = 1, 3, 5, 8, 10, 12 and 15)",
+    "location": "page 16, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "10"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=12)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "proposed",
+    "setting": "k=12 retrieval (optimal kNN)",
+    "unclear": [],
+    "quote": "the performance of the model supports that k=12 is superior due to all statistical parameters as described above showed highest values",
+    "location": "page 17, Results",
+    "notes": "Proposed final configuration; also the model evaluated in five-fold CV.",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "12"
+    }
+   },
+   {
+    "name": "ResNeXt-50 DML (k=15)",
+    "model": "ResNeXt-50 DML",
+    "model_role": "variant",
+    "setting": "k=15 retrieval",
+    "unclear": [],
+    "quote": "evaluate the values of the k nearest neighbors (ranked k = 1, 3, 5, 8, 10, 12 and 15)",
+    "location": "page 16, Results",
+    "notes": "",
+    "factors": {
+     "backbone": "ResNeXt-50",
+     "k": "15"
+    }
+   }
+  ],
+  "metrics": [
+   {
+    "name": "accuracy",
+    "task": "classification",
+    "target": "cell class (A. marginale-infected, normal RBC, artifact)",
+    "metric": "accuracy",
+    "metric_as_reported": "accuracy (per class one-vs-rest from confusion matrix; averaged over classes)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "The statistical parameters to measure the quality performances of the best trained-model consist of confusion matrix tables, sensitivity, specificity, recall and accuracy.",
+    "location": "page 11, Proposed evaluation method",
+    "notes": "Unit: single-RBC crop images."
+   },
+   {
+    "name": "specificity",
+    "task": "classification",
+    "target": "cell class (A. marginale-infected, normal RBC, artifact)",
+    "metric": "specificity",
+    "metric_as_reported": "specificity (per class; averaged over classes)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "The statistical parameters to measure the quality performances of the best trained-model consist of confusion matrix tables, sensitivity, specificity, recall and accuracy.",
+    "location": "page 11, Proposed evaluation method",
+    "notes": ""
+   },
+   {
+    "name": "recall",
+    "task": "classification",
+    "target": "cell class (A. marginale-infected, normal RBC, artifact)",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "recall (per class; averaged over classes)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "averaged recall for 83.3 percent, average precision for 82.90 per cent and averaged F1 score for 82.90 percent",
+    "location": "page 12, Results",
+    "notes": ""
+   },
+   {
+    "name": "precision",
+    "task": "classification",
+    "target": "cell class (A. marginale-infected, normal RBC, artifact)",
+    "metric": "precision_ppv",
+    "metric_as_reported": "precision (per class; averaged over classes)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "averaged recall for 83.3 percent, average precision for 82.90 per cent and averaged F1 score for 82.90 percent",
+    "location": "page 12, Results",
+    "notes": "'average precision' here is mean precision over classes, not AP."
+   },
+   {
+    "name": "F1",
+    "task": "classification",
+    "target": "cell class (A. marginale-infected, normal RBC, artifact)",
+    "metric": "f1",
+    "metric_as_reported": "F1 score (per class; averaged over classes)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "averaged recall for 83.3 percent, average precision for 82.90 per cent and averaged F1 score for 82.90 percent",
+    "location": "page 12, Results",
+    "notes": ""
+   },
+   {
+    "name": "error rate",
+    "task": "classification",
+    "target": "cell class (A. marginale-infected, normal RBC, artifact)",
+    "metric": "other",
+    "metric_as_reported": "error rate (per class)",
+    "direction": "lower_is_better",
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "f F1 score, and g error rate",
+    "location": "page 14, Fig. 4 caption",
+    "notes": ""
+   },
+   {
+    "name": "AUC",
+    "task": "classification",
+    "target": "cell class (A. marginale-infected, normal RBC, artifact)",
+    "metric": "auc_roc",
+    "metric_as_reported": "area under the ROC curve per fold (three classes; averaging not stated)",
+    "direction": null,
+    "unit_of_analysis": "object",
+    "unclear": [],
+    "quote": "the area under the ROC curve helps confirm the best-selected model that has similar AUC among all folds of the dataset ranking 0.917, 0.919, 0.920, 0.921 and 0.922",
+    "location": "page 19, Five-fold cross validation",
+    "notes": ""
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "backbone",
+    "component_tags": null,
+    "description": "DML image-retrieval classifier with ResNet-18, ResNet-34, ResNet-50, ResNet-101 or ResNeXt-50 backbones, all at k=20, on the test set.",
+    "differences": "backbone",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "We compared the performance of various ResNet and ResNeXt model versions to determine the most effective neural network backbone for our task.",
+    "location": "page 8, Methods",
+    "notes": "Baseline ResNet-18 (lowest level).",
+    "vary": {
+     "factor": "backbone",
+     "baseline": "ResNet-18",
+     "levels": [
+      "ResNet-34",
+      "ResNet-50",
+      "ResNet-101",
+      "ResNeXt-50"
+     ]
+    }
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "number of retrieved neighbours",
+    "component_tags": null,
+    "description": "ResNeXt-50 DML retrieval classifier with different numbers k of retrieved nearest images (1, 3, 5, 8, 10, 12, 15, 20) on the test set.",
+    "differences": "number of nearest neighbours k",
+    "baseline_model": null,
+    "baseline_evaluation": null,
+    "baseline_subgroup": null,
+    "comparison_model": null,
+    "comparison_evaluation": null,
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "comparison_evaluation"
+    ],
+    "quote": "the main contribution of this study is to propose the optimal number of returned images for each k based on the averaged normalized distance",
+    "location": "pages 20-21, Discussion",
+    "notes": "Includes the headline ResNeXt-50 k=20 vs k=12 comparison (Fig. 4). Table 2 (k=1-15) may use the 1,150-image subset rather than the full test set; assumed same evaluation because k=12 values match Fig. 4a.",
+    "vary": {
+     "factor": "k",
+     "baseline": "1",
+     "levels": [
+      "3",
+      "5",
+      "8",
+      "10",
+      "12",
+      "15",
+      "20"
+     ],
+     "novel_levels": [
+      "12"
+     ]
+    }
+   }
+  ],
+  "sources": [
+   {
+    "source": "Fig. 1",
+    "reports_results": "no",
+    "why_not": "dataset collection illustration",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 2",
+    "reports_results": "no",
+    "why_not": "method diagram and architecture",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 3",
+    "reports_results": "no",
+    "why_not": "UMAP plots without performance values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 4",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "internal test set"
+    ],
+    "models": [
+     "ResNet-18 DML (k=20)",
+     "ResNet-34 DML (k=20)",
+     "ResNet-50 DML (k=20)",
+     "ResNet-101 DML (k=20)",
+     "ResNeXt-50 DML (k=20)",
+     "ResNeXt-50 DML (k=12)"
+    ],
+    "metrics": [
+     "accuracy",
+     "specificity",
+     "recall",
+     "precision",
+     "F1",
+     "error rate"
+    ]
+   },
+   {
+    "source": "Fig. 5",
+    "reports_results": "no",
+    "why_not": "normalized retrieval distance curves used to choose k, no printed performance values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "no",
+    "why_not": "normalized distances and statistical tests for choosing k, not performance metrics",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Fig. 6",
+    "reports_results": "no",
+    "why_not": "qualitative retrieval examples (true/false labels of retrieved images)",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 2",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "internal test set"
+    ],
+    "models": [
+     "ResNeXt-50 DML (k=1)",
+     "ResNeXt-50 DML (k=3)",
+     "ResNeXt-50 DML (k=5)",
+     "ResNeXt-50 DML (k=8)",
+     "ResNeXt-50 DML (k=10)",
+     "ResNeXt-50 DML (k=12)",
+     "ResNeXt-50 DML (k=15)"
+    ],
+    "metrics": [
+     "precision",
+     "specificity",
+     "recall",
+     "accuracy"
+    ]
+   },
+   {
+    "source": "Fig. 7",
+    "reports_results": "no",
+    "why_not": "UMAP plots without performance values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 3",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "five-fold CV"
+    ],
+    "models": [
+     "ResNeXt-50 DML (k=12)"
+    ],
+    "metrics": [
+     "accuracy",
+     "recall",
+     "specificity",
+     "precision",
+     "F1"
+    ]
+   },
+   {
+    "source": "Fig. 8",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "five-fold CV"
+    ],
+    "models": [
+     "ResNeXt-50 DML (k=12)"
+    ],
+    "metrics": [
+     "AUC"
+    ]
+   }
+  ],
+  "notes": "Excluded: YOLOv4 tiny RBC detection (error rate 0.090±0.025), which targets host red blood cells, not bacteria. Non-bacterial classes: normal RBC, artifact. Model family coded hybrid_dl_classical because a kNN over CNN embeddings makes the final prediction (unclear). The CiRA CORE link is the training platform, not code of the model, so code_available is not_reported. Augmentation is described for the YOLO stage; for the DML stage it is only mentioned in the Discussion (unclear). Abstract averaged accuracy/specificity 91.30%/92.83% correspond to ResNeXt-50 k=20 in Fig. 4a (0.913/0.928). Text ranges for five-fold CV are summaries of Table 3. Text describes evaluation at k=20, while k=12 is the final setting. Publication year: copyright 2024 but published online 4 January 2025."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 51598,
+   "output_tokens": 12588,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 93.7
+}

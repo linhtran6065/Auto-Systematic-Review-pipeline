@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02049",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "d47500e1177e65cf",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02049",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is in APMIS, 2026, volume 134 (accepted December 2025). This is within 2015 to the search date; issue 1 implies an early-2026 publication.",
+    "quote": "APMIS, 2026; 134:e70138",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Detection of Mycobacterium tuberculosis in Ziehl–Neelsen Stained Sputum Smear Specimens Using Deep Learning Techniques",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a peer-reviewed journal article labelled 'Original Article' in APMIS.",
+    "quote": "Journal of Pathology, Microbiology and Immunology ORIGINAL ARTICLE",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that fine-tunes and evaluates several transfer-learning CNNs on the authors' own dataset.",
+    "quote": "We employed several transfer learning models: DenseNet201, ResNet101V2, Xception, InceptionResNetV2, and InceptionV3.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "A 10% held-out test set (301 images) was used, and the confusion matrix is on the test images. The Table 1 percentages match fractions of 301 (e.g. 298/301 = 99.00%), so they are test-set results.",
+    "quote": "the dataset includes 2295 images for train- ing, 405 images for validation, and 301 images for testing.",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are images with and without M. tuberculosis acid-fast bacilli; mycobacteria count as bacteria.",
+    "quote": "The AFB-positive image group included images featur- ing M. tuberculosis bacilli, while the AFB-negative image group comprised images free of these bacilli.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is bright-field microscope images of ZN-stained sputum smears at ×100, in which the bacilli are visible. The images were resized and fed directly to the CNNs.",
+    "quote": "obtained by examining ZN-stained smear preparations under a mi- croscope at ×100 magnification while simultaneously capturing screen images using a camera.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named CNNs (InceptionV3, Xception, DenseNet201, etc.) pre-trained on ImageNet and fine-tuned process the images.",
+    "quote": "In our study, we employed several deep learning models within the framework of transfer learning:",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is image classification of bacilli presence (AFB positive vs negative), scored against the dataset labels with accuracy, recall, precision and F1.",
+    "quote": "Positive and neg- ative groups represent two different classes, and this study was designed as a classification study using distinctive features in images.",
+    "page": 2
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "These results highlight that both models are highly effective in detecting M. tuberculosis bacilli in microscope images and consistently provide accurate classifications.",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The 'detection' in the title is actually image-level binary classification. Table 1 is not explicitly labelled as test results, but its values match a 301-image test set. The split appears to be at image level from only 25 patients, so patient-level leakage is possible; there is no external validation. The publication date is given only as year/volume 2026."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02049\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is in APMIS, 2026, volume 134 (accepted December 2025). This is within 2015 to the search date; issue 1 implies an early-2026 publication.\",\"quote\":\"APMIS, 2026; 134:e70138\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Detection of Mycobacterium tuberculosis in Ziehl–Neelsen Stained Sputum Smear Specimens Using Deep Learning Techniques\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed journal article labelled 'Original Article' in APMIS.\",\"quote\":\"Journal of Pathology, Microbiology and Immunology ORIGINAL ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that fine-tunes and evaluates several transfer-learning CNNs on the authors' own dataset.\",\"quote\":\"We employed several transfer learning models: DenseNet201, ResNet101V2, Xception, InceptionResNetV2, and InceptionV3.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"A 10% held-out test set (301 images) was used, and the confusion matrix is on the test images. The Table 1 percentages match fractions of 301 (e.g. 298/301 = 99.00%), so they are test-set results.\",\"quote\":\"the dataset includes 2295 images for train- ing, 405 images for validation, and 301 images for testing.\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are images with and without M. tuberculosis acid-fast bacilli; mycobacteria count as bacteria.\",\"quote\":\"The AFB-positive image group included images featur- ing M. tuberculosis bacilli, while the AFB-negative image group comprised images free of these bacilli.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is bright-field microscope images of ZN-stained sputum smears at ×100, in which the bacilli are visible. The images were resized and fed directly to the CNNs.\",\"quote\":\"obtained by examining ZN-stained smear preparations under a mi- croscope at ×100 magnification while simultaneously capturing screen images using a camera.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs (InceptionV3, Xception, DenseNet201, etc.) pre-trained on ImageNet and fine-tuned process the images.\",\"quote\":\"In our study, we employed several deep learning models within the framework of transfer learning:\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is image classification of bacilli presence (AFB positive vs negative), scored against the dataset labels with accuracy, recall, precision and F1.\",\"quote\":\"Positive and neg- ative groups represent two different classes, and this study was designed as a classification study using distinctive features in images.\",\"page\":2}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"These results highlight that both models are highly effective in detecting M. tuberculosis bacilli in microscope images and consistently provide accurate classifications.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The 'detection' in the title is actually image-level binary classification. Table 1 is not explicitly labelled as test results, but its values match a 301-image test set. The split appears to be at image level from only 25 patients, so patient-level leakage is possible; there is no external validation. The publication date is given only as year/volume 2026.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02049\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is in APMIS, 2026, volume 134 (accepted December 2025). This is within 2015 to the search date; issue 1 implies an early-2026 publication.\",\"quote\":\"APMIS, 2026; 134:e70138\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Detection of Mycobacterium tuberculosis in Ziehl–Neelsen Stained Sputum Smear Specimens Using Deep Learning Techniques\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed journal article labelled 'Original Article' in APMIS.\",\"quote\":\"Journal of Pathology, Microbiology and Immunology ORIGINAL ARTICLE\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that fine-tunes and evaluates several transfer-learning CNNs on the authors' own dataset.\",\"quote\":\"We employed several transfer learning models: DenseNet201, ResNet101V2, Xception, InceptionResNetV2, and InceptionV3.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"A 10% held-out test set (301 images) was used, and the confusion matrix is on the test images. The Table 1 percentages match fractions of 301 (e.g. 298/301 = 99.00%), so they are test-set results.\",\"quote\":\"the dataset includes 2295 images for train- ing, 405 images for validation, and 301 images for testing.\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are images with and without M. tuberculosis acid-fast bacilli; mycobacteria count as bacteria.\",\"quote\":\"The AFB-positive image group included images featur- ing M. tuberculosis bacilli, while the AFB-negative image group comprised images free of these bacilli.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is bright-field microscope images of ZN-stained sputum smears at ×100, in which the bacilli are visible. The images were resized and fed directly to the CNNs.\",\"quote\":\"obtained by examining ZN-stained smear preparations under a mi- croscope at ×100 magnification while simultaneously capturing screen images using a camera.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs (InceptionV3, Xception, DenseNet201, etc.) pre-trained on ImageNet and fine-tuned process the images.\",\"quote\":\"In our study, we employed several deep learning models within the framework of transfer learning:\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is image classification of bacilli presence (AFB positive vs negative), scored against the dataset labels with accuracy, recall, precision and F1.\",\"quote\":\"Positive and neg- ative groups represent two different classes, and this study was designed as a classification study using distinctive features in images.\",\"page\":2}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"These results highlight that both models are highly effective in detecting M. tuberculosis bacilli in microscope images and consistently provide accurate classifications.\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The 'detection' in the title is actually image-level binary classification. Table 1 is not explicitly labelled as test results, but its values match a 301-image test set. The split appears to be at image level from only 25 patients, so patient-level leakage is possible; there is no external validation. The publication date is given only as year/volume 2026.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 17400,
+   "output_tokens": 1668,
+   "stop_reason": "end_turn",
+   "latency_s": 14.974,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:30.404+00:00",
+   "finished_at": "2026-12-09T23:07:45.378+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "d47500e1177e65cf",
+   "request_file": "requests/A/R02049.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:45+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

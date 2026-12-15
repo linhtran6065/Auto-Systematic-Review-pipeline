@@ -1,0 +1,117 @@
+{
+ "paper_id": "R02984",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "c833583374c6745f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02984",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published in 2025 in Journal of the Royal Society of New Zealand, Vol. 55, which is after 1 January 2015.",
+    "quote": "JOURNAL OF THE ROYAL SOCIETY OF NEW ZEALAND 2025, VOL. 55, NO. 6, 2216–2232",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "We present neural network-based image classification models trained to classify organisms present in New Zealand.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a journal article (labelled 'REVIEW ARTICLE' by the journal); under E3 non-research types in journals are still 'yes', and content is judged under E4a.",
+    "quote": "Published by Informa UK Limited, trading as Taylor & Francis Group",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Despite the 'REVIEW ARTICLE' label, the authors fine-tune and evaluate their own EfficientNetV2 models on newly assembled iNaturalist data, so it is a primary study.",
+    "quote": "We use fine-tuned EfficientNetV2 models, named S (small), M (medium), and L (large) after the relative model sizes, performing fine-tuning and validation on mutually exclusive splits",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy is reported on a held-out validation split. That split was also used for hyperparameter selection, and the per-kingdom results are shown only in a figure.",
+    "quote": "Checkpoints were evaluated using the validation split of the species data. Validation results were used to determine hyperparameter configurations",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The dataset includes Bacteria observations. Per-kingdom validation accuracy, precision and recall (Figure 5) cover the Bacteria kingdom, one of the 'other four kingdoms' with positive results.",
+    "quote": "the model performs better in these three kingdoms than the other four kingdoms. Only the Virus kingdom has too few instances for the model to identify them",
+    "page": 10
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "Not determinable from the report: the paper never describes what the Bacteria photographs show. They could be visible bacterial growth (e.g. mats or colonies) or host-tissue symptoms, so it cannot be established that bacteria are visible in the input images.",
+    "quote": "",
+    "page": null
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Fine-tuned EfficientNetV2 CNNs process the images.",
+    "quote": "We conducted training using PyTorch (Paszke et al. 2019) using the EfficientNetV2 (Tan and Le 2021) models",
+    "page": 7
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is species/kingdom classification, which includes identifying bacteria.",
+    "quote": "Figure 5 shows the validation results of model S by the kingdom of the species, in particular: (a) accuracy over the instances whose true label belongs to each kingdom",
+    "page": 9
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "validation_possibly_used_for_tuning",
+   "results_not_usable",
+   "not_determinable"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "",
+  "quote_page": null,
+  "confidence": "low",
+  "notes": "The paper is labelled 'REVIEW ARTICLE' but reports original model development. Bacteria are only a 'small set of observations' in a general iNaturalist species dataset of crowd-sourced field photographs. The paper never states whether these photographs show visible bacterial growth (e.g. cyanobacterial mats, colonies) or host symptoms, so E6 is answered not determinable. A human may want to judge whether iNaturalist bacteria photos count as visible growth. Bacteria-specific results appear only in Figure 5 (per-kingdom accuracy, precision and recall), and the model was tuned on the validation set."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R02984\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in 2025 in Journal of the Royal Society of New Zealand, Vol. 55, which is after 1 January 2015.\",\"quote\":\"JOURNAL OF THE ROYAL SOCIETY OF NEW ZEALAND 2025, VOL. 55, NO. 6, 2216–2232\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"We present neural network-based image classification models trained to classify organisms present in New Zealand.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a journal article (labelled 'REVIEW ARTICLE' by the journal); under E3 non-research types in journals are still 'yes', and content is judged under E4a.\",\"quote\":\"Published by Informa UK Limited, trading as Taylor & Francis Group\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Despite the 'REVIEW ARTICLE' label, the authors fine-tune and evaluate their own EfficientNetV2 models on newly assembled iNaturalist data, so it is a primary study.\",\"quote\":\"We use fine-tuned EfficientNetV2 models, named S (small), M (medium), and L (large) after the relative model sizes, performing fine-tuning and validation on mutually exclusive splits\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a held-out validation split. That split was also used for hyperparameter selection, and the per-kingdom results are shown only in a figure.\",\"quote\":\"Checkpoints were evaluated using the validation split of the species data. Validation results were used to determine hyperparameter configurations\",\"page\":8},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The dataset includes Bacteria observations. Per-kingdom validation accuracy, precision and recall (Figure 5) cover the Bacteria kingdom, one of the 'other four kingdoms' with positive results.\",\"quote\":\"the model performs better in these three kingdoms than the other four kingdoms. Only the Virus kingdom has too few instances for the model to identify them\",\"page\":10},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"Not determinable from the report: the paper never describes what the Bacteria photographs show. They could be visible bacterial growth (e.g. mats or colonies) or host-tissue symptoms, so it cannot be established that bacteria are visible in the input images.\",\"quote\":\"\",\"page\":null},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Fine-tuned EfficientNetV2 CNNs process the images.\",\"quote\":\"We conducted training using PyTorch (Paszke et al. 2019) using the EfficientNetV2 (Tan and Le 2021) models\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is species/kingdom classification, which includes identifying bacteria.\",\"quote\":\"Figure 5 shows the validation results of model S by the kingdom of the species, in particular: (a) accuracy over the instances whose true label belongs to each kingdom\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\",\"results_not_usable\",\"not_determinable\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"\",\"quote_page\":null,\"confidence\":\"low\",\"notes\":\"The paper is labelled 'REVIEW ARTICLE' but reports original model development. Bacteria are only a 'small set of observations' in a general iNaturalist species dataset of crowd-sourced field photographs. The paper never states whether these photographs show visible bacterial growth (e.g. cyanobacterial mats, colonies) or host symptoms, so E6 is answered not determinable. A human may want to judge whether iNaturalist bacteria photos count as visible growth. Bacteria-specific results appear only in Figure 5 (per-kingdom accuracy, precision and recall), and the model was tuned on the validation set.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R02984\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in 2025 in Journal of the Royal Society of New Zealand, Vol. 55, which is after 1 January 2015.\",\"quote\":\"JOURNAL OF THE ROYAL SOCIETY OF NEW ZEALAND 2025, VOL. 55, NO. 6, 2216–2232\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"We present neural network-based image classification models trained to classify organisms present in New Zealand.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a journal article (labelled 'REVIEW ARTICLE' by the journal); under E3 non-research types in journals are still 'yes', and content is judged under E4a.\",\"quote\":\"Published by Informa UK Limited, trading as Taylor & Francis Group\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Despite the 'REVIEW ARTICLE' label, the authors fine-tune and evaluate their own EfficientNetV2 models on newly assembled iNaturalist data, so it is a primary study.\",\"quote\":\"We use fine-tuned EfficientNetV2 models, named S (small), M (medium), and L (large) after the relative model sizes, performing fine-tuning and validation on mutually exclusive splits\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a held-out validation split. That split was also used for hyperparameter selection, and the per-kingdom results are shown only in a figure.\",\"quote\":\"Checkpoints were evaluated using the validation split of the species data. Validation results were used to determine hyperparameter configurations\",\"page\":8},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The dataset includes Bacteria observations. Per-kingdom validation accuracy, precision and recall (Figure 5) cover the Bacteria kingdom, one of the 'other four kingdoms' with positive results.\",\"quote\":\"the model performs better in these three kingdoms than the other four kingdoms. Only the Virus kingdom has too few instances for the model to identify them\",\"page\":10},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"Not determinable from the report: the paper never describes what the Bacteria photographs show. They could be visible bacterial growth (e.g. mats or colonies) or host-tissue symptoms, so it cannot be established that bacteria are visible in the input images.\",\"quote\":\"\",\"page\":null},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Fine-tuned EfficientNetV2 CNNs process the images.\",\"quote\":\"We conducted training using PyTorch (Paszke et al. 2019) using the EfficientNetV2 (Tan and Le 2021) models\",\"page\":7},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is species/kingdom classification, which includes identifying bacteria.\",\"quote\":\"Figure 5 shows the validation results of model S by the kingdom of the species, in particular: (a) accuracy over the instances whose true label belongs to each kingdom\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\",\"results_not_usable\",\"not_determinable\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"\",\"quote_page\":null,\"confidence\":\"low\",\"notes\":\"The paper is labelled 'REVIEW ARTICLE' but reports original model development. Bacteria are only a 'small set of observations' in a general iNaturalist species dataset of crowd-sourced field photographs. The paper never states whether these photographs show visible bacterial growth (e.g. cyanobacterial mats, colonies) or host symptoms, so E6 is answered not determinable. A human may want to judge whether iNaturalist bacteria photos count as visible growth. Bacteria-specific results appear only in Figure 5 (per-kingdom accuracy, precision and recall), and the model was tuned on the validation set.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 23500,
+   "output_tokens": 2229,
+   "stop_reason": "end_turn",
+   "latency_s": 19.441,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:33.309+00:00",
+   "finished_at": "2026-12-09T23:08:52.750+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "c833583374c6745f",
+   "request_file": "requests/A/R02984.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:52+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

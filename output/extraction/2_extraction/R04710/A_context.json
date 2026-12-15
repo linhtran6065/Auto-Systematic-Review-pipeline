@@ -1,0 +1,529 @@
+{
+ "paper_id": "R04710",
+ "reviewer": "A",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha": "7b2054cbfef55d08",
+ "answer": {
+  "paper_id": "R04710",
+  "study": {
+   "first_author": {
+    "value": "Ahmad",
+    "status": "reported",
+    "quote": "Azeem Ahmad^{1}, Ramith Hettiarachchi^{2,3†}, Abdolrahman Khezri^{4†}",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2023,
+    "status": "reported",
+    "quote": "PUBLISHED 12 April 2023",
+    "location": "page 1, header"
+   },
+   "title": {
+    "value": "Highly sensitive quantitative phase microscopy and deep learning aided with whole genome sequencing for rapid detection of infection and antimicrobial resistance",
+    "status": "reported",
+    "quote": "Highly sensitive quantitative phase microscopy and deep learning aided with whole genome sequencing for rapid detection of infection and antimicrobial resistance",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To classify single-bacterium quantitative phase microscopy images of 21 strains by Gram type, species, strain and resistance status with a fine-tuned ResNet-18.",
+    "status": "reported",
+    "quote": "This study developed a label-free optical assay to identify bacteria and their clinically relevant culture-free properties. Our assay is based on partially spatially coherent high-sensitive QPM followed by DCNN-based classification.",
+    "location": "page 3, Introduction"
+   },
+   "organisms": {
+    "value": "Acinetobacter baumannii; Escherichia coli; Klebsiella pneumoniae; Staphylococcus aureus; Bacillus subtilis",
+    "status": "reported",
+    "quote": "Gram-negative Acinetobacter baumannii (n = 6), Escherichia coli (n = 7), Klebsiella pneumoniae (n = 5), and Gram-positive Staphylococcus aureus (n = 2), Bacillus subtilis (n = 1)",
+    "location": "page 3, 2.1"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "gram_type",
+     "species",
+     "strain",
+     "other"
+    ],
+    "status": "reported",
+    "quote": "(1) Antibiotic resistant/sensitive prediction, (2) Gram stain classification, (3) Species-level classification, and (4) Strain classification.",
+    "location": "page 9, 3.4.1"
+   },
+   "n_bacterial_classes": {
+    "value": 21,
+    "status": "unclear",
+    "quote": "for species-level classification and strain classification, the number of output neurons is 5 and 21 based on the number of output classes, respectively.",
+    "location": "pages 6-7, 2.8"
+   },
+   "sample_type": {
+    "value": "pure cultures of reference and collection strains grown on blood agar, fixed with paraformaldehyde and immobilised on poly-L-lysine-coated silicon wafers",
+    "status": "reported",
+    "quote": "The bacterial strains were cultured from frozen aliquots (−80°C) on blood agar plates, and the cultures were used after 20h of incubation at 37°C.",
+    "location": "page 4, 2.4"
+   },
+   "specimen_source": {
+    "value": "laboratory_culture",
+    "status": "reported",
+    "quote": "The bacterial strains were cultured from frozen aliquots (−80°C) on blood agar plates",
+    "location": "page 4, 2.4"
+   },
+   "setting": {
+    "value": "clinical_laboratory",
+    "status": "reported",
+    "quote": "the developed assay could be tested as a first-pass method in the clinical routine prior to more extensive confirmatory testing",
+    "location": "page 3, Introduction"
+   },
+   "image_family": {
+    "value": "spectral_holographic_microscopy",
+    "status": "unclear",
+    "quote": "Our assay is based on microscopy methods exploiting label-free, highly sensitive quantitative phase microscopy (QPM)",
+    "location": "page 1, Abstract"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "label-free quantitative phase microscopy, Linnik interference microscope in reflection mode with pseudo-thermal light source (660 nm laser, Cobolt Flamenco, rotating diffuser); Hamamatsu CMOS camera",
+    "status": "reported",
+    "quote": "a laser light beam at 660 nm wavelength (Cobolt Flamenco) was passed through a rotating diffuser",
+    "location": "pages 4-5, 2.6"
+   },
+   "magnification_resolution": {
+    "value": "60x/1.2NA water immersion objective; single-bacterium crops resized to 224 x 224 pixels",
+    "status": "reported",
+    "quote": "using a high-resolution water immersion objective lens 60×/1.2NA",
+    "location": "page 7, 3.2"
+   },
+   "stain_or_medium": {
+    "value": "unstained (label-free), paraformaldehyde-fixed cells; cultured on blood agar",
+    "status": "reported",
+    "quote": "Our assay is based on microscopy methods exploiting label-free, highly sensitive quantitative phase microscopy (QPM)",
+    "location": "page 1, Abstract"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "The total acquisition time of 5–6 phase-shifted interferograms was approximately 600 ms",
+    "location": "page 5, 2.6"
+   },
+   "imaging_time_point": {
+    "value": "after 20 h of incubation at 37 °C on blood agar, then fixed",
+    "status": "reported",
+    "quote": "the cultures were used after 20h of incubation at 37°C",
+    "location": "page 4, 2.4"
+   },
+   "primary_task": {
+    "value": "classification",
+    "status": "reported",
+    "quote": "followed by deep convolutional neural networks-based classification",
+    "location": "page 1, Abstract"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "The 18-layer residual network (Figure 3C), which was pre-trained on the ImageNet dataset, is used as the initialization",
+    "location": "page 6, 2.8"
+   },
+   "proposed_model_architecture": {
+    "value": "ResNet-18 (fine-tuned), single-cell predictions aggregated over N images per sample",
+    "status": "reported",
+    "quote": "individual predictions on these images were aggregated to obtain the prediction per sample (at each N).",
+    "location": "page 9, 3.4.1"
+   },
+   "pretraining": {
+    "value": "natural_images",
+    "status": "reported",
+    "quote": "which was pre-trained on the ImageNet dataset, is used as the initialization for the weights",
+    "location": "page 6, 2.8"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "All the raw images and codes have been uploaded to GitHub repository",
+    "location": "page 13, Data availability"
+   },
+   "n_images_total": {
+    "value": null,
+    "status": "unclear",
+    "quote": "After this filtering process, 472,795 images were selected, resized to 224×224",
+    "location": "page 6, 2.8"
+   },
+   "n_independent_units": {
+    "value": 21,
+    "status": "reported",
+    "quote": "The QPM experiments are performed on 21 bacteria strains that were previously genotyped and phenotyped.",
+    "location": "page 3, Introduction"
+   },
+   "independent_unit_type": {
+    "value": "isolate",
+    "status": "reported",
+    "quote": "The workflow was benchmarked on 21 clinical isolates from four WHO priority pathogens",
+    "location": "page 1, Abstract"
+   },
+   "data_split_method": {
+    "value": "stratified random 80/10/10 split of single-bacterium images into training, validation and test sets",
+    "status": "reported",
+    "quote": "split according to the ratios 80, 10, and 10% for training, validation, and testing, respectively. Stratified sampling ensures that identical class distributions",
+    "location": "page 6, 2.8"
+   },
+   "missing_or_excluded_data": {
+    "value": "images with co-located bacteria (multiple cells appearing as one object) removed by a contour/convex-hull area heuristic",
+    "status": "reported",
+    "quote": "Based on this score and a selected threshold for the dataset, we remove images that have co-located bacteria",
+    "location": "page 6, 2.8"
+   },
+   "augmentation_used": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "All the raw images and codes have been uploaded to GitHub repository https://github.com/ramithuh/bacteria-classification.",
+    "location": "page 13, Data availability"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "All the raw images and codes have been uploaded to GitHub repository https://github.com/ramithuh/bacteria-classification.",
+    "location": "page 13, Data availability"
+   },
+   "results_in_supplement": {
+    "value": "detailed classification metrics at N = 63 (Supplementary Tables S2–S5); blind test set class distribution (Supplementary Table S2)",
+    "status": "reported",
+    "quote": "Detailed classification metrics at N = 63 are included in Supplementary Tables S2–S5 in the Supplementary material.",
+    "location": "page 9, 3.4.1"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "blind test set (identity labels)",
+    "dataset": "own data",
+    "evaluation_set": "blind test set (10% of 472,795 single-bacterium images), predictions aggregated over samples of N images",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "known_strain",
+    "reference_standard_establishes": "identity",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [],
+    "quote": "The trained model measures the performance of bacteria samples from a blind test set.",
+    "location": "page 9, 3.4.1",
+    "notes": "Used for Gram, species and strain classifiers; labels from the known strains (WGS-confirmed). Random stratified image-level split, so cells from the same FOV/strain culture are in training and test."
+   },
+   {
+    "name": "blind test set (resistance labels)",
+    "dataset": "own data",
+    "evaluation_set": "blind test set (10% of 472,795 single-bacterium images), predictions aggregated over samples of N images",
+    "evaluation_design": "held_out_test",
+    "split_level": "image_level",
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "susceptibility_method",
+    "reference_standard_establishes": "susceptibility",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "reference_standard_method"
+    ],
+    "quote": "Isolates were classified as susceptible and resistant according to the European Committee on Antimicrobial Susceptibility Testing (EUCAST) Breakpoints v 12.0",
+    "location": "page 3, 2.1",
+    "notes": "Resistant/susceptible labels per strain from MIC values taken from strain collections and earlier publications, plus WGS AMR profiles."
+   }
+  ],
+  "models": [
+   {
+    "name": "ResNet-18 resistance (N=15)",
+    "model": "ResNet-18 resistance classifier",
+    "model_role": "variant",
+    "setting": "predictions aggregated over N = 15 bacteria images per sample",
+    "unclear": [],
+    "quote": "The positive (resistant class) prediction achieved a recall score of 100% (i.e., the ratio between true positive predictions for a class out of total instances from that class) at N = 15",
+    "location": "page 9, 3.4.1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-18 resistance (N=31)",
+    "model": "ResNet-18 resistance classifier",
+    "model_role": "proposed",
+    "setting": "predictions aggregated over N = 31 bacteria images per sample",
+    "unclear": [],
+    "quote": "while the non-resistant prediction recall was 96.45% at N = 31",
+    "location": "page 9, 3.4.1",
+    "notes": "Abstract gives 96.4% for resistant/susceptible type without N."
+   },
+   {
+    "name": "ResNet-18 Gram (N=7)",
+    "model": "ResNet-18 Gram stain classifier",
+    "model_role": "variant",
+    "setting": "predictions aggregated over N = 7 bacteria images per sample",
+    "unclear": [],
+    "quote": "the Gram-negative class achieved 100% recall at N = 7",
+    "location": "page 9, 3.4.1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-18 Gram (N=31)",
+    "model": "ResNet-18 Gram stain classifier",
+    "model_role": "proposed",
+    "setting": "predictions aggregated over N = 31 bacteria images per sample",
+    "unclear": [],
+    "quote": "while the Gram-positive prediction was 83.43% at N = 31",
+    "location": "page 9, 3.4.1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-18 species (N=31)",
+    "model": "ResNet-18 species classifier",
+    "model_role": "variant",
+    "setting": "predictions aggregated over N = 31 bacteria images per sample",
+    "unclear": [],
+    "quote": "The model predicted B. subtilis, K. pneumoniae, and S. aureus classes with 100% sensitivity at N = 31.",
+    "location": "page 9, 3.4.1",
+    "notes": ""
+   },
+   {
+    "name": "ResNet-18 species (N=63)",
+    "model": "ResNet-18 species classifier",
+    "model_role": "proposed",
+    "setting": "predictions aggregated over N = 63 bacteria images per sample",
+    "unclear": [],
+    "quote": "For A. baumannii, the sensitivity was 0.957 at N = 63. For E. coli, the sensitivity was 0.975 at N = 63.",
+    "location": "page 9, 3.4.1",
+    "notes": "Abstract species value 98.6% has no stated N or metric."
+   },
+   {
+    "name": "ResNet-18 strain (N=127)",
+    "model": "ResNet-18 strain classifier",
+    "model_role": "proposed",
+    "setting": "predictions aggregated over N = 127 bacteria images per sample",
+    "unclear": [],
+    "quote": "At N = 127, the sensitivity of E. coli 102 and E. coli A2-39 reached 100 and 73%, respectively.",
+    "location": "page 10, 3.4.1",
+    "notes": "Overall accuracy 95.45% at 127 images (page 3)."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "recall (per class)",
+    "task": "classification",
+    "target": "class of a sample (resistance 2 classes, Gram 2, species 5, strain 21)",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "class-wise recall/sensitivity: true positive predictions for a class out of total instances from that class, per sample of N aggregated images",
+    "direction": null,
+    "unit_of_analysis": "other",
+    "unclear": [],
+    "quote": "recall score of 100% (i.e., the ratio between true positive predictions for a class out of total instances from that class)",
+    "location": "page 9, 3.4.1",
+    "notes": "Unit: a sample = batch of N single-bacterium images aggregated into one prediction."
+   },
+   {
+    "name": "overall accuracy",
+    "task": "classification",
+    "target": "strain (21 classes)",
+    "metric": "accuracy",
+    "metric_as_reported": "overall accuracy per sample of N aggregated images",
+    "direction": null,
+    "unit_of_analysis": "other",
+    "unclear": [],
+    "quote": "at this bacteria concentration level (127 images), the classifier achieved an overall accuracy of 95.45%",
+    "location": "page 3, Introduction",
+    "notes": "Unit: sample of N aggregated images."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "images pooled per sample",
+    "component_tags": null,
+    "description": "Resistance classifier with predictions aggregated over 15 vs 31 bacteria images per sample.",
+    "differences": "number of images aggregated per sample",
+    "baseline_model": "ResNet-18 resistance (N=15)",
+    "baseline_evaluation": "blind test set (resistance labels)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-18 resistance (N=31)",
+    "comparison_evaluation": "blind test set (resistance labels)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "We varied the number of isolated bacteria images (in the form of Figure 3A2) in the sample as N = 1, 3, 7, 15, 31, and 63",
+    "location": "page 9, 3.4.1",
+    "notes": "Text reports different classes at each N; few or no shared values."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "images pooled per sample",
+    "component_tags": null,
+    "description": "Gram stain classifier with predictions aggregated over 7 vs 31 bacteria images per sample.",
+    "differences": "number of images aggregated per sample",
+    "baseline_model": "ResNet-18 Gram (N=7)",
+    "baseline_evaluation": "blind test set (identity labels)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-18 Gram (N=31)",
+    "comparison_evaluation": "blind test set (identity labels)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "We varied the number of isolated bacteria images (in the form of Figure 3A2) in the sample as N = 1, 3, 7, 15, 31, and 63",
+    "location": "page 9, 3.4.1",
+    "notes": ""
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "inference",
+    "sub_category": "images pooled per sample",
+    "component_tags": null,
+    "description": "Species classifier with predictions aggregated over 31 vs 63 bacteria images per sample.",
+    "differences": "number of images aggregated per sample",
+    "baseline_model": "ResNet-18 species (N=31)",
+    "baseline_evaluation": "blind test set (identity labels)",
+    "baseline_subgroup": null,
+    "comparison_model": "ResNet-18 species (N=63)",
+    "comparison_evaluation": "blind test set (identity labels)",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "no",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [],
+    "quote": "We varied the number of isolated bacteria images (in the form of Figure 3A2) in the sample as N = 1, 3, 7, 15, 31, and 63",
+    "location": "page 9, 3.4.1",
+    "notes": ""
+   }
+  ],
+  "sources": [
+   {
+    "source": "FIGURE 1",
+    "reports_results": "no",
+    "why_not": "optical setup diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 2",
+    "reports_results": "no",
+    "why_not": "phase reconstruction illustration",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 3",
+    "reports_results": "no",
+    "why_not": "pipeline and network diagram",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 4",
+    "reports_results": "no",
+    "why_not": "genome alignment similarities, not model results",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "TABLE 1",
+    "reports_results": "no",
+    "why_not": "strain phenotype and genotype descriptions",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 5",
+    "reports_results": "no",
+    "why_not": "example phase maps",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 6",
+    "reports_results": "no",
+    "why_not": "segmentation pipeline illustration",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 7",
+    "reports_results": "no",
+    "why_not": "recall curves and confusion matrix without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 8",
+    "reports_results": "no",
+    "why_not": "sensitivity curves and confusion matrix without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "FIGURE 9",
+    "reports_results": "no",
+    "why_not": "similarity heat maps without printed values",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "blind test set (identity labels)",
+     "blind test set (resistance labels)"
+    ],
+    "models": [
+     "ResNet-18 resistance (N=15)",
+     "ResNet-18 resistance (N=31)",
+     "ResNet-18 Gram (N=7)",
+     "ResNet-18 Gram (N=31)",
+     "ResNet-18 species (N=31)",
+     "ResNet-18 species (N=63)",
+     "ResNet-18 strain (N=127)"
+    ],
+    "metrics": [
+     "recall (per class)",
+     "overall accuracy"
+    ]
+   }
+  ],
+  "notes": "Four separately trained ResNet-18 classifiers (resistance, Gram, species, strain); each N level of aggregated predictions is a separate model. All results are in the text. The abstract gives species 98.6% and resistant/susceptible 96.4% without metric or N; 96.4% likely matches the non-resistant recall of 96.45% at N=31. Not results: 'below 35%' for K55-13 (a bound), misclassification percentages (confusion cells), '100% sensitivity for 19 of 21 strains' (classes not named individually), and QPM similarity probabilities. n_images_total unclear: only 472,795 single-bacterium crops are given (>50 FOVs per class). n_bacterial_classes 21 refers to the strain classifier, taken as the main evaluation; the other classifiers have 5 (species) and 2 (Gram) classes, and resistance is not a taxon. QPM interferometric phase imaging coded as spectral_holographic_microscopy (status unclear). taxonomic_levels 'other' stands for resistant/susceptible."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 49700,
+   "output_tokens": 10983,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 86.3
+}

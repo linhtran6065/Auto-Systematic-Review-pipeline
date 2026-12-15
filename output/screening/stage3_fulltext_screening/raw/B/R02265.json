@@ -1,0 +1,116 @@
+{
+ "paper_id": "R02265",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "a07a18e559fbb6b1",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02265",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 8 September 2025, within the eligible date range.",
+    "quote": "Published: September 8, 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The following sections outline the main components of the software and data.",
+    "page": 16
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in PLOS ONE, with an explicit peer-review history.",
+    "quote": "Peer Review History: PLOS recognizes the benefits of transparency in the peer review process",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study reports original training and evaluation of image and video classifiers, extending earlier work rather than merely reproducing its results.",
+    "quote": "In this study, both image and video classification methods were trained and evaluated from the two main families",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Models were evaluated on a separate experiment containing 1,399 traps not used for training; precision, recall and AUC are reported. Some additional ablation and robustness results are available only in figures.",
+    "quote": "tested on a separate test experiment containing 1399 traps that were not seen during training.",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated targets comprise seven bacterial species, with species-specific and overall classification results.",
+    "quote": "447 A. baumannii, 287 K pneumoniae, 175 S. aureus, 154 P. mirabilis, 116 E. coli, 139 E. faecalis, and 81 P. aeruginosa",
+    "page": 6
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The eligible classifiers take actual phase-contrast images or time-lapse videos of bacterial cells growing in microfluidic traps as input and are tested on real microscopy data.",
+    "quote": "Input to the neural network is phase-contrast only, a single frame or time-lapse video.",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named CNN and vision-transformer architectures process the microscopy images, including Video ResNet R(2+1)D and R3D.",
+    "quote": "two similarly sized CNN-based video classification networks were tested: R(2+1)D with 31.5M parameters and R3D Video ResNet with 33.4M parameters",
+    "page": 6
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The quantitatively evaluated task is bacterial species identification, scored against fluorescence-derived species labels. AST is discussed as a potential application, not evaluated here.",
+    "quote": "The fluorescence signal in the final frame provides the ground truth label.",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "Exclude the row-wise-mean classification ablations from extraction: every pixel is replaced by its row's average intensity, reducing each frame to an image-derived one-dimensional signal replicated across its width (E6). The original microscopy-image/video classification analyses remain eligible.",
+  "supporting_quote": "Using this data, we trained deep learning video or image classification models to classify the species growing inside each trap using only the phase-contrast data as input.",
+  "quote_page": 4,
+  "confidence": "medium",
+  "notes": "The row-wise-mean ablations require some judgement because the averaged signals retain an image-shaped representation. Main classification results are numerically reported, but several ablation and robustness comparisons are figure-only. The test experiment is separate from the training experiments, not a random trap split. Pages 20–21 report test-label corrections and exclusions; candidate labeling errors were identified using consistent network misclassifications and then manually reviewed. This affects risk-of-bias assessment, not eligibility."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02265\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 8 September 2025, within the eligible date range.\",\n      \"quote\": \"Published: September 8, 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The following sections outline the main components of the software and data.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in PLOS ONE, with an explicit peer-review history.\",\n      \"quote\": \"Peer Review History: PLOS recognizes the benefits of transparency in the peer review process\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports original training and evaluation of image and video classifiers, extending earlier work rather than merely reproducing its results.\",\n      \"quote\": \"In this study, both image and video classification methods were trained and evaluated from the two main families\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Models were evaluated on a separate experiment containing 1,399 traps not used for training; precision, recall and AUC are reported. Some additional ablation and robustness results are available only in figures.\",\n      \"quote\": \"tested on a separate test experiment containing 1399 traps that were not seen during training.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets comprise seven bacterial species, with species-specific and overall classification results.\",\n      \"quote\": \"447 A. baumannii, 287 K pneumoniae, 175 S. aureus, 154 P. mirabilis, 116 E. coli, 139 E. faecalis, and 81 P. aeruginosa\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible classifiers take actual phase-contrast images or time-lapse videos of bacterial cells growing in microfluidic traps as input and are tested on real microscopy data.\",\n      \"quote\": \"Input to the neural network is phase-contrast only, a single frame or time-lapse video.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named CNN and vision-transformer architectures process the microscopy images, including Video ResNet R(2+1)D and R3D.\",\n      \"quote\": \"two similarly sized CNN-based video classification networks were tested: R(2+1)D with 31.5M parameters and R3D Video ResNet with 33.4M parameters\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The quantitatively evaluated task is bacterial species identification, scored against fluorescence-derived species labels. AST is discussed as a potential application, not evaluated here.\",\n      \"quote\": \"The fluorescence signal in the final frame provides the ground truth label.\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Exclude the row-wise-mean classification ablations from extraction: every pixel is replaced by its row's average intensity, reducing each frame to an image-derived one-dimensional signal replicated across its width (E6). The original microscopy-image/video classification analyses remain eligible.\",\n  \"supporting_quote\": \"Using this data, we trained deep learning video or image classification models to classify the species growing inside each trap using only the phase-contrast data as input.\",\n  \"quote_page\": 4,\n  \"confidence\": \"medium\",\n  \"notes\": \"The row-wise-mean ablations require some judgement because the averaged signals retain an image-shaped representation. Main classification results are numerically reported, but several ablation and robustness comparisons are figure-only. The test experiment is separate from the training experiments, not a random trap split. Pages 20–21 report test-label corrections and exclusions; candidate labeling errors were identified using consistent network misclassifications and then manually reviewed. This affects risk-of-bias assessment, not eligibility.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02265\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 8 September 2025, within the eligible date range.\",\n      \"quote\": \"Published: September 8, 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The following sections outline the main components of the software and data.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in PLOS ONE, with an explicit peer-review history.\",\n      \"quote\": \"Peer Review History: PLOS recognizes the benefits of transparency in the peer review process\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports original training and evaluation of image and video classifiers, extending earlier work rather than merely reproducing its results.\",\n      \"quote\": \"In this study, both image and video classification methods were trained and evaluated from the two main families\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Models were evaluated on a separate experiment containing 1,399 traps not used for training; precision, recall and AUC are reported. Some additional ablation and robustness results are available only in figures.\",\n      \"quote\": \"tested on a separate test experiment containing 1399 traps that were not seen during training.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets comprise seven bacterial species, with species-specific and overall classification results.\",\n      \"quote\": \"447 A. baumannii, 287 K pneumoniae, 175 S. aureus, 154 P. mirabilis, 116 E. coli, 139 E. faecalis, and 81 P. aeruginosa\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible classifiers take actual phase-contrast images or time-lapse videos of bacterial cells growing in microfluidic traps as input and are tested on real microscopy data.\",\n      \"quote\": \"Input to the neural network is phase-contrast only, a single frame or time-lapse video.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named CNN and vision-transformer architectures process the microscopy images, including Video ResNet R(2+1)D and R3D.\",\n      \"quote\": \"two similarly sized CNN-based video classification networks were tested: R(2+1)D with 31.5M parameters and R3D Video ResNet with 33.4M parameters\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The quantitatively evaluated task is bacterial species identification, scored against fluorescence-derived species labels. AST is discussed as a potential application, not evaluated here.\",\n      \"quote\": \"The fluorescence signal in the final frame provides the ground truth label.\",\n      \"page\": 4\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"Exclude the row-wise-mean classification ablations from extraction: every pixel is replaced by its row's average intensity, reducing each frame to an image-derived one-dimensional signal replicated across its width (E6). The original microscopy-image/video classification analyses remain eligible.\",\n  \"supporting_quote\": \"Using this data, we trained deep learning video or image classification models to classify the species growing inside each trap using only the phase-contrast data as input.\",\n  \"quote_page\": 4,\n  \"confidence\": \"medium\",\n  \"notes\": \"The row-wise-mean ablations require some judgement because the averaged signals retain an image-shaped representation. Main classification results are numerically reported, but several ablation and robustness comparisons are figure-only. The test experiment is separate from the training experiments, not a random trap split. Pages 20–21 report test-label corrections and exclusions; candidate labeling errors were identified using consistent network misclassifications and then manually reviewed. This affects risk-of-bias assessment, not eligibility.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 23218,
+   "output_tokens": 1195,
+   "stop_reason": "end_turn",
+   "latency_s": 15.422,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:02.474+00:00",
+   "finished_at": "2026-12-09T23:07:17.895+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a07a18e559fbb6b1",
+   "request_file": "requests/B/R02265.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:17+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

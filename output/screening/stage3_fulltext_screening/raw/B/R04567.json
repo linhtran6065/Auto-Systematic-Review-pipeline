@@ -1,0 +1,116 @@
+{
+ "paper_id": "R04567",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "ab8d60ac5e88fdad",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04567",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 30 April 2023, within the eligible date range.",
+    "quote": "Published: 30 April 2023",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This paper aimed to provide a guideline to researchers and practitioners on VT model selection",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article published in Biomedicines.",
+    "quote": "Biomedicines 2023, 11, 1333.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors report original fine-tuning and comparative evaluation of neural network models on two Gram-stained image datasets.",
+    "quote": "We examined 128 models by accuracy, inference time and model size.",
+    "page": 5
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The datasets were divided into training, validation and test sets, and quantitative test accuracy is reported separately from validation accuracy. Some numerical results are available only in figures; validation performance is also reported.",
+    "quote": "The high validation accuracy (Figure 3) did not guarantee high test accuracy (Figure 4)",
+    "page": 9
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classification targets are Gram-positive and Gram-negative bacteria, with bacterial genera explicitly identified in the image datasets.",
+    "quote": "Both datasets contain images cropped from whole slide images and contain one microorganism such as Staphylococcus, Escherichia or Streptococcus.",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The networks receive real Gram-stained bacterial image crops, rescaled to their input resolution, rather than extracted numerical features.",
+    "quote": "The size of the images was rescaled to the same resolution as the pre-trained images (224 × 224 or 256 × 256) during the fine-tuning phase.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Six visual transformer architectures and two CNN architectures were fine-tuned and evaluated on the images.",
+    "quote": "The eight models included six VT models and two CNN models.",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is bacterial Gram-type image classification against dataset class labels, with numerical accuracy results reported.",
+    "quote": "On the MHU dataset, the best accuracy was achieved by PoolFormer as follows: 93.2% for 1 epoch and 95.1% for 100 epochs.",
+    "page": 6
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "results_not_usable",
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Six VT models (BEiT, DeiT, MobileViT, PoolFormer, Swin and ViT) were evaluated and compared to two convolutional neural networks (CNN), ResNet and ConvNeXT.",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "Both datasets were split internally; neither constitutes external validation of a model trained on the other. Augmentation preceded splitting, creating potential leakage between subsets. Reported dataset totals and class counts are inconsistent. Selected accuracy values are available in the prose, but the complete model-specific accuracy and F1 results are in figures whose numerical contents are absent from the supplied text."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R04567\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 30 April 2023, within the eligible date range.\",\n      \"quote\": \"Published: 30 April 2023\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This paper aimed to provide a guideline to researchers and practitioners on VT model selection\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article published in Biomedicines.\",\n      \"quote\": \"Biomedicines 2023, 11, 1333.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original fine-tuning and comparative evaluation of neural network models on two Gram-stained image datasets.\",\n      \"quote\": \"We examined 128 models by accuracy, inference time and model size.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The datasets were divided into training, validation and test sets, and quantitative test accuracy is reported separately from validation accuracy. Some numerical results are available only in figures; validation performance is also reported.\",\n      \"quote\": \"The high validation accuracy (Figure 3) did not guarantee high test accuracy (Figure 4)\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification targets are Gram-positive and Gram-negative bacteria, with bacterial genera explicitly identified in the image datasets.\",\n      \"quote\": \"Both datasets contain images cropped from whole slide images and contain one microorganism such as Staphylococcus, Escherichia or Streptococcus.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The networks receive real Gram-stained bacterial image crops, rescaled to their input resolution, rather than extracted numerical features.\",\n      \"quote\": \"The size of the images was rescaled to the same resolution as the pre-trained images (224 × 224 or 256 × 256) during the fine-tuning phase.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Six visual transformer architectures and two CNN architectures were fine-tuned and evaluated on the images.\",\n      \"quote\": \"The eight models included six VT models and two CNN models.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is bacterial Gram-type image classification against dataset class labels, with numerical accuracy results reported.\",\n      \"quote\": \"On the MHU dataset, the best accuracy was achieved by PoolFormer as follows: 93.2% for 1 epoch and 95.1% for 100 epochs.\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"results_not_usable\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Six VT models (BEiT, DeiT, MobileViT, PoolFormer, Swin and ViT) were evaluated and compared to two convolutional neural networks (CNN), ResNet and ConvNeXT.\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"Both datasets were split internally; neither constitutes external validation of a model trained on the other. Augmentation preceded splitting, creating potential leakage between subsets. Reported dataset totals and class counts are inconsistent. Selected accuracy values are available in the prose, but the complete model-specific accuracy and F1 results are in figures whose numerical contents are absent from the supplied text.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R04567\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 30 April 2023, within the eligible date range.\",\n      \"quote\": \"Published: 30 April 2023\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This paper aimed to provide a guideline to researchers and practitioners on VT model selection\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article published in Biomedicines.\",\n      \"quote\": \"Biomedicines 2023, 11, 1333.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original fine-tuning and comparative evaluation of neural network models on two Gram-stained image datasets.\",\n      \"quote\": \"We examined 128 models by accuracy, inference time and model size.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The datasets were divided into training, validation and test sets, and quantitative test accuracy is reported separately from validation accuracy. Some numerical results are available only in figures; validation performance is also reported.\",\n      \"quote\": \"The high validation accuracy (Figure 3) did not guarantee high test accuracy (Figure 4)\",\n      \"page\": 9\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification targets are Gram-positive and Gram-negative bacteria, with bacterial genera explicitly identified in the image datasets.\",\n      \"quote\": \"Both datasets contain images cropped from whole slide images and contain one microorganism such as Staphylococcus, Escherichia or Streptococcus.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The networks receive real Gram-stained bacterial image crops, rescaled to their input resolution, rather than extracted numerical features.\",\n      \"quote\": \"The size of the images was rescaled to the same resolution as the pre-trained images (224 × 224 or 256 × 256) during the fine-tuning phase.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Six visual transformer architectures and two CNN architectures were fine-tuned and evaluated on the images.\",\n      \"quote\": \"The eight models included six VT models and two CNN models.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task is bacterial Gram-type image classification against dataset class labels, with numerical accuracy results reported.\",\n      \"quote\": \"On the MHU dataset, the best accuracy was achieved by PoolFormer as follows: 93.2% for 1 epoch and 95.1% for 100 epochs.\",\n      \"page\": 6\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"results_not_usable\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Six VT models (BEiT, DeiT, MobileViT, PoolFormer, Swin and ViT) were evaluated and compared to two convolutional neural networks (CNN), ResNet and ConvNeXT.\",\n  \"quote_page\": 1,\n  \"confidence\": \"high\",\n  \"notes\": \"Both datasets were split internally; neither constitutes external validation of a model trained on the other. Augmentation preceded splitting, creating potential leakage between subsets. Reported dataset totals and class counts are inconsistent. Selected accuracy values are available in the prose, but the complete model-specific accuracy and F1 results are in figures whose numerical contents are absent from the supplied text.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 14074,
+   "output_tokens": 1009,
+   "stop_reason": "end_turn",
+   "latency_s": 10.284,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:38.914+00:00",
+   "finished_at": "2026-12-09T23:08:49.199+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "ab8d60ac5e88fdad",
+   "request_file": "requests/B/R04567.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:49+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

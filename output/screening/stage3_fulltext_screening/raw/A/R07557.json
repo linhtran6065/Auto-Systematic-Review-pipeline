@@ -1,0 +1,113 @@
+{
+ "paper_id": "R07557",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "b9bf112be1566fa4",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R07557",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "Published in PLOS ONE on 22 January 2018, which is after 1 January 2015.",
+    "quote": "Received: September 4, 2017 Accepted: December 22, 2017 Published: January 22, 2018",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Low cost automated whole smear microscopy screening system for detection of acid fast bacilli",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "A peer-reviewed journal research article in PLOS ONE. The earlier conference abstract is a secondary report.",
+    "quote": "Citation: Law YN, Jian H, Lo NWS, Ip M, Chan MMY, Kam KM, et al. (2018) Low cost automated whole smear microscopy screening system for detection of acid fast bacilli. PLoS ONE 13(1)",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "A primary study that develops and evaluates an automated AFB detection and grading system on new clinical samples.",
+    "quote": "we developed a computer-aided AFB whole-smear microscopy screening system which included real-time focusing, digitally capturing images, as well as providing diagnostic grading",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Sensitivity and specificity are reported against culture on 1327 evaluated smears. The training data are not described, but the clinical evaluation is presented as a validation separate from the training step.",
+    "quote": "Of 488 direct AO-stained smears, 228 were culture positive. These yielded a sensitivity of 81.6% and specificity of 74.2%.",
+    "page": 1
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is acid-fast bacilli (mycobacteria) in sputum smears.",
+    "quote": "for both bright-field and fluorescence microscopy for detection of acid-fast-bacilli (AFB) from respiratory specimens",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The classifier is fed hand-crafted morphology, brightness and colour feature vectors computed by classical image processing, not the image itself. The coding rule says such numbers measured from the image are not image input.",
+    "quote": "only morphology and brightness features were utilized to segment out the AFB candidates and separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree",
+    "page": 4
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "Only classical machine learning (SVM and Decision Tree) on hand-crafted features is used; no neural network is described.",
+    "quote": "separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The system detects and counts AFB and grades smears as positive or negative, scored against mycobacterial culture.",
+    "quote": "sensitivity was defined as the proportion of culture positive cases which were machine graded as positive",
+    "page": 5
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "supporting_quote": "only morphology and brightness features were utilized to segment out the AFB candidates and separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree",
+  "quote_page": 4,
+  "confidence": "high",
+  "notes": "The model is classical (SVM plus Decision Tree on morphology, brightness and colour features), so E7 also fails. For E4b, the training data for the classifier and the AFB thresholds (tuned 'in the training step') are not described, so overlap with the evaluation samples cannot be ruled out. This does not change the exclusion.",
+  "flags": [],
+  "partly_eligible_note": ""
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R07557\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"Published in PLOS ONE on 22 January 2018, which is after 1 January 2015.\",\"quote\":\"Received: September 4, 2017 Accepted: December 22, 2017 Published: January 22, 2018\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Low cost automated whole smear microscopy screening system for detection of acid fast bacilli\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"A peer-reviewed journal research article in PLOS ONE. The earlier conference abstract is a secondary report.\",\"quote\":\"Citation: Law YN, Jian H, Lo NWS, Ip M, Chan MMY, Kam KM, et al. (2018) Low cost automated whole smear microscopy screening system for detection of acid fast bacilli. PLoS ONE 13(1)\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"A primary study that develops and evaluates an automated AFB detection and grading system on new clinical samples.\",\"quote\":\"we developed a computer-aided AFB whole-smear microscopy screening system which included real-time focusing, digitally capturing images, as well as providing diagnostic grading\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity and specificity are reported against culture on 1327 evaluated smears. The training data are not described, but the clinical evaluation is presented as a validation separate from the training step.\",\"quote\":\"Of 488 direct AO-stained smears, 228 were culture positive. These yielded a sensitivity of 81.6% and specificity of 74.2%.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is acid-fast bacilli (mycobacteria) in sputum smears.\",\"quote\":\"for both bright-field and fluorescence microscopy for detection of acid-fast-bacilli (AFB) from respiratory specimens\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The classifier is fed hand-crafted morphology, brightness and colour feature vectors computed by classical image processing, not the image itself. The coding rule says such numbers measured from the image are not image input.\",\"quote\":\"only morphology and brightness features were utilized to segment out the AFB candidates and separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree\",\"page\":4},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical machine learning (SVM and Decision Tree) on hand-crafted features is used; no neural network is described.\",\"quote\":\"separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The system detects and counts AFB and grades smears as positive or negative, scored against mycobacterial culture.\",\"quote\":\"sensitivity was defined as the proportion of culture positive cases which were machine graded as positive\",\"page\":5}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"supporting_quote\":\"only morphology and brightness features were utilized to segment out the AFB candidates and separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The model is classical (SVM plus Decision Tree on morphology, brightness and colour features), so E7 also fails. For E4b, the training data for the classifier and the AFB thresholds (tuned 'in the training step') are not described, so overlap with the evaluation samples cannot be ruled out. This does not change the exclusion.\",\"flags\":[],\"partly_eligible_note\":\"\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R07557\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"Published in PLOS ONE on 22 January 2018, which is after 1 January 2015.\",\"quote\":\"Received: September 4, 2017 Accepted: December 22, 2017 Published: January 22, 2018\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Low cost automated whole smear microscopy screening system for detection of acid fast bacilli\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"A peer-reviewed journal research article in PLOS ONE. The earlier conference abstract is a secondary report.\",\"quote\":\"Citation: Law YN, Jian H, Lo NWS, Ip M, Chan MMY, Kam KM, et al. (2018) Low cost automated whole smear microscopy screening system for detection of acid fast bacilli. PLoS ONE 13(1)\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"A primary study that develops and evaluates an automated AFB detection and grading system on new clinical samples.\",\"quote\":\"we developed a computer-aided AFB whole-smear microscopy screening system which included real-time focusing, digitally capturing images, as well as providing diagnostic grading\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity and specificity are reported against culture on 1327 evaluated smears. The training data are not described, but the clinical evaluation is presented as a validation separate from the training step.\",\"quote\":\"Of 488 direct AO-stained smears, 228 were culture positive. These yielded a sensitivity of 81.6% and specificity of 74.2%.\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is acid-fast bacilli (mycobacteria) in sputum smears.\",\"quote\":\"for both bright-field and fluorescence microscopy for detection of acid-fast-bacilli (AFB) from respiratory specimens\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The classifier is fed hand-crafted morphology, brightness and colour feature vectors computed by classical image processing, not the image itself. The coding rule says such numbers measured from the image are not image input.\",\"quote\":\"only morphology and brightness features were utilized to segment out the AFB candidates and separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree\",\"page\":4},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical machine learning (SVM and Decision Tree) on hand-crafted features is used; no neural network is described.\",\"quote\":\"separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The system detects and counts AFB and grades smears as positive or negative, scored against mycobacterial culture.\",\"quote\":\"sensitivity was defined as the proportion of culture positive cases which were machine graded as positive\",\"page\":5}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"supporting_quote\":\"only morphology and brightness features were utilized to segment out the AFB candidates and separate them into AFB or non-AFB categories with a classifier based on both SVM and Decision Tree\",\"quote_page\":4,\"confidence\":\"high\",\"notes\":\"The model is classical (SVM plus Decision Tree on morphology, brightness and colour features), so E7 also fails. For E4b, the training data for the classifier and the AFB thresholds (tuned 'in the training step') are not described, so overlap with the evaluation samples cannot be ruled out. This does not change the exclusion.\",\"flags\":[],\"partly_eligible_note\":\"\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 20372,
+   "output_tokens": 1817,
+   "stop_reason": "end_turn",
+   "latency_s": 15.978,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:12:12.742+00:00",
+   "finished_at": "2026-12-09T23:12:28.720+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "b9bf112be1566fa4",
+   "request_file": "requests/A/R07557.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:12:28+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

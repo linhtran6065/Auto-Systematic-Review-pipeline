@@ -1,0 +1,113 @@
+{
+ "paper_id": "R03389",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "0b68712cb520fb8e",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03389",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 5 December 2024, within the 2015 to search-date window.",
+    "quote": "Published: 5 December 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "A Robust Tuberculosis Diagnosis Using Chest X-Rays Based on a Hybrid Vision Transformer and Principal Component Analysis",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article in the MDPI journal Diagnostics.",
+    "quote": "Diagnostics 2024, 14, 2736. https://doi.org/10.3390/diagnostics14232736",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors develop and evaluate their own ViT, CNN and hybrid ViT-PCA-ML models on a public dataset.",
+    "quote": "In the hybrid CAD system, ViT was utilized for extracting deep features, PCA was employed to reduce the dimensions of these features",
+    "page": 7
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Performance is reported on a held-out 20% test set (840 images) with accuracy, precision, recall and other metrics.",
+    "quote": "80% of the images, totaling 3360 CXR samples, were used for training, while the remaining 20%, or 840 CXR samples, were reserved for testing.",
+    "page": 17
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated class is TB, a disease caused by Mycobacterium tuberculosis, scored per class. This is borderline because the class is a patient-level disease status, not a bacterial object.",
+    "quote": "In our experiments, we carried out a binary classification task using CXR samples from the TB Chest X-ray dataset containing two distinct classes: TB and normal.",
+    "page": 17
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The input is chest X-ray images of host lung tissue, in which the bacteria themselves are not visible. Under the host-tissue rule, a disease judged only from host-tissue appearance fails E6, even when the disease is bacterial.",
+    "quote": "These images provide detailed information about the body’s structure, revealing specific visual indicators associated with TB, such as nodules, cavities, and infiltrates.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A vision transformer (ViT-B16) and CNNs such as DenseNet121 process the images, either as classifiers or as feature extractors.",
+    "quote": "The first layer, ViT-B16, is a custom Keras layer that implements the ViT-B16 architecture, outputting a 768-dimensional vector.",
+    "page": 15
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The task predicts patient TB status from lung appearance, not a property of imaged bacteria such as their identity, location, count or growth.",
+    "quote": "allowing it to accurately categorize images as either TB-positive or normal with remarkable precision.",
+    "page": 5
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "These images provide detailed information about the body’s structure, revealing specific visual indicators associated with TB, such as nodules, cavities, and infiltrates.",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "This is a chest X-ray TB classification study: host tissue only, with no bacteria imaged. E5 was answered yes because TB is a bacterial disease; this is debatable, but the exclusion code is E6 either way. Validation loss was used for early stopping, but the reported results come from the held-out test split."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03389\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 5 December 2024, within the 2015 to search-date window.\",\"quote\":\"Published: 5 December 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A Robust Tuberculosis Diagnosis Using Chest X-Rays Based on a Hybrid Vision Transformer and Principal Component Analysis\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the MDPI journal Diagnostics.\",\"quote\":\"Diagnostics 2024, 14, 2736. https://doi.org/10.3390/diagnostics14232736\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own ViT, CNN and hybrid ViT-PCA-ML models on a public dataset.\",\"quote\":\"In the hybrid CAD system, ViT was utilized for extracting deep features, PCA was employed to reduce the dimensions of these features\",\"page\":7},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance is reported on a held-out 20% test set (840 images) with accuracy, precision, recall and other metrics.\",\"quote\":\"80% of the images, totaling 3360 CXR samples, were used for training, while the remaining 20%, or 840 CXR samples, were reserved for testing.\",\"page\":17},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class is TB, a disease caused by Mycobacterium tuberculosis, scored per class. This is borderline because the class is a patient-level disease status, not a bacterial object.\",\"quote\":\"In our experiments, we carried out a binary classification task using CXR samples from the TB Chest X-ray dataset containing two distinct classes: TB and normal.\",\"page\":17},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is chest X-ray images of host lung tissue, in which the bacteria themselves are not visible. Under the host-tissue rule, a disease judged only from host-tissue appearance fails E6, even when the disease is bacterial.\",\"quote\":\"These images provide detailed information about the body’s structure, revealing specific visual indicators associated with TB, such as nodules, cavities, and infiltrates.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A vision transformer (ViT-B16) and CNNs such as DenseNet121 process the images, either as classifiers or as feature extractors.\",\"quote\":\"The first layer, ViT-B16, is a custom Keras layer that implements the ViT-B16 architecture, outputting a 768-dimensional vector.\",\"page\":15},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The task predicts patient TB status from lung appearance, not a property of imaged bacteria such as their identity, location, count or growth.\",\"quote\":\"allowing it to accurately categorize images as either TB-positive or normal with remarkable precision.\",\"page\":5}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"These images provide detailed information about the body’s structure, revealing specific visual indicators associated with TB, such as nodules, cavities, and infiltrates.\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"This is a chest X-ray TB classification study: host tissue only, with no bacteria imaged. E5 was answered yes because TB is a bacterial disease; this is debatable, but the exclusion code is E6 either way. Validation loss was used for early stopping, but the reported results come from the held-out test split.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03389\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 5 December 2024, within the 2015 to search-date window.\",\"quote\":\"Published: 5 December 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"A Robust Tuberculosis Diagnosis Using Chest X-Rays Based on a Hybrid Vision Transformer and Principal Component Analysis\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article in the MDPI journal Diagnostics.\",\"quote\":\"Diagnostics 2024, 14, 2736. https://doi.org/10.3390/diagnostics14232736\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The authors develop and evaluate their own ViT, CNN and hybrid ViT-PCA-ML models on a public dataset.\",\"quote\":\"In the hybrid CAD system, ViT was utilized for extracting deep features, PCA was employed to reduce the dimensions of these features\",\"page\":7},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Performance is reported on a held-out 20% test set (840 images) with accuracy, precision, recall and other metrics.\",\"quote\":\"80% of the images, totaling 3360 CXR samples, were used for training, while the remaining 20%, or 840 CXR samples, were reserved for testing.\",\"page\":17},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated class is TB, a disease caused by Mycobacterium tuberculosis, scored per class. This is borderline because the class is a patient-level disease status, not a bacterial object.\",\"quote\":\"In our experiments, we carried out a binary classification task using CXR samples from the TB Chest X-ray dataset containing two distinct classes: TB and normal.\",\"page\":17},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The input is chest X-ray images of host lung tissue, in which the bacteria themselves are not visible. Under the host-tissue rule, a disease judged only from host-tissue appearance fails E6, even when the disease is bacterial.\",\"quote\":\"These images provide detailed information about the body’s structure, revealing specific visual indicators associated with TB, such as nodules, cavities, and infiltrates.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A vision transformer (ViT-B16) and CNNs such as DenseNet121 process the images, either as classifiers or as feature extractors.\",\"quote\":\"The first layer, ViT-B16, is a custom Keras layer that implements the ViT-B16 architecture, outputting a 768-dimensional vector.\",\"page\":15},{\"code\":\"E8\",\"answer\":\"no\",\"reason\":\"The task predicts patient TB status from lung appearance, not a property of imaged bacteria such as their identity, location, count or growth.\",\"quote\":\"allowing it to accurately categorize images as either TB-positive or normal with remarkable precision.\",\"page\":5}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"These images provide detailed information about the body’s structure, revealing specific visual indicators associated with TB, such as nodules, cavities, and infiltrates.\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"This is a chest X-ray TB classification study: host tissue only, with no bacteria imaged. E5 was answered yes because TB is a bacterial disease; this is debatable, but the exclusion code is E6 either way. Validation loss was used for early stopping, but the reported results come from the held-out test split.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 43636,
+   "output_tokens": 1776,
+   "stop_reason": "end_turn",
+   "latency_s": 16.435,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:50.665+00:00",
+   "finished_at": "2026-12-09T23:09:07.100+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "0b68712cb520fb8e",
+   "request_file": "requests/A/R03389.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:07+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

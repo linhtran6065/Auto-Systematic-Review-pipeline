@@ -1,0 +1,115 @@
+{
+ "paper_id": "R05827",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "065e04093c0ce6a8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05827",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 24 July 2021, in Neurocomputing 2022. This is within 2015 to the search date.",
+    "quote": "Available online 24 July 2021",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "During the development of vaccines, bacterial colony forming units (CFUs) are counted in order to quan- tify the yield in the fermentation process.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a research article in the journal Neurocomputing, with a DOI and page numbers.",
+    "quote": "Neurocomputing 470 (2022) 427–431",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops and trains U-Net segmentation models on 108 newly collected and labelled Petri dish images.",
+    "quote": "A total of 108 images of Petri dishes containing bacterial colo- nies were obtained from GSK laboratories",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The best model was retrained on the training-validation set and evaluated on a held-out random 20% test set (MAE, precision, recall). Validation mAP from 4-fold cross-validation, used for hyperparameter selection, is also reported.",
+    "quote": "it is trained on the full training-validation set and evaluated on the test set",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes are bacterial colonies (virulent 'bvg+' and avirulent 'bvg−' CFUs).",
+    "quote": "The CFUs can be divided into two classes: virulent (also called ‘bvg+’) and avirulent",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is real 480x480x3 photographs of Petri dishes in which the colonies are visible and are the segmentation targets.",
+    "quote": "An image of size 480x480x3 is acquired",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The images are processed by U-Net CNNs, including a U-Net with a pre-trained ResNet-152 encoder.",
+    "quote": "The best performing architecture is the ResNet-152 pre-trained U-Net encoder",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The tasks are segmentation, counting and classification of bacterial colonies, scored against expert-corrected annotation masks with precision, recall and count MAE on the test set.",
+    "quote": "Bgv+ Test 1.048 0.906 0.927",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "multiple segmentation algorithms based on the U-Net CNN architecture are tested and proven to offer robust, automated CFU counting",
+  "quote_page": 1,
+  "confidence": "high",
+  "notes": "The main results are held-out test-set results (Table 3). Table 2 reports cross-validation validation mAP that was used for hyperparameter selection, hence the validation flag. The test set is an internal random split, not external validation."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R05827\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 24 July 2021, in Neurocomputing 2022. This is within 2015 to the search date.\",\"quote\":\"Available online 24 July 2021\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"During the development of vaccines, bacterial colony forming units (CFUs) are counted in order to quan- tify the yield in the fermentation process.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article in the journal Neurocomputing, with a DOI and page numbers.\",\"quote\":\"Neurocomputing 470 (2022) 427–431\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and trains U-Net segmentation models on 108 newly collected and labelled Petri dish images.\",\"quote\":\"A total of 108 images of Petri dishes containing bacterial colo- nies were obtained from GSK laboratories\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The best model was retrained on the training-validation set and evaluated on a held-out random 20% test set (MAE, precision, recall). Validation mAP from 4-fold cross-validation, used for hyperparameter selection, is also reported.\",\"quote\":\"it is trained on the full training-validation set and evaluated on the test set\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are bacterial colonies (virulent 'bvg+' and avirulent 'bvg−' CFUs).\",\"quote\":\"The CFUs can be divided into two classes: virulent (also called ‘bvg+’) and avirulent\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real 480x480x3 photographs of Petri dishes in which the colonies are visible and are the segmentation targets.\",\"quote\":\"An image of size 480x480x3 is acquired\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The images are processed by U-Net CNNs, including a U-Net with a pre-trained ResNet-152 encoder.\",\"quote\":\"The best performing architecture is the ResNet-152 pre-trained U-Net encoder\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The tasks are segmentation, counting and classification of bacterial colonies, scored against expert-corrected annotation masks with precision, recall and count MAE on the test set.\",\"quote\":\"Bgv+ Test 1.048 0.906 0.927\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"multiple segmentation algorithms based on the U-Net CNN architecture are tested and proven to offer robust, automated CFU counting\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The main results are held-out test-set results (Table 3). Table 2 reports cross-validation validation mAP that was used for hyperparameter selection, hence the validation flag. The test set is an internal random split, not external validation.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R05827\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 24 July 2021, in Neurocomputing 2022. This is within 2015 to the search date.\",\"quote\":\"Available online 24 July 2021\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"During the development of vaccines, bacterial colony forming units (CFUs) are counted in order to quan- tify the yield in the fermentation process.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a research article in the journal Neurocomputing, with a DOI and page numbers.\",\"quote\":\"Neurocomputing 470 (2022) 427–431\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops and trains U-Net segmentation models on 108 newly collected and labelled Petri dish images.\",\"quote\":\"A total of 108 images of Petri dishes containing bacterial colo- nies were obtained from GSK laboratories\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The best model was retrained on the training-validation set and evaluated on a held-out random 20% test set (MAE, precision, recall). Validation mAP from 4-fold cross-validation, used for hyperparameter selection, is also reported.\",\"quote\":\"it is trained on the full training-validation set and evaluated on the test set\",\"page\":3},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes are bacterial colonies (virulent 'bvg+' and avirulent 'bvg−' CFUs).\",\"quote\":\"The CFUs can be divided into two classes: virulent (also called ‘bvg+’) and avirulent\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is real 480x480x3 photographs of Petri dishes in which the colonies are visible and are the segmentation targets.\",\"quote\":\"An image of size 480x480x3 is acquired\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The images are processed by U-Net CNNs, including a U-Net with a pre-trained ResNet-152 encoder.\",\"quote\":\"The best performing architecture is the ResNet-152 pre-trained U-Net encoder\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The tasks are segmentation, counting and classification of bacterial colonies, scored against expert-corrected annotation masks with precision, recall and count MAE on the test set.\",\"quote\":\"Bgv+ Test 1.048 0.906 0.927\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"multiple segmentation algorithms based on the U-Net CNN architecture are tested and proven to offer robust, automated CFU counting\",\"quote_page\":1,\"confidence\":\"high\",\"notes\":\"The main results are held-out test-set results (Table 3). Table 2 reports cross-validation validation mAP that was used for hyperparameter selection, hence the validation flag. The test set is an internal random split, not external validation.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 18744,
+   "output_tokens": 1606,
+   "stop_reason": "end_turn",
+   "latency_s": 14.269,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:21.698+00:00",
+   "finished_at": "2026-12-09T23:11:35.966+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "065e04093c0ce6a8",
+   "request_file": "requests/A/R05827.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:35+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

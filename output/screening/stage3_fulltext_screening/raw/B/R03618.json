@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03618",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "f90125a3f911078b",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03618",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published online on 24 May 2024, within the eligible date range.",
+    "quote": "Published online: 24 May 2024.",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The study employed two types of datasets which include MS images and CXR.",
+    "page": 12
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Applied Artificial Intelligence, with journal volume, article number and DOI.",
+    "quote": "APPLIED ARTIFICIAL INTELLIGENCE 2024, VOL. 38, NO. 1, e2358654 (28 pages)",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study reports its own training and evaluation of pretrained neural networks combined with SVM and KNN classifiers.",
+    "quote": "The models are trained and tested using Dell inspiron15 8gb RAM, core i7, graphical Processing unit (GPU) NVidia 1060ti.",
+    "page": 16
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The authors explicitly reserve test data for performance evaluation and report numerical classification metrics for microscopic slides. Inconsistent split counts do not negate the explicit held-out evaluation.",
+    "quote": "The images are trained using 80% and 20% of the dataset is reserved as testing set and also used to evaluate the model performance.",
+    "page": 16
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated microscopic-slide analysis classifies tuberculosis-positive versus negative images, covering the bacterial target Mycobacterium tuberculosis.",
+    "quote": "The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy",
+    "page": 18
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The eligible analysis uses real tuberculosis microscopy images from Kaggle, with positive and negative slide examples. The images themselves are resized and supplied to the networks, rather than only manually measured features.",
+    "quote": "MS images are curated from publicly accessible platform known as Kaggle with 1893 images.",
+    "page": 12
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the images as feature extractors, followed by SVM or KNN classification; this is an eligible deep-learning pipeline.",
+    "quote": "MobileNet, ResNet-50, ResNet-101, VGG16, VGG19, features were extracted from the last pooling layer of the models, then passed to 2 distinct classifiers SVM and KNN",
+    "page": 11
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Microscopic-slide classification into bacterial-positive and negative classes is quantitatively evaluated against the dataset labels, including accuracy, sensitivity and specificity.",
+    "quote": "In terms of classification of MS images, ResNet101-KNN achieved the best result with 99.8% accuracy, 100% sensitivity, 99.6% specificity",
+    "page": 26
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Include only the microscopic-slide classification analyses. The separately evaluated chest X-ray classifiers analyse host-tissue appearance rather than directly imaged bacteria and fail E6; these results will not be extracted.",
+  "supporting_quote": "In terms of classification of MS images, ResNet101-KNN achieved the best result with 99.8% accuracy, 100% sensitivity, 99.6% specificity",
+  "quote_page": 26,
+  "confidence": "high",
+  "notes": "Several reporting inconsistencies require care during extraction: page 16 states an 80:20 split, but Table 1 lists approximately 70:30 counts; page 20 gives still different confusion-matrix denominators. Page 18 reports 100% for ResNet50-KNN on microscopy, whereas Table 3 reports 99.43% accuracy. Tables 5–6 also appear to interchange microscopy and CXR results. Cross-validation is mentioned in the methods overview but described as future work on page 25; the supported evaluation design is an internal held-out split, not external validation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03618\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published online on 24 May 2024, within the eligible date range.\",\n      \"quote\": \"Published online: 24 May 2024.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The study employed two types of datasets which include MS images and CXR.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Applied Artificial Intelligence, with journal volume, article number and DOI.\",\n      \"quote\": \"APPLIED ARTIFICIAL INTELLIGENCE 2024, VOL. 38, NO. 1, e2358654 (28 pages)\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports its own training and evaluation of pretrained neural networks combined with SVM and KNN classifiers.\",\n      \"quote\": \"The models are trained and tested using Dell inspiron15 8gb RAM, core i7, graphical Processing unit (GPU) NVidia 1060ti.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors explicitly reserve test data for performance evaluation and report numerical classification metrics for microscopic slides. Inconsistent split counts do not negate the explicit held-out evaluation.\",\n      \"quote\": \"The images are trained using 80% and 20% of the dataset is reserved as testing set and also used to evaluate the model performance.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated microscopic-slide analysis classifies tuberculosis-positive versus negative images, covering the bacterial target Mycobacterium tuberculosis.\",\n      \"quote\": \"The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy\",\n      \"page\": 18\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible analysis uses real tuberculosis microscopy images from Kaggle, with positive and negative slide examples. The images themselves are resized and supplied to the networks, rather than only manually measured features.\",\n      \"quote\": \"MS images are curated from publicly accessible platform known as Kaggle with 1893 images.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named neural networks process the images as feature extractors, followed by SVM or KNN classification; this is an eligible deep-learning pipeline.\",\n      \"quote\": \"MobileNet, ResNet-50, ResNet-101, VGG16, VGG19, features were extracted from the last pooling layer of the models, then passed to 2 distinct classifiers SVM and KNN\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Microscopic-slide classification into bacterial-positive and negative classes is quantitatively evaluated against the dataset labels, including accuracy, sensitivity and specificity.\",\n      \"quote\": \"In terms of classification of MS images, ResNet101-KNN achieved the best result with 99.8% accuracy, 100% sensitivity, 99.6% specificity\",\n      \"page\": 26\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Include only the microscopic-slide classification analyses. The separately evaluated chest X-ray classifiers analyse host-tissue appearance rather than directly imaged bacteria and fail E6; these results will not be extracted.\",\n  \"supporting_quote\": \"In terms of classification of MS images, ResNet101-KNN achieved the best result with 99.8% accuracy, 100% sensitivity, 99.6% specificity\",\n  \"quote_page\": 26,\n  \"confidence\": \"high\",\n  \"notes\": \"Several reporting inconsistencies require care during extraction: page 16 states an 80:20 split, but Table 1 lists approximately 70:30 counts; page 20 gives still different confusion-matrix denominators. Page 18 reports 100% for ResNet50-KNN on microscopy, whereas Table 3 reports 99.43% accuracy. Tables 5–6 also appear to interchange microscopy and CXR results. Cross-validation is mentioned in the methods overview but described as future work on page 25; the supported evaluation design is an internal held-out split, not external validation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03618\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published online on 24 May 2024, within the eligible date range.\",\n      \"quote\": \"Published online: 24 May 2024.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The study employed two types of datasets which include MS images and CXR.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Applied Artificial Intelligence, with journal volume, article number and DOI.\",\n      \"quote\": \"APPLIED ARTIFICIAL INTELLIGENCE 2024, VOL. 38, NO. 1, e2358654 (28 pages)\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports its own training and evaluation of pretrained neural networks combined with SVM and KNN classifiers.\",\n      \"quote\": \"The models are trained and tested using Dell inspiron15 8gb RAM, core i7, graphical Processing unit (GPU) NVidia 1060ti.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors explicitly reserve test data for performance evaluation and report numerical classification metrics for microscopic slides. Inconsistent split counts do not negate the explicit held-out evaluation.\",\n      \"quote\": \"The images are trained using 80% and 20% of the dataset is reserved as testing set and also used to evaluate the model performance.\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated microscopic-slide analysis classifies tuberculosis-positive versus negative images, covering the bacterial target Mycobacterium tuberculosis.\",\n      \"quote\": \"The binary classification of MS images into TB and non-TB resulted in 97.5% accuracy\",\n      \"page\": 18\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible analysis uses real tuberculosis microscopy images from Kaggle, with positive and negative slide examples. The images themselves are resized and supplied to the networks, rather than only manually measured features.\",\n      \"quote\": \"MS images are curated from publicly accessible platform known as Kaggle with 1893 images.\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"Named neural networks process the images as feature extractors, followed by SVM or KNN classification; this is an eligible deep-learning pipeline.\",\n      \"quote\": \"MobileNet, ResNet-50, ResNet-101, VGG16, VGG19, features were extracted from the last pooling layer of the models, then passed to 2 distinct classifiers SVM and KNN\",\n      \"page\": 11\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Microscopic-slide classification into bacterial-positive and negative classes is quantitatively evaluated against the dataset labels, including accuracy, sensitivity and specificity.\",\n      \"quote\": \"In terms of classification of MS images, ResNet101-KNN achieved the best result with 99.8% accuracy, 100% sensitivity, 99.6% specificity\",\n      \"page\": 26\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"Include only the microscopic-slide classification analyses. The separately evaluated chest X-ray classifiers analyse host-tissue appearance rather than directly imaged bacteria and fail E6; these results will not be extracted.\",\n  \"supporting_quote\": \"In terms of classification of MS images, ResNet101-KNN achieved the best result with 99.8% accuracy, 100% sensitivity, 99.6% specificity\",\n  \"quote_page\": 26,\n  \"confidence\": \"high\",\n  \"notes\": \"Several reporting inconsistencies require care during extraction: page 16 states an 80:20 split, but Table 1 lists approximately 70:30 counts; page 20 gives still different confusion-matrix denominators. Page 18 reports 100% for ResNet50-KNN on microscopy, whereas Table 3 reports 99.43% accuracy. Tables 5–6 also appear to interchange microscopy and CXR results. Cross-validation is mentioned in the methods overview but described as future work on page 25; the supported evaluation design is an internal held-out split, not external validation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 20569,
+   "output_tokens": 1119,
+   "stop_reason": "end_turn",
+   "latency_s": 10.153,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:59.146+00:00",
+   "finished_at": "2026-12-09T23:08:09.300+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "f90125a3f911078b",
+   "request_file": "requests/B/R03618.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:09+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

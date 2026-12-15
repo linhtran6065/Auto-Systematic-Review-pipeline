@@ -1,0 +1,113 @@
+{
+ "paper_id": "R05063",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "8916c861bf05f4de",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05063",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published in May 2022, within the 2015 to search-date window.",
+    "quote": "published: 19 May 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Quantifying the size of endosymbiont populations is challenging because endosymbionts are typically difficult or impossible to culture",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is a peer-reviewed journal article in Frontiers in Microbiology (article type 'Technology and Code') reporting original research, with named reviewers.",
+    "quote": "This article was submitted to Microbial Symbioses, a section of the journal Frontiers in Microbiology",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study: the authors develop and train a modified Mask R-CNN tool (SymbiQuant) on their own annotated confocal images.",
+    "quote": "we generated microscopy images of host symbiotic tissues that we passed to a modified Mask Region-based Convolutional Neural Network (Mask R-CNN) trained to identify and count our focal endosymbiont",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Precision, recall and AP are reported on a separate test set of 14 manually annotated images that the authors describe as unseen during training.",
+    "quote": "For our recognition algorithm the probability that any one prediction from the network is a true positive as measured by precision was 0.885",
+    "page": 8
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is Buchnera, an endosymbiotic bacterium, detected as individual cells.",
+    "quote": "While qPCR captures genome copy number data, it does not capture the number of bacterial cells in polyploid endosymbiont populations",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is DAPI-channel confocal images (tiles) in which individual Buchnera cells are directly visible and outlined.",
+    "quote": "The DAPI stain facilitated identification of the cell nucleus and Buchnera",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A Mask R-CNN with a ResNet50 backbone and FPN, implemented in Detectron2/PyTorch, processes the images.",
+    "quote": "We used ResNet50 as a backbone, passed feature maps through the Feature Pyramid Network (FPN), and then on to the Region Proposal Network (RPN)",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is detection and segmentation of Buchnera cells, scored against manual annotations using IoU > 0.5 matching, precision, recall and AP.",
+    "quote": "Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "For our recognition algorithm the probability that any one prediction from the network is a true positive as measured by precision was 0.885",
+  "quote_page": 8,
+  "confidence": "high",
+  "notes": "The test set (14 images, 350 tiles) is internal, from the same lab and imaging. It was also used to plot threshold curves and 'empirically establish the model threshold', but the reported threshold (0.5) is not the F1-maximising threshold (0.366). The validation set was used only to monitor loss during training. Later counts of Buchnera across development were made with GUI human correction and are not evaluated against a reference."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R05063\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in May 2022, within the 2015 to search-date window.\",\"quote\":\"published: 19 May 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Quantifying the size of endosymbiont populations is challenging because endosymbionts are typically difficult or impossible to culture\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed journal article in Frontiers in Microbiology (article type 'Technology and Code') reporting original research, with named reviewers.\",\"quote\":\"This article was submitted to Microbial Symbioses, a section of the journal Frontiers in Microbiology\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study: the authors develop and train a modified Mask R-CNN tool (SymbiQuant) on their own annotated confocal images.\",\"quote\":\"we generated microscopy images of host symbiotic tissues that we passed to a modified Mask Region-based Convolutional Neural Network (Mask R-CNN) trained to identify and count our focal endosymbiont\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Precision, recall and AP are reported on a separate test set of 14 manually annotated images that the authors describe as unseen during training.\",\"quote\":\"For our recognition algorithm the probability that any one prediction from the network is a true positive as measured by precision was 0.885\",\"page\":8},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Buchnera, an endosymbiotic bacterium, detected as individual cells.\",\"quote\":\"While qPCR captures genome copy number data, it does not capture the number of bacterial cells in polyploid endosymbiont populations\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is DAPI-channel confocal images (tiles) in which individual Buchnera cells are directly visible and outlined.\",\"quote\":\"The DAPI stain facilitated identification of the cell nucleus and Buchnera\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A Mask R-CNN with a ResNet50 backbone and FPN, implemented in Detectron2/PyTorch, processes the images.\",\"quote\":\"We used ResNet50 as a backbone, passed feature maps through the Feature Pyramid Network (FPN), and then on to the Region Proposal Network (RPN)\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and segmentation of Buchnera cells, scored against manual annotations using IoU > 0.5 matching, precision, recall and AP.\",\"quote\":\"Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For our recognition algorithm the probability that any one prediction from the network is a true positive as measured by precision was 0.885\",\"quote_page\":8,\"confidence\":\"high\",\"notes\":\"The test set (14 images, 350 tiles) is internal, from the same lab and imaging. It was also used to plot threshold curves and 'empirically establish the model threshold', but the reported threshold (0.5) is not the F1-maximising threshold (0.366). The validation set was used only to monitor loss during training. Later counts of Buchnera across development were made with GUI human correction and are not evaluated against a reference.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R05063\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published in May 2022, within the 2015 to search-date window.\",\"quote\":\"published: 19 May 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Quantifying the size of endosymbiont populations is challenging because endosymbionts are typically difficult or impossible to culture\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is a peer-reviewed journal article in Frontiers in Microbiology (article type 'Technology and Code') reporting original research, with named reviewers.\",\"quote\":\"This article was submitted to Microbial Symbioses, a section of the journal Frontiers in Microbiology\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study: the authors develop and train a modified Mask R-CNN tool (SymbiQuant) on their own annotated confocal images.\",\"quote\":\"we generated microscopy images of host symbiotic tissues that we passed to a modified Mask Region-based Convolutional Neural Network (Mask R-CNN) trained to identify and count our focal endosymbiont\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Precision, recall and AP are reported on a separate test set of 14 manually annotated images that the authors describe as unseen during training.\",\"quote\":\"For our recognition algorithm the probability that any one prediction from the network is a true positive as measured by precision was 0.885\",\"page\":8},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is Buchnera, an endosymbiotic bacterium, detected as individual cells.\",\"quote\":\"While qPCR captures genome copy number data, it does not capture the number of bacterial cells in polyploid endosymbiont populations\",\"page\":1},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is DAPI-channel confocal images (tiles) in which individual Buchnera cells are directly visible and outlined.\",\"quote\":\"The DAPI stain facilitated identification of the cell nucleus and Buchnera\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A Mask R-CNN with a ResNet50 backbone and FPN, implemented in Detectron2/PyTorch, processes the images.\",\"quote\":\"We used ResNet50 as a backbone, passed feature maps through the Feature Pyramid Network (FPN), and then on to the Region Proposal Network (RPN)\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detection and segmentation of Buchnera cells, scored against manual annotations using IoU > 0.5 matching, precision, recall and AP.\",\"quote\":\"Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera\",\"page\":5}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"For our recognition algorithm the probability that any one prediction from the network is a true positive as measured by precision was 0.885\",\"quote_page\":8,\"confidence\":\"high\",\"notes\":\"The test set (14 images, 350 tiles) is internal, from the same lab and imaging. It was also used to plot threshold curves and 'empirically establish the model threshold', but the reported threshold (0.5) is not the F1-maximising threshold (0.366). The validation set was used only to monitor loss during training. Later counts of Buchnera across development were made with GUI human correction and are not evaluated against a reference.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 32129,
+   "output_tokens": 1839,
+   "stop_reason": "end_turn",
+   "latency_s": 15.852,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:10:38.769+00:00",
+   "finished_at": "2026-12-09T23:10:54.621+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "8916c861bf05f4de",
+   "request_file": "requests/A/R05063.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:10:54+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

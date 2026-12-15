@@ -1,0 +1,115 @@
+{
+ "paper_id": "R02531",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "eecfd43a9d5a4718",
+ "answer": {
+  "sources": [
+   "text: results stated in the running text, in NO table or figure. List ONLY such values (from \"p<page>\" with the quote). A value the text repeats, rounds or summarises from a table or figure is not listed. If the text gives a different number for a value of a table or figure, do not list it; name the conflict in notes of the table's record if it is in this call, else in missing."
+  ],
+  "records": [
+   {
+    "from": "p2",
+    "quote": "Specifically, our augmentation strategy for training a strong colony detection model achieves a detection accuracy of approximately 0.478 mAP on a subset of the AGAR dataset collection [4].",
+    "repeats": "",
+    "evaluation": "AGAR-HR validation detection",
+    "model": "Detector synthetic 5",
+    "metric": "mAP",
+    "scope": "full_set",
+    "subgroup": null,
+    "value": 0.478,
+    "value_scale": "fraction",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": "no",
+    "value_kind": "bound_or_approximate",
+    "unclear": [],
+    "notes": "Explicitly qualified as approximately. The preceding sentence identifies training from 25 real images. No corresponding numerical point label is printed in the figures."
+   },
+   {
+    "from": "p2",
+    "quote": "In comparison, the current state-of-the-art method for colony generation [3] only reaches 0.329 mAP with the same network.",
+    "repeats": "",
+    "evaluation": "AGAR-HR validation detection",
+    "model": "Detector Pawlowski 5",
+    "metric": "mAP",
+    "scope": "full_set",
+    "subgroup": null,
+    "value": 0.329,
+    "value_scale": "fraction",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": "no",
+    "value_kind": "performance",
+    "unclear": [],
+    "notes": "This is the authors' evaluation of the competing generation pipeline using their detector, not a result imported from the cited publication. The numerical value is stated only in text; the comparison graph has no numerical point labels."
+   },
+   {
+    "from": "p8",
+    "quote": "This benchmark is not yet attainable for a model 𝒪_{ψ} trained on a maximum of 100 real images per class, which achieves a maximum mAP of 0.645.",
+    "repeats": "",
+    "evaluation": "AGAR-HR validation detection",
+    "model": "Detector synthetic 100 best",
+    "metric": "mAP",
+    "scope": "full_set",
+    "subgroup": null,
+    "value": 0.645,
+    "value_scale": "fraction",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": "yes",
+    "value_kind": "performance",
+    "unclear": [],
+    "notes": "Reported maximum across the examined configurations. Generator-training subset is unspecified. This exact numerical result is supplied in text, not printed on the Figure 7 curves."
+   },
+   {
+    "from": "p8",
+    "quote": "The AP^{50} for a colony detection model trained on all real data is 0.963, while our model trained on synthetic data and 100 real images per class achieves an AP^{50} of 0.937.",
+    "repeats": "",
+    "evaluation": "AGAR-HR validation detection",
+    "model": "Detector synthetic 100 best",
+    "metric": "AP50",
+    "scope": "full_set",
+    "subgroup": null,
+    "value": 0.937,
+    "value_scale": "fraction",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": "yes",
+    "value_kind": "performance",
+    "unclear": [],
+    "notes": "Reported in the comparison of best synthetic-data performance with full-real-data training; generator-training subset unspecified. The exact value is not printed on Figure 7. The quoted 0.963 is omitted as a repeat of T1 r1 c8."
+   },
+   {
+    "from": "p12",
+    "quote": "However, when only one image per class is used, a maximum accuracy of 94% is reached.",
+    "repeats": "",
+    "evaluation": "AGAR-HR validation feature classification",
+    "model": "Feature classifier synthetic one-image best",
+    "metric": "Feature classification accuracy",
+    "scope": "full_set",
+    "subgroup": null,
+    "value": 94,
+    "value_scale": "percent",
+    "ci_lower": null,
+    "ci_upper": null,
+    "best_of_many": "yes",
+    "value_kind": "performance",
+    "unclear": [],
+    "notes": "Maximum reported for classification from one image per class with a synthetic-pretrained detector fine-tuned on 20 real images per class. Feature stage and instance count are unspecified. Figure 14 has no printed numerical point values."
+   }
+  ],
+  "missing": "The extracted exact text values are not numerically printed in the referenced figures; they are retained as text-only numerical reporting rather than duplicates of plotted point labels. Text values repeating tables, including 0.703, 0.963, and the pipeline results in Sections 4.4.1–4.4.3, are omitted. Approximate narrative summaries of the curves and rounded overall-pipeline claims are also omitted."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 41380,
+   "output_tokens": 1517,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 13.0
+}

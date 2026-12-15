@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03976",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "a1774b50b2887235",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03976",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 9 February 2024, which is within 2015 to the search date.",
+    "quote": "PUBLISHED 09 February 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Rapid and accurate detection of food-borne pathogens on mutton is of great significance",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an Original Research article in the journal Frontiers in Nutrition.",
+    "quote": "TYPE Original Research",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study that develops 1D-CNN, PLS-DA and SVM classification models on its own data.",
+    "quote": "The one dimensional convolutional neural network (1D-CNN) model was constructed and the influence of structure hyperparameters on the model was explored.",
+    "page": 1
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy is reported on a test set and an 'external validation set' held out from training. Both sets were used to select hyperparameters.",
+    "quote": "The appropriate number of convolution kernels was first determined according to the accuracy of the external validation set.",
+    "page": 7
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classes include bacterial species (E. coli, S. aureus, S. typhimurium) and bacterial contamination status.",
+    "quote": "detecting the contamination status and species of Escherichia coli (EC), Staphylococcus aureus (SA) and Salmonella typhimurium (ST) contaminated on mutton",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The model input is the mean spectrum of each sample's whole-meat ROI, a 1×223 vector, i.e. a 1D signal extracted from the image. Bacteria are not visible as objects; only the spectral change of the meat is used.",
+    "quote": "the average spectral information of the region of interest for each sample were extracted for modeling analysis",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A described 1D-CNN (two convolutional layers, pooling layers and fully connected layers) processes the spectral input derived from the hyperspectral image.",
+    "quote": "mainly composed of two one-dimensional (1D) convolutional layers, two maximum pooling layers and two fully connected (FC) layers",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated tasks classify contamination status and identify bacterial species against known inoculated strains.",
+    "quote": "The 210 contaminated samples were used to establish the discrimination model of pathogen contamination species.",
+    "page": 4
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "the average spectral information of the region of interest for each sample were extracted for modeling analysis",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "The 'external validation set' is a random split of the same samples, not truly external data. It was also used for hyperparameter selection, and so was the test set. The 1D-CNN takes a 1×223 ROI mean spectrum, not image pixels."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03976\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 9 February 2024, which is within 2015 to the search date.\",\"quote\":\"PUBLISHED 09 February 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid and accurate detection of food-borne pathogens on mutton is of great significance\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an Original Research article in the journal Frontiers in Nutrition.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops 1D-CNN, PLS-DA and SVM classification models on its own data.\",\"quote\":\"The one dimensional convolutional neural network (1D-CNN) model was constructed and the influence of structure hyperparameters on the model was explored.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a test set and an 'external validation set' held out from training. Both sets were used to select hyperparameters.\",\"quote\":\"The appropriate number of convolution kernels was first determined according to the accuracy of the external validation set.\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes include bacterial species (E. coli, S. aureus, S. typhimurium) and bacterial contamination status.\",\"quote\":\"detecting the contamination status and species of Escherichia coli (EC), Staphylococcus aureus (SA) and Salmonella typhimurium (ST) contaminated on mutton\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is the mean spectrum of each sample's whole-meat ROI, a 1×223 vector, i.e. a 1D signal extracted from the image. Bacteria are not visible as objects; only the spectral change of the meat is used.\",\"quote\":\"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A described 1D-CNN (two convolutional layers, pooling layers and fully connected layers) processes the spectral input derived from the hyperspectral image.\",\"quote\":\"mainly composed of two one-dimensional (1D) convolutional layers, two maximum pooling layers and two fully connected (FC) layers\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks classify contamination status and identify bacterial species against known inoculated strains.\",\"quote\":\"The 210 contaminated samples were used to establish the discrimination model of pathogen contamination species.\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"The 'external validation set' is a random split of the same samples, not truly external data. It was also used for hyperparameter selection, and so was the test set. The 1D-CNN takes a 1×223 ROI mean spectrum, not image pixels.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03976\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 9 February 2024, which is within 2015 to the search date.\",\"quote\":\"PUBLISHED 09 February 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Rapid and accurate detection of food-borne pathogens on mutton is of great significance\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an Original Research article in the journal Frontiers in Nutrition.\",\"quote\":\"TYPE Original Research\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study that develops 1D-CNN, PLS-DA and SVM classification models on its own data.\",\"quote\":\"The one dimensional convolutional neural network (1D-CNN) model was constructed and the influence of structure hyperparameters on the model was explored.\",\"page\":1},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Accuracy is reported on a test set and an 'external validation set' held out from training. Both sets were used to select hyperparameters.\",\"quote\":\"The appropriate number of convolution kernels was first determined according to the accuracy of the external validation set.\",\"page\":7},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated classes include bacterial species (E. coli, S. aureus, S. typhimurium) and bacterial contamination status.\",\"quote\":\"detecting the contamination status and species of Escherichia coli (EC), Staphylococcus aureus (SA) and Salmonella typhimurium (ST) contaminated on mutton\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model input is the mean spectrum of each sample's whole-meat ROI, a 1×223 vector, i.e. a 1D signal extracted from the image. Bacteria are not visible as objects; only the spectral change of the meat is used.\",\"quote\":\"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"A described 1D-CNN (two convolutional layers, pooling layers and fully connected layers) processes the spectral input derived from the hyperspectral image.\",\"quote\":\"mainly composed of two one-dimensional (1D) convolutional layers, two maximum pooling layers and two fully connected (FC) layers\",\"page\":5},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated tasks classify contamination status and identify bacterial species against known inoculated strains.\",\"quote\":\"The 210 contaminated samples were used to establish the discrimination model of pathogen contamination species.\",\"page\":4}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"the average spectral information of the region of interest for each sample were extracted for modeling analysis\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"The 'external validation set' is a random split of the same samples, not truly external data. It was also used for hyperparameter selection, and so was the test set. The 1D-CNN takes a 1×223 ROI mean spectrum, not image pixels.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 29568,
+   "output_tokens": 1480,
+   "stop_reason": "end_turn",
+   "latency_s": 13.119,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:32.545+00:00",
+   "finished_at": "2026-12-09T23:09:45.664+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a1774b50b2887235",
+   "request_file": "requests/A/R03976.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:45+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

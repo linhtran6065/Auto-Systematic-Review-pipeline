@@ -1,0 +1,115 @@
+{
+ "paper_id": "R04818",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "88cee660cbb91c69",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R04818",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The earliest publication date shown is 29 November 2022, within the eligible period.",
+    "quote": "Published online: 29 November 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "We used repeated random subsampling cross-validation to evaluate model performance.",
+    "page": 5
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the journal Crop Science.",
+    "quote": "© 2022 The Authors. Crop Science published by Wiley Periodicals LLC on behalf of Crop Science Society of America.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study reports its own model fitting and evaluation for maize inoculation status and growth-related traits.",
+    "quote": "Logistic regression and ordinary least squares (OLS) were used to classify the inoculation status and predict growth-related traits, respectively",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Accuracy and predictive correlations were evaluated using repeated random train/test splits, with testing separate from model fitting and tuning. Exact model performance values are presented graphically rather than as usable numerical results.",
+    "quote": "The final model performance was evaluated in an independent test set that was not used in model training",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "no",
+    "reason": "The evaluated targets are maize inoculation-management categories and maize growth traits, not bacterial classes, objects, segments or counts. Bacteria are experimental inoculants rather than evaluated biological targets.",
+    "quote": "where TP, TN, FN, and FP are the number of genotypes in true positive, true negative, false negative, and false positive classes, respectively.",
+    "page": 5
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The models use mean reflectance spectra extracted from maize leaf tissue, not image pixels depicting bacteria. Both the host-tissue-only input and the reduction to spectral features fail this criterion.",
+    "quote": "calculating the mean value of the reflectance from each pixel that referred to plant tissue.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "The evaluated methods are statistical regression and classical machine-learning models, including an Auto-sklearn ensemble; no neural network processes images in these analyses.",
+    "quote": "AdaBoost, Bernoulli näive Bayes, decision tree, extremely randomized trees, Gaussian näive Bayes, gradient boosting, k-nearest neighbors algorithm, support vector machine",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The tasks predict whether maize received bacterial inoculation and predict plant growth traits. They do not evaluate bacterial identity, location, boundaries, abundance, growth, inhibition or motility.",
+    "quote": "classifying PGPB inoculation status and predicting growth-related phenotypes in tropical maize.",
+    "page": 10
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E5",
+  "flags": [
+   "results_not_usable"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "where TP, TN, FN, and FP are the number of genotypes in true positive, true negative, false negative, and false positive classes, respectively.",
+  "quote_page": 5,
+  "confidence": "high",
+  "notes": "The classification labels B+ and B– denote experimental inoculation management, not bacteria observed on or within host cells. The authors' 'independent test set' is an internal random split, not external validation. Figures 5 and 6 contain the main performance results; the prose supplies only qualitative comparisons and an accuracy bound above 0.8."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R04818\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 29 November 2022, within the eligible period.\",\n      \"quote\": \"Published online: 29 November 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"We used repeated random subsampling cross-validation to evaluate model performance.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Crop Science.\",\n      \"quote\": \"© 2022 The Authors. Crop Science published by Wiley Periodicals LLC on behalf of Crop Science Society of America.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports its own model fitting and evaluation for maize inoculation status and growth-related traits.\",\n      \"quote\": \"Logistic regression and ordinary least squares (OLS) were used to classify the inoculation status and predict growth-related traits, respectively\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Accuracy and predictive correlations were evaluated using repeated random train/test splits, with testing separate from model fitting and tuning. Exact model performance values are presented graphically rather than as usable numerical results.\",\n      \"quote\": \"The final model performance was evaluated in an independent test set that was not used in model training\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated targets are maize inoculation-management categories and maize growth traits, not bacterial classes, objects, segments or counts. Bacteria are experimental inoculants rather than evaluated biological targets.\",\n      \"quote\": \"where TP, TN, FN, and FP are the number of genotypes in true positive, true negative, false negative, and false positive classes, respectively.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The models use mean reflectance spectra extracted from maize leaf tissue, not image pixels depicting bacteria. Both the host-tissue-only input and the reduction to spectral features fail this criterion.\",\n      \"quote\": \"calculating the mean value of the reflectance from each pixel that referred to plant tissue.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated methods are statistical regression and classical machine-learning models, including an Auto-sklearn ensemble; no neural network processes images in these analyses.\",\n      \"quote\": \"AdaBoost, Bernoulli näive Bayes, decision tree, extremely randomized trees, Gaussian näive Bayes, gradient boosting, k-nearest neighbors algorithm, support vector machine\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The tasks predict whether maize received bacterial inoculation and predict plant growth traits. They do not evaluate bacterial identity, location, boundaries, abundance, growth, inhibition or motility.\",\n      \"quote\": \"classifying PGPB inoculation status and predicting growth-related phenotypes in tropical maize.\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E5\",\n  \"flags\": [\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"where TP, TN, FN, and FP are the number of genotypes in true positive, true negative, false negative, and false positive classes, respectively.\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"The classification labels B+ and B– denote experimental inoculation management, not bacteria observed on or within host cells. The authors' 'independent test set' is an internal random split, not external validation. Figures 5 and 6 contain the main performance results; the prose supplies only qualitative comparisons and an accuracy bound above 0.8.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R04818\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The earliest publication date shown is 29 November 2022, within the eligible period.\",\n      \"quote\": \"Published online: 29 November 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"We used repeated random subsampling cross-validation to evaluate model performance.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the journal Crop Science.\",\n      \"quote\": \"© 2022 The Authors. Crop Science published by Wiley Periodicals LLC on behalf of Crop Science Society of America.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports its own model fitting and evaluation for maize inoculation status and growth-related traits.\",\n      \"quote\": \"Logistic regression and ordinary least squares (OLS) were used to classify the inoculation status and predict growth-related traits, respectively\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Accuracy and predictive correlations were evaluated using repeated random train/test splits, with testing separate from model fitting and tuning. Exact model performance values are presented graphically rather than as usable numerical results.\",\n      \"quote\": \"The final model performance was evaluated in an independent test set that was not used in model training\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated targets are maize inoculation-management categories and maize growth traits, not bacterial classes, objects, segments or counts. Bacteria are experimental inoculants rather than evaluated biological targets.\",\n      \"quote\": \"where TP, TN, FN, and FP are the number of genotypes in true positive, true negative, false negative, and false positive classes, respectively.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The models use mean reflectance spectra extracted from maize leaf tissue, not image pixels depicting bacteria. Both the host-tissue-only input and the reduction to spectral features fail this criterion.\",\n      \"quote\": \"calculating the mean value of the reflectance from each pixel that referred to plant tissue.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated methods are statistical regression and classical machine-learning models, including an Auto-sklearn ensemble; no neural network processes images in these analyses.\",\n      \"quote\": \"AdaBoost, Bernoulli näive Bayes, decision tree, extremely randomized trees, Gaussian näive Bayes, gradient boosting, k-nearest neighbors algorithm, support vector machine\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The tasks predict whether maize received bacterial inoculation and predict plant growth traits. They do not evaluate bacterial identity, location, boundaries, abundance, growth, inhibition or motility.\",\n      \"quote\": \"classifying PGPB inoculation status and predicting growth-related phenotypes in tropical maize.\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E5\",\n  \"flags\": [\n    \"results_not_usable\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"where TP, TN, FN, and FP are the number of genotypes in true positive, true negative, false negative, and false positive classes, respectively.\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"The classification labels B+ and B– denote experimental inoculation management, not bacteria observed on or within host cells. The authors' 'independent test set' is an internal random split, not external validation. Figures 5 and 6 contain the main performance results; the prose supplies only qualitative comparisons and an accuracy bound above 0.8.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 22498,
+   "output_tokens": 1001,
+   "stop_reason": "end_turn",
+   "latency_s": 9.797,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:45.047+00:00",
+   "finished_at": "2026-12-09T23:08:54.843+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "88cee660cbb91c69",
+   "request_file": "requests/B/R04818.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:54+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

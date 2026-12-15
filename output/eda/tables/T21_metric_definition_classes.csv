@@ -1,0 +1,25 @@
+metric,def_class,n_metric_records,n_studies,examples
+accuracy,accuracy,149,123,Total accuracy (per tile) | classification accuracy at the per-image-crop (220 x 220 px) level | accuracy (share of predictions matching characteristic Gram-stain appearance of final culture result)
+agreement_rate,agreement rate,13,8,"percentage of MIC results within ±2 twofold dilutions of modal reference BMD MIC | essential agreement: MAST MIC within ±1 twofold dilution (log2 difference) of reference BMD MIC, % with 95% CI | categorical agreement (S/I/R per CLSI) between MAST and BMD, % with 95% CI"
+auc_roc,AUC-ROC,26,21,"Area under the ROC curve (multi-class averaging not stated) | ROC AUC, patch-based CNN; class averaging not specified | ROC AUC, image-based methods; class averaging not specified"
+average_precision_map,AP/mAP @IoU .50,27,26,"mAP50: mean over categories of AP at IoU threshold 0.5 | mAP@0.5 | mAP50 (COCO, IoU 0.5); per-class AP at IoU 0.5 from PR curves"
+average_precision_map,AP/mAP @IoU .50:.95,18,18,"mAP50:95: mAP averaged over IoU thresholds 0.5 to 0.95 | mAP@0.5:0.95 | COCO mAP averaged over IoU thresholds 0.50-0.95 (step 0.05), AP from 101-point PR curve, mean over classes; per-class AP; confidence threshold 0.0"
+average_precision_map,AP/mAP (IoU not stated),15,14,"mean Average Precision (threshold not stated) | average precision (area under precision-recall curve), pixel level | AP per cell class and mAP (IoU threshold not stated)"
+average_precision_map,AP/mAP @IoU .75,2,2,mAP75: mAP at IoU threshold 0.75 | AP at IoU = 0.75 (COCO)
+average_precision_map,PR-AUC (classification),2,2,AUC-PR: area under the precision-recall curve per group | PR-AUC (area under the precision-recall curve; AP in Fig. 4)
+average_precision_map,robustness mAP (over corruptions),2,1,mAP over IoU 0.5:0.95 (COCO); on AGAR-HR-C reported as mAPC = mean mAP over 10 corruptions x 5 severity levels | mAP over IoU 0.5:0.95 for super-class Colony; on AGAR-HR-C reported as mAPC
+average_precision_map,AP/mAP at another IoU,1,1,"Average Precision per class and mean Average Precision (mAP); confidence threshold 0.5, IoU 0.3"
+balanced_accuracy,balanced accuracy,21,17,"macro-average sensitivity | macro recall (mean of per-class recalls) | balanced accuracy = 1/2 × (sensitivity + specificity), per category"
+correlation,correlation,2,2,Pearson correlation coefficient between deep learning and expert measurements | q_gs: Pearson correlation between GT counts and predicted counts
+dice,Dice,15,14,"Dice = 2|A∩B|/(|A|+|B|) over pixels | Fscore = harmonic mean of pixel precision and recall (F1-score %, Table 6) | Dice coefficient (%)"
+f1,F1,101,82,"F1 score, harmonic mean of precision and sensitivity, per category | F1 value, harmonic mean of precision and sensitivity, per category | F1 score = 2 × precision × recall / (precision + recall), per category"
+iou_jaccard,IoU/Jaccard,25,23,"voxel-level segmentation accuracy: average IoU over all segmented objects in the image (unmatched objects IoU = 0) | intersection-over-union (IoU) for pixel-wise segmentation, per class | intersection over union (IoU)"
+mae,MAE,7,7,mean absolute error (colonies) | MAE between predicted and annotated Hp counts | mean absolute error between predicted probability and ground-truth mask (0–1 scale)
+mape,MAPE,3,3,"MAPE = 1/n sum |(Ai-Fi)/Ai| x 100%, model counts vs manual counts | Counting statistic Acm: mean ± SD of relative absolute error |c_gt,k − c_k|/c_gt,k over images | mean absolute percentage error (MAPE)"
+npv,NPV,3,3,"NPV per slide, computed assuming 10% prevalence | negative predictive value TN/(TN+FN), % | NPV = TN/(TN+FN)"
+other,other,106,58,"cell (object) counting accuracy TP/(TP+FP+FN), objects matched at IoU threshold 0.5 | kappa coefficient | share of images per category with measurement failures due to neural network segmentation errors (percent relative to the category)"
+precision_ppv,precision/PPV,121,107,"PPV per slide, computed assuming 10% prevalence | precision per category = TP/(TP+FP) | precision = TP / (TP + FP), per category"
+r2,R²,5,5,coefficient of determination of linear fit y = 0.908x (log counted pixels vs log CFU/mL) | R2 of linear regression between predicted and ground-truth MIC dilutions | coefficient of determination (R-squared) of the linear regression of log average PIPER counts on log average plate counts (CFU/g)
+rmse,RMSE,3,2,RMSE of bacterial count per image (connected components) | RMSE of bacterial chain counts (Equation 10) | root mean square error (RMSE)
+sensitivity_recall,sensitivity/recall,146,121,Sensitivity (per tile) | Sensitivity per slide (at least (+) = positive) against culture | sensitivity (recall) per category = TP/(TP+FN)
+specificity,specificity,34,30,"Specificity (per tile) | Specificity per slide against culture | specificity = TN/(TN+FP), per class and model-level"

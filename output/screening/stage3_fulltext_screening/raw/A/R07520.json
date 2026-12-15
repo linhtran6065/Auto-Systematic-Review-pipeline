@@ -1,0 +1,115 @@
+{
+ "paper_id": "R07520",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "24857953a796424b",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R07520",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is in Mol Syst Biol, 2018, which is after 1 January 2015.",
+    "quote": "Mol Syst Biol. (2018) 14: e7573",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Here, we describe an image-based quantitative screen of the single-gene knockout collection of Escherichia coli",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "It is an original research article published in the journal Molecular Systems Biology.",
+    "quote": "Published under the terms of the CC BY 4.0 license Molecular Systems Biology",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "This is a primary study in which the authors develop and evaluate their own classifier (an SVM) for curating detected cells.",
+    "quote": "we implemented an automated classification method based on a support vector machine (SVM; Fan et al, 2005) to identify and discard incorrectly detected cells",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The SVM was evaluated by 10-fold cross-validation and on a separate, visually scored validation set (AUROC 0.94). Results are labelled as being on a validation set.",
+    "quote": "We used the remaining 70% of the data set (102,137 cells) to validate the model. This SVM classifier achieves a balanced classifi- cation rate of 84% and features an AUROC of 0.94",
+    "page": 16
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are detected E. coli cell contours, scored as correct or incorrect, so the targets are bacterial objects.",
+    "quote": "we visually scored (positive or negative) 43,774 cell contours from the parental strain and the 419 mutants",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The SVM's input is 16 numerical features computed from the cell outlines by classical image processing, not the image pixels themselves.",
+    "quote": "We developed an SVM model based on 16 normalized features: cell length, cell width, cell area, cell volume, cell perimeter, cell constriction degree",
+    "page": 16
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "Only classical methods are used: an SVM, MicrobeTracker/Oufti contour fitting, t-SNE and dbscan. No neural network is described.",
+    "quote": "Cell outlines were detected using the MicrobeTracker software (Sliusarenko et al, 2011).",
+    "page": 15
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is classifying detected bacterial cell contours as correctly or incorrectly detected, scored against visual annotation. This is about bacterial objects.",
+    "quote": "By comparing the model classification with visual scoring (Fig 1C), we found that only about 3% of cell contours in the validation set were incorrectly identified as positive",
+    "page": 3
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "We developed an SVM model based on 16 normalized features: cell length, cell width, cell area, cell volume, cell perimeter, cell constriction degree",
+  "quote_page": 16,
+  "confidence": "high",
+  "notes": "This is a genome-wide E. coli phenotyping screen. The only evaluated model is an SVM that curates cell contours, using hand-crafted features. There is no deep learning anywhere, so E7 would also fail. The E8 answer is a judgement: the task is curation of detection quality."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R07520\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is in Mol Syst Biol, 2018, which is after 1 January 2015.\",\"quote\":\"Mol Syst Biol. (2018) 14: e7573\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here, we describe an image-based quantitative screen of the single-gene knockout collection of Escherichia coli\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the journal Molecular Systems Biology.\",\"quote\":\"Published under the terms of the CC BY 4.0 license Molecular Systems Biology\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"This is a primary study in which the authors develop and evaluate their own classifier (an SVM) for curating detected cells.\",\"quote\":\"we implemented an automated classification method based on a support vector machine (SVM; Fan et al, 2005) to identify and discard incorrectly detected cells\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The SVM was evaluated by 10-fold cross-validation and on a separate, visually scored validation set (AUROC 0.94). Results are labelled as being on a validation set.\",\"quote\":\"We used the remaining 70% of the data set (102,137 cells) to validate the model. This SVM classifier achieves a balanced classifi- cation rate of 84% and features an AUROC of 0.94\",\"page\":16},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are detected E. coli cell contours, scored as correct or incorrect, so the targets are bacterial objects.\",\"quote\":\"we visually scored (positive or negative) 43,774 cell contours from the parental strain and the 419 mutants\",\"page\":3},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The SVM's input is 16 numerical features computed from the cell outlines by classical image processing, not the image pixels themselves.\",\"quote\":\"We developed an SVM model based on 16 normalized features: cell length, cell width, cell area, cell volume, cell perimeter, cell constriction degree\",\"page\":16},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical methods are used: an SVM, MicrobeTracker/Oufti contour fitting, t-SNE and dbscan. No neural network is described.\",\"quote\":\"Cell outlines were detected using the MicrobeTracker software (Sliusarenko et al, 2011).\",\"page\":15},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is classifying detected bacterial cell contours as correctly or incorrectly detected, scored against visual annotation. This is about bacterial objects.\",\"quote\":\"By comparing the model classification with visual scoring (Fig 1C), we found that only about 3% of cell contours in the validation set were incorrectly identified as positive\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We developed an SVM model based on 16 normalized features: cell length, cell width, cell area, cell volume, cell perimeter, cell constriction degree\",\"quote_page\":16,\"confidence\":\"high\",\"notes\":\"This is a genome-wide E. coli phenotyping screen. The only evaluated model is an SVM that curates cell contours, using hand-crafted features. There is no deep learning anywhere, so E7 would also fail. The E8 answer is a judgement: the task is curation of detection quality.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R07520\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is in Mol Syst Biol, 2018, which is after 1 January 2015.\",\"quote\":\"Mol Syst Biol. (2018) 14: e7573\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Here, we describe an image-based quantitative screen of the single-gene knockout collection of Escherichia coli\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"It is an original research article published in the journal Molecular Systems Biology.\",\"quote\":\"Published under the terms of the CC BY 4.0 license Molecular Systems Biology\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"This is a primary study in which the authors develop and evaluate their own classifier (an SVM) for curating detected cells.\",\"quote\":\"we implemented an automated classification method based on a support vector machine (SVM; Fan et al, 2005) to identify and discard incorrectly detected cells\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The SVM was evaluated by 10-fold cross-validation and on a separate, visually scored validation set (AUROC 0.94). Results are labelled as being on a validation set.\",\"quote\":\"We used the remaining 70% of the data set (102,137 cells) to validate the model. This SVM classifier achieves a balanced classifi- cation rate of 84% and features an AUROC of 0.94\",\"page\":16},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are detected E. coli cell contours, scored as correct or incorrect, so the targets are bacterial objects.\",\"quote\":\"we visually scored (positive or negative) 43,774 cell contours from the parental strain and the 419 mutants\",\"page\":3},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The SVM's input is 16 numerical features computed from the cell outlines by classical image processing, not the image pixels themselves.\",\"quote\":\"We developed an SVM model based on 16 normalized features: cell length, cell width, cell area, cell volume, cell perimeter, cell constriction degree\",\"page\":16},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"Only classical methods are used: an SVM, MicrobeTracker/Oufti contour fitting, t-SNE and dbscan. No neural network is described.\",\"quote\":\"Cell outlines were detected using the MicrobeTracker software (Sliusarenko et al, 2011).\",\"page\":15},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is classifying detected bacterial cell contours as correctly or incorrectly detected, scored against visual annotation. This is about bacterial objects.\",\"quote\":\"By comparing the model classification with visual scoring (Fig 1C), we found that only about 3% of cell contours in the validation set were incorrectly identified as positive\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[\"validation_possibly_used_for_tuning\"],\"partly_eligible_note\":\"\",\"supporting_quote\":\"We developed an SVM model based on 16 normalized features: cell length, cell width, cell area, cell volume, cell perimeter, cell constriction degree\",\"quote_page\":16,\"confidence\":\"high\",\"notes\":\"This is a genome-wide E. coli phenotyping screen. The only evaluated model is an SVM that curates cell contours, using hand-crafted features. There is no deep learning anywhere, so E7 would also fail. The E8 answer is a judgement: the task is curation of detection quality.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 39877,
+   "output_tokens": 1589,
+   "stop_reason": "end_turn",
+   "latency_s": 14.637,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:12:12.276+00:00",
+   "finished_at": "2026-12-09T23:12:26.913+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "24857953a796424b",
+   "request_file": "requests/A/R07520.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:12:26+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

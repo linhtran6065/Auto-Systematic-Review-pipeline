@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02379",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "dd0f0adc8049ce31",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02379",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was first available online on 16 June 2025, within the eligible period.",
+    "quote": "Available online 16 June 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study proposed a novel method for the rapid and non-destructive detection of E. coli concentrations in pork",
+    "page": 6
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in the Journal of Agriculture and Food Research.",
+    "quote": "Journal of Agriculture and Food Research 23 (2025) 102107",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated models using their own inoculated pork sample data.",
+    "quote": "Therefore, a 1D-CNN model was proposed in this study for quantitative detection of E. coli concentrations in the pork samples.",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative classification performance is reported on a testing set, separate from the training set.",
+    "quote": "the VISSA-PSO-CNN-SVM model achieved the best performance, with correct classification rates of 100.00 % in the training set and of 87.50 % in the testing set.",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated concentration classes concern E. coli, with known inoculation concentrations serving as class labels.",
+    "quote": "30 samples per concentration group inoculated with E. coli at 2, 4, 6, and 7 log CFU/mL",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The quantitatively evaluated model takes extracted ROI-average reflectance spectra, not bacterial images. Hyperspectral acquisition does not make these one-dimensional spectral inputs eligible.",
+    "quote": "The average reflectance of each sample was obtained by defining the region of interest (ROI).",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "A neural network is explicitly confirmed, but it processes one-dimensional spectral data rather than an image. Thus no deep learning model processes an image in the evaluated analysis.",
+    "quote": "First, the input spectral data are processed through a convolution operation (Conv) using a 3 × 1 kernel.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task classifies bacterial concentration levels against the sample concentration labels; its target is bacterial abundance rather than an external non-bacterial condition.",
+    "quote": "In the testing set, class-specific accuracies were 100.00 % (Category 1) and 83.33 % (Categories 2–4), yielding an overall accuracy of 87.50 %",
+    "page": 5
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "The average reflectance of each sample was obtained by defining the region of interest (ROI).",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "Despite the imaging-based title, the quantitative results concern spectral classification. Section 3.5 applies the model to individual pixel spectra to generate pseudo-colour maps, but describes only a visual assessment against bacterial annotations, not a quantitative image-analysis evaluation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02379\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was first available online on 16 June 2025, within the eligible period.\",\n      \"quote\": \"Available online 16 June 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study proposed a novel method for the rapid and non-destructive detection of E. coli concentrations in pork\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Agriculture and Food Research.\",\n      \"quote\": \"Journal of Agriculture and Food Research 23 (2025) 102107\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated models using their own inoculated pork sample data.\",\n      \"quote\": \"Therefore, a 1D-CNN model was proposed in this study for quantitative detection of E. coli concentrations in the pork samples.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification performance is reported on a testing set, separate from the training set.\",\n      \"quote\": \"the VISSA-PSO-CNN-SVM model achieved the best performance, with correct classification rates of 100.00 % in the training set and of 87.50 % in the testing set.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated concentration classes concern E. coli, with known inoculation concentrations serving as class labels.\",\n      \"quote\": \"30 samples per concentration group inoculated with E. coli at 2, 4, 6, and 7 log CFU/mL\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively evaluated model takes extracted ROI-average reflectance spectra, not bacterial images. Hyperspectral acquisition does not make these one-dimensional spectral inputs eligible.\",\n      \"quote\": \"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"A neural network is explicitly confirmed, but it processes one-dimensional spectral data rather than an image. Thus no deep learning model processes an image in the evaluated analysis.\",\n      \"quote\": \"First, the input spectral data are processed through a convolution operation (Conv) using a 3 × 1 kernel.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task classifies bacterial concentration levels against the sample concentration labels; its target is bacterial abundance rather than an external non-bacterial condition.\",\n      \"quote\": \"In the testing set, class-specific accuracies were 100.00 % (Category 1) and 83.33 % (Categories 2–4), yielding an overall accuracy of 87.50 %\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\n  \"quote_page\": 2,\n  \"confidence\": \"high\",\n  \"notes\": \"Despite the imaging-based title, the quantitative results concern spectral classification. Section 3.5 applies the model to individual pixel spectra to generate pseudo-colour maps, but describes only a visual assessment against bacterial annotations, not a quantitative image-analysis evaluation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02379\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was first available online on 16 June 2025, within the eligible period.\",\n      \"quote\": \"Available online 16 June 2025\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study proposed a novel method for the rapid and non-destructive detection of E. coli concentrations in pork\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in the Journal of Agriculture and Food Research.\",\n      \"quote\": \"Journal of Agriculture and Food Research 23 (2025) 102107\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated models using their own inoculated pork sample data.\",\n      \"quote\": \"Therefore, a 1D-CNN model was proposed in this study for quantitative detection of E. coli concentrations in the pork samples.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative classification performance is reported on a testing set, separate from the training set.\",\n      \"quote\": \"the VISSA-PSO-CNN-SVM model achieved the best performance, with correct classification rates of 100.00 % in the training set and of 87.50 % in the testing set.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated concentration classes concern E. coli, with known inoculation concentrations serving as class labels.\",\n      \"quote\": \"30 samples per concentration group inoculated with E. coli at 2, 4, 6, and 7 log CFU/mL\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The quantitatively evaluated model takes extracted ROI-average reflectance spectra, not bacterial images. Hyperspectral acquisition does not make these one-dimensional spectral inputs eligible.\",\n      \"quote\": \"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"A neural network is explicitly confirmed, but it processes one-dimensional spectral data rather than an image. Thus no deep learning model processes an image in the evaluated analysis.\",\n      \"quote\": \"First, the input spectral data are processed through a convolution operation (Conv) using a 3 × 1 kernel.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task classifies bacterial concentration levels against the sample concentration labels; its target is bacterial abundance rather than an external non-bacterial condition.\",\n      \"quote\": \"In the testing set, class-specific accuracies were 100.00 % (Category 1) and 83.33 % (Categories 2–4), yielding an overall accuracy of 87.50 %\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"The average reflectance of each sample was obtained by defining the region of interest (ROI).\",\n  \"quote_page\": 2,\n  \"confidence\": \"high\",\n  \"notes\": \"Despite the imaging-based title, the quantitative results concern spectral classification. Section 3.5 applies the model to individual pixel spectra to generate pseudo-colour maps, but describes only a visual assessment against bacterial annotations, not a quantitative image-analysis evaluation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 12388,
+   "output_tokens": 992,
+   "stop_reason": "end_turn",
+   "latency_s": 14.171,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:07:03.126+00:00",
+   "finished_at": "2026-12-09T23:07:17.297+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "dd0f0adc8049ce31",
+   "request_file": "requests/B/R02379.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:17+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

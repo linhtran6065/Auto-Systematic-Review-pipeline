@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03780",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "e76c9284437adb54",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03780",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 19 September 2024, within the eligible date range.",
+    "quote": "PUBLISHED 19 September 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The objectives of the present study were to elucidate the morphological characteristics",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in Frontiers in Microbiology, with named reviewers and journal publication details.",
+    "quote": "TYPE  Original Research PUBLISHED  19 September 2024 DOI  10.3389/fmicb.2024.1450804",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors report original neural-network development and evaluation using newly acquired microscopy data, including an image-patch ResNet comparator.",
+    "quote": "In our preliminary experiments, we employed the original ResNet models for patch classification",
+    "page": 12
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Classification was evaluated using threefold cross-validation with separate acquisition datasets held out for testing. Test performance for the image-patch ResNet models is explicitly reported as appearing in Supplementary Figure S6 and Supplementary Table S6.",
+    "quote": "two of three datasets were used as a training set and the remaining dataset served as a test set.",
+    "page": 4
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated classification targets are antibiotic-resistant E. coli strains and their sensitive parental strain.",
+    "quote": "Ten laboratory-evolved antibiotic-resistant E. coli strains and their parental MDS42 strain",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The eligible ResNet comparator takes real microscopy-image patches containing bacterial cells as input, rather than extracted contour-coordinate sequences.",
+    "quote": "A patch (224 × 224 pixels) was extracted from the center of a cell region",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The evaluated image-patch classifier uses the original ResNet neural-network architecture.",
+    "quote": "we employed the original ResNet models for patch classification",
+    "page": 12
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The image-patch models classify bacterial cells as belonging to a resistant strain or the parental strain, evaluated against their known strain labels. This is bacterial classification, not prediction of an external experimental condition.",
+    "quote": "its performance in classifying the parental strain and each resistant strain.",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "The proposed contour-based classifiers take interpolated sequences of cell-boundary coordinates rather than image pixels and fail E6; their classification results will not be extracted. The eligible analysis is the original ResNet image-patch classifier. Omnipose segmentation is preprocessing and is not itself evaluated against segmentation ground truth.",
+  "supporting_quote": "we employed the original ResNet models for patch classification and found that the classification performance worsened between the training and test phases",
+  "quote_page": 12,
+  "confidence": "medium",
+  "notes": "Eligibility rests on the evaluated image-patch comparator, not the headline contour-based method. Its numerical results are in Supplementary Table S6, which was not supplied; the main text nevertheless establishes that test evaluation occurred. The threefold evaluation holds out acquisition datasets collected on different dates and should not be treated as independent external validation. The printed sensitivity and specificity equations on page 5 use nonstandard denominators, so metric definitions require care during extraction."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03780\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 September 2024, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 19 September 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The objectives of the present study were to elucidate the morphological characteristics\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Microbiology, with named reviewers and journal publication details.\",\n      \"quote\": \"TYPE  Original Research PUBLISHED  19 September 2024 DOI  10.3389/fmicb.2024.1450804\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original neural-network development and evaluation using newly acquired microscopy data, including an image-patch ResNet comparator.\",\n      \"quote\": \"In our preliminary experiments, we employed the original ResNet models for patch classification\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Classification was evaluated using threefold cross-validation with separate acquisition datasets held out for testing. Test performance for the image-patch ResNet models is explicitly reported as appearing in Supplementary Figure S6 and Supplementary Table S6.\",\n      \"quote\": \"two of three datasets were used as a training set and the remaining dataset served as a test set.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification targets are antibiotic-resistant E. coli strains and their sensitive parental strain.\",\n      \"quote\": \"Ten laboratory-evolved antibiotic-resistant E. coli strains and their parental MDS42 strain\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible ResNet comparator takes real microscopy-image patches containing bacterial cells as input, rather than extracted contour-coordinate sequences.\",\n      \"quote\": \"A patch (224 × 224 pixels) was extracted from the center of a cell region\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated image-patch classifier uses the original ResNet neural-network architecture.\",\n      \"quote\": \"we employed the original ResNet models for patch classification\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-patch models classify bacterial cells as belonging to a resistant strain or the parental strain, evaluated against their known strain labels. This is bacterial classification, not prediction of an external experimental condition.\",\n      \"quote\": \"its performance in classifying the parental strain and each resistant strain.\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The proposed contour-based classifiers take interpolated sequences of cell-boundary coordinates rather than image pixels and fail E6; their classification results will not be extracted. The eligible analysis is the original ResNet image-patch classifier. Omnipose segmentation is preprocessing and is not itself evaluated against segmentation ground truth.\",\n  \"supporting_quote\": \"we employed the original ResNet models for patch classification and found that the classification performance worsened between the training and test phases\",\n  \"quote_page\": 12,\n  \"confidence\": \"medium\",\n  \"notes\": \"Eligibility rests on the evaluated image-patch comparator, not the headline contour-based method. Its numerical results are in Supplementary Table S6, which was not supplied; the main text nevertheless establishes that test evaluation occurred. The threefold evaluation holds out acquisition datasets collected on different dates and should not be treated as independent external validation. The printed sensitivity and specificity equations on page 5 use nonstandard denominators, so metric definitions require care during extraction.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03780\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 September 2024, within the eligible date range.\",\n      \"quote\": \"PUBLISHED 19 September 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The objectives of the present study were to elucidate the morphological characteristics\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article in Frontiers in Microbiology, with named reviewers and journal publication details.\",\n      \"quote\": \"TYPE  Original Research PUBLISHED  19 September 2024 DOI  10.3389/fmicb.2024.1450804\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original neural-network development and evaluation using newly acquired microscopy data, including an image-patch ResNet comparator.\",\n      \"quote\": \"In our preliminary experiments, we employed the original ResNet models for patch classification\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Classification was evaluated using threefold cross-validation with separate acquisition datasets held out for testing. Test performance for the image-patch ResNet models is explicitly reported as appearing in Supplementary Figure S6 and Supplementary Table S6.\",\n      \"quote\": \"two of three datasets were used as a training set and the remaining dataset served as a test set.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated classification targets are antibiotic-resistant E. coli strains and their sensitive parental strain.\",\n      \"quote\": \"Ten laboratory-evolved antibiotic-resistant E. coli strains and their parental MDS42 strain\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The eligible ResNet comparator takes real microscopy-image patches containing bacterial cells as input, rather than extracted contour-coordinate sequences.\",\n      \"quote\": \"A patch (224 × 224 pixels) was extracted from the center of a cell region\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated image-patch classifier uses the original ResNet neural-network architecture.\",\n      \"quote\": \"we employed the original ResNet models for patch classification\",\n      \"page\": 12\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image-patch models classify bacterial cells as belonging to a resistant strain or the parental strain, evaluated against their known strain labels. This is bacterial classification, not prediction of an external experimental condition.\",\n      \"quote\": \"its performance in classifying the parental strain and each resistant strain.\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\"\n  ],\n  \"partly_eligible_note\": \"The proposed contour-based classifiers take interpolated sequences of cell-boundary coordinates rather than image pixels and fail E6; their classification results will not be extracted. The eligible analysis is the original ResNet image-patch classifier. Omnipose segmentation is preprocessing and is not itself evaluated against segmentation ground truth.\",\n  \"supporting_quote\": \"we employed the original ResNet models for patch classification and found that the classification performance worsened between the training and test phases\",\n  \"quote_page\": 12,\n  \"confidence\": \"medium\",\n  \"notes\": \"Eligibility rests on the evaluated image-patch comparator, not the headline contour-based method. Its numerical results are in Supplementary Table S6, which was not supplied; the main text nevertheless establishes that test evaluation occurred. The threefold evaluation holds out acquisition datasets collected on different dates and should not be treated as independent external validation. The printed sensitivity and specificity equations on page 5 use nonstandard denominators, so metric definitions require care during extraction.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 18780,
+   "output_tokens": 1192,
+   "stop_reason": "end_turn",
+   "latency_s": 16.072,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:06.364+00:00",
+   "finished_at": "2026-12-09T23:08:22.436+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "e76c9284437adb54",
+   "request_file": "requests/B/R03780.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:22+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

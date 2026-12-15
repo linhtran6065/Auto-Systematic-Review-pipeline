@@ -1,0 +1,113 @@
+{
+ "paper_id": "R03806",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "0009e832243ae130",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03806",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 1 August 2024, within the eligible period.",
+    "quote": "Published: August 1, 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "The emergence of new resistant bacterial strains is a worldwide challenge.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in PLOS ONE, with an explicit peer-review history.",
+    "quote": "Peer Review History: PLOS recognizes the benefits of transparency in the peer review process",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops an original image-analysis pipeline and fits a probabilistic model of single-cell susceptibility using its own experimental data.",
+    "quote": "The probability p(i, CAB) was fitted to the functional form of Eq (2) with q(CAB) as a single fit parameter",
+    "page": 10
+   },
+   {
+    "code": "E4b",
+    "answer": "no",
+    "reason": "The susceptibility model is fitted using all experimental data, and its reported agreement is with those fitted observations. The laboratory assay comparisons do not establish model performance on test, validation or cross-validation data.",
+    "quote": "using all experimental data at hand and assuming that all cells are independent",
+    "page": 10
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The experimental analyses and susceptibility comparisons concern E. coli.",
+    "quote": "The experiments were performed using the E. coli W3110 strain",
+    "page": 13
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Real fluorescence microscopy images directly show bacterial cells and are processed by the image-analysis pipeline to count them.",
+    "quote": "The resulting fluorescent image allows us to count the number of individual bacteria within each droplet",
+    "page": 6
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "The image-processing method uses Gaussian filtering and peak detection, not a neural network. The fitted susceptibility equations are also not deep learning models.",
+    "quote": "First, a Gaussian filter, and subsequent peak detection using Scipy function peak_local_max with an absolute threshold of two.",
+    "page": 14
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The pipeline measures bacterial growth and inhibition for antimicrobial susceptibility testing, with microfluidic susceptibility measurements quantitatively compared against laboratory MIC and MBC measurements.",
+    "quote": "P-values = 6e-8 for MBC vs. MIC and 0.9 for μf � MIC vs MBC obtained with Welch’s t-test for independent samples.",
+    "page": 7
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E4b",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "using all experimental data at hand and assuming that all cells are independent",
+  "quote_page": 10,
+  "confidence": "medium",
+  "notes": "The paper benchmarks its microfluidic assay against conventional susceptibility assays, but does not report independent predictive evaluation of the fitted susceptibility model or accuracy evaluation of its cell-detection algorithm. E4a is yes because original mathematical model fitting and image-analysis development are reported; neither involves neural networks."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03806\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 1 August 2024, within the eligible period.\",\n      \"quote\": \"Published: August 1, 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The emergence of new resistant bacterial strains is a worldwide challenge.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in PLOS ONE, with an explicit peer-review history.\",\n      \"quote\": \"Peer Review History: PLOS recognizes the benefits of transparency in the peer review process\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops an original image-analysis pipeline and fits a probabilistic model of single-cell susceptibility using its own experimental data.\",\n      \"quote\": \"The probability p(i, CAB) was fitted to the functional form of Eq (2) with q(CAB) as a single fit parameter\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The susceptibility model is fitted using all experimental data, and its reported agreement is with those fitted observations. The laboratory assay comparisons do not establish model performance on test, validation or cross-validation data.\",\n      \"quote\": \"using all experimental data at hand and assuming that all cells are independent\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The experimental analyses and susceptibility comparisons concern E. coli.\",\n      \"quote\": \"The experiments were performed using the E. coli W3110 strain\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show bacterial cells and are processed by the image-analysis pipeline to count them.\",\n      \"quote\": \"The resulting fluorescent image allows us to count the number of individual bacteria within each droplet\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The image-processing method uses Gaussian filtering and peak detection, not a neural network. The fitted susceptibility equations are also not deep learning models.\",\n      \"quote\": \"First, a Gaussian filter, and subsequent peak detection using Scipy function peak_local_max with an absolute threshold of two.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The pipeline measures bacterial growth and inhibition for antimicrobial susceptibility testing, with microfluidic susceptibility measurements quantitatively compared against laboratory MIC and MBC measurements.\",\n      \"quote\": \"P-values = 6e-8 for MBC vs. MIC and 0.9 for μf � MIC vs MBC obtained with Welch’s t-test for independent samples.\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4b\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"using all experimental data at hand and assuming that all cells are independent\",\n  \"quote_page\": 10,\n  \"confidence\": \"medium\",\n  \"notes\": \"The paper benchmarks its microfluidic assay against conventional susceptibility assays, but does not report independent predictive evaluation of the fitted susceptibility model or accuracy evaluation of its cell-detection algorithm. E4a is yes because original mathematical model fitting and image-analysis development are reported; neither involves neural networks.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03806\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 1 August 2024, within the eligible period.\",\n      \"quote\": \"Published: August 1, 2024\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"The emergence of new resistant bacterial strains is a worldwide challenge.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in PLOS ONE, with an explicit peer-review history.\",\n      \"quote\": \"Peer Review History: PLOS recognizes the benefits of transparency in the peer review process\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops an original image-analysis pipeline and fits a probabilistic model of single-cell susceptibility using its own experimental data.\",\n      \"quote\": \"The probability p(i, CAB) was fitted to the functional form of Eq (2) with q(CAB) as a single fit parameter\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"no\",\n      \"reason\": \"The susceptibility model is fitted using all experimental data, and its reported agreement is with those fitted observations. The laboratory assay comparisons do not establish model performance on test, validation or cross-validation data.\",\n      \"quote\": \"using all experimental data at hand and assuming that all cells are independent\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The experimental analyses and susceptibility comparisons concern E. coli.\",\n      \"quote\": \"The experiments were performed using the E. coli W3110 strain\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Real fluorescence microscopy images directly show bacterial cells and are processed by the image-analysis pipeline to count them.\",\n      \"quote\": \"The resulting fluorescent image allows us to count the number of individual bacteria within each droplet\",\n      \"page\": 6\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"no\",\n      \"reason\": \"The image-processing method uses Gaussian filtering and peak detection, not a neural network. The fitted susceptibility equations are also not deep learning models.\",\n      \"quote\": \"First, a Gaussian filter, and subsequent peak detection using Scipy function peak_local_max with an absolute threshold of two.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The pipeline measures bacterial growth and inhibition for antimicrobial susceptibility testing, with microfluidic susceptibility measurements quantitatively compared against laboratory MIC and MBC measurements.\",\n      \"quote\": \"P-values = 6e-8 for MBC vs. MIC and 0.9 for μf � MIC vs MBC obtained with Welch’s t-test for independent samples.\",\n      \"page\": 7\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E4b\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"using all experimental data at hand and assuming that all cells are independent\",\n  \"quote_page\": 10,\n  \"confidence\": \"medium\",\n  \"notes\": \"The paper benchmarks its microfluidic assay against conventional susceptibility assays, but does not report independent predictive evaluation of the fitted susceptibility model or accuracy evaluation of its cell-detection algorithm. E4a is yes because original mathematical model fitting and image-analysis development are reported; neither involves neural networks.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 17170,
+   "output_tokens": 1009,
+   "stop_reason": "end_turn",
+   "latency_s": 10.078,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:09.316+00:00",
+   "finished_at": "2026-12-09T23:08:19.394+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "0009e832243ae130",
+   "request_file": "requests/B/R03806.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:19+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

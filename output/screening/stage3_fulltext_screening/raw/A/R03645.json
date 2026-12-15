@@ -1,0 +1,113 @@
+{
+ "paper_id": "R03645",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "c585f909e0176612",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03645",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 1 April 2024, within the 2015 to search-date window.",
+    "quote": "Published 1 April 2024",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This multi-site study is the first evaluation of the MRSA App in conjunction with the BD Kiestra TLA System.",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a full-length original research article in the Journal of Clinical Microbiology.",
+    "quote": "Journal of Clinical Microbiology",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary multi-site study that evaluates an image-analysis algorithm (the MRSA App) on newly collected specimens.",
+    "quote": "This is the first investigation evaluating the accuracy of the MRSA App in identifying MRSA via colorimetric detection",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Sensitivity and specificity are reported on 1,593 prospectively enrolled specimens from three sites, scored against technologist reading of the plates.",
+    "quote": "sensitivity 98.15% (95% CI, 96.03, 99.32) and specificity 96.69% (95% CI, 95.55, 97.60)",
+    "page": 1
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is MRSA colony growth on chromogenic agar, which is a bacterial target.",
+    "quote": "Of 1,593 specimens evaluated, 1,545 (96.98%) were concordant between MRSA App and laboratory technologist reading for the detection of MRSA growth",
+    "page": 1
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The plate images are segmented by conventional image processing. The classification models then receive only hand-crafted features (colour, morphology, opacity) and plate-level descriptors, not the image pixels, so the model input is numbers measured from the image.",
+    "quote": "Distinct features, including color, morphology, metrics, and opacity, are extracted from each zone and are subsequently fed into an initial machine-learning model",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "no",
+    "reason": "The method is described as conventional image processing followed by feature-based machine-learning models. No neural network is described or named, so this is classical machine learning and image processing only.",
+    "quote": "The MRSA App employs conventional image processing techniques to discern areas of interest within the Petri dish images obtained post-incubation.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task is detection and classification of mauve MRSA colonies (plate positivity), a property of the bacteria, scored against technologist reading.",
+    "quote": "a fourth model which reports plate positivity based on the presence of the mauve-colored colonies",
+    "page": 3
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "supporting_quote": "Distinct features, including color, morphology, metrics, and opacity, are extracted from each zone and are subsequently fed into an initial machine-learning model",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "The paper labels the app 'artificial intelligence', but its methods section describes conventional image processing plus feature-based machine-learning models, with no neural network. E7 is therefore also 'no'. The reference standard is technologist reading of the same digital images.",
+  "flags": [],
+  "partly_eligible_note": ""
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R03645\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 1 April 2024, within the 2015 to search-date window.\",\"quote\":\"Published 1 April 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This multi-site study is the first evaluation of the MRSA App in conjunction with the BD Kiestra TLA System.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a full-length original research article in the Journal of Clinical Microbiology.\",\"quote\":\"Journal of Clinical Microbiology\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary multi-site study that evaluates an image-analysis algorithm (the MRSA App) on newly collected specimens.\",\"quote\":\"This is the first investigation evaluating the accuracy of the MRSA App in identifying MRSA via colorimetric detection\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity and specificity are reported on 1,593 prospectively enrolled specimens from three sites, scored against technologist reading of the plates.\",\"quote\":\"sensitivity 98.15% (95% CI, 96.03, 99.32) and specificity 96.69% (95% CI, 95.55, 97.60)\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is MRSA colony growth on chromogenic agar, which is a bacterial target.\",\"quote\":\"Of 1,593 specimens evaluated, 1,545 (96.98%) were concordant between MRSA App and laboratory technologist reading for the detection of MRSA growth\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The plate images are segmented by conventional image processing. The classification models then receive only hand-crafted features (colour, morphology, opacity) and plate-level descriptors, not the image pixels, so the model input is numbers measured from the image.\",\"quote\":\"Distinct features, including color, morphology, metrics, and opacity, are extracted from each zone and are subsequently fed into an initial machine-learning model\",\"page\":3},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"The method is described as conventional image processing followed by feature-based machine-learning models. No neural network is described or named, so this is classical machine learning and image processing only.\",\"quote\":\"The MRSA App employs conventional image processing techniques to discern areas of interest within the Petri dish images obtained post-incubation.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is detection and classification of mauve MRSA colonies (plate positivity), a property of the bacteria, scored against technologist reading.\",\"quote\":\"a fourth model which reports plate positivity based on the presence of the mauve-colored colonies\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"supporting_quote\":\"Distinct features, including color, morphology, metrics, and opacity, are extracted from each zone and are subsequently fed into an initial machine-learning model\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"The paper labels the app 'artificial intelligence', but its methods section describes conventional image processing plus feature-based machine-learning models, with no neural network. E7 is therefore also 'no'. The reference standard is technologist reading of the same digital images.\",\"flags\":[],\"partly_eligible_note\":\"\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R03645\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 1 April 2024, within the 2015 to search-date window.\",\"quote\":\"Published 1 April 2024\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"This multi-site study is the first evaluation of the MRSA App in conjunction with the BD Kiestra TLA System.\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is a full-length original research article in the Journal of Clinical Microbiology.\",\"quote\":\"Journal of Clinical Microbiology\",\"page\":2},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary multi-site study that evaluates an image-analysis algorithm (the MRSA App) on newly collected specimens.\",\"quote\":\"This is the first investigation evaluating the accuracy of the MRSA App in identifying MRSA via colorimetric detection\",\"page\":2},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Sensitivity and specificity are reported on 1,593 prospectively enrolled specimens from three sites, scored against technologist reading of the plates.\",\"quote\":\"sensitivity 98.15% (95% CI, 96.03, 99.32) and specificity 96.69% (95% CI, 95.55, 97.60)\",\"page\":1},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is MRSA colony growth on chromogenic agar, which is a bacterial target.\",\"quote\":\"Of 1,593 specimens evaluated, 1,545 (96.98%) were concordant between MRSA App and laboratory technologist reading for the detection of MRSA growth\",\"page\":1},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The plate images are segmented by conventional image processing. The classification models then receive only hand-crafted features (colour, morphology, opacity) and plate-level descriptors, not the image pixels, so the model input is numbers measured from the image.\",\"quote\":\"Distinct features, including color, morphology, metrics, and opacity, are extracted from each zone and are subsequently fed into an initial machine-learning model\",\"page\":3},{\"code\":\"E7\",\"answer\":\"no\",\"reason\":\"The method is described as conventional image processing followed by feature-based machine-learning models. No neural network is described or named, so this is classical machine learning and image processing only.\",\"quote\":\"The MRSA App employs conventional image processing techniques to discern areas of interest within the Petri dish images obtained post-incubation.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The evaluated task is detection and classification of mauve MRSA colonies (plate positivity), a property of the bacteria, scored against technologist reading.\",\"quote\":\"a fourth model which reports plate positivity based on the presence of the mauve-colored colonies\",\"page\":3}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"supporting_quote\":\"Distinct features, including color, morphology, metrics, and opacity, are extracted from each zone and are subsequently fed into an initial machine-learning model\",\"quote_page\":3,\"confidence\":\"high\",\"notes\":\"The paper labels the app 'artificial intelligence', but its methods section describes conventional image processing plus feature-based machine-learning models, with no neural network. E7 is therefore also 'no'. The reference standard is technologist reading of the same digital images.\",\"flags\":[],\"partly_eligible_note\":\"\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 19291,
+   "output_tokens": 1552,
+   "stop_reason": "end_turn",
+   "latency_s": 13.691,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:00.235+00:00",
+   "finished_at": "2026-12-09T23:09:13.926+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "c585f909e0176612",
+   "request_file": "requests/A/R03645.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:13+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

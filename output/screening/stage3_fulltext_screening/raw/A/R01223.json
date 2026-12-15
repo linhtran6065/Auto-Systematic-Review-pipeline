@@ -1,0 +1,113 @@
+{
+ "paper_id": "R01223",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "2a0e6a2c8fdabe06",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01223",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was available online on 25 September 2025, which falls between 2015 and the search date.",
+    "quote": "Available online 25 September 2025",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this study, we have established a multiplexed rapid AST platform that employs droplet microfluidics for high-throughput single-cell based analysis",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in the Journal of Advanced Research (Elsevier).",
+    "quote": "Journal of Advanced Research 84 (2026) 405–414",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study is primary: it trains and applies its own CNN regression model on new ARS image data.",
+    "quote": "For this regression task, a pretrained EfficientNetV2-XL model [44], initialized with ImageNet21 K weights [45], was employed as the CNN architecture",
+    "page": 4
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The AST output is scored against the disc diffusion reference and reported as 95% categorical agreement. A separate test set of 44,983 images was used for the CNN.",
+    "quote": "Our platform has a 95 % categorical agreement after three hours of incubation with the results derived after 20 h of incubation with the disc diffusion technique",
+    "page": 9
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated targets are S. aureus strains: their growth and their antibiotic susceptibility.",
+    "quote": "Four different S. aureus strains, with known antibiotic resistance profiles were tested against five antibiotics",
+    "page": 7
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The model's input is 2D angle-resolved light-scattering images, which are scatter/speckle patterns captured by a detector matrix. The bacteria themselves are not imaged, and the criteria exclude scatter patterns.",
+    "quote": "In 2D angle-resolved light scattering (ARS) imaging, cells are illuminated by a laser and the scattered light of that laser is captured at a broad range of angles by a detector matrix.",
+    "page": 2
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named CNNs process the ARS images: EfficientNetB4 filters falsely triggered images and EfficientNetV2-XL does the regression.",
+    "quote": "a supervised deep learning model, EfficientNetB4 [43], was trained to identify and remove falsely triggered images",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "AST is decided by judging growth or inhibition from the CNN-predicted values and is evaluated against the disc diffusion and VITEK 2 references.",
+    "quote": "Only one misclassification occurred, as strain 4 was falsely classified as susceptible against CIP.",
+    "page": 9
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "In 2D angle-resolved light scattering (ARS) imaging, cells are illuminated by a laser and the scattered light of that laser is captured at a broad range of angles by a detector matrix.",
+  "quote_page": 2,
+  "confidence": "high",
+  "notes": "The input images are angle-resolved light-scattering patterns. The paper itself says beads produce 'characteristic speckle patterns' (page 5), and the criteria exclude speckle/scatter patterns in which the bacteria are not directly visible. Brightfield microscopy images were taken only for quality control and were not used as model input. The CNN regression is shown mainly as predicted values correlating with OD, which is a condition rather than a reference; the AST categorical agreement is the result evaluated against a reference."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01223\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 25 September 2025, which falls between 2015 and the search date.\",\"quote\":\"Available online 25 September 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this study, we have established a multiplexed rapid AST platform that employs droplet microfluidics for high-throughput single-cell based analysis\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the Journal of Advanced Research (Elsevier).\",\"quote\":\"Journal of Advanced Research 84 (2026) 405–414\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study is primary: it trains and applies its own CNN regression model on new ARS image data.\",\"quote\":\"For this regression task, a pretrained EfficientNetV2-XL model [44], initialized with ImageNet21 K weights [45], was employed as the CNN architecture\",\"page\":4},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The AST output is scored against the disc diffusion reference and reported as 95% categorical agreement. A separate test set of 44,983 images was used for the CNN.\",\"quote\":\"Our platform has a 95 % categorical agreement after three hours of incubation with the results derived after 20 h of incubation with the disc diffusion technique\",\"page\":9},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are S. aureus strains: their growth and their antibiotic susceptibility.\",\"quote\":\"Four different S. aureus strains, with known antibiotic resistance profiles were tested against five antibiotics\",\"page\":7},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model's input is 2D angle-resolved light-scattering images, which are scatter/speckle patterns captured by a detector matrix. The bacteria themselves are not imaged, and the criteria exclude scatter patterns.\",\"quote\":\"In 2D angle-resolved light scattering (ARS) imaging, cells are illuminated by a laser and the scattered light of that laser is captured at a broad range of angles by a detector matrix.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs process the ARS images: EfficientNetB4 filters falsely triggered images and EfficientNetV2-XL does the regression.\",\"quote\":\"a supervised deep learning model, EfficientNetB4 [43], was trained to identify and remove falsely triggered images\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"AST is decided by judging growth or inhibition from the CNN-predicted values and is evaluated against the disc diffusion and VITEK 2 references.\",\"quote\":\"Only one misclassification occurred, as strain 4 was falsely classified as susceptible against CIP.\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"In 2D angle-resolved light scattering (ARS) imaging, cells are illuminated by a laser and the scattered light of that laser is captured at a broad range of angles by a detector matrix.\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The input images are angle-resolved light-scattering patterns. The paper itself says beads produce 'characteristic speckle patterns' (page 5), and the criteria exclude speckle/scatter patterns in which the bacteria are not directly visible. Brightfield microscopy images were taken only for quality control and were not used as model input. The CNN regression is shown mainly as predicted values correlating with OD, which is a condition rather than a reference; the AST categorical agreement is the result evaluated against a reference.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01223\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was available online on 25 September 2025, which falls between 2015 and the search date.\",\"quote\":\"Available online 25 September 2025\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"In this study, we have established a multiplexed rapid AST platform that employs droplet microfluidics for high-throughput single-cell based analysis\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the Journal of Advanced Research (Elsevier).\",\"quote\":\"Journal of Advanced Research 84 (2026) 405–414\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"The study is primary: it trains and applies its own CNN regression model on new ARS image data.\",\"quote\":\"For this regression task, a pretrained EfficientNetV2-XL model [44], initialized with ImageNet21 K weights [45], was employed as the CNN architecture\",\"page\":4},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"The AST output is scored against the disc diffusion reference and reported as 95% categorical agreement. A separate test set of 44,983 images was used for the CNN.\",\"quote\":\"Our platform has a 95 % categorical agreement after three hours of incubation with the results derived after 20 h of incubation with the disc diffusion technique\",\"page\":9},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated targets are S. aureus strains: their growth and their antibiotic susceptibility.\",\"quote\":\"Four different S. aureus strains, with known antibiotic resistance profiles were tested against five antibiotics\",\"page\":7},{\"code\":\"E6\",\"answer\":\"no\",\"reason\":\"The model's input is 2D angle-resolved light-scattering images, which are scatter/speckle patterns captured by a detector matrix. The bacteria themselves are not imaged, and the criteria exclude scatter patterns.\",\"quote\":\"In 2D angle-resolved light scattering (ARS) imaging, cells are illuminated by a laser and the scattered light of that laser is captured at a broad range of angles by a detector matrix.\",\"page\":2},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named CNNs process the ARS images: EfficientNetB4 filters falsely triggered images and EfficientNetV2-XL does the regression.\",\"quote\":\"a supervised deep learning model, EfficientNetB4 [43], was trained to identify and remove falsely triggered images\",\"page\":4},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"AST is decided by judging growth or inhibition from the CNN-predicted values and is evaluated against the disc diffusion and VITEK 2 references.\",\"quote\":\"Only one misclassification occurred, as strain 4 was falsely classified as susceptible against CIP.\",\"page\":9}],\"decision\":\"exclude\",\"exclusion_reason\":\"E6\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"In 2D angle-resolved light scattering (ARS) imaging, cells are illuminated by a laser and the scattered light of that laser is captured at a broad range of angles by a detector matrix.\",\"quote_page\":2,\"confidence\":\"high\",\"notes\":\"The input images are angle-resolved light-scattering patterns. The paper itself says beads produce 'characteristic speckle patterns' (page 5), and the criteria exclude speckle/scatter patterns in which the bacteria are not directly visible. Brightfield microscopy images were taken only for quality control and were not used as model input. The CNN regression is shown mainly as predicted values correlating with OD, which is a condition rather than a reference; the AST categorical agreement is the result evaluated against a reference.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 25333,
+   "output_tokens": 1730,
+   "stop_reason": "end_turn",
+   "latency_s": 15.369,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:31.343+00:00",
+   "finished_at": "2026-12-09T23:06:46.712+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "2a0e6a2c8fdabe06",
+   "request_file": "requests/A/R01223.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:46+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

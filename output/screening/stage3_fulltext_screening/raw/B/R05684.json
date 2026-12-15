@@ -1,0 +1,116 @@
+{
+ "paper_id": "R05684",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "56d1a6d879dcb5b8",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05684",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 11 November 2021, within the eligible date range.",
+    "quote": "Published: 11 November 2021",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "In this study, we developed a method for the recognition of fluorescent spots based on deep learning via the faster R-CNN algorithm.",
+    "page": 14
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Biosensors, with journal citation and publication information.",
+    "quote": "Biosensors 2021, 11, 447.",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated their own Faster R-CNN-based fluorescent biosensor using experimental data.",
+    "quote": "In this study, we developed a method for the recognition of fluorescent spots based on deep learning via the faster R-CNN algorithm.",
+    "page": 14
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Bacterial detection performance was quantified against manual annotations on a validation set, reaching 88.62% mAP. This validation set was also used to optimize training settings.",
+    "quote": "the highest mAP of the model on the validation set improved from 51.97 to 88.62%",
+    "page": 10
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated bacterial-image model targets Salmonella typhimurium; its annotated category is cell.",
+    "quote": "In this study, we used Salmonella typhimurium (ATCC 14028) as target pathogenic bacteria",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The network receives real fluorescence microscopy images of antibody-labelled bacterial complexes. These are localized fluorescent bacteria, not diffuse fluorescence measurements or extracted numerical features.",
+    "quote": "the fluorescent images were collected via scanning using an inverted fluorescence microscope and processed using the faster R-CNN deep learning algorithm",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A Faster R-CNN neural network was retrained on the annotated fluorescent bacterial images.",
+    "quote": "Then, the pre-trained model was retrained to establish and fit the model based on the fluorescent image dataset.",
+    "page": 5
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial cell detection was evaluated using mAP against annotated images. Bacterial quantification was additionally evaluated by recovery against known added bacteria in milk.",
+    "quote": "the mAP was equal to the AP because we only had one annotated category (cell) in our dataset.",
+    "page": 9
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "Section 3.1 separately evaluates recognition of fluorescent FITC microspheres without bacteria, including validation precision of about 89.2%. This non-bacterial analysis fails E5 and will not be extracted.",
+  "supporting_quote": "the highest mAP of the model on the validation set improved from 51.97 to 88.62%",
+  "quote_page": 10,
+  "confidence": "high",
+  "notes": "The bacterial dataset comprised 1,000 patches from ten microscopy images; the reported validation performance is internal, not external validation. Training/validation ratio and training epoch were optimized on validation mAP. Numerical mAP results and milk recovery results are available in the main text."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05684\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 11 November 2021, within the eligible date range.\",\n      \"quote\": \"Published: 11 November 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we developed a method for the recognition of fluorescent spots based on deep learning via the faster R-CNN algorithm.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Biosensors, with journal citation and publication information.\",\n      \"quote\": \"Biosensors 2021, 11, 447.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own Faster R-CNN-based fluorescent biosensor using experimental data.\",\n      \"quote\": \"In this study, we developed a method for the recognition of fluorescent spots based on deep learning via the faster R-CNN algorithm.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial detection performance was quantified against manual annotations on a validation set, reaching 88.62% mAP. This validation set was also used to optimize training settings.\",\n      \"quote\": \"the highest mAP of the model on the validation set improved from 51.97 to 88.62%\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated bacterial-image model targets Salmonella typhimurium; its annotated category is cell.\",\n      \"quote\": \"In this study, we used Salmonella typhimurium (ATCC 14028) as target pathogenic bacteria\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network receives real fluorescence microscopy images of antibody-labelled bacterial complexes. These are localized fluorescent bacteria, not diffuse fluorescence measurements or extracted numerical features.\",\n      \"quote\": \"the fluorescent images were collected via scanning using an inverted fluorescence microscope and processed using the faster R-CNN deep learning algorithm\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A Faster R-CNN neural network was retrained on the annotated fluorescent bacterial images.\",\n      \"quote\": \"Then, the pre-trained model was retrained to establish and fit the model based on the fluorescent image dataset.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial cell detection was evaluated using mAP against annotated images. Bacterial quantification was additionally evaluated by recovery against known added bacteria in milk.\",\n      \"quote\": \"the mAP was equal to the AP because we only had one annotated category (cell) in our dataset.\",\n      \"page\": 9\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Section 3.1 separately evaluates recognition of fluorescent FITC microspheres without bacteria, including validation precision of about 89.2%. This non-bacterial analysis fails E5 and will not be extracted.\",\n  \"supporting_quote\": \"the highest mAP of the model on the validation set improved from 51.97 to 88.62%\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"The bacterial dataset comprised 1,000 patches from ten microscopy images; the reported validation performance is internal, not external validation. Training/validation ratio and training epoch were optimized on validation mAP. Numerical mAP results and milk recovery results are available in the main text.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05684\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 11 November 2021, within the eligible date range.\",\n      \"quote\": \"Published: 11 November 2021\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"In this study, we developed a method for the recognition of fluorescent spots based on deep learning via the faster R-CNN algorithm.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Biosensors, with journal citation and publication information.\",\n      \"quote\": \"Biosensors 2021, 11, 447.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated their own Faster R-CNN-based fluorescent biosensor using experimental data.\",\n      \"quote\": \"In this study, we developed a method for the recognition of fluorescent spots based on deep learning via the faster R-CNN algorithm.\",\n      \"page\": 14\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial detection performance was quantified against manual annotations on a validation set, reaching 88.62% mAP. This validation set was also used to optimize training settings.\",\n      \"quote\": \"the highest mAP of the model on the validation set improved from 51.97 to 88.62%\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated bacterial-image model targets Salmonella typhimurium; its annotated category is cell.\",\n      \"quote\": \"In this study, we used Salmonella typhimurium (ATCC 14028) as target pathogenic bacteria\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network receives real fluorescence microscopy images of antibody-labelled bacterial complexes. These are localized fluorescent bacteria, not diffuse fluorescence measurements or extracted numerical features.\",\n      \"quote\": \"the fluorescent images were collected via scanning using an inverted fluorescence microscope and processed using the faster R-CNN deep learning algorithm\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A Faster R-CNN neural network was retrained on the annotated fluorescent bacterial images.\",\n      \"quote\": \"Then, the pre-trained model was retrained to establish and fit the model based on the fluorescent image dataset.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial cell detection was evaluated using mAP against annotated images. Bacterial quantification was additionally evaluated by recovery against known added bacteria in milk.\",\n      \"quote\": \"the mAP was equal to the AP because we only had one annotated category (cell) in our dataset.\",\n      \"page\": 9\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Section 3.1 separately evaluates recognition of fluorescent FITC microspheres without bacteria, including validation precision of about 89.2%. This non-bacterial analysis fails E5 and will not be extracted.\",\n  \"supporting_quote\": \"the highest mAP of the model on the validation set improved from 51.97 to 88.62%\",\n  \"quote_page\": 10,\n  \"confidence\": \"high\",\n  \"notes\": \"The bacterial dataset comprised 1,000 patches from ten microscopy images; the reported validation performance is internal, not external validation. Training/validation ratio and training epoch were optimized on validation mAP. Numerical mAP results and milk recovery results are available in the main text.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 15214,
+   "output_tokens": 959,
+   "stop_reason": "end_turn",
+   "latency_s": 10.22,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:30.838+00:00",
+   "finished_at": "2026-12-09T23:09:41.058+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "56d1a6d879dcb5b8",
+   "request_file": "requests/B/R05684.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:41+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

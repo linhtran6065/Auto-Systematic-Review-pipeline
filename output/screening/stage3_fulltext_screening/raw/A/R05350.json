@@ -1,0 +1,113 @@
+{
+ "paper_id": "R05350",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "75b32c11a7b01c76",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05350",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 14 March 2022, which falls within the 2015 to search-date window.",
+    "quote": "Published: 14 March 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Deep-Learning-Aided Detection of Mycobacteria in Pathology Specimens Increases the Sensitivity in Early Diagnosis of Pulmonary Tuberculosis Compared with Bacteriology Tests",
+    "page": 1
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article in the MDPI journal Diagnostics.",
+    "quote": "Diagnostics 2022, 12, 709. https://doi.org/10.3390/diagnostics12030709",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "It is a primary study. The authors built a CNN by transfer learning to detect acid-fast bacilli (AFB) and evaluated it on patient cases.",
+    "quote": "we tried to build an AI algorithm that could detect AFB by transfer learning from an AI trained to detect malignant diseases",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "AI-supported pathology was evaluated on 42 bronchoscopy patients, separate from the training cases, against the final diagnosis. Sensitivity and specificity are reported in tables.",
+    "quote": "Pathology with AI 6 (86%) 3 (43%) 11 (69%) 0 (0%)",
+    "page": 6
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is mycobacteria (acid-fast bacilli), which count as bacteria.",
+    "quote": "Short bacilli, with a length of 2–10 µm and a width of 0.3–0.6 µm, which stained red on Ziehl–Neelsen staining, were annotated as AFB.",
+    "page": 2
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The model input is whole slide images of Ziehl–Neelsen stained tissue scanned at 0.25 µm/px. The bacilli themselves are visible and annotated in these images.",
+    "quote": "To account for the small size of AFB, the WSI resolution was set at 0.25 µm/px.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The network is named and described: DenseNet-121 with a custom semantic segmentation head, running on the MXNet engine.",
+    "quote": "This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet back- bone with the firt max pooling layer removed, and with a custom semantic segmentation head.",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The task is detecting AFB in tissue, with slides called AFB positive or negative. Patient-level results are scored against the final diagnosis of mycobacteriosis, which was based on bacteriological tests.",
+    "quote": "The histopathological and bacteriological examinations sensitivities were compared with the final diagnosis (ground truth)",
+    "page": 4
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Subsequently, the WSIs of these patients were comprehensively analyzed using the constructed AI to iden- tify AFB.",
+  "quote_page": 4,
+  "confidence": "medium",
+  "notes": "The evaluation is human-in-the-loop. Evaluators judged each AI-flagged AFB as a true or false positive, so the reported sensitivity and specificity belong to AI-supported pathology at patient level, not to the raw model output. Per-object detection metrics are not reported, and the paper notes 200-500 false positives per true positive. The reference standard is the final clinical diagnosis of mycobacteriosis. There is an internal inconsistency: Methods say 14 consecutive cases were selected as validation data, but the results use 42 patients. The paper calls this set 'validation', but it is described as a clinical test cohort with no tuning, so validation_possibly_used_for_tuning was not applied; a checker may wish to confirm."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R05350\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 14 March 2022, which falls within the 2015 to search-date window.\",\"quote\":\"Published: 14 March 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Deep-Learning-Aided Detection of Mycobacteria in Pathology Specimens Increases the Sensitivity in Early Diagnosis of Pulmonary Tuberculosis Compared with Bacteriology Tests\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the MDPI journal Diagnostics.\",\"quote\":\"Diagnostics 2022, 12, 709. https://doi.org/10.3390/diagnostics12030709\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study. The authors built a CNN by transfer learning to detect acid-fast bacilli (AFB) and evaluated it on patient cases.\",\"quote\":\"we tried to build an AI algorithm that could detect AFB by transfer learning from an AI trained to detect malignant diseases\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"AI-supported pathology was evaluated on 42 bronchoscopy patients, separate from the training cases, against the final diagnosis. Sensitivity and specificity are reported in tables.\",\"quote\":\"Pathology with AI 6 (86%) 3 (43%) 11 (69%) 0 (0%)\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is mycobacteria (acid-fast bacilli), which count as bacteria.\",\"quote\":\"Short bacilli, with a length of 2–10 µm and a width of 0.3–0.6 µm, which stained red on Ziehl–Neelsen staining, were annotated as AFB.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is whole slide images of Ziehl–Neelsen stained tissue scanned at 0.25 µm/px. The bacilli themselves are visible and annotated in these images.\",\"quote\":\"To account for the small size of AFB, the WSI resolution was set at 0.25 µm/px.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The network is named and described: DenseNet-121 with a custom semantic segmentation head, running on the MXNet engine.\",\"quote\":\"This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet back- bone with the firt max pooling layer removed, and with a custom semantic segmentation head.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detecting AFB in tissue, with slides called AFB positive or negative. Patient-level results are scored against the final diagnosis of mycobacteriosis, which was based on bacteriological tests.\",\"quote\":\"The histopathological and bacteriological examinations sensitivities were compared with the final diagnosis (ground truth)\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Subsequently, the WSIs of these patients were comprehensively analyzed using the constructed AI to iden- tify AFB.\",\"quote_page\":4,\"confidence\":\"medium\",\"notes\":\"The evaluation is human-in-the-loop. Evaluators judged each AI-flagged AFB as a true or false positive, so the reported sensitivity and specificity belong to AI-supported pathology at patient level, not to the raw model output. Per-object detection metrics are not reported, and the paper notes 200-500 false positives per true positive. The reference standard is the final clinical diagnosis of mycobacteriosis. There is an internal inconsistency: Methods say 14 consecutive cases were selected as validation data, but the results use 42 patients. The paper calls this set 'validation', but it is described as a clinical test cohort with no tuning, so validation_possibly_used_for_tuning was not applied; a checker may wish to confirm.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R05350\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article was published on 14 March 2022, which falls within the 2015 to search-date window.\",\"quote\":\"Published: 14 March 2022\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Deep-Learning-Aided Detection of Mycobacteria in Pathology Specimens Increases the Sensitivity in Early Diagnosis of Pulmonary Tuberculosis Compared with Bacteriology Tests\",\"page\":1},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an original research article in the MDPI journal Diagnostics.\",\"quote\":\"Diagnostics 2022, 12, 709. https://doi.org/10.3390/diagnostics12030709\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"It is a primary study. The authors built a CNN by transfer learning to detect acid-fast bacilli (AFB) and evaluated it on patient cases.\",\"quote\":\"we tried to build an AI algorithm that could detect AFB by transfer learning from an AI trained to detect malignant diseases\",\"page\":3},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"AI-supported pathology was evaluated on 42 bronchoscopy patients, separate from the training cases, against the final diagnosis. Sensitivity and specificity are reported in tables.\",\"quote\":\"Pathology with AI 6 (86%) 3 (43%) 11 (69%) 0 (0%)\",\"page\":6},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"The evaluated target is mycobacteria (acid-fast bacilli), which count as bacteria.\",\"quote\":\"Short bacilli, with a length of 2–10 µm and a width of 0.3–0.6 µm, which stained red on Ziehl–Neelsen staining, were annotated as AFB.\",\"page\":2},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The model input is whole slide images of Ziehl–Neelsen stained tissue scanned at 0.25 µm/px. The bacilli themselves are visible and annotated in these images.\",\"quote\":\"To account for the small size of AFB, the WSI resolution was set at 0.25 µm/px.\",\"page\":3},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"The network is named and described: DenseNet-121 with a custom semantic segmentation head, running on the MXNet engine.\",\"quote\":\"This HALO AI used the MXNet engine, DenseNet-121, pre-trained on ImageNet back- bone with the firt max pooling layer removed, and with a custom semantic segmentation head.\",\"page\":3},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The task is detecting AFB in tissue, with slides called AFB positive or negative. Patient-level results are scored against the final diagnosis of mycobacteriosis, which was based on bacteriological tests.\",\"quote\":\"The histopathological and bacteriological examinations sensitivities were compared with the final diagnosis (ground truth)\",\"page\":4}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[],\"partly_eligible_note\":\"\",\"supporting_quote\":\"Subsequently, the WSIs of these patients were comprehensively analyzed using the constructed AI to iden- tify AFB.\",\"quote_page\":4,\"confidence\":\"medium\",\"notes\":\"The evaluation is human-in-the-loop. Evaluators judged each AI-flagged AFB as a true or false positive, so the reported sensitivity and specificity belong to AI-supported pathology at patient level, not to the raw model output. Per-object detection metrics are not reported, and the paper notes 200-500 false positives per true positive. The reference standard is the final clinical diagnosis of mycobacteriosis. There is an internal inconsistency: Methods say 14 consecutive cases were selected as validation data, but the results use 42 patients. The paper calls this set 'validation', but it is described as a clinical test cohort with no tuning, so validation_possibly_used_for_tuning was not applied; a checker may wish to confirm.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 20470,
+   "output_tokens": 2062,
+   "stop_reason": "end_turn",
+   "latency_s": 18.728,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:11:01.363+00:00",
+   "finished_at": "2026-12-09T23:11:20.092+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "75b32c11a7b01c76",
+   "request_file": "requests/A/R05350.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:11:20+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

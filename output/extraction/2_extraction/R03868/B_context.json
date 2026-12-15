@@ -1,0 +1,676 @@
+{
+ "paper_id": "R03868",
+ "reviewer": "B",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha": "fe98093a23d932bc",
+ "answer": {
+  "paper_id": "R03868",
+  "study": {
+   "first_author": {
+    "value": "Cao",
+    "status": "reported",
+    "quote": "Libo Cao",
+    "location": "page 1, author list"
+   },
+   "publication_year": {
+    "value": 2024,
+    "status": "reported",
+    "quote": "Published: 18 January 2024",
+    "location": "page 1, publication information"
+   },
+   "title": {
+    "value": "U2-Net and ResNet50-Based Automatic Pipeline for Bacterial Colony Counting",
+    "status": "reported",
+    "quote": "U^{2}-Net and ResNet50-Based Automatic Pipeline for Bacterial Colony Counting",
+    "location": "page 1, title"
+   },
+   "study_aim": {
+    "value": "To automatically segment and count bacterial colonies in agar-plate photographs using image preprocessing, U2-Net segmentation and ResNet50 counting.",
+    "status": "reported",
+    "quote": "our objective is to present a com- prehensive and accessible approach for microbiologists, encompassing the entire process (Figure 1) from colony image acquisition to fully automated colony counting.",
+    "location": "page 2, Introduction"
+   },
+   "organisms": {
+    "value": "Escherichia coli ATCC25922; Salmonella typhimurium ATCC14028; Vibrio parahaemolyticus ATCC17802; Shigella sp. ATCC12038; Staphylococcus aureus ATCC6538; Staphylococcus epidermidis ATCC12228; Listeria ivanovii ATCC19119; Listeria monocytogenes ATCC19115",
+    "status": "reported",
+    "quote": "Gram-negative bacteria Escherichia coli ATCC25922, Salmonella typhimurium ATCC14028, Vibrio parahaemolyticus ATCC17802, and Shigella sp. ATCC12038",
+    "location": "page 3, section 2.1"
+   },
+   "taxonomic_levels": {
+    "value": [
+     "strain"
+    ],
+    "status": "reported",
+    "quote": "Staphylococcus aureus ATCC6538, Staphylococcus epidermidis ATCC12228, Listeria ivanovii ATCC19119, and Listeria monocytogenes ATCC19115",
+    "location": "page 3, section 2.1"
+   },
+   "n_bacterial_classes": {
+    "value": 1,
+    "status": "reported",
+    "quote": "The labels in the training and validation datasets included ten categories ranging from 0 to 9.",
+    "location": "page 9, section 2.5.3"
+   },
+   "sample_type": {
+    "value": "Reference-strain suspensions spread on plate count agar or nutrient agar in 9 cm Petri dishes; colony cultures of environmental samples",
+    "status": "reported",
+    "quote": "100 μL aliquot of the bacterial suspension was inoculated on media by using the spread plate method",
+    "location": "page 3, section 2.1"
+   },
+   "specimen_source": {
+    "value": "multiple",
+    "status": "reported",
+    "quote": "7 images for colony cultures of environmental samples.",
+    "location": "page 11, section 3.1"
+   },
+   "setting": {
+    "value": "multiple",
+    "status": "reported",
+    "quote": "including food (e.g., microbial limit test), medicine, cosmetics, water, production equipment, air quality monitoring, and quarantine",
+    "location": "page 1, Introduction"
+   },
+   "image_family": {
+    "value": "culture_plate",
+    "status": "reported",
+    "quote": "raw RGB images of agar plates",
+    "location": "page 11, section 3.1"
+   },
+   "other_image_types": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "modality_and_device": {
+    "value": "Transmission-light photography with a custom enclosed LED-backlit imaging system, CMOS camera and zoom lens supplied by Shenzhen Shunhuali Electronics",
+    "status": "reported",
+    "quote": "a 5.1 Mpx CMOS sensor camera with a 2.8–12 mm lens and LED source light mounted below the Petri dish",
+    "location": "page 11, section 3.1"
+   },
+   "magnification_resolution": {
+    "value": "5.1 Mpx CMOS camera; 2.8–12 mm lens; raw images 2560 × 1922 pixels; counting crops 128 × 128 pixels",
+    "status": "reported",
+    "quote": "390 high-resolution raw RGB images of agar plates with a resolution of 2560 × 1922 pixels",
+    "location": "page 11, section 3.1"
+   },
+   "stain_or_medium": {
+    "value": "Plate count agar (PCA) or nutrient agar",
+    "status": "reported",
+    "quote": "plate count agar (PCA) or nutrient agar media in a 9 cm (diameter) Petri dish",
+    "location": "page 3, section 2.1"
+   },
+   "video": {
+    "value": "no",
+    "status": "reported",
+    "quote": "100 frames were captured, and the average pixel value of these frames was calculated",
+    "location": "page 4, section 2.3"
+   },
+   "imaging_time_point": {
+    "value": "After incubation at 35–37 °C for 24–48 h",
+    "status": "reported",
+    "quote": "The bacteria were then incubated at 35–37 °C for 24–48 h.",
+    "location": "page 3, section 2.1"
+   },
+   "primary_task": {
+    "value": "counting",
+    "status": "reported",
+    "quote": "automatic pipeline for bacterial colony counting",
+    "location": "page 15, Conclusions"
+   },
+   "model_family": {
+    "value": "cnn_classifier",
+    "status": "reported",
+    "quote": "these standardized image crops are inputted to ResNet50, which extracts features and outputs the number of colonies.",
+    "location": "page 6, section 2.5"
+   },
+   "proposed_model_architecture": {
+    "value": "U2-Net–ResNet50 pipeline: light-intensity correction, U2-Net dish-edge segmentation, U2-Net colony segmentation, connected components, spatial normalization and ResNet50 counting",
+    "status": "reported",
+    "quote": "light intensity correction-based image preprocessing→U^{2}-Net segmentation for Petri dish edge→U^{2}-Net segmentation for colony region→ResNet50-based counting",
+    "location": "page 15, Conclusions"
+   },
+   "pretraining": {
+    "value": null,
+    "status": "unclear",
+    "quote": "The U^{2}-Net model we used is initialized with random parameters.",
+    "location": "page 7, Network Training"
+   },
+   "datasets": {
+    "value": "own data",
+    "status": "reported",
+    "quote": "we collected a total of 390 high-resolution raw RGB images of agar plates",
+    "location": "page 11, section 3.1"
+   },
+   "n_images_total": {
+    "value": 390,
+    "status": "reported",
+    "quote": "we collected a total of 390 high-resolution raw RGB images of agar plates",
+    "location": "page 11, section 3.1"
+   },
+   "n_independent_units": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "independent_unit_type": {
+    "value": "plate",
+    "status": "reported",
+    "quote": "two photos obtained at different times from the same plate",
+    "location": "page 5, Figure 4 caption"
+   },
+   "data_split_method": {
+    "value": "Segmentation: 219 training and 36 validation images from 255 annotated images. Counting: 14,921 training and 4,281 validation crops. A test set is also reported, without its split procedure or size.",
+    "status": "reported",
+    "quote": "A total of 255 colony images were annotated, with 219 images used as the training set and 36 images used as the validation set.",
+    "location": "page 6, section 2.5.1"
+   },
+   "missing_or_excluded_data": {
+    "value": null,
+    "status": "not_reported",
+    "quote": "",
+    "location": ""
+   },
+   "augmentation_used": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The images in the training set were horizontally flipped to augment the data (with a flip rate of 0.5).",
+    "location": "page 8, Network Training"
+   },
+   "code_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The algorithms we used can be download from: https://github.com/daimaku1/automatical-colony-counting/tree/master",
+    "location": "page 16, Data Availability Statement"
+   },
+   "data_available": {
+    "value": "yes",
+    "status": "reported",
+    "quote": "The datasets used in this paper have been uploaded at: https://www.kaggle.com/datasets/clb2256095392/automatic-colony-counting/versions/1",
+    "location": "page 16, Data Availability Statement"
+   },
+   "results_in_supplement": {
+    "value": "Figure S1: qualitative comparison with SAM and processing times; Figure S2: colony-segmentation MAE and pipeline recovery by colony-quantity range; Table S3: counting comparison with Watershed and a reference CNN; Table S4: recovery for eight bacterial species.",
+    "status": "reported",
+    "quote": "Table S4: Recovery of our approach on the colony counting of eight different bacterial species.",
+    "location": "page 15, Supplementary Materials"
+   }
+  },
+  "evaluations": [
+   {
+    "name": "Colony segmentation validation",
+    "dataset": "own data",
+    "evaluation_set": "36 validation images with manually marked colony masks",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 36,
+    "evaluation_unit": "image",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "location_boundary",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "sample_realism"
+    ],
+    "quote": "We manually marked the pixels belonging to the colonies within the ROIs of 255 colony images",
+    "location": "page 8, Dataset Preparation",
+    "notes": "The following sentence allocates 219 images to training and 36 to validation. Whether any of the seven environmental-sample images occur in this set is unspecified."
+   },
+   {
+    "name": "Counting crop validation",
+    "dataset": "own data",
+    "evaluation_set": "4,281 validation image crops labelled with colony-number classes 0–9",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 4281,
+    "evaluation_unit": "patch",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "count",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "sample_realism"
+    ],
+    "quote": "In total, 14,921 image crops were used for training, and 4281 image crops were used for validation.",
+    "location": "page 10, section 2.5.3",
+    "notes": "The paper does not establish whether crops were split independently or inherited a split by original image or plate. Environmental-image membership is unspecified."
+   },
+   {
+    "name": "Pipeline counting test",
+    "dataset": "own data",
+    "evaluation_set": "Test set used for the complete counting pipeline, including crop-level count classes and image-level morphological groups",
+    "evaluation_design": "held_out_test",
+    "split_level": null,
+    "n_evaluation_units": null,
+    "evaluation_unit": null,
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "count",
+    "validation_possibly_used_for_tuning": "no",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "evaluation_design",
+     "sample_realism"
+    ],
+    "quote": "manually annotated results as the ground truth and the predicted colony numbers as the predicted values",
+    "location": "page 12, section 3.6",
+    "notes": "Called the test set, but its construction, size and relationship to the validation crops are not stated. Table 1 and the Class A/Class B text are assigned here because both explicitly refer to the test set. No independent test collection is described. Environmental-image membership is unspecified."
+   },
+   {
+    "name": "Pipeline plate validation",
+    "dataset": "own data",
+    "evaluation_set": "36 validation images containing 1,410 reference colonies",
+    "evaluation_design": "validation",
+    "split_level": null,
+    "n_evaluation_units": 36,
+    "evaluation_unit": "image",
+    "reference_standard_method": "expert_annotation",
+    "reference_standard_establishes": "count",
+    "validation_possibly_used_for_tuning": "yes",
+    "sample_realism": "controlled_lab_culture",
+    "prospective_workflow": "no",
+    "unclear": [
+     "sample_realism"
+    ],
+    "quote": "On the validation set (36 images with a total of 1410 colonies)",
+    "location": "page 14, section 4.3",
+    "notes": "Separate from the segmentation evaluation because the reference establishes counts rather than masks. Section 4.1 segmentation-method comparisons are assigned to this validation dataset; the repeated proposed-method recovery supports this mapping. Environmental-image membership is unspecified."
+   }
+  ],
+  "models": [
+   {
+    "name": "U2-Net–ResNet50 pipeline",
+    "model": "U2-Net–ResNet50 pipeline",
+    "model_role": "proposed",
+    "setting": "Full pipeline with light-intensity correction, two U2-Net stages, connected components, spatial normalization and ResNet50 counting",
+    "unclear": [],
+    "quote": "light intensity correction-based image preprocessing→U^{2}-Net segmentation for Petri dish edge→U^{2}-Net segmentation for colony region→ResNet50-based counting",
+    "location": "page 1, Abstract",
+    "notes": "Dish-edge and colony-region postprocessing thresholds are 0.1 and 0.9, respectively."
+   },
+   {
+    "name": "U2-Net colony segmentation",
+    "model": "U2-Net colony segmentation",
+    "model_role": "proposed",
+    "setting": "Separately evaluated colony-region segmentation stage",
+    "unclear": [],
+    "quote": "we trained another U^{2}-Net network for pixel-level recognition, with colonies as the foreground.",
+    "location": "page 7, section 2.5.2",
+    "notes": "The dish-edge network is not listed as an eligible model because its evaluated target is the dish boundary, not bacteria."
+   },
+   {
+    "name": "ResNet50 counting",
+    "model": "ResNet50 counting",
+    "model_role": "proposed",
+    "setting": "Separately evaluated counting stage; spatially normalized 128 × 128 crops; ten count-category outputs",
+    "unclear": [],
+    "quote": "To accommodate the prediction of 10 categories (class 0–9), we modified the output channels of the final layer to 10.",
+    "location": "page 10, Network Architecture",
+    "notes": "Only the full spatial-normalization configuration has an extractable numerical accuracy. Rotation alternatives are shown only as curves."
+   },
+   {
+    "name": "k-means–ResNet50 pipeline",
+    "model": "k-means–ResNet50 pipeline",
+    "model_role": "variant",
+    "setting": "k-means image processing in place of U2-Net segmentation before ResNet50 counting",
+    "unclear": [
+     "setting"
+    ],
+    "quote": "We compared the impact of U^{2}-Net with that of k-means and Otsu’s image processing methods on the colony counting performance of ResNet50.",
+    "location": "page 14, section 4.1",
+    "notes": "The exact scope of replaced segmentation steps and any retraining are not specified."
+   },
+   {
+    "name": "Otsu–ResNet50 pipeline",
+    "model": "Otsu–ResNet50 pipeline",
+    "model_role": "variant",
+    "setting": "Otsu binarization in place of U2-Net segmentation before ResNet50 counting",
+    "unclear": [
+     "setting"
+    ],
+    "quote": "We compared the impact of U^{2}-Net with that of k-means and Otsu’s image processing methods on the colony counting performance of ResNet50.",
+    "location": "page 14, section 4.1",
+    "notes": "The exact scope of replaced segmentation steps and any retraining are not specified."
+   },
+   {
+    "name": "ResNet_wide counting",
+    "model": "ResNet_wide counting",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "We conducted training and validation on ResNet50, ResNet_wide [41], VGG19 [42], and EfficientNet [43], employing identical parameters.",
+    "location": "page 14, section 4.2",
+    "notes": "Architecture depth or width is not specified."
+   },
+   {
+    "name": "VGG19 counting",
+    "model": "VGG19 counting",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "We conducted training and validation on ResNet50, ResNet_wide [41], VGG19 [42], and EfficientNet [43], employing identical parameters.",
+    "location": "page 14, section 4.2",
+    "notes": ""
+   },
+   {
+    "name": "EfficientNet counting",
+    "model": "EfficientNet counting",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "We conducted training and validation on ResNet50, ResNet_wide [41], VGG19 [42], and EfficientNet [43], employing identical parameters.",
+    "location": "page 14, section 4.2",
+    "notes": "EfficientNet variant is not specified."
+   },
+   {
+    "name": "YOLOv5 counting",
+    "model": "YOLOv5 counting",
+    "model_role": "comparator",
+    "setting": null,
+    "unclear": [],
+    "quote": "evaluated its performance using the same datasets that ResNet50 used.",
+    "location": "page 14, section 4.3",
+    "notes": "YOLOv5 size is not specified. The AGAR mAP result is cited from another paper and is excluded."
+   },
+   {
+    "name": "OpenCFU counting",
+    "model": "OpenCFU counting",
+    "model_role": "comparator",
+    "setting": "OpenCFU 3.8-BETA with adaptive thresholds, a target maximum diameter and minimum diameter of 15 pixels",
+    "unclear": [],
+    "quote": "using adaptive thresholds and a target maximum diameter, with a minimum diameter set at 15 pixels, OpenCFU 3.8-BETA",
+    "location": "page 14, section 4.3",
+    "notes": "Classical comparator within the eligible plate-counting analysis."
+   }
+  ],
+  "metrics": [
+   {
+    "name": "Colony pixel F1",
+    "task": "segmentation",
+    "target": "Colony foreground pixels",
+    "metric": "dice",
+    "metric_as_reported": "F1 score; foreground probability threshold 0.5; described as harmonic mean of precision and recall, but Equation (4) uses 1.3PR/(0.3P+R)",
+    "direction": null,
+    "unit_of_analysis": "other",
+    "unclear": [
+     "metric",
+     "metric_as_reported"
+    ],
+    "quote": "The F1 score is the harmonic mean of precision and recall, where predicted values greater than 0.5 are considered as 1",
+    "location": "page 7, Network Training",
+    "notes": "Pixel-level F1 for masks is coded dice under the extraction convention. Equation (4) conflicts with the stated harmonic-mean definition; the implemented formula cannot be established."
+   },
+   {
+    "name": "Colony pixel MAE",
+    "task": "segmentation",
+    "target": "Colony foreground probability map",
+    "metric": "mae",
+    "metric_as_reported": "MAE between model predictions and ground truth",
+    "direction": null,
+    "unit_of_analysis": "other",
+    "unclear": [],
+    "quote": "MAE is used to measure the magnitude of differences between the model’s predicted values and the ground truth.",
+    "location": "page 7, Network Training",
+    "notes": "Counted items are pixels; image-level aggregation is not specified."
+   },
+   {
+    "name": "Crop count-category accuracy",
+    "task": "counting",
+    "target": "Number of colonies per crop, classes 0–9 with 9 representing at least 9",
+    "metric": "accuracy",
+    "metric_as_reported": "Validation accuracy after 200 epochs; exact count-category prediction",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "After 200 epochs of training, the accuracy for each model is as follows",
+    "location": "page 14, section 4.2",
+    "notes": "Accuracy is used to assess a count-category output, not bacterial taxonomic classification."
+   },
+   {
+    "name": "Crop count-category recall",
+    "task": "counting",
+    "target": "Number of colonies per crop, classes 0–9 with 9 representing at least 9",
+    "metric": "sensitivity_recall",
+    "metric_as_reported": "Recall by true colony-number class; TP/(TP+FN)",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "The confusion matrix, recall, precision, and recovery of the proposed method on test set.",
+    "location": "page 13, Table 1",
+    "notes": "Count classes are result subgroups, not taxonomic classes. Class 0 is a zero-colony counting condition, not a separate non-bacterial organism."
+   },
+   {
+    "name": "Crop count-category precision",
+    "task": "counting",
+    "target": "Number of colonies per crop, classes 0–9 with 9 representing at least 9",
+    "metric": "precision_ppv",
+    "metric_as_reported": "Precision by predicted colony-number class; TP/(TP+FP)",
+    "direction": null,
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "The confusion matrix, recall, precision, and recovery of the proposed method on test set.",
+    "location": "page 13, Table 1",
+    "notes": "Retain the printed metrics rather than deriving replacements from confusion-matrix cells."
+   },
+   {
+    "name": "Crop count recovery",
+    "task": "counting",
+    "target": "Colony counts in image crops",
+    "metric": "other",
+    "metric_as_reported": "Recovery: 1−|n_true−n_pred|/n_true when n_true>0; TP/(TP+FN) for count class 0",
+    "direction": "higher_is_better",
+    "unit_of_analysis": "patch",
+    "unclear": [],
+    "quote": "For the class = 0 scenario, given the absence of colonies in the image crops, the recovery evaluation is treated as a binary classification.",
+    "location": "page 12, section 3.6 and Equation (6)",
+    "notes": "Per-count-class recovery appears in Table 1. The exact aggregation of positive-class counts is not fully explained."
+   },
+   {
+    "name": "Image count recovery",
+    "task": "counting",
+    "target": "Colony counts in plate images",
+    "metric": "other",
+    "metric_as_reported": "Recovery: 1−|n_true−n_pred|/n_true; reported overall and as average recovery for morphological image groups",
+    "direction": "higher_is_better",
+    "unit_of_analysis": "image",
+    "unclear": [
+     "metric_as_reported"
+    ],
+    "quote": "We assessed the performance of colony counting for these two bacterial classes in the test set using recovery as the evaluation metric.",
+    "location": "page 15, section 4.4",
+    "notes": "The paper does not consistently specify pooled-count versus mean-per-image aggregation. Overall pipeline recovery and validation method-comparison recovery are assigned here; their aggregation should remain unclear in value extraction."
+   }
+  ],
+  "comparisons": [
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "segmentation method",
+    "component_tags": null,
+    "description": "ResNet50 counting after k-means image processing is compared with the proposed U2-Net segmentation pipeline on validation images.",
+    "differences": "segmentation method",
+    "baseline_model": "k-means–ResNet50 pipeline",
+    "baseline_evaluation": "Pipeline plate validation",
+    "baseline_subgroup": null,
+    "comparison_model": "U2-Net–ResNet50 pipeline",
+    "comparison_evaluation": "Pipeline plate validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "same_model"
+    ],
+    "quote": "We compared the impact of U^{2}-Net with that of k-means and Otsu’s image processing methods on the colony counting performance of ResNet50.",
+    "location": "page 14, section 4.1",
+    "notes": "A component of the counting pipeline is varied. Other training and preprocessing details are not reported well enough to confirm that all else was fixed."
+   },
+   {
+    "rq": "rq4_design_choice",
+    "factor_type": "model",
+    "sub_category": "segmentation method",
+    "component_tags": null,
+    "description": "ResNet50 counting after Otsu image processing is compared with the proposed U2-Net segmentation pipeline on validation images.",
+    "differences": "segmentation method",
+    "baseline_model": "Otsu–ResNet50 pipeline",
+    "baseline_evaluation": "Pipeline plate validation",
+    "baseline_subgroup": null,
+    "comparison_model": "U2-Net–ResNet50 pipeline",
+    "comparison_evaluation": "Pipeline plate validation",
+    "comparison_subgroup": null,
+    "same_model": "yes",
+    "novelty_flag": "yes",
+    "reject_option": null,
+    "fallback_level": null,
+    "open_set_metric": null,
+    "unclear": [
+     "same_model"
+    ],
+    "quote": "We compared the impact of U^{2}-Net with that of k-means and Otsu’s image processing methods on the colony counting performance of ResNet50.",
+    "location": "page 14, section 4.1",
+    "notes": "A component of the counting pipeline is varied. Other training and preprocessing details are not reported well enough to confirm that all else was fixed."
+   }
+  ],
+  "sources": [
+   {
+    "source": "Figure 1.",
+    "reports_results": "no",
+    "why_not": "Workflow diagram and illustrative count predictions without performance evaluation.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 2",
+    "reports_results": "no",
+    "why_not": "Photographs and specifications of imaging hardware.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 3",
+    "reports_results": "no",
+    "why_not": "Example raw plate photographs.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 4",
+    "reports_results": "no",
+    "why_not": "Preprocessing workflow and qualitative image comparison.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 5",
+    "reports_results": "no",
+    "why_not": "Evaluates segmentation of the Petri dish edge, not bacteria; excluded as an auxiliary non-bacterial target.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 6",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Colony segmentation validation"
+    ],
+    "models": [
+     "U2-Net colony segmentation"
+    ],
+    "metrics": [
+     "Colony pixel F1",
+     "Colony pixel MAE"
+    ]
+   },
+   {
+    "source": "Figure 7",
+    "reports_results": "no",
+    "why_not": "Segmentation boxplots have no printed performance values; printed numbers are thresholds. Caption describes all 255 images, including training images.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Figure 8",
+    "reports_results": "no",
+    "why_not": "Rotation schematic and training/validation curves without printed performance summaries; numerical image dimensions are not results.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "Table 1",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Pipeline counting test"
+    ],
+    "models": [
+     "U2-Net–ResNet50 pipeline"
+    ],
+    "metrics": [
+     "Crop count-category recall",
+     "Crop count-category precision",
+     "Crop count recovery"
+    ]
+   },
+   {
+    "source": "Figure 9",
+    "reports_results": "no",
+    "why_not": "Illustrative predicted colony counts without a quantitative comparison against reference counts.",
+    "evaluations": [],
+    "models": [],
+    "metrics": []
+   },
+   {
+    "source": "text",
+    "reports_results": "yes",
+    "why_not": "",
+    "evaluations": [
+     "Colony segmentation validation",
+     "Counting crop validation",
+     "Pipeline counting test",
+     "Pipeline plate validation"
+    ],
+    "models": [
+     "U2-Net colony segmentation",
+     "ResNet50 counting",
+     "U2-Net–ResNet50 pipeline",
+     "k-means–ResNet50 pipeline",
+     "Otsu–ResNet50 pipeline",
+     "ResNet_wide counting",
+     "VGG19 counting",
+     "EfficientNet counting",
+     "YOLOv5 counting",
+     "OpenCFU counting"
+    ],
+    "metrics": [
+     "Colony pixel F1",
+     "Colony pixel MAE",
+     "Crop count-category accuracy",
+     "Image count recovery"
+    ]
+   }
+  ],
+  "notes": "No result values are extracted in this call. The 390 original images include seven environmental-sample colony cultures in addition to the eight named reference strains; the identities and evaluation membership of those environmental organisms are not given. Specimen source therefore includes laboratory cultures and environmental material. The model does not identify taxa: its ten outputs are colony-number categories, so n_bacterial_classes is 1. The named targets are strain-specified; Class A and Class B are morphology-based reporting groups rather than model output classes. Class A comprises E. coli, S. typhimurium, Shigella and V. parahaemolyticus; Class B comprises L. ivanovii, L. monocytogenes, S. aureus and S. epidermidis. These groups do not constitute a training–test distribution-shift comparison. The total image count is the authors' stated total, not an expansion of averaged acquisition frames or derived crops. Averaging 100 acquisition frames creates static images and is not time-lapse analysis. U2-Net initialization is random, but ResNet50 initialization is unspecified, so pipeline pretraining is unclear. Dish-edge segmentation performance is excluded because it evaluates a non-bacterial target. The explicitly printed colony-segmentation summary annotations in Figure 6 are retained, not values estimated from curves. No models or comparisons are created for rotation alternatives lacking extractable numerical performance values. Standard counting architectures in section 4.2 are listed as side-by-side comparator models, not pairwise design-choice comparisons. Confusion-matrix cells, raw predicted counts, false-positive/false-negative counts, proportions of single or adhesive colonies, cited AGAR results, speed results and qualitative SAM comparisons are not eligible performance metrics. Supplement-only results are identified but not reconstructed. The reported test set cannot be confidently equated to either validation set; its size and split level remain unassigned. In subsequent value extraction, check Table 1 precision against its displayed confusion matrix and flag any discrepancies without silently replacing the published metrics."
+ },
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "input_tokens": 28647,
+   "output_tokens": 7673,
+   "stop": "end_turn",
+   "error": ""
+  }
+ ],
+ "seconds": 56.5
+}

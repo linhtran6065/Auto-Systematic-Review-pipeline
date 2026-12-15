@@ -1,0 +1,113 @@
+{
+ "paper_id": "R02083",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "a6d8fc244984e9e4",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R02083",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is published in 2025, within the eligible date range.",
+    "quote": "Scientific Reports |        (2025) 15:26237",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This study was conducted on a subset of samples from participants of the Healthy Life in an Urban Setting (HELIUS) study",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Scientific Reports.",
+    "quote": "Scientific Reports |        (2025) 15:26237",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors report original model training and evaluation using human fecal samples, extending rather than merely reproducing their earlier animal study.",
+    "quote": "The training of the model involved 50 stratified folds to ensure balanced classes.",
+    "page": 3
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "AUC performance is reported for repeated internal splits with 10% of samples reserved exclusively for testing, including an AUC of 0.85 for Sporobacter.",
+    "quote": "Each fold was independently cross-validated with 10% of samples set apart as independent test data only used as evaluation",
+    "page": 3
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated targets include bacterial genera such as Sporobacter, Oscillibacter and Intestinimonas, with genus-specific AUC results.",
+    "quote": "SMEAR showed the highest performance (AUC, mean ± SD) for Sporobacter (0.85 ± 0.03), Oscillibacter (0.84 ± 0.04) and Intestinimonas (0.81 ± 0.04).",
+    "page": 4
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The inputs are macroscopic mobile-phone photographs of stool spread on paper, not images resolving bacteria or bacterial growth. The model infers microbial abundance from fecal appearance rather than directly imaged bacterial objects or regions.",
+    "quote": "A small piece of frozen stool was thawed and carefully spread on a standard, white, pre-labelled sheet of A4 paper.",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A pretrained Tiny Vision Transformer processes the fecal images and is fine-tuned for classification.",
+    "quote": "Image analysis was conducted using the Tiny Vision Transformer, an efficient and compact model of the Vision Transformer (ViT) family",
+    "page": 3
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The evaluated task classifies high versus low relative abundance of bacterial genera against labels derived from 16S rRNA gene sequencing. This is a bacterial abundance classification task, although its image input fails E6.",
+    "quote": "SMEAR was developed to classify high versus low relative abundance samples of each of the inspected outcomes.",
+    "page": 3
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "A small piece of frozen stool was thawed and carefully spread on a standard, white, pre-labelled sheet of A4 paper.",
+  "quote_page": 3,
+  "confidence": "high",
+  "notes": "The term fecal smear refers here to a macroscopic stool photograph, not a microscopy image. The described evaluation uses internal repeated splits of the human cohort, not external validation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R02083\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is published in 2025, within the eligible date range.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:26237\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study was conducted on a subset of samples from participants of the Healthy Life in an Urban Setting (HELIUS) study\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Scientific Reports.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:26237\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original model training and evaluation using human fecal samples, extending rather than merely reproducing their earlier animal study.\",\n      \"quote\": \"The training of the model involved 50 stratified folds to ensure balanced classes.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"AUC performance is reported for repeated internal splits with 10% of samples reserved exclusively for testing, including an AUC of 0.85 for Sporobacter.\",\n      \"quote\": \"Each fold was independently cross-validated with 10% of samples set apart as independent test data only used as evaluation\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets include bacterial genera such as Sporobacter, Oscillibacter and Intestinimonas, with genus-specific AUC results.\",\n      \"quote\": \"SMEAR showed the highest performance (AUC, mean ± SD) for Sporobacter (0.85 ± 0.03), Oscillibacter (0.84 ± 0.04) and Intestinimonas (0.81 ± 0.04).\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are macroscopic mobile-phone photographs of stool spread on paper, not images resolving bacteria or bacterial growth. The model infers microbial abundance from fecal appearance rather than directly imaged bacterial objects or regions.\",\n      \"quote\": \"A small piece of frozen stool was thawed and carefully spread on a standard, white, pre-labelled sheet of A4 paper.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A pretrained Tiny Vision Transformer processes the fecal images and is fine-tuned for classification.\",\n      \"quote\": \"Image analysis was conducted using the Tiny Vision Transformer, an efficient and compact model of the Vision Transformer (ViT) family\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task classifies high versus low relative abundance of bacterial genera against labels derived from 16S rRNA gene sequencing. This is a bacterial abundance classification task, although its image input fails E6.\",\n      \"quote\": \"SMEAR was developed to classify high versus low relative abundance samples of each of the inspected outcomes.\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"A small piece of frozen stool was thawed and carefully spread on a standard, white, pre-labelled sheet of A4 paper.\",\n  \"quote_page\": 3,\n  \"confidence\": \"high\",\n  \"notes\": \"The term fecal smear refers here to a macroscopic stool photograph, not a microscopy image. The described evaluation uses internal repeated splits of the human cohort, not external validation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R02083\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article is published in 2025, within the eligible date range.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:26237\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This study was conducted on a subset of samples from participants of the Healthy Life in an Urban Setting (HELIUS) study\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Scientific Reports.\",\n      \"quote\": \"Scientific Reports |        (2025) 15:26237\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors report original model training and evaluation using human fecal samples, extending rather than merely reproducing their earlier animal study.\",\n      \"quote\": \"The training of the model involved 50 stratified folds to ensure balanced classes.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"AUC performance is reported for repeated internal splits with 10% of samples reserved exclusively for testing, including an AUC of 0.85 for Sporobacter.\",\n      \"quote\": \"Each fold was independently cross-validated with 10% of samples set apart as independent test data only used as evaluation\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated targets include bacterial genera such as Sporobacter, Oscillibacter and Intestinimonas, with genus-specific AUC results.\",\n      \"quote\": \"SMEAR showed the highest performance (AUC, mean ± SD) for Sporobacter (0.85 ± 0.03), Oscillibacter (0.84 ± 0.04) and Intestinimonas (0.81 ± 0.04).\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are macroscopic mobile-phone photographs of stool spread on paper, not images resolving bacteria or bacterial growth. The model infers microbial abundance from fecal appearance rather than directly imaged bacterial objects or regions.\",\n      \"quote\": \"A small piece of frozen stool was thawed and carefully spread on a standard, white, pre-labelled sheet of A4 paper.\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A pretrained Tiny Vision Transformer processes the fecal images and is fine-tuned for classification.\",\n      \"quote\": \"Image analysis was conducted using the Tiny Vision Transformer, an efficient and compact model of the Vision Transformer (ViT) family\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated task classifies high versus low relative abundance of bacterial genera against labels derived from 16S rRNA gene sequencing. This is a bacterial abundance classification task, although its image input fails E6.\",\n      \"quote\": \"SMEAR was developed to classify high versus low relative abundance samples of each of the inspected outcomes.\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"A small piece of frozen stool was thawed and carefully spread on a standard, white, pre-labelled sheet of A4 paper.\",\n  \"quote_page\": 3,\n  \"confidence\": \"high\",\n  \"notes\": \"The term fecal smear refers here to a macroscopic stool photograph, not a microscopy image. The described evaluation uses internal repeated splits of the human cohort, not external validation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 17932,
+   "output_tokens": 959,
+   "stop_reason": "end_turn",
+   "latency_s": 9.496,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:52.960+00:00",
+   "finished_at": "2026-12-09T23:07:02.455+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a6d8fc244984e9e4",
+   "request_file": "requests/B/R02083.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:07:02+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

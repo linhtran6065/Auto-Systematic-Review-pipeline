@@ -1,0 +1,763 @@
+{
+ "paper_id": "R07888",
+ "reader": "A",
+ "fields_version": "4.4",
+ "pages_from": {
+  "1": "200dpi",
+  "2": "200dpi",
+  "3": "200dpi",
+  "4": "text layer",
+  "5": "200dpi",
+  "6": "200dpi",
+  "7": "200dpi",
+  "8": "200dpi",
+  "9": "200dpi",
+  "10": "200dpi",
+  "11": "200dpi",
+  "12": "200dpi",
+  "13": "200dpi",
+  "14": "200dpi",
+  "15": "200dpi",
+  "16": "text layer",
+  "17": "200dpi",
+  "18": "200dpi",
+  "19": "200dpi",
+  "20": "200dpi",
+  "21": "200dpi"
+ },
+ "study": {
+  "first_author": {
+   "value": "Van Valen",
+   "status": "reported",
+   "quote": "David A. Van Valen^{1}, Takamasa Kudo^{2}, Keara M. Lane^{1}",
+   "location": "page 1, author list"
+  },
+  "publication_year": {
+   "value": 2016,
+   "status": "reported",
+   "quote": "Published: November 4, 2016",
+   "location": "page 1, article information"
+  },
+  "title": {
+   "value": "Deep Learning Automates the Quantitative Analysis of Individual Cells in Live-Cell Imaging Experiments",
+   "status": "reported",
+   "quote": "Deep Learning Automates the Quantitative Analysis of Individual Cells in Live-Cell Imaging Experiments",
+   "location": "page 1, title"
+  },
+  "study_aim": {
+   "value": "To segment individual cells, including E. coli cells in micro-colonies, in phase-contrast and fluorescence live-cell images with deep convolutional neural networks.",
+   "status": "reported",
+   "quote": "Our aim was to leverage our lab's experience in live-cell imaging and deep learning to develop a robust tool that could be applied to a variety of live-cell imaging experiments.",
+   "location": "page 3, Introduction"
+  },
+  "organisms": {
+   "value": "Escherichia coli MG1655",
+   "status": "reported",
+   "quote": "To construct manually annotated datasets for E. coli strain MG1655 and 5 different mammalian cell lines",
+   "location": "page 17, Materials and Methods"
+  },
+  "taxonomic_levels": {
+   "value": [
+    "species"
+   ],
+   "status": "reported",
+   "quote": "To construct manually annotated datasets for E. coli strain MG1655",
+   "location": "page 17, Materials and Methods"
+  },
+  "n_bacterial_classes": {
+   "value": 1,
+   "status": "reported",
+   "quote": "identified as either a cell boundary, cellular interior, or background (non-cell) pixel",
+   "location": "page 4, Image segmentation as image classification"
+  },
+  "sample_type": {
+   "value": "growing E. coli micro-colonies imaged by phase-contrast time-lapse microscopy",
+   "status": "reported",
+   "quote": "For bacterial cells we acquired phase images of the bacterial micro-colonies",
+   "location": "page 17, Materials and Methods"
+  },
+  "specimen_source": {
+   "value": "laboratory_culture",
+   "status": "reported",
+   "quote": "To construct manually annotated datasets for E. coli strain MG1655",
+   "location": "page 17, Materials and Methods"
+  },
+  "setting": {
+   "value": "research_laboratory",
+   "status": "reported",
+   "quote": "develop a robust tool that could be applied to a variety of live-cell imaging experiments",
+   "location": "page 3, Introduction"
+  },
+  "image_family": {
+   "value": "live_cell_time_lapse_microscopy",
+   "status": "reported",
+   "quote": "we examined time lapse images of E. coli and HeLa cells to determine whether segmentation results were significantly different",
+   "location": "page 8, Results"
+  },
+  "other_image_types": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "modality_and_device": {
+   "value": "phase contrast microscopy",
+   "status": "reported",
+   "quote": "bacterial cytoplasms (from phase microscopy images)",
+   "location": "page 7, Results"
+  },
+  "magnification_resolution": {
+   "value": "31x31-pixel patches for bacteria; magnification not reported",
+   "status": "unclear",
+   "quote": "A small patch (31x31 pixels for bacteria, and 61x61 pixels for mammalian cytoplasm and nuclei) was sampled around each annotated pixel",
+   "location": "page 17, Materials and Methods"
+  },
+  "stain_or_medium": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "video": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion",
+   "location": "page 8, Results"
+  },
+  "imaging_time_point": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "primary_task": {
+   "value": "segmentation",
+   "status": "reported",
+   "quote": "We trained conv-nets to perform 3 different segmentation tasks—bacterial cytoplasms (from phase microscopy images)",
+   "location": "page 7, Results"
+  },
+  "model_family": {
+   "value": "segmentation_network",
+   "status": "reported",
+   "quote": "For bacterial cells, we found that thresholding of the softmax normalized score for the cell interior class with a value of 0.6 was sufficient to produce accurate masks.",
+   "location": "page 18, Segmenting new images"
+  },
+  "proposed_model_architecture": {
+   "value": "patch-based conv-net (bacteria-net, 31x31 receptive field) pixel classifier (boundary/interior/background) applied fully convolutionally, ensemble of 5 networks, thresholding at 0.6",
+   "status": "reported",
+   "quote": "We also used model parallelism (averaging the results of 5 trained networks) to improve our segmentation accuracy.",
+   "location": "page 18, Segmenting new images"
+  },
+  "pretraining": {
+   "value": "none",
+   "status": "reported",
+   "quote": "was used to tune the filter weights (after a random initialization) to minimize the cost function",
+   "location": "page 6"
+  },
+  "datasets": {
+   "value": "own data",
+   "status": "reported",
+   "quote": "we first acquired images to construct training datasets",
+   "location": "page 17, Materials and Methods"
+  },
+  "n_images_total": {
+   "value": null,
+   "status": "unclear",
+   "quote": "annotating one microscope image containing a total of ~300 bacteria, ~500 nuclei, or ~ 100 mammalian cells was sufficient",
+   "location": "page 17, Materials and Methods"
+  },
+  "n_independent_units": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "independent_unit_type": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "data_split_method": {
+   "value": "10% of the training patches set aside as validation data; evaluation on a separate time-lapse movie of a growing micro-colony",
+   "status": "unclear",
+   "quote": "A small portion (10%) of this dataset is set aside as \"validation data\" and is used to benchmark the training procedure.",
+   "location": "page 6"
+  },
+  "missing_or_excluded_data": {
+   "value": null,
+   "status": "not_reported",
+   "quote": "",
+   "location": ""
+  },
+  "augmentation_used": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "we then performed data augmentation by randomly rotating each patch by either 0, 90, 180, or 270 degrees and randomly reflecting them",
+   "location": "page 17, Materials and Methods"
+  },
+  "code_available": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "All data and software are available at the NIH-funded repository SIMTK (https://simtk.org/projects/deepcell).",
+   "location": "page 1, Data Availability Statement"
+  },
+  "data_available": {
+   "value": "yes",
+   "status": "reported",
+   "quote": "All data and software are available at the NIH-funded repository SIMTK (https://simtk.org/projects/deepcell).",
+   "location": "page 1, Data Availability Statement"
+  },
+  "results_in_supplement": {
+   "value": "training/validation error curves for E. coli (S1 Fig); design-choice results (Table B in S1 Text) are for HeLa-S3 only",
+   "status": "reported",
+   "quote": "S1 Fig. Sample image, conv-net interior prediction map, segmentation mask, and training/validation error curves for E. coli.",
+   "location": "page 18, Supporting Information"
+  }
+ },
+ "evaluations": [
+  {
+   "name": "E. coli micro-colony time-lapse movie",
+   "dataset": "own data",
+   "evaluation_set": "time-lapse movie of a growing E. coli micro-colony, 11909 cells across all frames",
+   "evaluation_design": "held_out_test",
+   "split_level": null,
+   "n_evaluation_units": 11909,
+   "evaluation_unit": "object",
+   "reference_standard_method": "other",
+   "reference_standard_establishes": "location_boundary",
+   "validation_possibly_used_for_tuning": "no",
+   "sample_realism": "controlled_lab_culture",
+   "prospective_workflow": "no",
+   "unclear": [
+    "evaluation_design",
+    "reference_standard_method"
+   ],
+   "quote": "we counted how many cells had a 30% or larger area increase from frame to frame (S1 and S2 Movies)—such a large increase typically means that two bacteria have been incorrectly segmented as a single cell",
+   "location": "page 8, Results",
+   "notes": "The reference is a heuristic criterion (an area increase of 30% or more between frames is counted as a merge error), not manual annotation. The paper does not state that the movie was separate from the single annotated training image, though this is likely. Table 1 caption says the E. coli JI was estimated from this error rate."
+  }
+ ],
+ "models": [
+  {
+   "name": "bacteria conv-net",
+   "model": "Conv-nets (bacteria-net)",
+   "model_role": "proposed",
+   "setting": null,
+   "unclear": [],
+   "quote": "For bacterial cells, we found that thresholding of the softmax normalized score for the cell interior class with a value of 0.6 was sufficient to produce accurate masks.",
+   "location": "page 18, Segmenting new images",
+   "notes": "Ensemble of 5 trained networks with thresholding; trained on phase images of E. coli MG1655."
+  }
+ ],
+ "metrics": [
+  {
+   "name": "segmentation error rate",
+   "task": "segmentation",
+   "target": "E. coli cell masks",
+   "metric": "other",
+   "metric_as_reported": "error rate: share of cells with a 30% or larger area increase from frame to frame (incorrect merging of two bacteria)",
+   "direction": "lower_is_better",
+   "unit_of_analysis": "object",
+   "unclear": [],
+   "quote": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion, which leads to an error rate of ~0.6%.",
+   "location": "page 8, Results",
+   "notes": "Text gives ~0.6%; Table 1 caption gives 0.5% for this work."
+  },
+  {
+   "name": "Jaccard index (estimated)",
+   "task": "segmentation",
+   "target": "E. coli cell masks",
+   "metric": "iou_jaccard",
+   "metric_as_reported": "Jaccard index JI = |R∩S|/|R∪S| per cell; for E. coli estimated from the segmentation error rate assuming each error joined 2 bacteria",
+   "direction": null,
+   "unit_of_analysis": "object",
+   "unclear": [
+    "metric"
+   ],
+   "quote": "The Jaccard index for E. coli was estimated from the segmentation error rate (0.5% in this work and 2.6% in [17]) assuming each segmentation error was due to the incorrect joining of 2 bacteria.",
+   "location": "page 9, Table 1 caption",
+   "notes": "Value printed as approximate (~0.95); not a directly computed Jaccard index."
+  }
+ ],
+ "comparisons": [],
+ "comparisons_as_given": [],
+ "results": [
+  {
+   "from": "T1 r1 c5",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 0.94,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "cited",
+   "unclear": [],
+   "notes": "Edge finding and thresholding on coliform bacteria, from the cited works [15,14]. Printed as approximate (~0.94). The caption says it was estimated from the 2.6% error rate reported in [17].",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "~0.94",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "T1 r1 c8-c9",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Processing time (5 s) and curation time (~10–30 s) per image.",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "(2 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T1 r2 c5",
+   "quote": "",
+   "repeats": "",
+   "evaluation": "E. coli micro-colony time-lapse movie",
+   "model": "bacteria conv-net",
+   "metric": "Jaccard index (estimated)",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 0.95,
+   "value_scale": "fraction",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "bound_or_approximate",
+   "unclear": [],
+   "notes": "Printed as ~0.95, an approximate value. The caption says it was estimated from the segmentation error rate, assuming each error joined two bacteria. The caption gives that error rate as 0.5%, while the text on p8 gives ~0.6% (69 of 11909 cells).",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "~0.95",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "T1 r2 c8-c9",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Processing time (120 s) and curation time (1–2 s) per image.",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "(2 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T1 r3-r13 c5-c6",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "non_bacterial_class",
+   "unclear": [],
+   "notes": "Jaccard and Dice indices for mammalian nuclei and cytoplasm, from this work and from cited works.",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "(22 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "T1 r3-r13 c8-c9",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "not_a_result",
+   "unclear": [],
+   "notes": "Processing and curation times for the mammalian rows.",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "(22 cells)",
+   "value_found_in_cell": null,
+   "is_result": false
+  },
+  {
+   "from": "p8",
+   "quote": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 69,
+   "value_scale": "absolute",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "Number of cells with a ≥30% area increase (errors) out of 11909 cells. The 11909 is also a count.",
+   "source": "text",
+   "page": 8,
+   "printed": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p8",
+   "quote": "which leads to an error rate of ~0.6%",
+   "repeats": "",
+   "evaluation": "E. coli micro-colony time-lapse movie",
+   "model": "bacteria conv-net",
+   "metric": "segmentation error rate",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 0.6,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "bound_or_approximate",
+   "unclear": [
+    "value"
+   ],
+   "notes": "Stated as approximate (~0.6%). The Table 1 caption gives this error rate as 0.5%.",
+   "source": "text",
+   "page": 8,
+   "printed": "which leads to an error rate of ~0.6%",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p8",
+   "quote": "This number is superior to the best results from standard approaches by four-fold (2.6%) [17]",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 2.6,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "cited",
+   "unclear": [],
+   "notes": "Error rate from the cited work [17]. The 'four-fold' is a comparison, not a result.",
+   "source": "text",
+   "page": 8,
+   "printed": "This number is superior to the best results from standard approaches by four-fold (2.6%) [17]",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p9",
+   "quote": "found that 21 of 145 cells tracked over time exhibited significant changes in segmentation. This leads to an error rate of 14%",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 14,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "non_bacterial_class",
+   "unclear": [],
+   "notes": "HeLa cells (mammalian).",
+   "source": "text",
+   "page": 9,
+   "printed": "found that 21 of 145 cells tracked over time exhibited significant changes in segmentation. This leads to an error rate of 14%",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p13",
+   "quote": "our trained conv-net has an accuracy of 95% when it comes to a cellular level prediction of cell type",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 95,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "non_bacterial_class",
+   "unclear": [],
+   "notes": "Mammalian co-culture classification (NIH-3T3 and MCF10A, 92 and 182 cells).",
+   "source": "text",
+   "page": 13,
+   "printed": "our trained conv-net has an accuracy of 95% when it comes to a cellular level prediction of cell type",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "T1 r5 c2",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "non_bacterial_class",
+   "unclear": [],
+   "notes": "\"N1E115\" is the name of a mammalian cell line, a label and not a value. The row is a mammalian cytoplasm result from a cited method.",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "N1E115",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "T1 r10 c2",
+   "quote": "",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "non_bacterial_class",
+   "unclear": [],
+   "notes": "\"U373\" is the name of a mammalian cell line, a label and not a value. The row is a cited result from [37].",
+   "source": "Table 1",
+   "page": 9,
+   "printed": "U373",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "p8",
+   "quote": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion, which leads to an error rate of ~0.6%.",
+   "repeats": "",
+   "evaluation": "E. coli micro-colony time-lapse movie",
+   "model": "bacteria conv-net",
+   "metric": "segmentation error rate",
+   "scope": "full_set",
+   "subgroup": null,
+   "value": 0.6,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": "no",
+   "value_kind": "performance",
+   "unclear": [
+    "value"
+   ],
+   "notes": "The text gives ~0.6% (69/11909 = 0.58%). The Table 1 caption gives the error rate of this work as 0.5%. The value conflicts between text and caption.",
+   "source": "text",
+   "page": 8,
+   "printed": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion, which leads to an error rate of ~0.6%.",
+   "value_found_in_cell": true,
+   "is_result": true
+  },
+  {
+   "from": "p8",
+   "quote": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion",
+   "repeats": "",
+   "evaluation": "E. coli micro-colony time-lapse movie",
+   "model": "bacteria conv-net",
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": null,
+   "value_scale": null,
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "count",
+   "unclear": [],
+   "notes": "The counts 69 (erroneous cells) and 11909 (cells analysed) are counts of cells. The 30% area-increase threshold is part of the metric definition.",
+   "source": "text",
+   "page": 8,
+   "printed": "We found that 69 of the 11909 cells (across all frames) analyzed in Fig 3 met this criterion",
+   "value_found_in_cell": false,
+   "is_result": false
+  },
+  {
+   "from": "p8",
+   "quote": "This number is superior to the best results from standard approaches by four-fold (2.6%) [17].",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": "segmentation error rate",
+   "scope": null,
+   "subgroup": null,
+   "value": 2.6,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "cited",
+   "unclear": [],
+   "notes": "This error rate is cited from reference [17]. \"Four-fold\" is a comparison and not a result.",
+   "source": "text",
+   "page": 8,
+   "printed": "This number is superior to the best results from standard approaches by four-fold (2.6%) [17].",
+   "value_found_in_cell": true,
+   "is_result": false
+  },
+  {
+   "from": "p9",
+   "quote": "found that 21 of 145 cells tracked over time exhibited significant changes in segmentation. This leads to an error rate of 14%",
+   "repeats": "",
+   "evaluation": null,
+   "model": null,
+   "metric": null,
+   "scope": null,
+   "subgroup": null,
+   "value": 14,
+   "value_scale": "percent",
+   "ci_lower": null,
+   "ci_upper": null,
+   "best_of_many": null,
+   "value_kind": "non_bacterial_class",
+   "unclear": [],
+   "notes": "These are HeLa (mammalian) cells, so the analysis is not eligible. The counts 21 and 145 are of the same kind.",
+   "source": "text",
+   "page": 9,
+   "printed": "found that 21 of 145 cells tracked over time exhibited significant changes in segmentation. This leads to an error rate of 14%",
+   "value_found_in_cell": true,
+   "is_result": false
+  }
+ ],
+ "sources": [
+  {
+   "source": "Fig 1",
+   "reports_results": "no",
+   "why_not": "method diagram",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Fig 2",
+   "reports_results": "no",
+   "why_not": "sample segmentation images, no values",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Table 1",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "E. coli micro-colony time-lapse movie"
+   ],
+   "models": [
+    "bacteria conv-net"
+   ],
+   "metrics": [
+    "Jaccard index (estimated)"
+   ]
+  },
+  {
+   "source": "Fig 3",
+   "reports_results": "no",
+   "why_not": "growth curves and growth-rate maps, no performance values",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Fig 4",
+   "reports_results": "no",
+   "why_not": "mammalian HeLa-S3 KTR dynamics, not bacteria",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "Fig 5",
+   "reports_results": "no",
+   "why_not": "mammalian co-culture classification, not bacteria",
+   "evaluations": [],
+   "models": [],
+   "metrics": []
+  },
+  {
+   "source": "text",
+   "reports_results": "yes",
+   "why_not": "",
+   "evaluations": [
+    "E. coli micro-colony time-lapse movie"
+   ],
+   "models": [
+    "bacteria conv-net"
+   ],
+   "metrics": [
+    "segmentation error rate"
+   ]
+  }
+ ],
+ "notes": "Only the E. coli segmentation is eligible. Mammalian nuclei and cytoplasm segmentation, HeLa tracking error and the NIH-3T3/MCF10A co-culture classification are excluded (not bacteria). In Table 1 the bacterial comparator row (edge finding and thresholding, ~0.94) and the 2.6% error rate come from cited work [17]/[15,14], so they are not results of this study. The conv-net E. coli JI (~0.95) is approximate and is estimated from the error rate. The error rate conflicts between sources: ~0.6% in the text (69/11909) and 0.5% in the Table 1 caption. Pages 4 and 16 were read from the text layer only.",
+ "checks": {
+  "results": 1,
+  "results_value_found_in_cell": 1,
+  "numbers_not_covered": [],
+  "names_not_in_lists": [],
+  "repeats_that_disagree": [],
+  "quotes_not_found": [],
+  "missing_records_named": [],
+  "context_problems": []
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "paper_id": "R03905",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "d655eb8647ef1225",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R03905",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 8 February 2024, within the eligible date range.",
+    "quote": "published Feb. 8, 2024.",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Two types of HSI systems were used in this study.",
+    "page": 4
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is a research article in Journal of Applied Remote Sensing, with journal volume, issue and publication information.",
+    "quote": "Journal of Applied Remote Sensing 014512-1 Jan–Mar 2024 • Vol. 18(1)",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study develops and evaluates CNN-based classifiers on fruit and leaf datasets, including a custom VGG16 model for leaf classification.",
+    "quote": "Based upon these five selected bands, custom VGG16 with SoftMax and linear and RBF SVMs were trained and validated on the citrus leaf dataset.",
+    "page": 13
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Quantitative performance is reported on a validation dataset, including 82% accuracy for the leaf CNN. Validation accuracy was also monitored during development, so possible tuning is flagged.",
+    "quote": "The overall accuracy based on the validation dataset was found to be 82%",
+    "page": 15
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated leaf classes include canker, identified in the report as caused by Xanthomonas citri. This bacterial disease class has a reported precision, recall and F1-score, although its assessment uses host symptoms rather than bacterial images.",
+    "quote": "CK Canker 1.00 0.73 0.85",
+    "page": 16
+   },
+   {
+    "code": "E6",
+    "answer": "no",
+    "reason": "The inputs are hyperspectral images of whole citrus leaves showing disease symptoms, not directly imaged bacteria or bacterial growth. Disease judged from host-tissue appearance fails E6.",
+    "quote": "Importantly, the results were based on whole fruit and leaf HSI image samples rather than isolated sub-image ROIs",
+    "page": 20
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A custom VGG16 processes the leaf images, either with SoftMax classification or as a feature extractor for SVM classifiers.",
+    "quote": "The VGG16 architecture consists of 13 convolution layers and three FC layers.",
+    "page": 10
+   },
+   {
+    "code": "E8",
+    "answer": "no",
+    "reason": "The evaluated task classifies citrus leaf disease conditions from host appearance. It does not score bacterial identity, location, boundaries, count, growth, inhibition or motility.",
+    "quote": "In the case of a citrus leaf dataset for the classification of canker and four other conditions, a custom VGG16^{25} with SoftMax and SVM was used",
+    "page": 10
+   }
+  ],
+  "decision": "exclude",
+  "exclusion_reason": "E6",
+  "flags": [
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "",
+  "supporting_quote": "Importantly, the results were based on whole fruit and leaf HSI image samples rather than isolated sub-image ROIs",
+  "quote_page": 20,
+  "confidence": "high",
+  "notes": "The leaf canker analysis gets furthest through the scope criteria: it includes a bacterial disease class, but bacteria themselves are not imaged. No analysis meets E5–E8 together; the fruit analyses likewise classify host conditions rather than bacteria."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R03905\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 8 February 2024, within the eligible date range.\",\n      \"quote\": \"published Feb. 8, 2024.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Two types of HSI systems were used in this study.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is a research article in Journal of Applied Remote Sensing, with journal volume, issue and publication information.\",\n      \"quote\": \"Journal of Applied Remote Sensing 014512-1 Jan–Mar 2024 • Vol. 18(1)\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates CNN-based classifiers on fruit and leaf datasets, including a custom VGG16 model for leaf classification.\",\n      \"quote\": \"Based upon these five selected bands, custom VGG16 with SoftMax and linear and RBF SVMs were trained and validated on the citrus leaf dataset.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on a validation dataset, including 82% accuracy for the leaf CNN. Validation accuracy was also monitored during development, so possible tuning is flagged.\",\n      \"quote\": \"The overall accuracy based on the validation dataset was found to be 82%\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated leaf classes include canker, identified in the report as caused by Xanthomonas citri. This bacterial disease class has a reported precision, recall and F1-score, although its assessment uses host symptoms rather than bacterial images.\",\n      \"quote\": \"CK Canker 1.00 0.73 0.85\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are hyperspectral images of whole citrus leaves showing disease symptoms, not directly imaged bacteria or bacterial growth. Disease judged from host-tissue appearance fails E6.\",\n      \"quote\": \"Importantly, the results were based on whole fruit and leaf HSI image samples rather than isolated sub-image ROIs\",\n      \"page\": 20\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A custom VGG16 processes the leaf images, either with SoftMax classification or as a feature extractor for SVM classifiers.\",\n      \"quote\": \"The VGG16 architecture consists of 13 convolution layers and three FC layers.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated task classifies citrus leaf disease conditions from host appearance. It does not score bacterial identity, location, boundaries, count, growth, inhibition or motility.\",\n      \"quote\": \"In the case of a citrus leaf dataset for the classification of canker and four other conditions, a custom VGG16^{25} with SoftMax and SVM was used\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Importantly, the results were based on whole fruit and leaf HSI image samples rather than isolated sub-image ROIs\",\n  \"quote_page\": 20,\n  \"confidence\": \"high\",\n  \"notes\": \"The leaf canker analysis gets furthest through the scope criteria: it includes a bacterial disease class, but bacteria themselves are not imaged. No analysis meets E5–E8 together; the fruit analyses likewise classify host conditions rather than bacteria.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R03905\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 8 February 2024, within the eligible date range.\",\n      \"quote\": \"published Feb. 8, 2024.\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Two types of HSI systems were used in this study.\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is a research article in Journal of Applied Remote Sensing, with journal volume, issue and publication information.\",\n      \"quote\": \"Journal of Applied Remote Sensing 014512-1 Jan–Mar 2024 • Vol. 18(1)\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study develops and evaluates CNN-based classifiers on fruit and leaf datasets, including a custom VGG16 model for leaf classification.\",\n      \"quote\": \"Based upon these five selected bands, custom VGG16 with SoftMax and linear and RBF SVMs were trained and validated on the citrus leaf dataset.\",\n      \"page\": 13\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"Quantitative performance is reported on a validation dataset, including 82% accuracy for the leaf CNN. Validation accuracy was also monitored during development, so possible tuning is flagged.\",\n      \"quote\": \"The overall accuracy based on the validation dataset was found to be 82%\",\n      \"page\": 15\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated leaf classes include canker, identified in the report as caused by Xanthomonas citri. This bacterial disease class has a reported precision, recall and F1-score, although its assessment uses host symptoms rather than bacterial images.\",\n      \"quote\": \"CK Canker 1.00 0.73 0.85\",\n      \"page\": 16\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"no\",\n      \"reason\": \"The inputs are hyperspectral images of whole citrus leaves showing disease symptoms, not directly imaged bacteria or bacterial growth. Disease judged from host-tissue appearance fails E6.\",\n      \"quote\": \"Importantly, the results were based on whole fruit and leaf HSI image samples rather than isolated sub-image ROIs\",\n      \"page\": 20\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A custom VGG16 processes the leaf images, either with SoftMax classification or as a feature extractor for SVM classifiers.\",\n      \"quote\": \"The VGG16 architecture consists of 13 convolution layers and three FC layers.\",\n      \"page\": 10\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"no\",\n      \"reason\": \"The evaluated task classifies citrus leaf disease conditions from host appearance. It does not score bacterial identity, location, boundaries, count, growth, inhibition or motility.\",\n      \"quote\": \"In the case of a citrus leaf dataset for the classification of canker and four other conditions, a custom VGG16^{25} with SoftMax and SVM was used\",\n      \"page\": 10\n    }\n  ],\n  \"decision\": \"exclude\",\n  \"exclusion_reason\": \"E6\",\n  \"flags\": [\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Importantly, the results were based on whole fruit and leaf HSI image samples rather than isolated sub-image ROIs\",\n  \"quote_page\": 20,\n  \"confidence\": \"high\",\n  \"notes\": \"The leaf canker analysis gets furthest through the scope criteria: it includes a bacterial disease class, but bacteria themselves are not imaged. No analysis meets E5–E8 together; the fruit analyses likewise classify host conditions rather than bacteria.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 22567,
+   "output_tokens": 974,
+   "stop_reason": "end_turn",
+   "latency_s": 9.808,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:08:17.125+00:00",
+   "finished_at": "2026-12-09T23:08:26.933+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "d655eb8647ef1225",
+   "request_file": "requests/B/R03905.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:08:26+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

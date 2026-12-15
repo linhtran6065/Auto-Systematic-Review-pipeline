@@ -1,0 +1,115 @@
+{
+ "paper_id": "R01083",
+ "reviewer": "A",
+ "provider": "bedrock",
+ "model": "us.anthropic.claude-opus-5-5",
+ "prompt_sha256": "a4a155e177b46b2f",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R01083",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article is an 'Article in Press' in Nature Communications dated 2026 (accepted February 2026), which is within 2015 to the search date.",
+    "quote": "Falvey, Scott Retterer, Rama K. Vasudevan & Liam Collins. Synthetic data-driven deep learning for label- free autonomous atomic force microscopy. Nat Commun (2026).",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Atomic force microscopy (AFM) is a widely used tool for nanoscale characterization across materials science, energy research, and biology.",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an 'article in press' version of a Nature Communications journal article reporting original research, which counts as a journal article.",
+    "quote": "Nature Communications Article in Press",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "Primary study: the authors train YOLOv8, U-Net and Mask R-CNN on SimuScan synthetic data and evaluate them on experimental images.",
+    "quote": "we evaluated three widely used segmentation frameworks: YOLOv8, U-Net, and Mask R-CNN. All models were trained on more than 5,000 synthetic images",
+    "page": 8
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "Models were evaluated quantitatively (AP@0.5, IoU, precision, recall, F1) on manually annotated experimental AFM images that were not used for training.",
+    "quote": "Model performance was evaluated using an independently prepared ground-truth dataset consisting exclusively of manually annotated experimental AFM images; no SimuScan-generated images were included in the evaluation set.",
+    "page": 9
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated results cover bacterial classes: P. aeruginosa bacilli and S. aureus cocci.",
+    "quote": "Bacillus (AP@0.5 / IoU) 0.82 / 0.80 — / 0.79 0.66 / 0.57 Coccus (AP@0.5 / IoU) 0.91 / 0.71",
+    "page": 22
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The input is AFM topographic images in which individual bacterial cells are visible. Synthetic images were used only for training, and evaluation was on real experimental images.",
+    "quote": "The frameworks were evaluated on experimental AFM images containing fabricated geometric nanostructures (Rectangles, Hexagons, Circles) and microbial morphologies, including rod-shaped Pseudomonas aeruginosa PAO1 and spherical Staphylococcus aureus NCTC 8325 cells.",
+    "page": 8
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "Named neural networks process the images: YOLOv8, U-Net and Mask R-CNN.",
+    "quote": "The architectures selected were YOLOv8 (Ultralytics, Jocher et al., 2023),^{50} a state-of-the-art object detection framework optimized for real-time applications, U-Net^{51}",
+    "page": 15
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "The tasks are detection, classification (bacillus vs coccus) and segmentation of bacterial cells, scored against manual annotations.",
+    "quote": "Performance was assessed using average precision at 0.5 IoU (AP@0.5) for object-level detection and intersection-over-union (IoU) for pixel-wise segmentation fidelity",
+    "page": 8
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible"
+  ],
+  "partly_eligible_note": "Evaluated analyses of fabricated geometric nanostructures (rectangles, hexagons, circles; Table 1), DNA minicircles/origami and leaf-like nanoarchitectures are non-bacterial and will not be extracted.",
+  "supporting_quote": "YOLOv8 achieved the highest object-level detection performance, with AP@0.5 values exceeding 0.96 for all geometric shapes and remaining strong for bacilli (0.82) and cocci (0.91).",
+  "quote_page": 9,
+  "confidence": "high",
+  "notes": "The evaluation set is only 25 annotated real AFM images per sample type (1,124 bacterial instances). The text states that 'standard data augmentation was applied' to the evaluation benchmark, which is unusual and worth checking. Evaluation on real images comes from a single lab and is internal."
+ },
+ "raw_texts": [
+  "{\"paper_id\":\"R01083\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is an 'Article in Press' in Nature Communications dated 2026 (accepted February 2026), which is within 2015 to the search date.\",\"quote\":\"Falvey, Scott Retterer, Rama K. Vasudevan & Liam Collins. Synthetic data-driven deep learning for label- free autonomous atomic force microscopy. Nat Commun (2026).\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Atomic force microscopy (AFM) is a widely used tool for nanoscale characterization across materials science, energy research, and biology.\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an 'article in press' version of a Nature Communications journal article reporting original research, which counts as a journal article.\",\"quote\":\"Nature Communications Article in Press\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study: the authors train YOLOv8, U-Net and Mask R-CNN on SimuScan synthetic data and evaluate them on experimental images.\",\"quote\":\"we evaluated three widely used segmentation frameworks: YOLOv8, U-Net, and Mask R-CNN. All models were trained on more than 5,000 synthetic images\",\"page\":8},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Models were evaluated quantitatively (AP@0.5, IoU, precision, recall, F1) on manually annotated experimental AFM images that were not used for training.\",\"quote\":\"Model performance was evaluated using an independently prepared ground-truth dataset consisting exclusively of manually annotated experimental AFM images; no SimuScan-generated images were included in the evaluation set.\",\"page\":9},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Evaluated results cover bacterial classes: P. aeruginosa bacilli and S. aureus cocci.\",\"quote\":\"Bacillus (AP@0.5 / IoU) 0.82 / 0.80 — / 0.79 0.66 / 0.57 Coccus (AP@0.5 / IoU) 0.91 / 0.71\",\"page\":22},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is AFM topographic images in which individual bacterial cells are visible. Synthetic images were used only for training, and evaluation was on real experimental images.\",\"quote\":\"The frameworks were evaluated on experimental AFM images containing fabricated geometric nanostructures (Rectangles, Hexagons, Circles) and microbial morphologies, including rod-shaped Pseudomonas aeruginosa PAO1 and spherical Staphylococcus aureus NCTC 8325 cells.\",\"page\":8},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: YOLOv8, U-Net and Mask R-CNN.\",\"quote\":\"The architectures selected were YOLOv8 (Ultralytics, Jocher et al., 2023),^{50} a state-of-the-art object detection framework optimized for real-time applications, U-Net^{51}\",\"page\":15},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The tasks are detection, classification (bacillus vs coccus) and segmentation of bacterial cells, scored against manual annotations.\",\"quote\":\"Performance was assessed using average precision at 0.5 IoU (AP@0.5) for object-level detection and intersection-over-union (IoU) for pixel-wise segmentation fidelity\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"Evaluated analyses of fabricated geometric nanostructures (rectangles, hexagons, circles; Table 1), DNA minicircles/origami and leaf-like nanoarchitectures are non-bacterial and will not be extracted.\",\"supporting_quote\":\"YOLOv8 achieved the highest object-level detection performance, with AP@0.5 values exceeding 0.96 for all geometric shapes and remaining strong for bacilli (0.82) and cocci (0.91).\",\"quote_page\":9,\"confidence\":\"high\",\"notes\":\"The evaluation set is only 25 annotated real AFM images per sample type (1,124 bacterial instances). The text states that 'standard data augmentation was applied' to the evaluation benchmark, which is unusual and worth checking. Evaluation on real images comes from a single lab and is internal.\"}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\"paper_id\":\"R01083\",\"criteria\":[{\"code\":\"E1\",\"answer\":\"yes\",\"reason\":\"The article is an 'Article in Press' in Nature Communications dated 2026 (accepted February 2026), which is within 2015 to the search date.\",\"quote\":\"Falvey, Scott Retterer, Rama K. Vasudevan & Liam Collins. Synthetic data-driven deep learning for label- free autonomous atomic force microscopy. Nat Commun (2026).\",\"page\":1},{\"code\":\"E2\",\"answer\":\"yes\",\"reason\":\"The full text is in English.\",\"quote\":\"Atomic force microscopy (AFM) is a widely used tool for nanoscale characterization across materials science, energy research, and biology.\",\"page\":2},{\"code\":\"E3\",\"answer\":\"yes\",\"reason\":\"This is an 'article in press' version of a Nature Communications journal article reporting original research, which counts as a journal article.\",\"quote\":\"Nature Communications Article in Press\",\"page\":1},{\"code\":\"E4a\",\"answer\":\"yes\",\"reason\":\"Primary study: the authors train YOLOv8, U-Net and Mask R-CNN on SimuScan synthetic data and evaluate them on experimental images.\",\"quote\":\"we evaluated three widely used segmentation frameworks: YOLOv8, U-Net, and Mask R-CNN. All models were trained on more than 5,000 synthetic images\",\"page\":8},{\"code\":\"E4b\",\"answer\":\"yes\",\"reason\":\"Models were evaluated quantitatively (AP@0.5, IoU, precision, recall, F1) on manually annotated experimental AFM images that were not used for training.\",\"quote\":\"Model performance was evaluated using an independently prepared ground-truth dataset consisting exclusively of manually annotated experimental AFM images; no SimuScan-generated images were included in the evaluation set.\",\"page\":9},{\"code\":\"E5\",\"answer\":\"yes\",\"reason\":\"Evaluated results cover bacterial classes: P. aeruginosa bacilli and S. aureus cocci.\",\"quote\":\"Bacillus (AP@0.5 / IoU) 0.82 / 0.80 — / 0.79 0.66 / 0.57 Coccus (AP@0.5 / IoU) 0.91 / 0.71\",\"page\":22},{\"code\":\"E6\",\"answer\":\"yes\",\"reason\":\"The input is AFM topographic images in which individual bacterial cells are visible. Synthetic images were used only for training, and evaluation was on real experimental images.\",\"quote\":\"The frameworks were evaluated on experimental AFM images containing fabricated geometric nanostructures (Rectangles, Hexagons, Circles) and microbial morphologies, including rod-shaped Pseudomonas aeruginosa PAO1 and spherical Staphylococcus aureus NCTC 8325 cells.\",\"page\":8},{\"code\":\"E7\",\"answer\":\"yes\",\"reason\":\"Named neural networks process the images: YOLOv8, U-Net and Mask R-CNN.\",\"quote\":\"The architectures selected were YOLOv8 (Ultralytics, Jocher et al., 2023),^{50} a state-of-the-art object detection framework optimized for real-time applications, U-Net^{51}\",\"page\":15},{\"code\":\"E8\",\"answer\":\"yes\",\"reason\":\"The tasks are detection, classification (bacillus vs coccus) and segmentation of bacterial cells, scored against manual annotations.\",\"quote\":\"Performance was assessed using average precision at 0.5 IoU (AP@0.5) for object-level detection and intersection-over-union (IoU) for pixel-wise segmentation fidelity\",\"page\":8}],\"decision\":\"include\",\"exclusion_reason\":\"\",\"flags\":[\"partly_eligible\"],\"partly_eligible_note\":\"Evaluated analyses of fabricated geometric nanostructures (rectangles, hexagons, circles; Table 1), DNA minicircles/origami and leaf-like nanoarchitectures are non-bacterial and will not be extracted.\",\"supporting_quote\":\"YOLOv8 achieved the highest object-level detection performance, with AP@0.5 values exceeding 0.96 for all geometric shapes and remaining strong for bacilli (0.82) and cocci (0.91).\",\"quote_page\":9,\"confidence\":\"high\",\"notes\":\"The evaluation set is only 25 annotated real AFM images per sample type (1,124 bacterial instances). The text states that 'standard data augmentation was applied' to the evaluation benchmark, which is unusual and worth checking. Evaluation on real images comes from a single lab and is internal.\"}",
+   "provider": "bedrock",
+   "model": "us.anthropic.claude-opus-5-5",
+   "model_reported": "",
+   "input_tokens": 33844,
+   "output_tokens": 1846,
+   "stop_reason": "end_turn",
+   "latency_s": 14.943,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:06:16.621+00:00",
+   "finished_at": "2026-12-09T23:06:31.564+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "a4a155e177b46b2f",
+   "request_file": "requests/A/R01083.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:06:31+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

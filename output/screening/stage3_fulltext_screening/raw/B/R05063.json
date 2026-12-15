@@ -1,0 +1,113 @@
+{
+ "paper_id": "R05063",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "8916c861bf05f4de",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R05063",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 19 May 2022, within the eligible date range.",
+    "quote": "published: 19 May 2022",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "Here we present and test SymbiQuant, a high throughput tool for estimating microbial population size based on endosymbiont cell counts from microscopy images",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research journal article in Frontiers in Microbiology, with named reviewers and publication details.",
+    "quote": "This article was submitted to Microbial Symbioses, a section of the journal Frontiers in Microbiology",
+    "page": 1
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The authors developed and evaluated SymbiQuant, including modifications to Mask R-CNN for Buchnera detection and segmentation.",
+    "quote": "Given that Buchnera at the cellular level are dense, small and more regular than objects in natural images, we modified Mask R-CNN",
+    "page": 4
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The model was evaluated against manual annotations on 14 test images not used in training. Reported test performance includes precision 0.885, recall 0.809 and AP 0.886.",
+    "quote": "The test set of images was unseen and had not informed the training process. We computed three metrics:",
+    "page": 5
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "The evaluated target is Buchnera, the bacterial endosymbiont within aphid bacteriocytes.",
+    "quote": "SymbiQuant Identifies Buchnera With High Accuracy",
+    "page": 8
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "The network processes image tiles from real DAPI-stained confocal micrographs in which individual Buchnera cells are visible, rather than host appearance alone.",
+    "quote": "Each tile was then run through the MASK R-CNN Buchnera recognition algorithm.",
+    "page": 5
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "A modified Mask R-CNN with a ResNet50 backbone processes the images; the neural-network implementation is explicitly described.",
+    "quote": "We used ResNet50 as a backbone, passed feature maps through the Feature Pyramid Network (FPN), and then on to the Region Proposal Network (RPN)",
+    "page": 4
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Buchnera object detection/segmentation is quantitatively evaluated against manually annotated cells using an IoU threshold, precision, recall and AP.",
+    "quote": "Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera",
+    "page": 5
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [],
+  "partly_eligible_note": "",
+  "supporting_quote": "Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera",
+  "quote_page": 5,
+  "confidence": "high",
+  "notes": "The authors also used the test images to empirically establish the prediction threshold, so these results are not wholly independent of threshold selection despite the images being unseen during network training. Eligibility rests on the annotated-image detection evaluation, not on correlations of downstream population measurements with aphid age."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R05063\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 May 2022, within the eligible date range.\",\n      \"quote\": \"published: 19 May 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Here we present and test SymbiQuant, a high throughput tool for estimating microbial population size based on endosymbiont cell counts from microscopy images\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Frontiers in Microbiology, with named reviewers and publication details.\",\n      \"quote\": \"This article was submitted to Microbial Symbioses, a section of the journal Frontiers in Microbiology\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated SymbiQuant, including modifications to Mask R-CNN for Buchnera detection and segmentation.\",\n      \"quote\": \"Given that Buchnera at the cellular level are dense, small and more regular than objects in natural images, we modified Mask R-CNN\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model was evaluated against manual annotations on 14 test images not used in training. Reported test performance includes precision 0.885, recall 0.809 and AP 0.886.\",\n      \"quote\": \"The test set of images was unseen and had not informed the training process. We computed three metrics:\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is Buchnera, the bacterial endosymbiont within aphid bacteriocytes.\",\n      \"quote\": \"SymbiQuant Identifies Buchnera With High Accuracy\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network processes image tiles from real DAPI-stained confocal micrographs in which individual Buchnera cells are visible, rather than host appearance alone.\",\n      \"quote\": \"Each tile was then run through the MASK R-CNN Buchnera recognition algorithm.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A modified Mask R-CNN with a ResNet50 backbone processes the images; the neural-network implementation is explicitly described.\",\n      \"quote\": \"We used ResNet50 as a backbone, passed feature maps through the Feature Pyramid Network (FPN), and then on to the Region Proposal Network (RPN)\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Buchnera object detection/segmentation is quantitatively evaluated against manually annotated cells using an IoU threshold, precision, recall and AP.\",\n      \"quote\": \"Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"The authors also used the test images to empirically establish the prediction threshold, so these results are not wholly independent of threshold selection despite the images being unseen during network training. Eligibility rests on the annotated-image detection evaluation, not on correlations of downstream population measurements with aphid age.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R05063\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 19 May 2022, within the eligible date range.\",\n      \"quote\": \"published: 19 May 2022\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"Here we present and test SymbiQuant, a high throughput tool for estimating microbial population size based on endosymbiont cell counts from microscopy images\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research journal article in Frontiers in Microbiology, with named reviewers and publication details.\",\n      \"quote\": \"This article was submitted to Microbial Symbioses, a section of the journal Frontiers in Microbiology\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The authors developed and evaluated SymbiQuant, including modifications to Mask R-CNN for Buchnera detection and segmentation.\",\n      \"quote\": \"Given that Buchnera at the cellular level are dense, small and more regular than objects in natural images, we modified Mask R-CNN\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The model was evaluated against manual annotations on 14 test images not used in training. Reported test performance includes precision 0.885, recall 0.809 and AP 0.886.\",\n      \"quote\": \"The test set of images was unseen and had not informed the training process. We computed three metrics:\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"The evaluated target is Buchnera, the bacterial endosymbiont within aphid bacteriocytes.\",\n      \"quote\": \"SymbiQuant Identifies Buchnera With High Accuracy\",\n      \"page\": 8\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"The network processes image tiles from real DAPI-stained confocal micrographs in which individual Buchnera cells are visible, rather than host appearance alone.\",\n      \"quote\": \"Each tile was then run through the MASK R-CNN Buchnera recognition algorithm.\",\n      \"page\": 5\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"A modified Mask R-CNN with a ResNet50 backbone processes the images; the neural-network implementation is explicitly described.\",\n      \"quote\": \"We used ResNet50 as a backbone, passed feature maps through the Feature Pyramid Network (FPN), and then on to the Region Proposal Network (RPN)\",\n      \"page\": 4\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Buchnera object detection/segmentation is quantitatively evaluated against manually annotated cells using an IoU threshold, precision, recall and AP.\",\n      \"quote\": \"Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera\",\n      \"page\": 5\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [],\n  \"partly_eligible_note\": \"\",\n  \"supporting_quote\": \"Predictions were defined as “true positives” if they had an Intersection over Union (IoU) > 0.5 with a manually annotated Buchnera\",\n  \"quote_page\": 5,\n  \"confidence\": \"high\",\n  \"notes\": \"The authors also used the test images to empirically establish the prediction threshold, so these results are not wholly independent of threshold selection despite the images being unseen during network training. Eligibility rests on the annotated-image detection evaluation, not on correlations of downstream population measurements with aphid age.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 21813,
+   "output_tokens": 953,
+   "stop_reason": "end_turn",
+   "latency_s": 8.802,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:09:03.856+00:00",
+   "finished_at": "2026-12-09T23:09:12.658+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "8916c861bf05f4de",
+   "request_file": "requests/B/R05063.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:09:12+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}

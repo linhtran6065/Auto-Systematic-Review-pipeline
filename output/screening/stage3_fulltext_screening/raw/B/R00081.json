@@ -1,0 +1,116 @@
+{
+ "paper_id": "R00081",
+ "reviewer": "B",
+ "provider": "bedrock",
+ "model": "global.openai.gpt-6-astra",
+ "prompt_sha256": "969fa759936e4628",
+ "criteria_sha256": "78aea1846b9043b1",
+ "prompt_version": "1.2",
+ "criteria_version": "2.0",
+ "status": "ok",
+ "answer": {
+  "paper_id": "R00081",
+  "criteria": [
+   {
+    "code": "E1",
+    "answer": "yes",
+    "reason": "The article was published on 27 April 2026, within the eligible date range.",
+    "quote": "Published 27 April 2026",
+    "page": 1
+   },
+   {
+    "code": "E2",
+    "answer": "yes",
+    "reason": "The full text is in English.",
+    "quote": "This retrospective observational study was conducted to evaluate the performance of a CAD system",
+    "page": 2
+   },
+   {
+    "code": "E3",
+    "answer": "yes",
+    "reason": "This is an original research article published in Microbiology Spectrum, with peer-review information provided.",
+    "quote": "Research Article Microbiology Spectrum",
+    "page": 2
+   },
+   {
+    "code": "E4a",
+    "answer": "yes",
+    "reason": "The study reports original development and evaluation of a CAD model using clinical specimens from two hospitals.",
+    "quote": "This retrospective observational study was conducted to evaluate the performance of a CAD system using residual clinical specimens from two tertiary care hospitals",
+    "page": 2
+   },
+   {
+    "code": "E4b",
+    "answer": "yes",
+    "reason": "The methods specify slide-level data splitting and fourfold cross-validation, and quantitative accuracy and class-specific metrics are reported on images described as validation images. The validation-set reporting warrants the tuning flag.",
+    "quote": "To prevent data leakage, data splitting was performed on a per-slide basis. ... A fourfold cross-validation framework was adopted",
+    "page": 2
+   },
+   {
+    "code": "E5",
+    "answer": "yes",
+    "reason": "Evaluated classes include bacterial morphology groups and bacterial species, with bacterial class-specific performance reported.",
+    "quote": "U-09 GNR Escherichia coli U-10 GNR Klebsiella oxytoca U-11 GNR Klebsiella pneumoniae",
+    "page": 3
+   },
+   {
+    "code": "E6",
+    "answer": "yes",
+    "reason": "Inputs are real microscopic images of Gram-stained urine specimens showing organisms at ×1,000 magnification; images are resized for model inference.",
+    "quote": "A single Gram-stained microscopic field was captured as one image under standardized magnification (×1,000, oil immersion).",
+    "page": 3
+   },
+   {
+    "code": "E7",
+    "answer": "yes",
+    "reason": "The image classifiers use a fine-tuned ConvNeXt neural-network architecture pretrained on ImageNet.",
+    "quote": "The models were based on a fine-tuned ConvNeXt architecture pretrained on ImageNet.",
+    "page": 2
+   },
+   {
+    "code": "E8",
+    "answer": "yes",
+    "reason": "Bacterial morphology and species-level classification are quantitatively evaluated against predefined reference categories using microscopy and culture-confirmed data.",
+    "quote": "The Class 2 model classified 17 predefined species-level categories based on culture-confirmed reference data (Table 1).",
+    "page": 3
+   }
+  ],
+  "decision": "include",
+  "exclusion_reason": "",
+  "flags": [
+   "partly_eligible",
+   "validation_possibly_used_for_tuning"
+  ],
+  "partly_eligible_note": "Yeast/Candida classification is also evaluated, including yeast-specific metrics. These non-bacterial class results fail E5 and will not be extracted.",
+  "supporting_quote": "The accuracy for Data set 1 was 0.804 (0.795–0.813) for Class 1 and 0.640 (0.629–0.650) for Class 2",
+  "quote_page": 5,
+  "confidence": "medium",
+  "notes": "Slide-level splitting and fourfold cross-validation are explicit, but the relationship of the two reported evaluation datasets to the development folds and final Model Soups weights is not fully detailed. The development collection period overlaps the evaluation collection period; these results should not automatically be classified as external validation."
+ },
+ "raw_texts": [
+  "{\n  \"paper_id\": \"R00081\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 27 April 2026, within the eligible date range.\",\n      \"quote\": \"Published 27 April 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This retrospective observational study was conducted to evaluate the performance of a CAD system\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Microbiology Spectrum, with peer-review information provided.\",\n      \"quote\": \"Research Article Microbiology Spectrum\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports original development and evaluation of a CAD model using clinical specimens from two hospitals.\",\n      \"quote\": \"This retrospective observational study was conducted to evaluate the performance of a CAD system using residual clinical specimens from two tertiary care hospitals\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The methods specify slide-level data splitting and fourfold cross-validation, and quantitative accuracy and class-specific metrics are reported on images described as validation images. The validation-set reporting warrants the tuning flag.\",\n      \"quote\": \"To prevent data leakage, data splitting was performed on a per-slide basis. ... A fourfold cross-validation framework was adopted\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated classes include bacterial morphology groups and bacterial species, with bacterial class-specific performance reported.\",\n      \"quote\": \"U-09 GNR Escherichia coli U-10 GNR Klebsiella oxytoca U-11 GNR Klebsiella pneumoniae\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Inputs are real microscopic images of Gram-stained urine specimens showing organisms at ×1,000 magnification; images are resized for model inference.\",\n      \"quote\": \"A single Gram-stained microscopic field was captured as one image under standardized magnification (×1,000, oil immersion).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image classifiers use a fine-tuned ConvNeXt neural-network architecture pretrained on ImageNet.\",\n      \"quote\": \"The models were based on a fine-tuned ConvNeXt architecture pretrained on ImageNet.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphology and species-level classification are quantitatively evaluated against predefined reference categories using microscopy and culture-confirmed data.\",\n      \"quote\": \"The Class 2 model classified 17 predefined species-level categories based on culture-confirmed reference data (Table 1).\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Yeast/Candida classification is also evaluated, including yeast-specific metrics. These non-bacterial class results fail E5 and will not be extracted.\",\n  \"supporting_quote\": \"The accuracy for Data set 1 was 0.804 (0.795–0.813) for Class 1 and 0.640 (0.629–0.650) for Class 2\",\n  \"quote_page\": 5,\n  \"confidence\": \"medium\",\n  \"notes\": \"Slide-level splitting and fourfold cross-validation are explicit, but the relationship of the two reported evaluation datasets to the development folds and final Model Soups weights is not fully detailed. The development collection period overlaps the evaluation collection period; these results should not automatically be classified as external validation.\"\n}"
+ ],
+ "problems": [],
+ "calls": [
+  {
+   "ok": true,
+   "text": "{\n  \"paper_id\": \"R00081\",\n  \"criteria\": [\n    {\n      \"code\": \"E1\",\n      \"answer\": \"yes\",\n      \"reason\": \"The article was published on 27 April 2026, within the eligible date range.\",\n      \"quote\": \"Published 27 April 2026\",\n      \"page\": 1\n    },\n    {\n      \"code\": \"E2\",\n      \"answer\": \"yes\",\n      \"reason\": \"The full text is in English.\",\n      \"quote\": \"This retrospective observational study was conducted to evaluate the performance of a CAD system\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E3\",\n      \"answer\": \"yes\",\n      \"reason\": \"This is an original research article published in Microbiology Spectrum, with peer-review information provided.\",\n      \"quote\": \"Research Article Microbiology Spectrum\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4a\",\n      \"answer\": \"yes\",\n      \"reason\": \"The study reports original development and evaluation of a CAD model using clinical specimens from two hospitals.\",\n      \"quote\": \"This retrospective observational study was conducted to evaluate the performance of a CAD system using residual clinical specimens from two tertiary care hospitals\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E4b\",\n      \"answer\": \"yes\",\n      \"reason\": \"The methods specify slide-level data splitting and fourfold cross-validation, and quantitative accuracy and class-specific metrics are reported on images described as validation images. The validation-set reporting warrants the tuning flag.\",\n      \"quote\": \"To prevent data leakage, data splitting was performed on a per-slide basis. ... A fourfold cross-validation framework was adopted\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E5\",\n      \"answer\": \"yes\",\n      \"reason\": \"Evaluated classes include bacterial morphology groups and bacterial species, with bacterial class-specific performance reported.\",\n      \"quote\": \"U-09 GNR Escherichia coli U-10 GNR Klebsiella oxytoca U-11 GNR Klebsiella pneumoniae\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E6\",\n      \"answer\": \"yes\",\n      \"reason\": \"Inputs are real microscopic images of Gram-stained urine specimens showing organisms at ×1,000 magnification; images are resized for model inference.\",\n      \"quote\": \"A single Gram-stained microscopic field was captured as one image under standardized magnification (×1,000, oil immersion).\",\n      \"page\": 3\n    },\n    {\n      \"code\": \"E7\",\n      \"answer\": \"yes\",\n      \"reason\": \"The image classifiers use a fine-tuned ConvNeXt neural-network architecture pretrained on ImageNet.\",\n      \"quote\": \"The models were based on a fine-tuned ConvNeXt architecture pretrained on ImageNet.\",\n      \"page\": 2\n    },\n    {\n      \"code\": \"E8\",\n      \"answer\": \"yes\",\n      \"reason\": \"Bacterial morphology and species-level classification are quantitatively evaluated against predefined reference categories using microscopy and culture-confirmed data.\",\n      \"quote\": \"The Class 2 model classified 17 predefined species-level categories based on culture-confirmed reference data (Table 1).\",\n      \"page\": 3\n    }\n  ],\n  \"decision\": \"include\",\n  \"exclusion_reason\": \"\",\n  \"flags\": [\n    \"partly_eligible\",\n    \"validation_possibly_used_for_tuning\"\n  ],\n  \"partly_eligible_note\": \"Yeast/Candida classification is also evaluated, including yeast-specific metrics. These non-bacterial class results fail E5 and will not be extracted.\",\n  \"supporting_quote\": \"The accuracy for Data set 1 was 0.804 (0.795–0.813) for Class 1 and 0.640 (0.629–0.650) for Class 2\",\n  \"quote_page\": 5,\n  \"confidence\": \"medium\",\n  \"notes\": \"Slide-level splitting and fourfold cross-validation are explicit, but the relationship of the two reported evaluation datasets to the development folds and final Model Soups weights is not fully detailed. The development collection period overlaps the evaluation collection period; these results should not automatically be classified as external validation.\"\n}",
+   "provider": "bedrock",
+   "model": "global.openai.gpt-6-astra",
+   "model_reported": "",
+   "input_tokens": 18199,
+   "output_tokens": 1044,
+   "stop_reason": "end_turn",
+   "latency_s": 11.16,
+   "attempts": 1,
+   "error": "",
+   "started_at": "2026-12-09T23:05:12.530+00:00",
+   "finished_at": "2026-12-09T23:05:23.690+00:00",
+   "purpose": "initial",
+   "prompt_sha256": "969fa759936e4628",
+   "request_file": "requests/B/R00081.initial.json"
+  }
+ ],
+ "screened_at": "2026-12-09T23:05:23+00:00",
+ "code_fingerprint": "14b64af86c19ff86"
+}
